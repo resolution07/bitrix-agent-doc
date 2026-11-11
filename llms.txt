@@ -1,0 +1,152 @@
+# Карта документации Bitrix Framework
+
+> Атомарная документация для RAG и AI-агентов: 1184 документа в `docs/`. Один файл — одна концепция. Правила и антипаттерны — в `AGENTS.md`. Скиллы поставляются отдельным репозиторием `bitrix-agent-skills`.
+
+## Начало работы
+
+- [Обзор экосистемы и продуктов](docs/about/ecosystem/framework-and-products.md)
+- [Сравнение с другими CMS: HTTP-слой](docs/about/comparison/http-layer.md)
+- [Быстрая установка продукта](docs/get-started/installation/quick-install.md)
+- [Структура каталогов проекта](docs/get-started/directory-structure/local-folder.md)
+- [Создание модуля](docs/get-started/modules/overview-and-naming.md)
+
+## Архитектура и жизненный цикл
+
+- [Принципы и MVC](docs/framework/architecture/principles-and-mvc.md)
+- [Обработка запроса](docs/framework/architecture/request-processing.md)
+- [Структура страницы и пролог](docs/framework/request-lifecycle/page-structure.md)
+- [Объект приложения и контекст](docs/framework/app-and-context.md)
+- [Сервис-локатор](docs/framework/service-locator/overview.md)
+
+## Контроллеры, роутинг, запрос и ответ
+
+- [Основы контроллеров](docs/framework/controllers/controller-basics.md)
+- [Создание контроллера](docs/framework/controllers/create-controller.md)
+- [Параметры запроса](docs/framework/controllers/request-parameters.md)
+- [Настройка роутинга](docs/framework/routing/routing-setup.md)
+- [Обработчики маршрутов](docs/framework/routing/route-handlers.md)
+- [Ответы и их форматы](docs/framework/request-response/response-formats.md)
+
+## События, валидация, фоновые задачи
+
+- [Основы событий](docs/framework/events/event-basics.md)
+- [Обработчики событий](docs/framework/events/event-handlers.md)
+- [Валидация: базовые правила](docs/framework/validation/validation-basics.md)
+- [Валидация в контроллерах](docs/framework/validation/validation-in-controllers.md)
+- [Агенты и фоновые задачи](docs/framework/background-jobs/agents.md)
+- [Очереди сообщений](docs/framework/messenger/messenger-overview.md)
+
+## Компоненты и шаблоны
+
+- [Основы компонентов](docs/framework/components/component-basics.md)
+- [Структура компонента](docs/framework/components/component-structure.md)
+- [class.php компонента](docs/framework/components/class-php.md)
+- [Включение компонента на странице](docs/framework/components/include-component.md)
+- [Шаблоны сайта: структура](docs/cms-basics/site-templates/overview-and-structure.md)
+- [Меню: компонент](docs/cms-basics/menu/component.md)
+
+## ORM D7
+
+- [ORM и сущности](docs/orm/orm-concepts/orm-and-entities.md)
+- [Класс сущности и getMap()](docs/orm/orm-concepts/entity-class-and-map.md)
+- [Основы getList()](docs/orm/querying-data/getlist-basics.md)
+- [select и filter](docs/orm/querying-data/select-and-filter.md)
+- [Добавление записей](docs/orm/entity-operations/crud-add.md)
+- [Обновление и удаление](docs/orm/entity-operations/crud-update-delete.md)
+- [Связи между сущностями](docs/orm/entity-relations/overview.md)
+- [Коллекции](docs/orm/collections/collections-overview.md)
+- [Объекты: чтение значений](docs/orm/objects/read-object-values.md)
+
+## База данных
+
+- [Конфигурация подключения](docs/database/configuration/connection-settings.md)
+- [Выполнение SELECT-запросов](docs/database/query-execution/select-queries.md)
+- [Вставка записей](docs/database/query-execution/insert-queries.md)
+- [Транзакции](docs/database/transactions.md)
+- [SqlExpression: плейсхолдеры](docs/database/sql-helper-and-expression/sqlexpression-placeholders.md)
+- [SqlHelper: экранирование](docs/database/sql-helper-and-expression/sqlhelper-escaping.md)
+- [Миграция на PostgreSQL](docs/database/postgresql/migration.md)
+
+## Кеширование и производительность
+
+- [Обзор кеширования](docs/performance/caching/overview.md)
+- [Управляемый кеш](docs/performance/caching/managed-caching.md)
+- [Кеш без управления](docs/performance/caching/unmanaged-caching.md)
+- [Сокращение числа запросов](docs/performance/query-optimization/reduce-queries.md)
+- [Индексы](docs/performance/query-optimization/indexes.md)
+- [Композитный сайт](docs/performance/composite/overview.md)
+- [Репликация](docs/performance/replication/overview-and-setup.md)
+
+## Безопасность
+
+- [XSS](docs/security/xss.md)
+- [SQL-инъекции](docs/security/sql-injection.md)
+- [CSRF](docs/security/csrf.md)
+- [Санитайзер](docs/security/sanitizer.md)
+- [Безопасные cookie](docs/security/secure-cookies.md)
+- [Двухэтапная авторизация](docs/security/two-factor-auth.md)
+- [Права доступа](docs/security/access-control.md)
+
+## Инфоблоки и Highload-блоки
+
+- [Обзор инфоблоков](docs/modules/iblocks/overview.md)
+- [Границы API](docs/modules/iblocks/api/boundaries.md)
+- [Элементы: создание](docs/modules/iblocks/api/elements-create.md)
+- [Свойства](docs/modules/iblocks/api/properties.md)
+- [Производительность инфоблоков](docs/modules/iblocks/performance/selection.md)
+- [Highload-блоки: обзор](docs/modules/highloadblocks/overview.md)
+- [HL: записи](docs/modules/highloadblocks/records/read.md)
+
+## Торговый каталог и магазин
+
+- [Каталог: обзор](docs/modules/catalog/overview.md)
+- [Выбор API каталога](docs/modules/catalog/api-choice.md)
+- [Товары и предложения](docs/modules/catalog/architecture/offers.md)
+- [Цены](docs/modules/catalog/prices/product-prices.md)
+- [Остатки и склады](docs/modules/catalog/inventory/stores.md)
+- [Sale: обзор](docs/modules/sale/overview.md)
+- [Создание заказа](docs/modules/sale/orders/create/overview.md)
+- [Корзина](docs/modules/sale/basket/overview.md)
+- [Оплата](docs/modules/sale/payments/overview.md)
+- [Отгрузка](docs/modules/sale/delivery/overview.md)
+
+## CRM
+
+- [Что такое CRM API](docs/modules/crm/overview/what-is-crm.md)
+- [Factory, Item, Operation](docs/modules/crm/architecture/factory-item-operation.md)
+- [Создание элемента](docs/modules/crm/items/create-item.md)
+- [Поля элемента](docs/modules/crm/fields/item-fields.md)
+- [Стадии](docs/modules/crm/stages/type-category-stage.md)
+- [Права](docs/modules/crm/permissions/check-access.md)
+- [Смарт-процессы](docs/modules/crm/smart-processes/when-to-use.md)
+
+## Поиск и Push/Pull
+
+- [Поиск: обзор](docs/modules/search/overview.md)
+- [Индексация документа](docs/modules/search/indexing/add-document.md)
+- [Поисковый запрос](docs/modules/search/search/first-query.md)
+- [Движки поиска](docs/modules/search/engines/overview.md)
+- [Pull: обзор](docs/modules/pull/overview/overview.md)
+- [Отправка событий](docs/modules/pull/sending/send-to-users.md)
+- [JS-клиент Pull](docs/modules/pull/javascript-client/connect.md)
+- [Push-уведомления](docs/modules/pull/push/overview.md)
+
+## UI и JavaScript-API
+
+- [Грид](docs/ui/main/grid.md)
+- [Popup](docs/ui/main/popup-create.md)
+- [Sidepanel](docs/ui/main/sidepanel-open.md)
+- [Кнопки](docs/ui/controls/buttons-overview.md)
+- [Формы](docs/ui/forms/forms-layout.md)
+- [Иконки: подключение](docs/ui/icons/connection.md)
+- [Entity Selector](docs/ui/entity-selector/index.md)
+- [Доступность (a11y)](docs/ui/a11y/index.md)
+
+## Дополнительно
+
+- [Даты и часовые пояса](docs/advanced/datetime/user-timezones.md)
+- [HTTP-клиент](docs/advanced/http-client/configuration.md)
+- [Логирование](docs/advanced/logger/overview-and-loggers.md)
+- [Резервное копирование](docs/advanced/backup/overview-and-storage.md)
+- [Многосайтовость](docs/advanced/multisite/overview-and-architecture.md)
+- [Кодировка UTF-8](docs/advanced/encoding/utf8-setup.md)
