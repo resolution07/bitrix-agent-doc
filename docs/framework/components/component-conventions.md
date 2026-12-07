@@ -334,6 +334,19 @@ $name = $arResult['NAME'];
 - не кешировать персональные данные без `USER_ID` в ключе;
 - вызывать `includeComponentTemplate()` только после успешного формирования результата.
 
+## 8. JavaScript компонента
+
+Клиентскую часть компонента оформляют отдельно от PHP:
+
+- `script.js` в папке шаблона — IIFE, `'use strict'`, `BX.namespace()`, класс или объект `BX.Project.*`;
+- `template.php` — только bootstrap через `BX.ready()` и `Json::encode($config)`;
+- `component_epilog.php` — только исключение, когда конфигурацию нужно пересчитать после кеша;
+- JS-логику в `component_epilog.php` и inline-скрипты в `template.php` не размещают.
+
+Bitrix сам подключает `script.js` из папки шаблона. Вручную через `<script src>` его не подключают.
+
+Подробно — в статье `@docs/framework/components/component-javascript.md`.
+
 ## Чек-лист
 
 - [ ] Компонент расположен в `/local/components/<namespace>/<name>/`.
@@ -352,9 +365,12 @@ $name = $arResult['NAME'];
 - [ ] Сырые динамические данные экранированы `htmlspecialcharsbx()` прямо в шаблоне.
 - [ ] В `result_modifier.php` и `class.php` нет экранированных копий данных только ради вывода.
 - [ ] Уже подготовленные компонентом значения не экранированы повторно.
+- [ ] JS-код лежит в `script.js`, а не в `template.php` или `component_epilog.php`.
+- [ ] Инициализация JS выполняется через `BX.ready()` и `Json::encode()` в `template.php`, кроме документированного исключения.
 
 ## Связанные разделы
 
+- @docs/framework/components/component-javascript.md — JS часть компонента.
 - @docs/framework/components/component-structure.md — состав папки компонента.
 - @docs/framework/components/class-php.md — логика компонента.
 - @docs/framework/components/parameters-php.md — полный список параметров.

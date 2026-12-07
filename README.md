@@ -1,10 +1,10 @@
 # Bitrix Agent Docs
 
-[![Docs](https://img.shields.io/badge/docs-1192-blue)](docs/)
+[![Docs](https://img.shields.io/badge/docs-1193-blue)](docs/)
 [![Skills](https://img.shields.io/badge/skills-16-brightgreen)](https://github.com/resolution07/bitrix-agent-skills)
-[![Version](https://img.shields.io/badge/version-1.1.0-orange)](#версии)
+[![Version](https://img.shields.io/badge/version-1.2.0-orange)](#версии)
 
-Атомарная документация Bitrix Framework для RAG и AI-агентов: 1192 документа, один файл — одна концепция.
+Атомарная документация Bitrix Framework для RAG и AI-агентов: 1193 документа, один файл — одна концепция.
 
 ## Что это
 
@@ -21,7 +21,7 @@
 
 ```text
 bitrix-agent-doc/
-├── docs/          # 1192 атомарных документа
+├── docs/          # 1193 атомарных документа
 ├── AGENTS.md      # 20 антипаттернов и маршрутизация скиллов
 ├── llms.txt       # карта документации
 └── README.md
@@ -33,7 +33,7 @@ bitrix-agent-doc/
 | `advanced` | 64 | даты, HTTP-клиент, логи, изображения, мультисайт |
 | `cms-basics` | 61 | сайты, шаблоны, меню, пользователи, свойства |
 | `database` | 28 | соединение, SQL, транзакции, PostgreSQL |
-| `framework` | 95 | архитектура, контроллеры, роутинг, события, компоненты |
+| `framework` | 96 | архитектура, контроллеры, роутинг, события, компоненты |
 | `get-started` | 30 | установка, структура проекта, первые шаги |
 | `modules` | 538 | инфоблоки, каталог, sale, CRM, поиск, Pull и др. |
 | `orm` | 70 | сущности, выборки, связи, коллекции, объекты |
@@ -47,7 +47,7 @@ bitrix-agent-doc/
 
 ### Из релиза
 
-1. Откройте раздел **Releases** (или **Tags → v1.1.0**) и скачайте ZIP последней версии.
+1. Откройте раздел **Releases** (или **Tags → v1.2.0**) и скачайте ZIP последней версии.
 2. Распакуйте архив.
 3. Перенесите в корень проекта:
 
@@ -98,7 +98,7 @@ tags: [bitrix, d7, orm, getlist, database]
 
 ## Версии
 
-Текущая версия — **1.1.0**. Она совместима со скиллами `bitrix-agent-skills` версии 1.1.0: в каждом `SKILL.md` зафиксировано поле `metadata.docs-version`.
+Текущая версия — **1.2.0**. Она совместима со скиллами `bitrix-agent-skills` версии 1.2.0: в каждом `SKILL.md` зафиксировано поле `metadata.docs-version`.
 
 При изменении API или примеров обновляйте версию документации и `docs-version` в скиллах, чтобы рассинхронизация двух репозиториев была заметна.
 

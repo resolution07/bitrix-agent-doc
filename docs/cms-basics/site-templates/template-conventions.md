@@ -26,6 +26,8 @@ Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . '/js/global.js');
 
 Если скрипт добавляется в `header.php`, он выводится в `<head>` через `ShowHead()`. Инициализацию, которой нужен DOM, оборачивают в `DOMContentLoaded`.
 
+Для компонента `script.js` из папки шаблона Bitrix подключает автоматически через `AddHeadScript()`. Вручную через `<script src>` его не подключают. Инициализацию класса выполняют в `template.php` через `BX.ready()` и `Json::encode()`. Подробно — в статье `@docs/framework/components/component-javascript.md`.
+
 ```js
 function initSite() {
     initMenu();
@@ -433,6 +435,7 @@ $isEnglish = str_contains(strtolower((string)$_SERVER['HTTP_HOST']), 'en');
 ## Связанные разделы
 
 - @docs/framework/components/component-conventions.md — единые правила проектирования компонента.
+- @docs/framework/components/component-javascript.md — JS часть компонента.
 - @docs/framework/components/component-language-files.md — языковые файлы компонента.
 - @docs/cms-basics/site-templates/overview-and-structure.md — структура шаблона сайта.
 - @docs/cms-basics/styles/connect-and-optimize.md — подключение CSS через Asset.

@@ -1,6 +1,6 @@
 # Карта документации Bitrix Framework
 
-> Атомарная документация для RAG и AI-агентов: 1192 документа в `docs/`. Один файл — одна концепция. Правила и антипаттерны — в `AGENTS.md`. Скиллы поставляются отдельным репозиторием `bitrix-agent-skills`.
+> Атомарная документация для RAG и AI-агентов: 1193 документа в `docs/`. Один файл — одна концепция. Правила и антипаттерны — в `AGENTS.md`. Скиллы поставляются отдельным репозиторием `bitrix-agent-skills`.
 
 ## Правила
 
@@ -66,6 +66,7 @@
 - [class.php компонента](docs/framework/components/class-php.md)
 - [Наследование компонентов](docs/framework/components/component-inheritance.md)
 - [Языковые файлы компонента](docs/framework/components/component-language-files.md)
+- [JavaScript компонента: script.js и инициализация](docs/framework/components/component-javascript.md)
 - [Параметры компонента: .parameters.php](docs/framework/components/parameters-php.md)
 - [Описание параметра: PARAMETERS и TYPE](docs/framework/components/parameter-definition.md)
 - [Включение компонента на странице](docs/framework/components/include-component.md)
