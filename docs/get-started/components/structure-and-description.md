@@ -1,8 +1,8 @@
 ---
 title: "Структура компонента: размещение и описание"
-description: "Создание компонента Bitrix: размещение в /local/components/, именование вида my:user.card, файлы .description.php и .parameters.php с параметрами."
-ai_summary: "Пользовательские компоненты размещают в /local/components/, имя строят как пространство_имен:имя_компонента, например my:user.card. .description.php задает название и путь в дереве, .parameters.php описывает входные параметры. Каждый PHP-файл защищают проверкой B_PROLOG_INCLUDED."
-tags: [bitrix, get-started, components, structure, parameters, local]
+description: "Создание компонента Bitrix: размещение в /local/components/, именование вида my:user.card, файлы .description.php и .parameters.php с полным списком параметров."
+ai_summary: "Пользовательские компоненты размещают в /local/components/, имя строят как пространство_имен:имя_компонента, например my:user.card. .description.php задает название и путь в дереве, .parameters.php описывает весь список входных параметров. Каждый исполняемый PHP-файл компонента защищают проверкой B_PROLOG_INCLUDED; языковые файлы lang/**/*.php — исключение. Наследование оформляют только в class.php через CBitrixComponent::includeComponentClass."
+tags: [bitrix, get-started, components, structure, parameters, local, inheritance]
 ---
 
 # Структура компонента: размещение и описание
@@ -38,9 +38,17 @@ tags: [bitrix, get-started, components, structure, parameters, local]
 
 Файл `.description.php` содержит массив `$arComponentDescription` с основными характеристиками компонента: названием, описанием и расположением в дереве компонентов.
 
-Файл `.parameters.php` содержит массив `$arComponentParameters`, который описывает входные параметры. В примере добавляется группа `USER_CARD` и два параметра: `USER_ID` — текстовое поле для идентификатора пользователя, `SHOW_EMAIL` — чекбокс, который определяет, показывать ли email.
+Файл `.parameters.php` содержит массив `$arComponentParameters`, который описывает входные параметры. Компонент описывает **весь** список параметров самостоятельно: собственные, унаследованные, `CACHE_TIME` и `CACHE_GROUPS`. Общий `parameters_helper.php` из другого компонента не подключают. В примере добавляется группа `USER_CARD` и два параметра: `USER_ID` — текстовое поле для идентификатора пользователя, `SHOW_EMAIL` — чекбокс, который определяет, показывать ли email. Для кеширования добавлены `CACHE_TIME` и `CACHE_GROUPS`.
 
-Каждый файл `*.php` содержит строку `if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();`. Это предотвращает прямой вызов файла из браузера.
+В начале каждого исполняемого PHP-файла компонента стоит строка `if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();`. Это `class.php`, `.description.php`, `.parameters.php`, `template.php`, `result_modifier.php`, `component_epilog.php`, `section.php` и вспомогательные исполняемые файлы. В языковых файлах `lang/**/*.php` проверку не ставят: это массивы `$MESS`, которые подключает только ядро.
+
+Если компонент наследует другой, родительский класс подключают только в `class.php`:
+
+```php
+CBitrixComponent::includeComponentClass('vendor:main.list');
+```
+
+В `.parameters.php`, `.description.php`, `template.php` и остальных файлах родительский класс не подключают. Подробнее — в статье `@docs/framework/components/component-inheritance.md`.
 
 ## Пример
 
@@ -51,12 +59,14 @@ tags: [bitrix, get-started, components, structure, parameters, local]
 
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
+use Bitrix\Main\Localization\Loc;
+
 $arComponentDescription = [
-    'NAME' => 'Карточка пользователя',
-    'DESCRIPTION' => 'Выводит небольшую карточку с информацией об указанном пользователе',
+    'NAME' => Loc::getMessage('USER_CARD_NAME'),
+    'DESCRIPTION' => Loc::getMessage('USER_CARD_DESCRIPTION'),
     'PATH' => [
         'ID' => 'my',
-        'NAME' => 'Мои компоненты',
+        'NAME' => Loc::getMessage('USER_CARD_PATH'),
     ],
 ];
 ```
@@ -68,23 +78,34 @@ $arComponentDescription = [
 
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
+use Bitrix\Main\Localization\Loc;
+
 $arComponentParameters = [
     'GROUPS' => [
         'USER_CARD' => [
-            'NAME' => 'Параметры карточки пользователя',
+            'NAME' => Loc::getMessage('USER_CARD_GROUP'),
         ],
     ],
     'PARAMETERS' => [
         'USER_ID' => [
-            'NAME' => 'Идентификатор пользователя',
+            'NAME' => Loc::getMessage('USER_CARD_USER_ID'),
             'TYPE' => 'STRING',
             'PARENT' => 'USER_CARD',
         ],
         'SHOW_EMAIL' => [
-            'NAME' => 'Показывать email',
+            'NAME' => Loc::getMessage('USER_CARD_SHOW_EMAIL'),
             'TYPE' => 'CHECKBOX',
             'DEFAULT' => 'Y',
             'PARENT' => 'USER_CARD',
+        ],
+        'CACHE_TIME' => [
+            'DEFAULT' => 3600000,
+        ],
+        'CACHE_GROUPS' => [
+            'PARENT' => 'CACHE_SETTINGS',
+            'NAME' => Loc::getMessage('USER_CARD_CACHE_GROUPS'),
+            'TYPE' => 'CHECKBOX',
+            'DEFAULT' => 'Y',
         ],
     ],
 ];
@@ -101,10 +122,29 @@ $arComponentParameters = [
 ```
 
 **Почему плохо:** файл выполнится вне ядра, и служебные данные компонента станут доступны напрямую из браузера.
-**Как надо:** добавлять в каждый `*.php` строку `if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();`.
+**Как надо:** добавлять в начало каждого исполняемого PHP-файла компонента строку `if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();`. Языковые файлы `lang/**/*.php` — исключение.
+
+### ❌ Общий `parameters_helper.php` вместо полного списка
+```php
+// ПЛОХО: дочерний компонент не описывает свои параметры
+require __DIR__ . '/../main.list/parameters_helper.php';
+```
+**Почему плохо:** компонент теряет собственный список параметров и зависит от внутренней структуры другого компонента.
+**Как надо:** каждый `.parameters.php` содержит полный список параметров самостоятельно.
+
+### ❌ Наследование через `require_once` класса родителя
+```php
+// ПЛОХО
+require_once __DIR__ . '/../main.list/class.php';
+```
+**Почему плохо:** ручной путь обходит карту классов компонентов и может привести к повторному объявлению класса.
+**Как надо:** подключать родительский класс только в `class.php` через `CBitrixComponent::includeComponentClass('vendor:main.list')`.
 
 ## Связанные разделы
 
+- @docs/framework/components/component-conventions.md — единые правила проектирования компонента.
+- @docs/framework/components/component-inheritance.md — наследование компонентов.
+- @docs/framework/components/component-language-files.md — языковые файлы компонента.
 - @docs/get-started/components/class-and-template.md — класс компонента и шаблон.
 - @docs/get-started/components/add-to-page.md — размещение компонента на странице.
 - @docs/framework/components/component-structure.md — структура компонентов.

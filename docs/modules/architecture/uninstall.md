@@ -1,102 +1,148 @@
 ---
 title: "Удаление модуля и сохранение данных"
-description: "DoUninstall, UnRegisterModule, пошаговое удаление с savedata, uninstall_step1/step2 и модули, которые нельзя удалить из системы."
-ai_summary: "Удаление запускает DoUninstall: снимает регистрацию UnRegisterModule и при необходимости удаляет таблицы. Чтобы спросить администратора о сохранении данных, удаление разбивают на шаги с полем savedata=Y. Нельзя удалить main, fileman, ui и security."
-tags: [bitrix, modules, uninstall, savedata, cmodule]
+description: "DoUninstall, UnRegisterModule, двухшаговое удаление с savedata при наличии ORM-сущностей, вопрос «Оставлять ORM-таблицы?» и обратный порядок удаления."
+ai_summary: "Удаление запускает DoUninstall: снимает регистрацию и удаляет данные. Если модуль создает ORM-таблицы, удаление двухшаговое: unstep1.php спрашивает «Оставлять ORM-таблицы?», savedata=Y сохраняет таблицы, иначе UnInstallDB удаляет их. События, агенты и файлы удаляются в любом случае. Порядок удаления обратный установке."
+tags: [bitrix, modules, uninstall, savedata, cmodule, orm]
 ---
 
 # Удаление модуля и сохранение данных
 
 ## Описание
 
-Чтобы удалить модуль, нажимают *Стереть* на странице *Установленные решения*
-и подтверждают действие. При удалении система запускает `DoUninstall()`.
-Метод выполняет действия, описанные в классе: снятие регистрации через
-`UnRegisterModule()` и удаление таблиц модуля, если нет подтверждения
-о сохранении данных.
+Чтобы удалить модуль, нажимают *Стереть* на странице *Установленные решения* и подтверждают действие. Система запускает `DoUninstall()`.
 
-**Пошаговое удаление с сохранением данных.** Если нужно спросить
-администратора, сохранять ли таблицы или другие данные, удаление разбивают
-на шаги. Создают три файла: `/install/uninstall_step1.php` — форма с вопросом
-о сохранении данных, `/install/index.php` — класс, который показывает форму,
-читает `savedata` и выполняет удаление, `/install/uninstall_step2.php` —
-экран результата.
+Метод:
 
-На первом шаге `DoUninstall()` показывает форму. В форме передают скрытые поля
-`uninstall=Y`, `step=2` и поле с флагом сохранения данных, например
-`savedata=Y`. На втором шаге `DoUninstall()` получает значение `savedata`
-из запроса и передает его в метод удаления базы данных. Если флаг
-`savedata=Y` установлен, `UnInstallDB()` не удаляет таблицы; иначе данные
-модуля удаляются.
+- проверяет `check_bitrix_sessid()` и права администратора;
+- удаляет почтовые шаблоны, URL-правила, группы, агентов, события и файлы;
+- при подтверждении удаляет ORM-таблицы;
+- снимает регистрацию через `ModuleManager::unRegisterModule()`.
 
-Из системы нельзя удалить главный модуль `main`, управление структурой
-`fileman`, UI-библиотеку `ui` и проактивную защиту `security`.
+## Двухшаговое удаление
 
-## Параметры
+Если модуль создает ORM-таблицы или другие сущности, удаление двухшаговое:
 
-- `DoUninstall()` — точка входа удаления.
-- `UnRegisterModule($MODULE_ID)` — снятие регистрации.
-- `UnInstallDB()`, `UnInstallFiles()` — удаление данных и файлов.
-- `uninstall=Y`, `step=2`, `savedata=Y` — служебные поля формы.
-- `dropTable()` — удаление таблицы через подключение D7.
-
-## Пример
+- `install/unstep1.php` — форма с вопросом **«Оставлять ORM-таблицы?»**;
+- `install/index.php` — читает `savedata` и выполняет удаление;
+- `install/unstep2.php` — экран результата.
 
 ```php
-<?php
-// Файл: /local/modules/company.module/install/uninstall_step1.php
-?>
+public function DoUninstall(): void
+{
+    global $APPLICATION, $USER;
+
+    if (!check_bitrix_sessid() || !$USER->IsAdmin())
+    {
+        $APPLICATION->ThrowException('Недостаточно прав.');
+
+        return;
+    }
+
+    $request = Context::getCurrent()->getRequest();
+    $step = (int)$request->get('step');
+
+    if ($step < 2)
+    {
+        $APPLICATION->IncludeAdminFile(
+            Loc::getMessage('VENDOR_MODULE_UNINSTALL_TITLE'),
+            __DIR__ . '/unstep1.php'
+        );
+
+        return;
+    }
+
+    $this->UnInstallAgents();
+    $this->UnInstallEvents();
+    $this->UnInstallFiles();
+
+    if ($request->get('savedata') !== 'Y')
+    {
+        $this->UnInstallDB();
+    }
+
+    ModuleManager::unRegisterModule($this->MODULE_ID);
+
+    $APPLICATION->IncludeAdminFile(
+        Loc::getMessage('VENDOR_MODULE_UNINSTALL_TITLE'),
+        __DIR__ . '/unstep2.php'
+    );
+}
+```
+
+Если сущностей нет, допустим одношаговый `unstep.php`.
+
+## Форма первого шага
+
+```php
 <form action="<?= $APPLICATION->GetCurPage() ?>">
     <?= bitrix_sessid_post() ?>
-    <input type="hidden" name="lang" value="<?= LANG ?>">
-    <input type="hidden" name="id" value="company.module">
+    <input type="hidden" name="lang" value="<?= LANGUAGE_ID ?>">
+    <input type="hidden" name="id" value="vendor.module">
     <input type="hidden" name="uninstall" value="Y">
     <input type="hidden" name="step" value="2">
 
-    <p>Вы можете сохранить данные в таблицах базы данных:</p>
-    <p>
-        <input type="checkbox" name="savedata" id="savedata" value="Y" checked>
-        <label for="savedata">Сохранить таблицы</label>
-    </p>
+    <p>Оставлять ORM-таблицы?</p>
+    <input type="checkbox" name="savedata" value="Y" checked id="savedata">
+    <label for="savedata">Сохранить таблицы</label>
 
-    <input type="submit" name="inst" value="Удалить модуль">
+    <input type="submit" value="Удалить модуль">
 </form>
 ```
 
+## UnInstallDB
+
 ```php
-public function UnInstallDB(array $params = [])
+public function UnInstallDB(): bool
 {
-    if (($params['savedata'] ?? 'N') === 'Y')
+    $connection = Application::getConnection();
+
+    foreach (array_reverse($this->getModels()) as $model)
     {
-        return true;
+        $tableName = $model['class']::getTableName();
+
+        if ($connection->isTableExists($tableName))
+        {
+            $connection->dropTable($tableName);
+        }
     }
 
-    $connection = Application::getConnection();
-    $connection->dropTable('company_module_item');
+    Option::delete($this->MODULE_ID);
 
     return true;
 }
 ```
 
+`savedata=Y` означает, что `UnInstallDB()` не вызывают. События, агенты и файлы удаляются в любом случае.
+
 ## Антипаттерны
 
-### ❌ Удаление таблиц без вопроса о сохранении данных
-**Почему плохо:** администратор теряет данные модуля без возможности
-их сохранить.
-**Как надо:** использовать пошаговое удаление с полем `savedata`.
+### ❌ Удаление таблиц без вопроса
 
-### ❌ `UnRegisterModule()` до удаления данных
-**Почему плохо:** при ошибке удаления модуль уже снят с регистрации,
-и повторный запуск удаления невозможен.
-**Как надо:** сначала удалять данные и файлы, затем снимать регистрацию.
+**Почему плохо:** данные теряются безвозвратно, хотя администратор мог хотеть их сохранить.
 
-### ❌ Попытка удалить системный модуль
-**Почему плохо:** `main`, `fileman`, `ui`, `security` защищены от удаления,
-операция завершится ошибкой.
-**Как надо:** учитывать ограничение в инструкциях и проверках.
+**Как надо:** при наличии ORM-сущностей — двухшаговое удаление с `savedata` и вопросом «Оставлять ORM-таблицы?».
+
+### ❌ `savedata` отменяет удаление событий и файлов
+
+**Почему плохо:** после удаления модуля остаются обработчики и админ-файлы, которые ссылаются на отсутствующий код.
+
+**Как надо:** `savedata` сохраняет только таблицы. События, агенты и файлы удаляют всегда.
+
+### ❌ Удаление всего namespace компонентов
+
+**Почему плохо:** удаляются компоненты других модулей.
+
+**Как надо:** удалять только точный каталог компонента.
+
+### ❌ Удаление без проверки сессии
+
+**Почему плохо:** удаление можно запустить поддельным запросом.
+
+**Как надо:** `check_bitrix_sessid()` и проверка прав администратора.
 
 ## Связанные разделы
 
+- @docs/modules/architecture/module-install-lifecycle.md — полный жизненный цикл установки и удаления.
 - @docs/modules/architecture/install.md — установка модуля.
 - @docs/modules/architecture/description.md — класс модуля.
-- @docs/modules/architecture/options.md — параметры модуля.
+- @docs/modules/architecture/module-conventions.md — общие правила модуля.

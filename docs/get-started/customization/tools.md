@@ -1,7 +1,7 @@
 ---
 title: "Инструменты кастомизации Bitrix"
 description: "Обзор инструментов кастомизации: no-code и low-code, REST API, обработчики событий, агенты, пользовательские поля, Asset, компоненты и модули."
-ai_summary: "Продукт дает инструменты от no-code до API. Бизнес-процессы, роботы и смарт-процессы настраивают без кода; события, агенты, пользовательские поля и REST API расширяют логику; CSS и JS подключают через Bitrix\\Main\\Page\\Asset. Собственные компоненты и модули создают, когда других способов недостаточно."
+ai_summary: "Продукт дает инструменты от no-code до API. Бизнес-процессы, роботы и смарт-процессы настраивают без кода; события, агенты, пользовательские поля и REST API расширяют логику; CSS и JS подключают через Bitrix\\Main\\Page\\Asset, а DOM-зависимую инициализацию скрипта из head запускают по DOMContentLoaded. Собственные компоненты и модули создают, когда других способов недостаточно."
 tags: [bitrix, get-started, customization, events, agents, rest-api, asset]
 ---
 
@@ -47,11 +47,29 @@ $asset->addJs('/local/templates/my/js/script.js');
 
 Такой способ не конфликтует с ресурсами ядра и корректно собирается в `<head>`.
 
+Скрипт из `<head>` выполняется до готовности DOM, поэтому его инициализацию оборачивают в `DOMContentLoaded`:
+
+```js
+function initSite() {
+    initMenu();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSite, { once: true });
+} else {
+    initSite();
+}
+```
+
 ## Антипаттерны
 
 ### ❌ Прямые теги `<link>` и `<script>` в шаблоне
 **Почему плохо:** дублирование ресурсов, нарушение порядка подключения и конфликты с версиями ядра.
 **Как надо:** подключать ресурсы через `Asset` или через механизм расширений.
+
+### ❌ Инициализация DOM-скрипта без DOMContentLoaded
+**Почему плохо:** `Asset` выводит скрипт в `<head>`, и `document.querySelector()` возвращает `null`, потому что разметка ещё не построена.
+**Как надо:** запускать инициализацию по `DOMContentLoaded` или проверять `document.readyState`.
 
 ### ❌ Свой функционал в обход событий и агентов
 **Почему плохо:** правки в ядре и прямые вызовы ломаются при обновлении, а фоновая логика начинает зависеть от посещаемости.
@@ -66,3 +84,4 @@ $asset->addJs('/local/templates/my/js/script.js');
 - @docs/get-started/customization/principles.md — правила безопасной кастомизации.
 - @docs/get-started/components/structure-and-description.md — создание компонента.
 - @docs/get-started/modules/overview-and-naming.md — создание модуля.
+- @docs/cms-basics/site-templates/template-conventions.md — общие соглашения по шаблонам и ресурсам.

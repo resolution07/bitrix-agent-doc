@@ -1,7 +1,7 @@
 ---
-title: "Подключение и оптимизация CSS"
-description: "Метод Asset::addCss, вывод через ShowHead, объединение и gzip-сжатие CSS, диагностика устаревших стилей и типовые ошибки подключения."
-ai_summary: "Отдельный CSS подключают через Asset::getInstance()->addCss($path); второй аргумент true добавляет файл в набор шаблона. Выводит файлы ShowHead() в header.php. Оптимизация объединяет CSS в /bitrix/cache/css/ и сжимает gzip; при старых стилях объединение временно отключают и чистят кеш."
+title: "Подключение и оптимизация CSS и JS"
+description: "Методы Asset::addCss и Asset::addJs, вывод через ShowHead, инициализация по DOMContentLoaded, объединение и gzip-сжатие CSS, диагностика устаревших стилей и типовые ошибки подключения."
+ai_summary: "Отдельный CSS подключают через Asset::getInstance()->addCss($path), JS — через Asset::getInstance()->addJs($path); второй аргумент true добавляет файл в набор шаблона. Выводит файлы ShowHead() в header.php. Скрипт из head инициализируют по DOMContentLoaded. Оптимизация объединяет CSS в /bitrix/cache/css/ и сжимает gzip; при старых стилях объединение временно отключают и чистят кеш."
 tags: [bitrix, styles, asset, addcss, showhead, css-optimization]
 ---
 
@@ -16,11 +16,27 @@ tags: [bitrix, styles, asset, addcss, showhead, css-optimization]
 use Bitrix\Main\Page\Asset;
 
 Asset::getInstance()->addCss(SITE_TEMPLATE_PATH . '/styles/page.css');
+Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . '/js/script.js');
 ```
 
-`addCss()` добавляет файл в один из наборов ресурсов: в `header.php` и `footer.php` шаблона — в набор шаблона, на странице и в компонентах рабочей области — в набор страницы. Параметры: `$path` — путь к файлу, `$additional` — признак добавления в набор шаблона (по умолчанию `false`; при `true` файл попадает в набор шаблона после `styles.css` и `template_styles.css`). Метод возвращает `true`, если файл добавлен, и `false`, если путь пустой.
+`addCss()` и `addJs()` добавляют файл в один из наборов ресурсов: в `header.php` и `footer.php` шаблона — в набор шаблона, на странице и в компонентах рабочей области — в набор страницы. Параметры: `$path` — путь к файлу, `$additional` — признак добавления в набор шаблона (по умолчанию `false`; при `true` файл попадает в набор шаблона после `styles.css` и `template_styles.css`). Метод возвращает `true`, если файл добавлен, и `false`, если путь пустой.
 
-Подключенные файлы выводит `$APPLICATION->ShowHead()` в `header.php` внутри `<head>`.
+Подключенные файлы выводит `$APPLICATION->ShowHead()` в `header.php` внутри `<head>`. Если скрипт из `<head>` обращается к DOM, инициализацию оборачивают в `DOMContentLoaded`:
+
+```js
+function initSite() {
+    initMenu();
+    initIcons();
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSite, { once: true });
+} else {
+    initSite();
+}
+```
+
+Прямые `<link rel="stylesheet">` и `<script src="...">` в шаблоне не используют: они конфликтуют с оптимизацией и порядком подключения ресурсов ядра.
 
 ## Параметры
 
@@ -40,6 +56,10 @@ Asset::getInstance()->addCss(SITE_TEMPLATE_PATH . '/styles/page.css');
 
 ## Антипаттерны
 
+### ❌ Прямые теги `<link>` и `<script src>` в шаблоне
+**Почему плохо:** дублируются ресурсы, нарушается порядок подключения и конфликтует оптимизация ядра.
+**Как надо:** подключать CSS и JS через `Asset::getInstance()->addCss()` и `Asset::getInstance()->addJs()`.
+
 ### ❌ Отдельный вызов ShowCSS() в шаблоне
 **Почему плохо:** `ShowHead()` уже вызывает `ShowCSS()`, поэтому повторный вызов дублирует вывод и может нарушить порядок стилей.
 **Как надо:** выводить только `ShowHead()`; `SetAdditionalCSS()` продолжает работать и передает файл в `addCss()`, но в новом коде вызывайте `Asset::getInstance()->addCss()` напрямую.
@@ -57,3 +77,4 @@ Asset::getInstance()->addCss(SITE_TEMPLATE_PATH . '/styles/page.css');
 - @docs/cms-basics/styles/css-placement.md — где хранить CSS.
 - @docs/cms-basics/styles/site-template-styles.md — файлы стилей шаблона сайта.
 - @docs/cms-basics/styles/component-and-extension.md — стили компонентов и расширений.
+- @docs/cms-basics/site-templates/template-conventions.md — общие соглашения по шаблонам и ресурсам.

@@ -1,121 +1,116 @@
 ---
 title: "Установка модуля и пошаговый мастер"
-description: "DoInstall, RegisterModule, InstallDB и InstallFiles, пошаговая установка через IncludeAdminFile, служебные поля формы и обработка шагов."
-ai_summary: "Установка запускает DoInstall из класса модуля: создает таблицы, копирует файлы, регистрирует модуль. Для параметров администратора установку разбивают на шаги: install_step1.php с полями install=Y и step=2, а DoInstall читает запрос и выполняет установку."
-tags: [bitrix, modules, install, doinstall, wizard]
+description: "DoInstall, registerModule, InstallDB, InstallEvents, InstallAgents, InstallFiles, пошаговая установка через IncludeAdminFile и проверка существования ORM-таблиц."
+ai_summary: "Установка запускает DoInstall из класса модуля: проверяет права и sessid, регистрирует модуль, создает таблицы только при отсутствии, регистрирует события, агентов и файлы. Для параметров администратора установку разбивают на шаги через IncludeAdminFile. Модуль регистрируют до InstallDB, если установка использует классы из lib/."
+tags: [bitrix, modules, install, doinstall, registermodule, install-db, wizard]
 ---
 
 # Установка модуля и пошаговый мастер
 
 ## Описание
 
-Перед установкой размещают файлы модуля в `/local/modules/ваш.модуль/`, затем
-переходят в раздел *Marketplace > Установленные решения* и нажимают
-*Установить*.
+Перед установкой файлы модуля размещают в `/local/modules/vendor.module/`, затем открывают *Marketplace > Установленные решения* и нажимают *Установить*.
 
-Во время установки система запускает `DoInstall()` из класса модуля. Метод
-выполняет действия, описанные в классе: регистрацию модуля через
-`RegisterModule()`, создание таблиц в базе данных, регистрацию обработчиков
-событий, копирование файлов.
+Система запускает `DoInstall()` из класса модуля. Метод:
 
-**Пошаговая установка.** Если перед установкой нужно получить параметры
-от администратора, установку разбивают на шаги. На первом шаге `DoInstall()`
-показывает административную форму через `$APPLICATION->IncludeAdminFile()`.
-Форма передает скрытые поля `install=Y`, `step=2` и параметры установки.
-На втором шаге `DoInstall()` читает значения из запроса и выполняет установку.
+- проверяет `check_bitrix_sessid()` и права администратора;
+- регистрирует модуль через `ModuleManager::registerModule()`;
+- создает таблицы и сущности;
+- регистрирует события, агентов, файлы, почтовые шаблоны, URL-правила и группы;
+- показывает `step.php`.
 
-Для пошаговой установки создают два файла: `/install/install_step1.php` —
-форма первого шага и `/install/index.php` — описание модуля с классом, который
-показывает форму и обрабатывает второй шаг.
+Полное описание методов и порядка удаления — в статье `@docs/modules/architecture/module-install-lifecycle.md`.
 
-Служебные поля формы: `id` — модуль, `install=Y` — действие установки,
-`step=2` — переход ко второму шагу, `lang` — язык административного
-интерфейса. Перед обработкой проверяют `check_bitrix_sessid()`.
+## Порядок
 
-## Параметры
-
-- `DoInstall()` — точка входа установки.
-- `RegisterModule($MODULE_ID)` — регистрация в системе.
-- `InstallDB()`, `InstallFiles()` — таблицы и файлы.
-- `IncludeAdminFile($title, $path)` — вывод шага мастера.
-- `install=Y`, `step=2`, `lang`, `id` — служебные поля формы.
-- `check_bitrix_sessid()` — проверка сессии.
-
-## Пример
-
-```php
-<?php
-// Файл: /local/modules/company.module/install/install_step1.php
-?>
-<form action="<?= $APPLICATION->GetCurPage() ?>">
-    <?= bitrix_sessid_post() ?>
-    <input type="hidden" name="lang" value="<?= LANG ?>">
-    <input type="hidden" name="id" value="company.module">
-    <input type="hidden" name="install" value="Y">
-    <input type="hidden" name="step" value="2">
-
-    <p>
-        <input type="checkbox" name="create_demo_data" id="create_demo_data" value="Y">
-        <label for="create_demo_data">Создать демонстрационные данные</label>
-    </p>
-
-    <input type="submit" name="inst" value="Установить модуль">
-</form>
+```text
+1. check_bitrix_sessid(), $USER->IsAdmin()
+2. ModuleManager::registerModule()
+3. InstallDB()
+4. InstallEvents()
+5. InstallAgents()
+6. InstallFiles()
+7. InstallMailEvents()
+8. InstallMailEventsMessage()
+9. InstallUrlRule()
+10. InstallUserGroups()
+11. step.php
 ```
 
+`ModuleManager::registerModule()` вызывают до `InstallDB`, потому что установка может использовать классы из `lib/`.
+
+## InstallDB
+
+`InstallDB()` отвечает только за таблицы и сущности. События и агенты в нем не регистрируют.
+
 ```php
-public function DoInstall()
+public function InstallDB(): bool
 {
-    global $APPLICATION;
+    $connection = Application::getConnection();
 
-    if (!check_bitrix_sessid())
+    foreach ($this->getModels() as $model)
     {
-        return false;
+        $tableName = $model['class']::getTableName();
+
+        if ($connection->isTableExists($tableName))
+        {
+            continue;
+        }
+
+        $model['class']::getEntity()->createDbTable();
     }
-
-    $step = (int)($_REQUEST['step'] ?? 1);
-
-    if ($step < 2)
-    {
-        $APPLICATION->IncludeAdminFile(
-            'Установка модуля',
-            __DIR__ . '/install_step1.php'
-        );
-
-        return true;
-    }
-
-    $this->InstallDB([
-        'createDemoData' => $_REQUEST['create_demo_data'] ?? 'N',
-    ]);
-    $this->InstallFiles();
-
-    RegisterModule($this->MODULE_ID);
 
     return true;
 }
 ```
 
+Если таблица уже существует, ее не создают повторно.
+
+## Пошаговая установка
+
+Если перед установкой нужно получить параметры от администратора, установку разбивают на шаги.
+
+- `install/install_step1.php` — форма первого шага;
+- `install/index.php` — класс, который показывает форму и обрабатывает второй шаг;
+- `install/step.php` — результат установки.
+
+Служебные поля формы: `id`, `install=Y`, `step=2`, `lang`. Перед обработкой проверяют `check_bitrix_sessid()`.
+
 ## Антипаттерны
 
-### ❌ Установка без `RegisterModule()`
-**Почему плохо:** таблицы созданы, но модуль не зарегистрирован и не виден
-в системе.
-**Как надо:** вызывать `RegisterModule($this->MODULE_ID)` после успешной
-установки данных.
+### ❌ Установка без `registerModule()`
+
+**Почему плохо:** таблицы созданы, но модуль не зарегистрирован и не виден в системе.
+
+**Как надо:** вызывать `ModuleManager::registerModule()` до установки.
 
 ### ❌ Отсутствие `check_bitrix_sessid()`
-**Почему плохо:** установку можно запустить поддельным запросом (CSRF).
-**Как надо:** проверять сессию в начале `DoInstall()` и `DoUninstall()`.
+
+**Почему плохо:** установку можно запустить поддельным запросом.
+
+**Как надо:** проверять сессию и права администратора в начале `DoInstall()`.
+
+### ❌ Создание таблицы без проверки существования
+
+**Почему плохо:** повторная установка падает на существующей таблице.
+
+**Как надо:** `isTableExists()` и `continue`.
+
+### ❌ События и агенты в `InstallDB()`
+
+**Почему плохо:** установка становится неразделимой, удаление и повторная установка усложняются.
+
+**Как надо:** отдельные `InstallEvents()` и `InstallAgents()`.
 
 ### ❌ Выполнение SQL без обработки ошибок
-**Почему плохо:** при ошибке скрипта таблицы остаются частично созданными,
-а установка считается успешной.
-**Как надо:** читать результат `executeSqlBatch()` и выбрасывать исключение
-через `$APPLICATION->ThrowException()`.
+
+**Почему плохо:** при ошибке таблицы остаются частично созданными.
+
+**Как надо:** оборачивать установку в `try/catch`, снимать регистрацию модуля и показывать ошибку.
 
 ## Связанные разделы
 
+- @docs/modules/architecture/module-install-lifecycle.md — полный жизненный цикл установки и удаления.
 - @docs/modules/architecture/uninstall.md — удаление модуля.
 - @docs/modules/architecture/description.md — класс модуля.
-- @docs/modules/architecture/options.md — параметры модуля.
+- @docs/modules/architecture/module-settings.md — настройки модуля.

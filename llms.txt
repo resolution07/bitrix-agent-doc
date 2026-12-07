@@ -1,6 +1,13 @@
 # Карта документации Bitrix Framework
 
-> Атомарная документация для RAG и AI-агентов: 1184 документа в `docs/`. Один файл — одна концепция. Правила и антипаттерны — в `AGENTS.md`. Скиллы поставляются отдельным репозиторием `bitrix-agent-skills`.
+> Атомарная документация для RAG и AI-агентов: 1192 документа в `docs/`. Один файл — одна концепция. Правила и антипаттерны — в `AGENTS.md`. Скиллы поставляются отдельным репозиторием `bitrix-agent-skills`.
+
+## Правила
+
+- [AGENTS.md](AGENTS.md) — 20 антипаттернов и краткие правила компонентов, модулей и шаблонов.
+- [Соглашения по компонентам: guard, Loc, параметры, наследование, шаблон](docs/framework/components/component-conventions.md) — единые правила проектирования компонента.
+- [Соглашения по модулям: namespace, settings, установка, агенты](docs/modules/architecture/module-conventions.md) — единые правила проектирования модуля.
+- [Соглашения по шаблонам: Asset, Loc, include, result_modifier](docs/cms-basics/site-templates/template-conventions.md) — универсальные правила шаблонов сайта и компонентов.
 
 ## Начало работы
 
@@ -9,6 +16,21 @@
 - [Быстрая установка продукта](docs/get-started/installation/quick-install.md)
 - [Структура каталогов проекта](docs/get-started/directory-structure/local-folder.md)
 - [Создание модуля](docs/get-started/modules/overview-and-naming.md)
+
+## Архитектура модулей
+
+- [Соглашения по проектированию модуля](docs/modules/architecture/module-conventions.md)
+- [Настройки модуля: .settings.php, Config, options.php](docs/modules/architecture/module-settings.md)
+- [Жизненный цикл установки и удаления](docs/modules/architecture/module-install-lifecycle.md)
+- [Агенты модуля: lib/Agent](docs/modules/architecture/module-agents.md)
+- [Архитектура модулей: назначение и состав](docs/modules/architecture/overview.md)
+- [Структура файлов модуля](docs/modules/architecture/files.md)
+- [Классы модуля и автозагрузка](docs/modules/architecture/classes.md)
+- [Описание модуля: index.php и версия](docs/modules/architecture/description.md)
+- [Установка модуля](docs/modules/architecture/install.md)
+- [Удаление модуля](docs/modules/architecture/uninstall.md)
+- [Параметры модуля и Option](docs/modules/architecture/options.md)
+- [Подключение модуля](docs/modules/architecture/connect.md)
 
 ## Архитектура и жизненный цикл
 
@@ -39,10 +61,16 @@
 ## Компоненты и шаблоны
 
 - [Основы компонентов](docs/framework/components/component-basics.md)
+- [Соглашения по проектированию компонента](docs/framework/components/component-conventions.md)
 - [Структура компонента](docs/framework/components/component-structure.md)
 - [class.php компонента](docs/framework/components/class-php.md)
+- [Наследование компонентов](docs/framework/components/component-inheritance.md)
+- [Языковые файлы компонента](docs/framework/components/component-language-files.md)
+- [Параметры компонента: .parameters.php](docs/framework/components/parameters-php.md)
+- [Описание параметра: PARAMETERS и TYPE](docs/framework/components/parameter-definition.md)
 - [Включение компонента на странице](docs/framework/components/include-component.md)
 - [Шаблоны сайта: структура](docs/cms-basics/site-templates/overview-and-structure.md)
+- [Соглашения по шаблонам: Asset, Loc, include, result_modifier](docs/cms-basics/site-templates/template-conventions.md)
 - [Меню: компонент](docs/cms-basics/menu/component.md)
 
 ## ORM D7

@@ -29,6 +29,9 @@ tags: [bitrix, components, complex-components, templates, controllers]
 
 ## Связанные разделы
 
+- @docs/framework/components/component-conventions.md — единые правила проектирования компонента.
 - @docs/framework/components/component-structure.md — структура папки компонента, размещение и именование.
+- @docs/framework/components/component-inheritance.md — наследование компонентов.
+- @docs/framework/components/component-language-files.md — языковые файлы компонента.
 - @docs/framework/components/include-component.md — подключение компонента через IncludeComponent.
 - @docs/framework/controllers/controller-basics.md — AJAX-действия внутри компонента.

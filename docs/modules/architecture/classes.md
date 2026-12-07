@@ -1,91 +1,110 @@
 ---
 title: "Классы модуля и автозагрузка"
-description: "Правила автоподключения классов D7: совпадение имени файла и класса, пространство имен по идентификатору модуля, подключение через Loader."
-ai_summary: "Система подключает классы D7 автоматически при трех условиях: имя файла совпадает с именем класса, класс находится в пространстве имен по идентификатору модуля (company.module → Company\\Module), модуль подключен через Loader. Иначе класс нужно подключать вручную."
-tags: [bitrix, modules, classes, autoload, namespace]
+description: "Автоподключение классов D7: namespace по идентификатору модуля, папка lib/, совпадение имени файла и класса, отсутствие include.php и ручных require."
+ai_summary: "Система подключает классы D7 автоматически: namespace строится по идентификатору модуля (vendor.module → Vendor\\Module), папка lib/ соответствует корню namespace, имя файла совпадает с классом. Модуль подключают через Loader::includeModule. include.php для классов не нужен, ручной require запрещен."
+tags: [bitrix, modules, classes, autoload, namespace, include]
 ---
 
 # Классы модуля и автозагрузка
 
 ## Описание
 
-Система подключает классы ядра автоматически при соблюдении правил.
+Система подключает классы D7 автоматически при соблюдении соглашения.
 
-1. **Имена файлов и классов.** Имя файла должно точно соответствовать имени
-   класса. Например, файл `/lib/MyService.php` содержит класс `MyService`.
-2. **Пространства имен.** Класс должен находиться в пространстве имен,
-   которое соответствует идентификатору модуля. Для модуля `company.module`
-   пространство имен будет `Company\Module`.
-3. **Подключение модуля.** Перед использованием классов модуль нужно
-   подключить через `Loader::includeModule()` или `Loader::requireModule()`.
+1. **Идентификатор модуля.** Для `vendor.module` namespace — `Vendor\Module`. Для вложенного `vendor.module.part` — `Vendor\Module\Part`.
+2. **Папка `lib/`.** Она соответствует корню namespace. `lib/Agent/RateAgent.php` содержит `Vendor\Module\Agent\RateAgent`.
+3. **Имя файла и класса.** Имя файла совпадает с именем класса.
+4. **Подключение модуля.** Перед использованием классов модуль подключают через `Loader::includeModule()`.
 
-Если хотя бы одно правило нарушено, автозагрузка не найдет класс: система
-не сканирует папки произвольно, а строит путь по namespace и имени класса.
-Поэтому файлы размещают в `/lib/`, а namespace повторяет идентификатор модуля
-с заглавной буквы в каждом сегменте.
-
-Для кода, который не должен работать без модуля, используют
-`Loader::requireModule()`: он гарантирует, что классы доступны, или прерывает
-сценарий исключением.
-
-## Параметры
-
-- `/lib/MyService.php` — файл класса `MyService`.
-- `namespace Company\Module;` — пространство имен модуля `company.module`.
-- `Loader::includeModule('company.module')` — мягкое подключение.
-- `Loader::requireModule('company.module')` — обязательное подключение.
+Модуль без точки ядро относит к namespace `Bitrix\<Name>`. Для собственного кода используют идентификатор с точкой.
 
 ## Пример
 
 ```php
 <?php
-// Файл: /local/modules/company.module/lib/myservice.php
-namespace Company\Module;
 
-class MyService
+namespace Vendor\Module\Service;
+
+final class SyncService
 {
-    // Логика класса
 }
 ```
 
+Файл: `/local/modules/vendor.module/lib/Service/SyncService.php`.
+
 ```php
 <?php
-use Bitrix\Main\Loader;
 
-if (Loader::includeModule('company.module'))
+use Bitrix\Main\Loader;
+use Vendor\Module\Service\SyncService;
+
+if (Loader::includeModule('vendor.module'))
 {
-    // Теперь можно использовать классы модуля
-    $service = new \Company\Module\MyService();
+    $service = new SyncService();
 }
 ```
 
+Если без модуля нельзя продолжать:
+
 ```php
 <?php
+
 use Bitrix\Main\Loader;
+use Vendor\Module\Service\SyncService;
 
-Loader::requireModule('company.module');
+Loader::requireModule('vendor.module');
 
-$service = new \Company\Module\MyService();
+$service = new SyncService();
 ```
+
+## include.php
+
+`include.php` для классов не создают. `Loader::includeModule()` регистрирует namespace и PSR-4-корень `lib/` автоматически.
+
+`include.php` допустим только для:
+
+- процедурного API;
+- констант;
+- особых случаев, которые нельзя оформить классом.
+
+В нем не размещают бизнес-логику и не регистрируют карту классов, которые уже следуют namespace.
 
 ## Антипаттерны
 
-### ❌ Файл `myservice.php` с классом `MyService`
-**Почему плохо:** регистр в имени файла не совпадает с классом, автозагрузка
-на некоторых системах не найдет файл.
-**Как надо:** называть файл точно как класс — `MyService.php`.
+### ❌ Namespace `Vendor\Module\Lib`
 
-### ❌ Namespace `Company\Module\Lib` при файле в `/lib/`
-**Почему плохо:** система построит неверный путь и не найдет класс.
-**Как надо:** namespace должен соответствовать модулю, а не подпапке `lib`.
+**Почему плохо:** `lib/` не входит в namespace, загрузчик построит неверный путь.
 
-### ❌ `require` файлов классов вручную
-**Почему плохо:** дублируются подключения, ломается автозагрузка и кеш
-опкодов.
-**Как надо:** соблюдать правила автозагрузки и подключать только модуль.
+**Как надо:** `Vendor\Module\Service\SyncService` для файла `lib/Service/SyncService.php`.
+
+### ❌ Файл `syncservice.php` с классом `SyncService`
+
+**Почему плохо:** регистр не совпадает, на файловой системе с учетом регистра класс не найдется.
+
+**Как надо:** имя файла точно как имя класса — `SyncService.php`.
+
+### ❌ `include.php` с картой классов
+
+**Почему плохо:** дублирует автозагрузку и ломается при переносе файлов.
+
+**Как надо:** соблюдать namespace и подключать модуль.
+
+### ❌ Ручной `require` классов
+
+**Почему плохо:** обходит автозагрузку и кеш опкодов.
+
+**Как надо:** `Loader::includeModule()` и FQCN.
+
+### ❌ Несколько классов в одном файле
+
+**Почему плохо:** автозагрузка сопоставляет имя класса с именем файла, второй класс не загрузится.
+
+**Как надо:** один класс — один файл.
 
 ## Связанные разделы
 
+- @docs/modules/architecture/module-conventions.md — общие правила модуля.
 - @docs/modules/architecture/files.md — структура файлов.
 - @docs/modules/architecture/connect.md — подключение модуля.
-- @docs/modules/architecture/description.md — описание модуля.
+- @docs/framework/autoloading/module-classes.md — соглашение `lib/` и namespace.
+- @docs/framework/autoloading/include-module.md — `Loader::includeModule()`.

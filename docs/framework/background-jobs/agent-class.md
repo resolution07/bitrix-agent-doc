@@ -79,6 +79,7 @@ CAgent::AddAgent(
 
 ## Связанные разделы
 
+- @docs/modules/architecture/module-agents.md — классовые агенты модуля.
 - @docs/framework/background-jobs/agent-registration.md — параметры `CAgent::AddAgent`.
 - @docs/framework/autoloading/module-classes.md — размещение классов в модуле.
 - @docs/framework/console-commands/make-commands.md — генераторы кода.

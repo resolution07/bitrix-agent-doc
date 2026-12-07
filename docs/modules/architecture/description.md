@@ -1,113 +1,124 @@
 ---
 title: "Описание модуля: index.php и версия"
-description: "Класс-наследник CModule в install/index.php, обязательные свойства MODULE_*, методы DoInstall и DoUninstall, файл version.php."
-ai_summary: "Модуль регистрируется файлом /install/index.php с классом-наследником CModule. Имя класса — ID модуля с точкой, замененной на подчеркивание. Задают MODULE_ID, MODULE_VERSION, MODULE_VERSION_DATE, MODULE_NAME, MODULE_DESCRIPTION, MODULE_GROUP_RIGHTS и методы DoInstall/DoUninstall."
-tags: [bitrix, modules, cmodule, index, version]
+description: "Класс-наследник CModule в install/index.php, обязательные свойства MODULE_*, методы DoInstall и DoUninstall, регистрация до установки, файл version.php."
+ai_summary: "Модуль регистрируется файлом /install/index.php с классом-наследником CModule. Имя класса — ID модуля с точкой, замененной на подчеркивание. Задают MODULE_ID, MODULE_VERSION, MODULE_VERSION_DATE, MODULE_NAME, MODULE_DESCRIPTION, MODULE_GROUP_RIGHTS и методы DoInstall/DoUninstall. Модуль регистрируют до InstallDB, если установка использует классы из lib/."
+tags: [bitrix, modules, cmodule, index, version, install]
 ---
 
 # Описание модуля: index.php и версия
 
 ## Описание
 
-Чтобы зарегистрировать модуль в системе, создают файл описания `index.php`
-в папке `/local/modules/ID_модуля/install/`. Файл содержит класс — наследник
-базового класса `CModule` из Главного модуля. Имя класса должно совпадать
-с `ID` модуля с заменой точки на нижнее подчеркивание: для `company.module`
-класс называется `company_module`.
+Чтобы зарегистрировать модуль, создают файл `install/index.php` в папке `/local/modules/ID_модуля/`. Файл содержит класс — наследник `CModule`.
 
-В классе задают обязательные свойства: `MODULE_ID` (идентификатор модуля),
-`MODULE_VERSION` (версия в формате `XX.XX.XX`), `MODULE_VERSION_DATE`
-(дата выпуска `ГГГГ-ММ-ДД ЧЧ:МИ:СС`), `MODULE_NAME`, `MODULE_DESCRIPTION`
-и `MODULE_GROUP_RIGHTS` (`Y` — модуль использует собственные права доступа).
+Имя класса совпадает с идентификатором модуля, где точка заменена на нижнее подчеркивание:
 
-Значения `MODULE_NAME` и `MODULE_DESCRIPTION` рекомендуется хранить
-в языковом файле. Для класса из `/install/index.php` языковой файл находится
-по пути `/lang/<код_языка>/install/index.php`. При построении списка модулей
-система создает объект класса и выводит значения этих свойств.
+```text
+vendor.module → vendor_module
+```
 
-Также описывают логику двух обязательных методов: `DoInstall()` устанавливает
-модуль, `DoUninstall()` удаляет его.
+В классе задают обязательные свойства:
 
-Информацию о версии хранит `install/version.php`; он подключается
-в конструкторе класса модуля.
+- `MODULE_ID`;
+- `MODULE_VERSION`;
+- `MODULE_VERSION_DATE`;
+- `MODULE_NAME`;
+- `MODULE_DESCRIPTION`;
+- `MODULE_GROUP_RIGHTS`.
 
-## Параметры
-
-- `MODULE_ID` — идентификатор модуля.
-- `MODULE_VERSION`, `MODULE_VERSION_DATE` — версия и дата.
-- `MODULE_NAME`, `MODULE_DESCRIPTION` — название и описание.
-- `MODULE_GROUP_RIGHTS` — `Y` для собственных прав.
-- `DoInstall()`, `DoUninstall()` — обязательные методы.
-- `$arModuleVersion['VERSION']`, `['VERSION_DATE']` — данные версии.
+Название и описание хранят в языковом файле `/lang/<код_языка>/install/index.php`.
 
 ## Пример
 
 ```php
 <?php
+
 $arModuleVersion = [
     'VERSION' => '1.0.0',
-    'VERSION_DATE' => '2023-12-01 12:00:00',
+    'VERSION_DATE' => '2026-01-01 12:00:00',
 ];
 ```
 
 ```php
-class vendor_modulename extends CModule
+<?php
+
+use Bitrix\Main\Localization\Loc;
+use Bitrix\Main\ModuleManager;
+
+class vendor_module extends CModule
 {
-    public $MODULE_ID = 'vendor.modulename';
+    public $MODULE_ID = 'vendor.module';
+    public $MODULE_VERSION;
+    public $MODULE_VERSION_DATE;
+    public $MODULE_NAME;
+    public $MODULE_DESCRIPTION;
+    public $MODULE_GROUP_RIGHTS = 'Y';
 
     public function __construct()
     {
-        $this->MODULE_NAME = Loc::getMessage('VENDOR_MODULENAME_MODULE_NAME');
-        $this->MODULE_DESCRIPTION = Loc::getMessage('VENDOR_MODULENAME_MODULE_DESC');
+        $arModuleVersion = [];
+        include __DIR__ . '/version.php';
 
-        include(__DIR__ . '/version.php');
-
-        if (isset($arModuleVersion['VERSION']))
-        {
-            $this->MODULE_VERSION = $arModuleVersion['VERSION'];
-            $this->MODULE_VERSION_DATE = $arModuleVersion['VERSION_DATE'] ?? null;
-        }
+        $this->MODULE_VERSION = $arModuleVersion['VERSION'];
+        $this->MODULE_VERSION_DATE = $arModuleVersion['VERSION_DATE'];
+        $this->MODULE_NAME = Loc::getMessage('VENDOR_MODULE_NAME');
+        $this->MODULE_DESCRIPTION = Loc::getMessage('VENDOR_MODULE_DESCRIPTION');
     }
 
-    public function DoInstall()
+    public function DoInstall(): void
     {
+        ModuleManager::registerModule($this->MODULE_ID);
+
         $this->InstallDB();
+        $this->InstallEvents();
+        $this->InstallAgents();
         $this->InstallFiles();
-
-        RegisterModule($this->MODULE_ID);
     }
 
-    public function DoUninstall()
+    public function DoUninstall(): void
     {
-        $this->UnInstallDB();
+        $this->UnInstallAgents();
+        $this->UnInstallEvents();
         $this->UnInstallFiles();
+        $this->UnInstallDB();
 
-        UnRegisterModule($this->MODULE_ID);
+        ModuleManager::unRegisterModule($this->MODULE_ID);
     }
 }
 ```
 
+В реальном `DoInstall()` и `DoUninstall()` добавляют проверку прав и `check_bitrix_sessid()`, обработку `Throwable` и шаги `step.php` / `unstep1.php` / `unstep2.php`.
+
 ## Антипаттерны
 
 ### ❌ Имя класса не совпадает с `ID` модуля
-**Почему плохо:** система не сопоставит класс и модуль, установка
-не запустится.
-**Как надо:** заменять точку на подчеркивание: `vendor.module` →
-`vendor_module`.
+
+**Почему плохо:** система не сопоставит класс и модуль, установка не запустится.
+
+**Как надо:** заменять точку на подчеркивание: `vendor.module` → `vendor_module`.
 
 ### ❌ Текст названия прямо в свойствах, без `Loc`
-**Почему плохо:** интерфейс нельзя локализовать, а при смене языка название
-останется на одном языке.
+
+**Почему плохо:** интерфейс нельзя локализовать.
+
 **Как надо:** хранить строки в языковом файле и использовать `Loc::getMessage()`.
 
 ### ❌ Версия в двух местах
-**Почему плохо:** `MODULE_VERSION` и `version.php` расходятся, и обновления
-определяются неверно.
-**Как надо:** хранить версию только в `version.php` и подключать ее
-в конструкторе.
+
+**Почему плохо:** `MODULE_VERSION` и `version.php` расходятся, обновления определяются неверно.
+
+**Как надо:** хранить версию только в `version.php` и подключать ее в конструкторе.
+
+### ❌ Регистрация модуля после `InstallDB`
+
+**Почему плохо:** если `InstallDB` использует классы из `lib/`, namespace еще не зарегистрирован и автозагрузка не работает.
+
+**Как надо:** `ModuleManager::registerModule()` до `InstallDB()`.
 
 ## Связанные разделы
 
+- @docs/modules/architecture/module-install-lifecycle.md — полный жизненный цикл.
 - @docs/modules/architecture/install.md — установка модуля.
 - @docs/modules/architecture/uninstall.md — удаление модуля.
 - @docs/modules/architecture/localization.md — языковые файлы.
+- @docs/modules/architecture/module-conventions.md — общие правила модуля.

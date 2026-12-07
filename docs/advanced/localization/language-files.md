@@ -1,8 +1,8 @@
 ---
 title: "Языковые файлы и класс Loc"
-description: "Структура lang-папок, массив MESS, загрузка через Loc::loadMessages, получение фраз getMessage и отложенная загрузка сообщений."
-ai_summary: "Языковые тексты хранятся в папках /lang/<код языка>/ в массиве $MESS. Loc::loadMessages() подключает файл вручную, Loc::getMessage() возвращает фразу с заменами. Отложенная загрузка работает только при совпадении имени файла кода и языкового файла."
-tags: [bitrix, localization, loc, lang, messages, i18n]
+description: "Структура lang-папок, массив MESS, загрузка через Loc::loadMessages, получение фраз getMessage, отложенная загрузка сообщений и особенности языковых файлов компонента."
+ai_summary: "Языковые тексты хранятся в папках /lang/<код языка>/ в массиве $MESS. Loc::loadMessages() подключает файл вручную, Loc::getMessage() возвращает фразу с заменами. В компонентах Loc::loadMessages вызывают только в class.php: .parameters.php, .description.php и template.php ядро загружает автоматически. Отложенная загрузка работает только при совпадении имени файла кода и языкового файла."
+tags: [bitrix, localization, loc, lang, messages, i18n, components]
 ---
 
 # Языковые файлы и класс Loc
@@ -92,7 +92,54 @@ $MESS['WELCOME_TEXT'] = 'Привет, #NAME#! Количество новых �
 define('BX_MESS_LOG', $_SERVER['DOCUMENT_ROOT'] . '/messages.log');
 ```
 
+## Языковые файлы компонента
+
+В компоненте большинство языковых файлов подключает ядро. Вручную загружают только языковой файл класса.
+
+| Файл компонента | Языковой файл | Загрузка |
+|---|---|---|
+| `class.php` | `lang/<lang>/class.php` | Вручную через `Loc::loadMessages(__FILE__)` |
+| `component.php` без класса | `lang/<lang>/component.php` | Автоматически |
+| `.parameters.php` | `lang/<lang>/.parameters.php` | Автоматически |
+| `.description.php` | `lang/<lang>/.description.php` | Автоматически |
+| `template.php` | `lang/<lang>/template.php` | Автоматически |
+| `result_modifier.php` | своего файла нет | Выполняется после загрузки языкового файла шаблона |
+| `component_epilog.php` | своего файла нет | Автоматически не загружается |
+
+Правило:
+
+```php
+<?php
+
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
+{
+    die();
+}
+
+use Bitrix\Main\Localization\Loc;
+
+Loc::loadMessages(__FILE__);
+```
+
+`Loc::loadMessages(__FILE__)` добавляют только в `class.php`. В `.parameters.php`, `.description.php`, `template.php` и `result_modifier.php` его не вызывают.
+
+Для `component_epilog.php` языковой файл автоматически не загружается. Если epilog использует `Loc::getMessage()`, фразы размещают в `lang/<lang>/class.php`, потому что класс загружается в каждом запросе.
+
+Подробная карта и примеры — в статье `@docs/framework/components/component-language-files.md`.
+
 ## Антипаттерны
+
+### ❌ `Loc::loadMessages(__FILE__)` в `.parameters.php` или `template.php`
+
+**Почему плохо:** ядро уже загрузило соответствующий языковой файл компонента, повторная загрузка не нужна.
+
+**Как надо:** вызывать `Loc::getMessage()` напрямую. `Loc::loadMessages(__FILE__)` оставлять только в `class.php`.
+
+### ❌ Общий `parameters_helper.php` с `Loc::loadMessages()`
+
+**Почему плохо:** дочерний компонент теряет собственный список параметров, а языковая загрузка становится неочевидной.
+
+**Как надо:** каждый `.parameters.php` содержит полный список параметров и собственные языковые файлы.
 
 ### ❌ Фразы без уникального префикса
 ```php
@@ -112,6 +159,8 @@ $MESS['GREETING'] = 'Здравствуйте!';
 
 ## Связанные разделы
 
+- @docs/framework/components/component-language-files.md — полная карта языковых файлов компонента.
+- @docs/framework/components/component-conventions.md — общие правила компонента.
 - @docs/advanced/localization/regional-settings.md — региональные настройки и `Culture`.
 - @docs/advanced/localization/js-and-vue.md — локализация в JavaScript и Vue.
 - @docs/advanced/localization/translation-tools.md — CSV и пакеты локализации.

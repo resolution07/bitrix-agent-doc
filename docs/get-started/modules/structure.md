@@ -1,109 +1,156 @@
 ---
 title: "Структура файлов модуля"
-description: "Структура модуля Bitrix: install, lib, lang, include.php и .settings.php, файл версии version.php, языковые файлы описания и настройка контроллеров."
-ai_summary: "Модуль содержит папки install, lib, lang, файлы include.php и .settings.php. version.php задает версию и дату, lang/ru/install/index.php — название и описание через Loc. include.php подключается при Loader::includeModule, .settings.php хранит defaultNamespace контроллеров."
-tags: [bitrix, get-started, modules, structure, settings, localization]
+description: "Структура модуля Bitrix: install, lib, admin, lang, .settings.php, default_option.php, options.php и prolog.php. Автозагрузка классов без include.php."
+ai_summary: "Модуль содержит папки install, lib, admin, lang и файлы .settings.php, default_option.php, options.php, prolog.php. Классы в lib/ загружаются автоматически по namespace; include.php для классов не нужен. version.php задает версию, .settings.php — сервисы и статические настройки, options.php — пользовательские настройки, default_option.php — значения по умолчанию."
+tags: [bitrix, get-started, modules, structure, settings, options, namespace]
 ---
 
 # Структура файлов модуля
 
 ## Описание
 
-Модуль `my.module` устанавливает компонент «Карточка пользователя». В папке модуля размещают описание, версию, языковые файлы и конфигурацию, а в `install/components/` — сам компонент.
+Модуль `vendor.module` — самостоятельная папка в `/local/modules/`. Внутри размещают установщик, классы, админ-скрипты, языковые файлы и настройки.
+
+`include.php` для классов не создают: `Loader::includeModule()` регистрирует namespace и PSR-4-корень `lib/` автоматически.
 
 ## Параметры
 
 - `/install/index.php` — основной файл установки.
-- `/install/step.php` — экран результата установки.
-- `/install/unstep.php` — экран результата удаления.
 - `/install/version.php` — версия модуля.
-- `/lib/` — классы модуля с пространством имен.
-- `/lang/ru/install/index.php` — языковой файл установки.
-- `include.php` — файл подключения модуля.
-- `.settings.php` — файл с конфигурацией.
-
-**Файл с версией.** Содержит информацию о версии модуля. Версия не может быть равна нулю.
-
-```php
-<?php
-$arModuleVersion = [
-    'VERSION' => '1.0.0',
-    'VERSION_DATE' => '2025-03-04 16:10:25'
-];
-?>
-```
-
-**Файл подключения.** `include.php` подключается при вызове `Loader::includeModule('my.module')`. В нем регистрируют классы и функции, которые должны быть доступны после подключения модуля. Если модулю не нужны собственные классы или функции, файл можно оставить пустым.
-
-**Файл с базовой конфигурацией.** `.settings.php` описывает настройки модуля. В настройках для контроллеров указывают пространство имен.
-
-```php
-<?php
-return [
-    'controllers' => [
-        'value' => [
-            'defaultNamespace' => '\\My\\Module\\Controller',
-        ],
-        'readonly' => true,
-    ]
-];
-?>
-```
-
-**Языковой файл описания.** `/lang/ru/install/index.php` содержит переводы текстов, которые используются в `/install/index.php`. Языковые файлы повторяют структуру исходных PHP-файлов, поэтому для `/install/index.php` используйте только путь `/lang/<код_языка>/install/index.php`.
-
-```php
-<?php
-$MESS['MY_MODULE_MODULE_NAME'] = 'Мой модуль';
-$MESS['MY_MODULE_MODULE_DESCRIPTION'] = 'Модуль устанавливает компонент Карточка пользователя.';
-?>
-```
+- `/install/step.php` — экран результата установки.
+- `/install/unstep1.php` — вопрос о сохранении ORM-таблиц.
+- `/install/unstep2.php` — экран результата удаления.
+- `/install/admin/` — готовые обертки для `/bitrix/admin`.
+- `/install/themes/` — иконки и стили админки.
+- `/install/components/` — компоненты модуля, если есть.
+- `/lib/` — классы модуля с namespace.
+- `/lib/Config.php` — единая точка чтения параметров.
+- `/lib/Agent/` — классы агентов.
+- `/admin/` — админ-скрипты и `menu.php`.
+- `/lang/<код_языка>/` — языковые файлы.
+- `.settings.php` — сервисы и статические настройки.
+- `default_option.php` — значения по умолчанию.
+- `options.php` — пользовательские настройки.
+- `prolog.php` — `ADMIN_MODULE_NAME` для админ-скриптов.
 
 ## Пример
 
-Полная структура модуля:
-
-```
-/local/modules/my.module/
+```text
+/local/modules/vendor.module/
+├── admin/
+│   ├── menu.php
+│   └── module_page.php
 ├── install/
+│   ├── admin/
+│   │   └── vendor_module_page.php
+│   ├── themes/
 │   ├── components/
-│   │   └── my/
-│   │       └── user.card/        // Компонент Карточка пользователя
-│   │           ├── .description.php
-│   │           ├── .parameters.php
-│   │           ├── class.php
-│   │           ├── templates/
-│   │           │   └── .default/
-│   │           │       ├── lang/
-│   │           │       │   └── ru/
-│   │           │       │       └── template.php
-│   │           │       ├── script.js
-│   │           │       ├── style.css
-│   │           │       └── template.php
-│   ├── index.php                 // Основной файл установки
-│   ├── step.php                  // Экран результата установки
-│   ├── unstep.php                // Экран результата удаления
-│   └── version.php               // Версия модуля
+│   ├── index.php
+│   ├── version.php
+│   ├── step.php
+│   ├── unstep1.php
+│   └── unstep2.php
 ├── lang/
 │   └── ru/
-│       └── install/
-│           └── index.php         // Языковой файл установки
-├── include.php                   // Файл подключения модуля
-└── .settings.php                 // Файл с конфигурацией
+│       ├── install/
+│       │   ├── index.php
+│       │   ├── step.php
+│       │   ├── unstep1.php
+│       │   └── unstep2.php
+│       ├── admin/
+│       │   ├── menu.php
+│       │   └── module_page.php
+│       └── options.php
+├── lib/
+│   ├── Config.php
+│   ├── Agent/
+│   │   └── RateAgent.php
+│   └── Service/
+│       └── SyncService.php
+├── .settings.php
+├── default_option.php
+├── options.php
+└── prolog.php
+```
+
+**Файл с версией.** Версия хранится только в `install/version.php`.
+
+```php
+<?php
+
+$arModuleVersion = [
+    'VERSION' => '1.0.0',
+    'VERSION_DATE' => '2026-01-01 12:00:00',
+];
+```
+
+**Файл с базовой конфигурацией.** `.settings.php` содержит сервисы и статические настройки. Пользовательские настройки в нем не хранят.
+
+```php
+<?php
+
+return [
+    'services' => [
+        'value' => [
+            Vendor\Module\Service\SyncService::class => [
+                'constructor' => static fn() => new Vendor\Module\Service\SyncService(),
+            ],
+        ],
+        'readonly' => true,
+    ],
+];
+```
+
+**Значения по умолчанию.** `default_option.php` задает значения для `Option`.
+
+```php
+<?php
+
+$vendor_module_default_option = [
+    'AGENT_ENABLED' => 'Y',
+];
+```
+
+**Языковой файл.** `/lang/ru/install/index.php` содержит переводы для `/install/index.php`.
+
+```php
+<?php
+
+$MESS['VENDOR_MODULE_MODULE_NAME'] = 'Мой модуль';
+$MESS['VENDOR_MODULE_MODULE_DESCRIPTION'] = 'Описание модуля.';
 ```
 
 ## Антипаттерны
 
+### ❌ `include.php` для классов
+**Почему плохо:** namespace уже регистрируется загрузчиком, а ручная карта классов дублирует автозагрузку.
+
+**Как надо:** соблюдать namespace и подключать модуль через `Loader::includeModule()`.
+
+### ❌ Ручной `require` классов из `lib/`
+**Почему плохо:** обходит автозагрузку и ломается при переносе файлов.
+
+**Как надо:** обращаться к классам по FQCN после `Loader::includeModule()`.
+
+### ❌ Пользовательские настройки в `.settings.php`
+**Почему плохо:** администратор не сможет изменить значение через `options.php`.
+
+**Как надо:** пользовательские настройки — в `Option`, статические — в `.settings.php`.
+
 ### ❌ Языковой файл по другому пути
-**Почему плохо:** если языковой файл расположен не в `/lang/<код_языка>/install/index.php` или коды фраз не совпадают, модуль не получит название и описание.
-**Как надо:** повторять структуру исходных PHP-файлов и использовать те же ключи `$MESS`.
+**Почему плохо:** модуль не получит название и описание.
+
+**Как надо:** повторять структуру исходных PHP-файлов внутри `lang/<код_языка>/`.
 
 ### ❌ Версия модуля `0.0.0`
-**Почему плохо:** версия не может быть равна нулю, и модуль не установится корректно.
-**Как надо:** указывать реальную версию, например `1.0.0`, и дату в `VERSION_DATE`.
+**Почему плохо:** версия не может быть равна нулю, модуль не установится корректно.
+
+**Как надо:** указывать реальную версию и дату в `VERSION_DATE`.
 
 ## Связанные разделы
 
+- @docs/modules/architecture/module-conventions.md — общие правила модуля.
+- @docs/modules/architecture/module-settings.md — `.settings.php`, `Config`, `options.php`.
 - @docs/get-started/modules/installer.md — установщик и копирование файлов.
 - @docs/get-started/modules/overview-and-naming.md — идентификаторы модулей.
 - @docs/framework/components/component-structure.md — структура компонентов.

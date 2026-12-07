@@ -22,6 +22,24 @@ tags: [bitrix, get-started, components, class-php, template, xss]
 - `includeComponentTemplate()` — подключает шаблон.
 - `ShowError($message)` — выводит сообщение об ошибке.
 
+Если класс использует `Loc::getMessage()`, после проверки `B_PROLOG_INCLUDED` добавляют `Loc::loadMessages(__FILE__)`. Ядро для `class.php` ищет `lang/<lang>/component.php`, а не `lang/<lang>/class.php`, поэтому класс загружает свой языковой файл сам.
+
+```php
+<?php
+
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+use Bitrix\Main\Localization\Loc;
+
+Loc::loadMessages(__FILE__);
+
+class UserCardComponent extends CBitrixComponent
+{
+}
+```
+
+Подробнее — в статье `@docs/framework/components/component-language-files.md`.
+
 ## Пример
 
 Класс компонента:
@@ -102,9 +120,10 @@ class UserCardComponent extends CBitrixComponent
 
 ```php
 <?php
-use Bitrix\Main\Localization\Loc;
 
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
+
+use Bitrix\Main\Localization\Loc;
 
 /**
  * @var array $arParams
@@ -142,6 +161,8 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) die();
 
 Файл `script.js` открывает фотографию в новом окне при клике на аватар, `style.css` содержит стили карточки, а `/templates/.default/lang/ru/template.php` — переводы текстов из шаблона.
 
+`template.php` не вызывает `Loc::loadMessages()`: ядро загружает `lang/<lang>/template.php` автоматически. Данные выводят напрямую из `$arResult`, без переменных-переименований. Локальные переменные оставляют только для счётчиков, буферов и вычисляемых значений.
+
 ```php
 <?php
 $MESS['USER_CARD_EMAIL_LABEL'] = 'E-mail:';
@@ -149,20 +170,55 @@ $MESS['USER_CARD_EMAIL_LABEL'] = 'E-mail:';
 
 ## Антипаттерны
 
-### ❌ Вывод `$arResult` без экранирования
+### ❌ Вывод сырых данных `$arResult` без экранирования
 ```php
 <!-- ПЛОХО -->
 <h2><?= $arResult['NAME'] ?></h2>
 ```
-**Почему плохо:** значения `$arResult` автоматически не экранируются, поэтому имя пользователя с HTML-тегами вызовет XSS или HTML-инъекцию.
-**Как надо:** выводить через `htmlspecialcharsbx($arResult['NAME'])`.
+**Почему плохо:** если компонент не подготовил значение, оно выводится без экранирования, и имя пользователя с HTML-тегами вызовет XSS или HTML-инъекцию.
+**Как надо:** проверять контракт компонента. Сырое значение экранировать прямо в шаблоне через `htmlspecialcharsbx($arResult['NAME'])`. Не создавать экранированные копии в `result_modifier.php` или `class.php` только ради вывода. Уже подготовленные или `*_HTML` значения выводить как есть.
+
+### ❌ Двойное экранирование подготовленных данных
+```php
+<!-- ПЛОХО, если FORM_TITLE уже экранирован компонентом -->
+<?= htmlspecialcharsbx($arResult['FORM_TITLE']) ?>
+```
+**Почему плохо:** значение экранируется второй раз, и `&` превращается в `&amp;amp;`.
+**Как надо:** если компонент уже подготовил HTML или экранировал значение, выводить его без `htmlspecialcharsbx()`.
 
 ### ❌ Бизнес-логика в `template.php`
 **Почему плохо:** шаблон отвечает за представление; запросы к базе и вычисления в нем дублируются при каждом рендере и мешают кешированию.
 **Как надо:** готовить данные в `class.php` и передавать их в `$arResult`.
 
+### ❌ Переменные-переименования в `template.php`
+```php
+<?php
+$name = $arResult['NAME'];
+?>
+<h2><?= htmlspecialcharsbx($name) ?></h2>
+```
+**Почему плохо:** переменная создана только для переименования ключа, память расходуется впустую, источник данных неочевиден.
+**Как надо:** выводить `htmlspecialcharsbx($arResult['NAME'])` напрямую. Локальные переменные оставлять только для счётчиков, буферов и вычисляемых значений.
+
+### ❌ Статические функции и замыкания в `template.php`
+```php
+<?php
+$renderName = static function (string $name): string {
+    return '<h2>' . htmlspecialcharsbx($name) . '</h2>';
+};
+
+$errors = array_map(static fn($message) => trim($message), $errors);
+?>
+```
+**Почему плохо:** `static function` и `static fn` — замыкания. Они скрывают разметку и подготовку данных, выбиваются из стиля шаблона и усложняют чтение. Запрет действует не только на функции вывода, но и на callback-и, сортировку, `array_map` и подготовку.
+
+**Как надо:** подготовку и сортировку выполнять в `result_modifier.php`, а в `template.php` — только выводить данные. Для callback-ов ядра использовать именованные callable-массивы, например `[$APPLICATION, 'SetPageProperty']`.
+
 ## Связанные разделы
 
+- @docs/framework/components/component-conventions.md — единые правила проектирования компонента.
+- @docs/framework/components/component-inheritance.md — наследование компонентов.
+- @docs/framework/components/component-language-files.md — языковые файлы компонента.
 - @docs/get-started/components/structure-and-description.md — файлы и параметры компонента.
 - @docs/get-started/components/add-to-page.md — размещение на странице.
 - @docs/framework/components/component-structure.md — шаблоны компонентов.

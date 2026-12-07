@@ -1,28 +1,55 @@
 ---
 title: "Файл .parameters.php: входные параметры компонента"
-description: "Назначение .parameters.php, массив $arComponentParameters, группы параметров GROUPS и стандартные группы Bitrix с кодами и сортировкой."
-ai_summary: ".parameters.php описывает входные параметры компонента для формы настроек в визуальном редакторе. Содержит $arComponentParameters с ключами GROUPS и PARAMETERS. Группы задают вкладки настроек, для них есть стандартные коды BASE, DATA_SOURCE, VISUAL и другие."
-tags: [bitrix, components, parameters-php, arcomponentparameters, groups]
+description: "Назначение .parameters.php, полный список параметров, массив $arComponentParameters, группы GROUPS, стандартные группы Bitrix и запрет общего parameters_helper.php."
+ai_summary: ".parameters.php описывает входные параметры компонента для формы настроек в визуальном редакторе. Файл содержит $arComponentParameters с ключами GROUPS и PARAMETERS. Каждый компонент описывает весь список параметров самостоятельно, включая унаследованные, CACHE_TIME и CACHE_GROUPS. Общий parameters_helper.php не подключают."
+tags: [bitrix, components, parameters-php, arcomponentparameters, groups, cache]
 ---
 
 # Файл .parameters.php: входные параметры компонента
 
 ## Описание
 
-Файл `.parameters.php` содержит описание входных параметров компонента. Параметры необходимы для создания формы ввода свойств компонента в визуальном редакторе и других инструментах среды Bitrix. Описание параметров не используется при непосредственной работе компонента на странице.
+Файл `.parameters.php` содержит описание входных параметров компонента. Параметры нужны для формы настройки компонента в визуальном редакторе и других инструментах среды Bitrix. Описание параметров не используется при непосредственной работе компонента на странице.
 
-Файл содержит массив `$arComponentParameters`, который описывает входные параметры компонента. Он может включать выборку дополнительных данных, например, для формирования выпадающего списка типов информационных блоков.
+Файл содержит массив `$arComponentParameters` с ключами `GROUPS` и `PARAMETERS`.
 
-## Параметры
+Главное правило: **каждый компонент описывает весь список параметров самостоятельно**. Нельзя описывать только часть параметров и подключать общий `parameters_helper.php` из другого компонента.
 
-### Ключ GROUPS
+В начале файла ставят проверку `B_PROLOG_INCLUDED`:
+
+```php
+<?php
+
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
+{
+    die();
+}
+```
+
+`Loc::loadMessages()` в `.parameters.php` не нужен: ядро загружает `lang/<lang>/.parameters.php` автоматически.
+
+## Полный список параметров
+
+В `.parameters.php` должны быть перечислены:
+
+- собственные параметры компонента;
+- унаследованные параметры дочернего компонента;
+- `CACHE_TIME`;
+- `CACHE_GROUPS`;
+- технические параметры, если они есть.
+
+Для каждого параметра указывают `PARENT`, `NAME`, `TYPE` и `DEFAULT`. Дополнительные ключи `MULTIPLE`, `SIZE`, `VALUES`, `ADDITIONAL_VALUES`, `REFRESH`, `COLS` и `HIDDEN` добавляют, если они применимы.
+
+Внутренний параметр, который нельзя менять в редакторе, описывают с `HIDDEN => 'Y'`.
+
+## Ключ GROUPS
 
 Массив групп параметров компонента. Группы помогают организовать параметры в визуальных средствах Bitrix. Пример группы:
 
 ```php
 "SETTINGS" => [
-  "NAME" => "Настройки",
-  "SORT" => 100
+    "NAME" => "Настройки",
+    "SORT" => 100,
 ]
 ```
 
@@ -42,93 +69,142 @@ tags: [bitrix, components, parameters-php, arcomponentparameters, groups]
 
 ## Пример
 
-**Пример.** Файл получает список типов инфоблоков через классический API `CIBlockType`, как системный компонент `bitrix:news.list`:
+Файл получает список разделов и элементов инфоблока через D7 ORM и описывает полный список параметров компонента:
 
 ```php
 <?php
+
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
+{
+    die();
+}
+
+use Bitrix\Iblock\ElementTable;
+use Bitrix\Iblock\IblockTable;
+use Bitrix\Iblock\SectionTable;
 use Bitrix\Main\Loader;
 use Bitrix\Main\Localization\Loc;
 
-Loader::includeModule("iblock");
+$sections = [];
+$elements = [];
 
-$dbIBlockType = CIBlockType::GetList(
-    ["sort" => "asc"],
-    ["ACTIVE" => "Y"]
-);
-while ($arIBlockType = $dbIBlockType->Fetch())
+if (Loader::includeModule('iblock'))
 {
-    if ($arIBlockTypeLang = CIBlockType::GetByIDLang($arIBlockType["ID"], LANGUAGE_ID))
+    $iblock = IblockTable::getList([
+        'select' => ['ID'],
+        'filter' => [
+            '=CODE' => 'HOME_BANNERS',
+            '=IBLOCK_TYPE_ID' => 'vendor_ru',
+            '=ACTIVE' => 'Y',
+        ],
+        'limit' => 1,
+    ])->fetch();
+
+    if (is_array($iblock))
     {
-        $arIblockType[$arIBlockType["ID"]] = "[".$arIBlockType["ID"]."] ".$arIBlockTypeLang["NAME"];
+        $iblockId = (int)$iblock['ID'];
+
+        foreach (SectionTable::getList([
+            'select' => ['CODE', 'NAME'],
+            'filter' => ['=IBLOCK_ID' => $iblockId, '=ACTIVE' => 'Y'],
+            'order' => ['SORT' => 'ASC'],
+            'limit' => 500,
+        ])->fetchAll() as $section)
+        {
+            $sections[(string)$section['CODE']] = '[' . $section['CODE'] . '] ' . $section['NAME'];
+        }
+
+        foreach (ElementTable::getList([
+            'select' => ['CODE', 'NAME'],
+            'filter' => ['=IBLOCK_ID' => $iblockId, '=ACTIVE' => 'Y'],
+            'order' => ['SORT' => 'ASC'],
+            'limit' => 500,
+        ])->fetchAll() as $element)
+        {
+            $elements[(string)$element['CODE']] = '[' . $element['CODE'] . '] ' . $element['NAME'];
+        }
     }
 }
 
 $arComponentParameters = [
-    "GROUPS" => [
-        "SETTINGS" => [
-            "NAME" => Loc::getMessage("SETTINGS_PHR")
-        ],
-        "PARAMS" => [
-            "NAME" => Loc::getMessage("PARAMS_PHR")
+    'GROUPS' => [
+        'DATA_SOURCE' => [
+            'NAME' => Loc::getMessage('HOME_BANNER_GROUP_DATA_SOURCE'),
+            'SORT' => 200,
         ],
     ],
-    "PARAMETERS" => [
-        "IBLOCK_TYPE_ID" => [
-            "PARENT" => "SETTINGS",
-            "NAME" => Loc::getMessage("INFOBLOCK_TYPE_PHR"),
-            "TYPE" => "LIST",
-            "ADDITIONAL_VALUES" => "Y",
-            "VALUES" => $arIblockType,
-            "REFRESH" => "Y"
+    'PARAMETERS' => [
+        'SECTION_CODES' => [
+            'PARENT' => 'DATA_SOURCE',
+            'NAME' => Loc::getMessage('HOME_BANNER_SECTION_CODES'),
+            'TYPE' => 'LIST',
+            'MULTIPLE' => 'Y',
+            'SIZE' => 8,
+            'VALUES' => $sections,
+            'ADDITIONAL_VALUES' => 'Y',
         ],
-        "BASKET_PAGE_TEMPLATE" => [
-            "PARENT" => "PARAMS",
-            "NAME" => Loc::getMessage("BASKET_LINK_PHR"),
-            "TYPE" => "STRING",
-            "MULTIPLE" => "N",
-            "DEFAULT" => "/personal/basket.php",
-            "COLS" => 25
+        'ELEMENT_CODES' => [
+            'PARENT' => 'DATA_SOURCE',
+            'NAME' => Loc::getMessage('HOME_BANNER_ELEMENT_CODES'),
+            'TYPE' => 'LIST',
+            'MULTIPLE' => 'Y',
+            'SIZE' => 8,
+            'VALUES' => $elements,
+            'ADDITIONAL_VALUES' => 'Y',
         ],
-        "SET_TITLE" => [],
-        "CACHE_TIME" => [],
-        "VARIABLE_ALIASES" => [
-            "IBLOCK_ID" => [
-                "NAME" => Loc::getMessage("CATALOG_ID_VARIABLE_PHR"),
-            ],
-            "SECTION_ID" => [
-                "NAME" => Loc::getMessage("SECTION_ID_VARIABLE_PHR"),
-            ],
+        'ELEMENT_LIMIT' => [
+            'PARENT' => 'DATA_SOURCE',
+            'NAME' => Loc::getMessage('HOME_BANNER_ELEMENT_LIMIT'),
+            'TYPE' => 'STRING',
+            'DEFAULT' => '20',
         ],
-        "SEF_MODE" => [
-            "list" => [
-                "NAME" => Loc::getMessage("CATALOG_LIST_PATH_TEMPLATE_PHR"),
-                "DEFAULT" => "index.php",
-                "VARIABLES" => []
-            ],
-            "section1" => [
-                "NAME" => Loc::getMessage("SECTION_LIST_PATH_TEMPLATE_PHR"),
-                "DEFAULT" => "#IBLOCK_ID#",
-                "VARIABLES" => ["IBLOCK_ID"]
-            ],
-            "section2" => [
-                "NAME" => Loc::getMessage("SUB_SECTION_LIST_PATH_TEMPLATE_PHR"),
-                "DEFAULT" => "#IBLOCK_ID#/#SECTION_ID#",
-                "VARIABLES" => ["IBLOCK_ID", "SECTION_ID"]
-            ],
+        'CACHE_TIME' => [
+            'DEFAULT' => 3600000,
         ],
-    ]
+        'CACHE_GROUPS' => [
+            'PARENT' => 'CACHE_SETTINGS',
+            'NAME' => Loc::getMessage('HOME_BANNER_CACHE_GROUPS'),
+            'TYPE' => 'CHECKBOX',
+            'DEFAULT' => 'Y',
+        ],
+    ],
 ];
-?>
 ```
 
 ## Антипаттерны
 
+### ❌ Неполный список параметров
+
+**Почему плохо:** параметр работает в `class.php`, но его нельзя настроить в визуальном редакторе. Значение по умолчанию остается скрытым.
+
+**Как надо:** перечислить все параметры компонента, включая унаследованные и кеш.
+
+### ❌ Подключение общего `parameters_helper.php`
+
+```php
+require __DIR__ . '/../main.list/parameters_helper.php';
+```
+
+**Почему плохо:** дочерний компонент теряет собственный список параметров, зависит от внутренней структуры другого компонента и нарушает правило полного описания.
+
+**Как надо:** перенести полный список параметров в `.parameters.php` дочернего компонента.
+
+### ❌ `Loc::loadMessages(__FILE__)` в `.parameters.php`
+
+**Почему плохо:** ядро уже загрузило `lang/<lang>/.parameters.php`.
+
+**Как надо:** использовать `Loc::getMessage()` напрямую.
+
 ### ❌ Жёсткие значения вместо `Loc::getMessage()`
+
 **Почему плохо:** названия параметров и групп не переводятся, компонент нельзя использовать в многоязычном проекте.
+
 **Как надо:** все подписи брать из языковых файлов через `Loc::getMessage()`.
 
 ### ❌ Отсутствие `.parameters.php` при использовании в редакторе
+
 **Почему плохо:** параметры в логике продолжат работать, но настроить компонент через визуальный редактор будет нельзя.
+
 **Как надо:** создавать `.parameters.php` для любого компонента, который предполагается вставлять через редактор.
 
 ## Связанные разделы
@@ -136,3 +212,6 @@ $arComponentParameters = [
 - @docs/framework/components/parameter-definition.md — описание отдельного параметра и типы `TYPE`.
 - @docs/framework/components/custom-parameter-type.md — параметры типа `CUSTOM`.
 - @docs/framework/components/description-php.md — описание компонента в дереве редактора.
+- @docs/framework/components/component-conventions.md — общие правила компонента.
+- @docs/framework/components/component-inheritance.md — полный список параметров дочернего компонента.
+- @docs/framework/components/component-language-files.md — языковые файлы компонента.

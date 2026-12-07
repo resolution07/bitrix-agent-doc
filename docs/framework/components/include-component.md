@@ -64,5 +64,6 @@ $APPLICATION->IncludeComponent(
 
 ## Связанные разделы
 
+- @docs/framework/components/component-conventions.md — общие правила проектирования компонента.
 - @docs/framework/components/component-structure.md — структура и размещение компонентов.
-- @docs/framework/components/component-structure.md — поиск шаблона при вызове внутри комплексного компонента.
+- @docs/framework/components/component-inheritance.md — наследование компонентов и передача параметров.

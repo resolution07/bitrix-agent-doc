@@ -1,7 +1,7 @@
 ---
 title: "Подключение модуля через Loader::includeModule"
 description: "Метод Loader::includeModule и requireModule: возвращаемые значения, поиск модуля в /local/ и /bitrix/, обработка LoaderException при подключении."
-ai_summary: "Loader::includeModule('crm') регистрирует пространство имен модуля, подключает include.php и возвращает true или false. requireModule() бросает LoaderException, если модуль недоступен. Папка модуля ищется сначала в /local/modules/, затем в /bitrix/modules/."
+ai_summary: "Loader::includeModule('crm') регистрирует пространство имен модуля, подключает include.php при его наличии и возвращает true или false. Для классов, следующих namespace модуля, include.php не нужен. requireModule() бросает LoaderException, если модуль недоступен. Папка модуля ищется сначала в /local/modules/, затем в /bitrix/modules/."
 tags: [bitrix, d7, autoloading, loader, modules]
 ---
 
@@ -10,6 +10,8 @@ tags: [bitrix, d7, autoloading, loader, modules]
 ## Описание
 
 Метод `Loader::includeModule()` подключает установленный модуль: регистрирует пространство имен для папки `lib/` и подключает файл `include.php`, если он существует. Файл `lib/autoload.php` метод не подключает. Для классов, которые следуют соглашению модуля, отдельная регистрация автозагрузки не нужна.
+
+`include.php` не создают для классов. Он нужен только для процедурного API, констант или особых случаев. Если файла нет, модуль все равно загрузится, а классы из `lib/` будут доступны по namespace.
 
 Загрузчик ищет папку модуля сначала в `/local/modules/`, затем в `/bitrix/modules/`. Если папка есть в `/local/modules/`, он использует ее. Повторный вызов в рамках одного запроса возвращает сохраненный результат и не подключает модуль заново.
 

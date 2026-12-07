@@ -76,4 +76,5 @@ require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/footer.php');
 - @docs/cms-basics/site-templates/storage-and-management.md — где хранятся шаблоны и как ими управлять.
 - @docs/cms-basics/site-templates/overview-and-structure.md — условия применения шаблонов.
 - @docs/cms-basics/site-templates/storage-and-management.md — разработка шаблона и минимальный шаблон.
+- @docs/cms-basics/site-templates/template-conventions.md — Asset, Loc, включаемые области и result_modifier.
 - @docs/cms-basics/styles/css-placement.md — работа со стилями сайта.

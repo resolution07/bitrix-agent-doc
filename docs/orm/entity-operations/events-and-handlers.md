@@ -37,8 +37,8 @@ SQL-запросом и после успешной операции. Испол
 `addEventHandler()` регистрирует обработчик только на время текущего запроса:
 вызывайте метод на каждом запросе — в `/local/php_interface/init.php` или в
 `include.php` модуля. `registerEventHandler()` сохраняет регистрацию в базе
-данных: вызывайте его один раз в `InstallDB()` установщика модуля, а в
-`UnInstallDB()` удаляйте через `unRegisterEventHandler()`.
+данных: вызывайте его один раз в `InstallEvents()` установщика модуля, а в
+`UnInstallEvents()` удаляйте через `unRegisterEventHandler()`.
 
 ## Параметры
 
@@ -91,7 +91,7 @@ EventManager::getInstance()->registerEventHandler(
 подключен в каком-то сценарии (CLI, агент, AJAX), обработчик не сработает.
 **Как надо:** для правил сущности использовать статический метод `onBeforeAdd`
 в классе `DataManager`, а для интеграций — `registerEventHandler()` из
-`InstallDB()`.
+`InstallEvents()`.
 
 ## Связанные разделы
 

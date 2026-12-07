@@ -28,6 +28,8 @@ tags: [bitrix, menu, menu-types, static-menu, dynamic-menu]
 
 В демонстрационном интернет-магазине используется также `bottom` — Нижнее меню. Названия и набор типов зависят от установленного решения и настроек сайта. Можно добавлять свои типы: `footer`, `mobile` и другие.
 
+Если один и тот же пункт в разных меню должен иметь разную вложенность, заведите отдельный дочерний тип. Например, в шапке пункт раскрывается через `left`, а в подвале должен быть плоской ссылкой — для подвала используйте `submenu` и не создавайте в его папке `.submenu.menu.php`.
+
 ## Пример
 
 Создание собственного типа меню:
@@ -51,3 +53,4 @@ tags: [bitrix, menu, menu-types, static-menu, dynamic-menu]
 - @docs/cms-basics/menu/files-and-inheritance.md — файлы меню и наследование.
 - @docs/cms-basics/menu/component.md — компонент bitrix:menu.
 - @docs/cms-basics/menu/manage-in-interface.md — создание и редактирование меню.
+- @docs/cms-basics/site-templates/template-conventions.md — общие соглашения по шаблонам и меню.

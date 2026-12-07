@@ -1,8 +1,8 @@
 ---
 title: "Шаблоны меню"
 description: "Системные шаблоны компонента bitrix:menu, порядок создания собственного шаблона, структура template.php и обязательное экранирование TEXT, LINK и PARAMS."
-ai_summary: "Шаблон меню — шаблон компонента bitrix:menu; системные лежат в /bitrix/components/bitrix/menu/templates. Шаблон состоит из пролога с проверкой доступа, цикла по $arResult и эпилога. Компонент не экранирует TEXT, LINK и PARAMS, поэтому перед выводом нужен HtmlFilter::encode()."
-tags: [bitrix, menu, menu-template, htmlfilter, escaping]
+ai_summary: "Шаблон меню — шаблон компонента bitrix:menu; системные лежат в /bitrix/components/bitrix/menu/templates. Шаблон состоит из пролога с проверкой доступа, цикла по $arResult и эпилога. Компонент не экранирует TEXT, LINK и PARAMS, поэтому перед выводом нужен htmlspecialcharsbx(). Изменение $arResult выполняется в result_modifier.php, а не в template.php."
+tags: [bitrix, menu, menu-template, escaping, result-modifier]
 ---
 
 # Шаблоны меню
@@ -27,36 +27,44 @@ tags: [bitrix, menu, menu-template, htmlfilter, escaping]
 
 ```php
 <?php
-use Bitrix\Main\Text\HtmlFilter;
-
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
 {
     die();
 }
 ?>
-<?php if (!empty($arResult)): ?>
+<?php if (!empty($arResult)) { ?>
 <ul class="left-menu">
 <?php
-foreach ($arResult as $arItem):
-    if ((int)$arParams['MAX_LEVEL'] === 1 && $arItem['DEPTH_LEVEL'] > 1)
-    {
+foreach ($arResult as $arItem) {
+    if ((int)$arParams['MAX_LEVEL'] === 1 && (int)$arItem['DEPTH_LEVEL'] > 1) {
         continue;
     }
-?>
-    <li>
-        <a href="<?= HtmlFilter::encode($arItem['LINK']) ?>"<?php if ($arItem['SELECTED']): ?> class="selected"<?php endif; ?>><?= HtmlFilter::encode($arItem['TEXT'], ENT_COMPAT, false) ?></a>
-    </li>
 
-<?php endforeach; ?>
+    $text = htmlspecialcharsbx((string)$arItem['TEXT'], ENT_COMPAT, false);
+    $link = htmlspecialcharsbx((string)$arItem['LINK']);
+    ?>
+    <li>
+        <a href="<?= $link ?>"<?= $arItem['SELECTED'] ? ' class="selected"' : '' ?>><?= $text ?></a>
+    </li>
+    <?php
+}
+?>
 </ul>
-<?php endif; ?>
+<?php } ?>
 ```
+
+Правила оформления:
+
+- в `template.php` только вывод; фильтрация, группировка и изменение `$arResult` — в `result_modifier.php`;
+- не создавать функции вывода вида `$renderLink`;
+- не использовать альтернативный синтаксис `foreach (...): ... endforeach;` и `if (...): ... endif;`, только блоки `{}`;
+- `TEXT`, `LINK`, `PARAMS` экранировать через `htmlspecialcharsbx()`.
 
 ## Антипаттерны
 
 ### ❌ Вывод TEXT, LINK или PARAMS без экранирования
 **Почему плохо:** компонент `bitrix:menu` не экранирует эти значения при подготовке `$arResult`. Вставка в HTML или в атрибут создает риск XSS и ломает разметку.
-**Как надо:** применять `Bitrix\Main\Text\HtmlFilter::encode()` для ссылки и текста. Для `bitrix:menu.sections` названия уже экранированы, поэтому третий аргумент равен `false`.
+**Как надо:** применять `htmlspecialcharsbx()` для ссылки и текста. Для `bitrix:menu.sections` названия уже экранированы, поэтому третий аргумент равен `false`.
 
 ### ❌ Доверие к любому адресу в пункте меню
 **Почему плохо:** экранирование не проверяет адрес ссылки, поэтому в меню может попасть `javascript:` или внешний небезопасный URL.
@@ -71,3 +79,4 @@ foreach ($arResult as $arItem):
 - @docs/cms-basics/menu/component.md — параметры компонента и состав $arResult.
 - @docs/cms-basics/menu/examples.md — примеры древовидного и графического меню.
 - @docs/cms-basics/styles/component-and-extension.md — стили шаблона компонента.
+- @docs/cms-basics/site-templates/template-conventions.md — общие соглашения по шаблонам, Asset, Loc и result_modifier.

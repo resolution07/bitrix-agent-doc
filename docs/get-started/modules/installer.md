@@ -1,29 +1,47 @@
 ---
 title: "Установщик модуля"
-description: "Устройство /install/index.php модуля Bitrix: класс my_module, DoInstall и DoUninstall, InstallDB, InstallFiles с CopyDirFiles, step.php и unstep.php."
-ai_summary: "Установщик описывает класс-наследник CModule с методами DoInstall, DoUninstall, InstallDB, UnInstallDB, InstallFiles и UnInstallFiles. InstallFiles копирует компонент в /local/components/ через CopyDirFiles, UnInstallFiles удаляет только каталог компонента. Регистрация идет через ModuleManager."
-tags: [bitrix, get-started, modules, installer, modulmanager, copydirfiles]
+description: "Устройство /install/index.php модуля Bitrix: класс vendor_module, DoInstall и DoUninstall, раздельные InstallDB, InstallEvents, InstallAgents, InstallFiles, двухшаговое удаление с savedata."
+ai_summary: "Установщик описывает класс-наследник CModule с методами DoInstall, DoUninstall, InstallDB, InstallEvents, InstallAgents, InstallFiles, UnInstallDB и UnInstallEvents. Модуль регистрируют до установки, таблицы создают только при отсутствии. При наличии ORM-сущностей удаление двухшаговое: unstep1.php спрашивает «Оставлять ORM-таблицы?», savedata=Y сохраняет таблицы."
+tags: [bitrix, get-started, modules, installer, cmodule, modulmanager, uninstall]
 ---
 
 # Установщик модуля
 
 ## Описание
 
-Файл `/install/index.php` описывает класс модуля. Класс `my_module` состоит из конструктора, который загружает файл `version.php`, название и описание модуля, методов установки и удаления `DoInstall()` и `DoUninstall()`, методов работы с базой данных `InstallDB()` и `UnInstallDB()`, методов работы с файлами `InstallFiles()` и `UnInstallFiles()`.
+Файл `/install/index.php` описывает класс модуля — наследник `CModule`. Имя класса — идентификатор модуля с точкой, замененной на подчеркивание:
 
-Установщик сочетает актуальный объектный API и классический API. Класс `CModule` и метод `$APPLICATION->IncludeAdminFile()` входят в классический контракт установки модулей, прямой замены для них в актуальном объектном API нет.
+```text
+vendor.module → vendor_module
+```
 
-Функция `CopyDirFiles()` рекурсивно копирует файлы установки. В классе `Bitrix\Main\IO\Directory` нет метода для такого копирования. Для регистрации модуля, локализации и удаления каталога компонента используются классы `ModuleManager`, `Loc` и `Directory`.
+Установщик содержит:
 
-В метод `InstallFiles()` добавляют вызов `CopyDirFiles`: он скопирует компонент `my:user.card` из папки установки модуля в рабочую папку `/local/components/`. В методе `UnInstallFiles()` удаляют только каталог установленного компонента `/local/components/my/user.card`, но не каталог пространства имен `/local/components/my`, потому что в нем могут находиться компоненты других модулей.
+- конструктор с версией, названием и описанием;
+- `DoInstall()` и `DoUninstall()`;
+- отдельные методы установки сущностей, событий, агентов, файлов, почтовых шаблонов, URL-правил и групп;
+- парные `UnInstall*` методы.
 
-## Параметры
+Подробный жизненный цикл — в статье `@docs/modules/architecture/module-install-lifecycle.md`.
 
-- `DoInstall()` — регистрирует модуль, устанавливает БД и файлы, показывает `step.php`.
-- `DoUninstall()` — удаляет файлы и БД, снимает регистрацию, показывает `unstep.php`.
-- `InstallDB()` / `UnInstallDB()` — точки расширения для обработчиков событий, агентов и пользовательских полей.
-- `InstallFiles()` / `UnInstallFiles()` — копирование и удаление файлов компонентов.
-- `ModuleManager::registerModule()` / `unRegisterModule()` — регистрация модуля.
+## Порядок установки
+
+```text
+DoInstall:
+1. check_bitrix_sessid(), права администратора
+2. ModuleManager::registerModule()
+3. InstallDB()
+4. InstallEvents()
+5. InstallAgents()
+6. InstallFiles()
+7. InstallMailEvents()
+8. InstallMailEventsMessage()
+9. InstallUrlRule()
+10. InstallUserGroups()
+11. step.php
+```
+
+Модуль регистрируют до установки: `InstallDB`, `InstallEvents` и `InstallAgents` могут использовать классы из `lib/`.
 
 ## Пример
 
@@ -31,116 +49,291 @@ tags: [bitrix, get-started, modules, installer, modulmanager, copydirfiles]
 <?php
 
 use Bitrix\Main\Application;
-use Bitrix\Main\IO\Directory;
+use Bitrix\Main\Context;
+use Bitrix\Main\EventManager;
 use Bitrix\Main\Localization\Loc;
 use Bitrix\Main\ModuleManager;
+use Throwable;
+use Vendor\Module\Agent\RateAgent;
+use Vendor\Module\Handler;
 
 Loc::loadMessages(__FILE__);
 
-class my_module extends CModule
+class vendor_module extends CModule
 {
-    public $MODULE_ID = 'my.module';
+    public $MODULE_ID = 'vendor.module';
     public $MODULE_VERSION;
     public $MODULE_VERSION_DATE;
     public $MODULE_NAME;
     public $MODULE_DESCRIPTION;
-    public $PARTNER_NAME = 'My Company';
-    public $PARTNER_URI = 'https://example.com';
 
     public function __construct()
     {
+        $arModuleVersion = [];
         include __DIR__ . '/version.php';
 
-        if (isset($arModuleVersion['VERSION'], $arModuleVersion['VERSION_DATE']))
-        {
-            $this->MODULE_VERSION = $arModuleVersion['VERSION'];
-            $this->MODULE_VERSION_DATE = $arModuleVersion['VERSION_DATE'];
-        }
-
-        $this->MODULE_NAME = Loc::getMessage('MY_MODULE_MODULE_NAME');
-        $this->MODULE_DESCRIPTION = Loc::getMessage('MY_MODULE_MODULE_DESCRIPTION');
+        $this->MODULE_VERSION = $arModuleVersion['VERSION'];
+        $this->MODULE_VERSION_DATE = $arModuleVersion['VERSION_DATE'];
+        $this->MODULE_NAME = Loc::getMessage('VENDOR_MODULE_NAME');
+        $this->MODULE_DESCRIPTION = Loc::getMessage('VENDOR_MODULE_DESCRIPTION');
     }
 
-    public function DoInstall()
+    public function DoInstall(): void
     {
-        global $USER, $APPLICATION;
+        global $APPLICATION, $USER;
 
-        if (!$USER->IsAdmin())
+        if (!check_bitrix_sessid() || !$USER->IsAdmin())
         {
+            $APPLICATION->ThrowException('Недостаточно прав.');
+
             return;
         }
 
-        ModuleManager::registerModule($this->MODULE_ID);
+        try
+        {
+            ModuleManager::registerModule($this->MODULE_ID);
 
-        $this->InstallDB();
-        $this->InstallFiles();
+            $this->InstallDB();
+            $this->InstallEvents();
+            $this->InstallAgents();
+            $this->InstallFiles();
+        }
+        catch (Throwable $e)
+        {
+            ModuleManager::unRegisterModule($this->MODULE_ID);
+            $APPLICATION->ThrowException($e->getMessage());
+
+            return;
+        }
 
         $APPLICATION->IncludeAdminFile(
-            'Установка модуля ' . $this->MODULE_NAME,
+            Loc::getMessage('VENDOR_MODULE_INSTALL_TITLE'),
             __DIR__ . '/step.php'
         );
     }
 
-    public function DoUninstall()
+    public function DoUninstall(): void
     {
-        global $USER, $APPLICATION;
+        global $APPLICATION, $USER;
 
-        if (!$USER->IsAdmin())
+        if (!check_bitrix_sessid() || !$USER->IsAdmin())
         {
+            $APPLICATION->ThrowException('Недостаточно прав.');
+
             return;
         }
 
-        $this->UnInstallFiles();
-        $this->UnInstallDB();
+        $request = Context::getCurrent()->getRequest();
+        $step = (int)$request->get('step');
 
-        ModuleManager::unRegisterModule($this->MODULE_ID);
+        if ($step < 2)
+        {
+            $APPLICATION->IncludeAdminFile(
+                Loc::getMessage('VENDOR_MODULE_UNINSTALL_TITLE'),
+                __DIR__ . '/unstep1.php'
+            );
+
+            return;
+        }
+
+        try
+        {
+            $this->UnInstallAgents();
+            $this->UnInstallEvents();
+            $this->UnInstallFiles();
+
+            if ($request->get('savedata') !== 'Y')
+            {
+                $this->UnInstallDB();
+            }
+
+            ModuleManager::unRegisterModule($this->MODULE_ID);
+        }
+        catch (Throwable $e)
+        {
+            $APPLICATION->ThrowException($e->getMessage());
+
+            return;
+        }
 
         $APPLICATION->IncludeAdminFile(
-            'Удаление модуля ' . $this->MODULE_NAME,
-            __DIR__ . '/unstep.php'
+            Loc::getMessage('VENDOR_MODULE_UNINSTALL_TITLE'),
+            __DIR__ . '/unstep2.php'
         );
     }
 
-    public function InstallFiles()
+    public function InstallDB(): bool
+    {
+        $connection = Application::getConnection();
+
+        foreach ($this->getModels() as $model)
+        {
+            $tableName = $model['class']::getTableName();
+
+            if ($connection->isTableExists($tableName))
+            {
+                continue;
+            }
+
+            $model['class']::getEntity()->createDbTable();
+        }
+
+        return true;
+    }
+
+    public function UnInstallDB(): bool
+    {
+        $connection = Application::getConnection();
+
+        foreach (array_reverse($this->getModels()) as $model)
+        {
+            $tableName = $model['class']::getTableName();
+
+            if ($connection->isTableExists($tableName))
+            {
+                $connection->dropTable($tableName);
+            }
+        }
+
+        return true;
+    }
+
+    public function InstallEvents(): void
+    {
+        $manager = EventManager::getInstance();
+
+        $manager->registerEventHandler(
+            'main',
+            'OnPageStart',
+            $this->MODULE_ID,
+            Handler::class,
+            'handle'
+        );
+    }
+
+    public function UnInstallEvents(): void
+    {
+        $manager = EventManager::getInstance();
+
+        $manager->unRegisterEventHandler(
+            'main',
+            'OnPageStart',
+            $this->MODULE_ID,
+            Handler::class,
+            'handle'
+        );
+    }
+
+    public function InstallAgents(): void
+    {
+        CAgent::AddAgent(
+            RateAgent::class . '::run();',
+            $this->MODULE_ID,
+            'N',
+            43200,
+            '',
+            'Y',
+            '',
+            100,
+            false,
+            false
+        );
+    }
+
+    public function UnInstallAgents(): void
+    {
+        CAgent::RemoveAgent(
+            RateAgent::class . '::run();',
+            $this->MODULE_ID
+        );
+    }
+
+    public function InstallFiles(): bool
     {
         CopyDirFiles(
-            $_SERVER['DOCUMENT_ROOT'] . '/local/modules/my.module/install/components',
-            $_SERVER['DOCUMENT_ROOT'] . '/local/components',
+            __DIR__ . '/admin',
+            $_SERVER['DOCUMENT_ROOT'] . '/bitrix/admin',
             true,
             true
-        );
-    }
-
-    public function UnInstallFiles()
-    {
-        Directory::deleteDirectory(
-            Application::getDocumentRoot() . '/local/components/my/user.card'
         );
 
         return true;
     }
+
+    public function UnInstallFiles(): bool
+    {
+        DeleteDirFiles(
+            __DIR__ . '/admin',
+            $_SERVER['DOCUMENT_ROOT'] . '/bitrix/admin'
+        );
+
+        return true;
+    }
+
+    protected function getModels(): array
+    {
+        return [];
+    }
 }
-?>
 ```
 
-Методы `InstallDB()` и `UnInstallDB()` — точки расширения установщика: добавьте в них регистрацию и удаление обработчиков событий, пользовательских полей и других данных. Передавайте идентификатор модуля при регистрации агентов: `ModuleManager::unRegisterModule()` автоматически удалит такие агенты при удалении модуля.
+## Удаление с сохранением таблиц
+
+Если модуль создает ORM-таблицы, удаление двухшаговое. В `unstep1.php` спрашивают: **«Оставлять ORM-таблицы?»**.
+
+```php
+<form action="<?= $APPLICATION->GetCurPage() ?>">
+    <?= bitrix_sessid_post() ?>
+    <input type="hidden" name="lang" value="<?= LANGUAGE_ID ?>">
+    <input type="hidden" name="id" value="vendor.module">
+    <input type="hidden" name="uninstall" value="Y">
+    <input type="hidden" name="step" value="2">
+
+    <p>Оставлять ORM-таблицы?</p>
+    <input type="checkbox" name="savedata" value="Y" checked id="savedata">
+    <label for="savedata">Сохранить таблицы</label>
+
+    <input type="submit" value="Удалить модуль">
+</form>
+```
+
+Если сущностей нет, допустим одношаговый `unstep.php`.
 
 ## Антипаттерны
 
-### ❌ Удаление всего каталога `/local/components/my`
-**Почему плохо:** в каталоге пространства имен могут находиться компоненты других модулей, и они будут удалены вместе с вашим.
-**Как надо:** удалять только каталог установленного компонента `/local/components/my/user.card`.
+### ❌ Удаление всего каталога `/local/components/vendor`
+
+**Почему плохо:** в каталоге пространства имен могут находиться компоненты других модулей.
+
+**Как надо:** удалять только каталог установленного компонента.
 
 ### ❌ Агенты без идентификатора модуля
-**Почему плохо:** `ModuleManager::unRegisterModule()` не сможет автоматически удалить агенты, и они останутся работать после удаления модуля.
-**Как надо:** передавать идентификатор модуля при регистрации агентов.
+
+**Почему плохо:** `ModuleManager::unRegisterModule()` не сможет удалить агенты.
+
+**Как надо:** передавать `$this->MODULE_ID` при регистрации.
+
+### ❌ События и агенты в `InstallDB`
+
+**Почему плохо:** установка становится неразделимой.
+
+**Как надо:** отдельные `InstallEvents` и `InstallAgents`.
+
+### ❌ Создание таблицы без проверки существования
+
+**Почему плохо:** повторная установка падает на существующей таблице.
+
+**Как надо:** `isTableExists()` и `continue`.
 
 ### ❌ Проверка прав после установки
-**Почему плохо:** `DoInstall()` без проверки `$USER->IsAdmin()` позволяет запустить установку неадминистратору.
-**Как надо:** проверять права в начале метода и выходить при их отсутствии.
+
+**Почему плохо:** установку можно запустить неадминистратору.
+
+**Как надо:** проверять `$USER->IsAdmin()` и `check_bitrix_sessid()` в начале.
 
 ## Связанные разделы
 
+- @docs/modules/architecture/module-install-lifecycle.md — полный жизненный цикл установки.
+- @docs/modules/architecture/module-conventions.md — общие правила модуля.
 - @docs/get-started/modules/structure.md — файлы модуля.
 - @docs/get-started/modules/overview-and-naming.md — идентификаторы модулей.
-- @docs/get-started/controllers/ajax-actions.md — контроллеры модуля.

@@ -72,6 +72,10 @@ if (Loader::includeModule('module_name'))
 
 ## Связанные разделы
 
+- @docs/modules/architecture/module-conventions.md — общие правила проектирования модуля.
+- @docs/modules/architecture/module-settings.md — настройки и конфигурация.
+- @docs/modules/architecture/module-install-lifecycle.md — установка и удаление.
+- @docs/modules/architecture/module-agents.md — агенты модуля.
 - @docs/modules/architecture/files.md — структура файлов модуля.
 - @docs/modules/architecture/connect.md — подключение модуля.
 - @docs/modules/architecture/description.md — описание модуля.

@@ -1,6 +1,6 @@
 # Антипаттерны Bitrix Framework
 
-Универсальный набор правил для AI-агентов и разработчиков. Источники: `seeds/antipatterns.md` и антипаттерны, чаще всего встречавшиеся в `output/skills/`. Всего 20 пунктов — не добавляйте новые без удаления существующих, иначе внимание модели размывается.
+Универсальный набор правил для AI-агентов и разработчиков. Источники: `seeds/antipatterns.md` и антипаттерны, чаще всего встречавшиеся в `output/skills/`. Всего 20 антипаттернов; краткие правила шаблонов — в конце файла. Не добавляйте новые антипаттерны без удаления существующих, иначе внимание модели размывается.
 
 Формат: **❌ Плохо** → **✅ Как надо** — краткое обоснование.
 
@@ -126,6 +126,54 @@
 
 ---
 
+## Правила проектирования компонентов
+
+Полные правила и примеры — `docs/framework/components/component-conventions.md`.
+
+1. В начале каждого исполняемого PHP-файла компонента — проверка `B_PROLOG_INCLUDED` и `die()`. Это `class.php`, `component.php`, `.description.php`, `.parameters.php`, `template.php`, `result_modifier.php`, `component_epilog.php`, `section.php`. Исключение — языковые файлы `lang/**/*.php`.
+2. `Loc::loadMessages(__FILE__)` вызывают только в `class.php`. В `.parameters.php`, `.description.php`, `template.php` и `result_modifier.php` его не добавляют: языковые файлы загружает ядро.
+3. `.parameters.php` описывает весь список параметров: собственные, унаследованные, `CACHE_TIME` и `CACHE_GROUPS`. Параметр, используемый в `class.php`, не может отсутствовать в `.parameters.php`.
+4. Каждый дочерний `.parameters.php` содержит полный список параметров самостоятельно. Подключение общего `parameters_helper.php` — ошибка.
+5. Наследование оформляют только в `class.php` через `CBitrixComponent::includeComponentClass('vendor:main.list')`. `require_once` с относительным путем к классу родителя — ошибка.
+6. В `template.php` данные выводят напрямую из `$arResult`. Переменные-переименования вида `$name = $arResult['NAME']` не создают. Локальные переменные допустимы для счётчиков, буферов, вычисляемых значений и часто повторяющихся глубоких ключей.
+7. `require`/`include` в `template.php` допустимы только для общих или повторяющихся блоков верстки. Подключать так классы компонентов и родительские классы нельзя.
+
+---
+
+## Правила проектирования модулей
+
+Полные правила и примеры — `docs/modules/architecture/module-conventions.md`.
+
+1. Собственный модуль имеет идентификатор `vendor.module` и namespace `Vendor\Module`. Модуль без точки ядро относит к `Bitrix\Name`.
+2. Классы лежат в `lib/`, один класс — один файл. Автозагрузка работает по namespace: `include.php` для классов не создают, классы вручную не подключают.
+3. `.settings.php` содержит только сервисы и статические настройки, без `Loader::includeModule`, запросов и записи в БД.
+4. `lib/Config.php` — единая точка чтения параметров. Бизнес-код не вызывает `Option::get()` напрямую.
+5. `default_option.php` задает значения по умолчанию, `options.php` — пользовательские настройки, права и валидацию.
+6. Модуль регистрируют до `InstallDB`. Установка разделена на `InstallDB`, `InstallEvents`, `InstallAgents`, `InstallFiles`, `InstallMailEvents`, `InstallMailEventsMessage`, `InstallUrlRule`, `InstallUserGroups`.
+7. ORM-таблицы создают только при отсутствии. При наличии сущностей удаление двухшаговое: вопрос «Оставлять ORM-таблицы?», `savedata=Y` сохраняет таблицы.
+8. Агенты лежат в `lib/Agent/`, класс имеет `public static function run(): string`, зависимости получает через `ServiceLocator`, настройки — через `Config`.
+9. Установка файлов — через `CopyDirFiles` из `install/admin`, `install/themes`, `install/components`; родительский namespace компонентов не удаляют.
+10. Внутренняя архитектура `lib/` свободная. Обязательны только `lib/Config.php` и `lib/Agent/*`.
+
+---
+
+## Шаблоны: краткие правила
+
+Полные правила и примеры — `docs/cms-basics/site-templates/template-conventions.md`.
+
+1. CSS/JS подключают только через `Bitrix\Main\Page\Asset::getInstance()->addCss()` / `addJs()`. Прямые `<link>` и `<script src>` в шаблоне не используют.
+2. Скрипт, выведенный через `Asset` в `<head>`, инициализирует DOM-зависимую логику по `DOMContentLoaded`.
+3. Языковые фразы: `Loc::getMessage()` выводят напрямую в разметке. В `header.php`, `footer.php` и других файлах шаблона сайта вызывают `Loc::loadMessages(__FILE__)`. В шаблонах компонентов `Loc::loadMessages()` не вызывают: ядро загружает `lang/<lang>/template.php`. Не создавать `$getMessage()`, не сохранять фразы в промежуточные переменные и не оборачивать сообщения в `htmlspecialcharsbx()`.
+4. Сырые динамические данные экранируют `htmlspecialcharsbx()` прямо в шаблоне при выводе. Не создают экранированные копии в `result_modifier.php` или `class.php` ради этого: это лишняя подготовка и память. Если компонент уже вернул готовый HTML или экранированное значение (например, системный компонент или поле `*_HTML`), повторно его не экранируют. `Loc::getMessage()` повторно не экранируют: языковой файл — доверенный источник. `Bitrix\Main\Text\HtmlFilter` в шаблонах проекта не используют.
+5. Каждую включаемую область подключают отдельным вызовом `bitrix:main.include`; обёртки вида `$includeArea()` не используют.
+6. В файлах включаемых областей нет `B_PROLOG_INCLUDED` и `die()`: проверка пролога мешает редактированию через визуальный редактор. В файлах меню и другом исполняемом коде проверку оставляют.
+7. `template.php` только выводит. В начале `template.php`, `result_modifier.php` и `component_epilog.php` ставят проверку `B_PROLOG_INCLUDED`. Фильтрация, группировка и изменение `$arResult` — в `result_modifier.php`. Данные выводят напрямую из `$arResult`, переменные-переименования не создают.
+8. В файлах шаблона (`template.php`, `section.php`, `result_modifier.php`, `component_epilog.php`) не используют статические функции и замыкания (`static function`, `static fn`, `function`, `fn`) — ни для вывода, ни для callback-ов, сортировки или подготовки. Подготовка данных — в `result_modifier.php` обычными циклами и `array_multisort`. Также запрещён альтернативный синтаксис (`foreach (...): ... endforeach;`, `if (...): ... endif;`). Только обычные блоки `{}`.
+9. Тип меню выбирают по смыслу. Если один пункт в разных меню должен иметь разную вложенность, заводят разные дочерние типы (`left`, `submenu`).
+10. Шаблон `main.site.selector` использует поля `$arResult['SITES']` (`LANG`, `DIR`, `DOMAINS`, `CURRENT`, `NAME`), а ссылку собирает из `DOMAINS` + `DIR`, как штатные шаблоны.
+
+---
+
 ## Маршрутизация скиллов
 
 Подключай один профильный скилл, а не все сразу. ID скилла — это имя папки (`orm`, `catalog`, …), а не `name` из frontmatter.
@@ -140,6 +188,7 @@
 | Соединение, SQL, транзакции, PostgreSQL | `database` | `orm` |
 | Кеш, теги, композит | `caching`, `performance` | — |
 | Контроллеры, роутинг, события, валидация | `framework` | `orm` |
+| Модули: namespace, .settings.php, установка, агенты | `framework` | `orm`, если задача не про сущности |
 | Шаблон сайта, меню, пользователи, `.section.php` | `cms-basics` | `framework` |
 | XSS, SQLi, CSRF, 2FA | `security` | — |
 | Поиск и индексация | `search` | — |
@@ -155,7 +204,7 @@
 
 **Документация — `bitrix-agent-doc`:**
 
-- `docs/` — 1184 документа;
+- `docs/` — 1192 документа;
 - `AGENTS.md` — этот файл;
 - `llms.txt` — карта документации.
 

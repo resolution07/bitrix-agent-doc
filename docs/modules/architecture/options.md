@@ -1,37 +1,27 @@
 ---
 title: "Параметры модуля и класс Option"
-description: "default_option.php и options.php, получение, установка и удаление параметров через Bitrix\\Main\\Config\\Option, события OnAfterSetOption."
-ai_summary: "Параметры модуля хранятся в базе, значения по умолчанию задает default_option.php, интерфейс — options.php. Читают Option::get, записывают Option::set с вызовом OnAfterSetOption, удаляют Option::delete по фильтру name и site_id."
-tags: [bitrix, modules, options, config, settings]
+description: "default_option.php и options.php, получение, установка и удаление параметров через Bitrix\\Main\\Config\\Option, отличие пользовательских настроек от .settings.php и чтение через Config."
+ai_summary: "Параметры модуля хранятся в базе, значения по умолчанию задает default_option.php, интерфейс — options.php. Пользовательские значения читают и пишут через Option, а бизнес-код обращается к ним через lib/Config.php. Статические настройки, которые не меняются из админки, лежат в .settings.php. Удаляют Option::delete по фильтру name или полностью."
+tags: [bitrix, modules, options, config, settings, default-option]
 ---
 
 # Параметры модуля и класс Option
 
 ## Описание
 
-Параметры модулей система хранит в базе данных. Их можно задавать через
-административный интерфейс или в коде.
+Параметры модулей система хранит в базе данных. Их можно задавать через административный интерфейс или в коде.
 
-**Файлы параметров.** `default_option.php` содержит значения по умолчанию:
-система использует их, если параметр еще не сохранен в базе. `options.php`
-создает интерфейс редактирования параметров в административной части; в нем
-размещают HTML-форму и логику сохранения настроек.
+**Файлы параметров.** `default_option.php` содержит значения по умолчанию: система использует их, если параметр еще не сохранен в базе. `options.php` создает интерфейс редактирования параметров в административной части; в нем размещают HTML-форму и логику сохранения настроек.
 
-**Получение.** Метод `\Bitrix\Main\Config\Option::get($moduleId, $name,
-$default = "", $siteId = false)` возвращает значение параметра. `$moduleId` —
-идентификатор модуля, `$name` — имя параметра, `$default` — значение, если
-параметр не найден, `$siteId` — идентификатор сайта (если `false`,
-используется текущий сайт).
+**Отличие от `.settings.php`.** В `Option` хранят пользовательские настройки, которые меняются из админки. Статические настройки, сервисы и провайдеры, которые не должны меняться через `options.php`, лежат в `.settings.php`. Подробнее — в статье `@docs/modules/architecture/module-settings.md`.
 
-**Установка.** `Option::set($moduleId, $name, $value = "", $siteId = "")`
-обновляет существующий параметр или создает новый. После сохранения
-вызываются события `OnAfterSetOption` и `OnAfterSetOption_[имя_параметра]`.
-Если `$siteId` не указан, параметр считается общим для всех сайтов.
+**Config.** Бизнес-код не вызывает `Option::get()` напрямую. Все чтения параметров и служебные записи статусов проходят через `lib/Config.php`.
 
-**Удаление.** `Option::delete($moduleId, array $filter = [])` удаляет параметр
-по фильтру: `name` — имя параметра, `site_id` — идентификатор сайта (если
-не указан, удаляются параметры для всех сайтов). Без фильтра удаляются все
-параметры модуля.
+**Получение.** Метод `\Bitrix\Main\Config\Option::get($moduleId, $name, $default = "", $siteId = false)` возвращает значение параметра. `$moduleId` — идентификатор модуля, `$name` — имя параметра, `$default` — значение, если параметр не найден, `$siteId` — идентификатор сайта (если `false`, используется текущий сайт).
+
+**Установка.** `Option::set($moduleId, $name, $value = "", $siteId = "")` обновляет существующий параметр или создает новый. После сохранения вызываются события `OnAfterSetOption` и `OnAfterSetOption_[имя_параметра]`. Если `$siteId` не указан, параметр считается общим для всех сайтов.
+
+**Удаление.** `Option::delete($moduleId, array $filter = [])` удаляет параметр по фильтру: `name` — имя параметра, `site_id` — идентификатор сайта (если не указан, удаляются параметры для всех сайтов). Без фильтра удаляются все параметры модуля.
 
 ## Параметры
 
@@ -40,6 +30,7 @@ $default = "", $siteId = false)` возвращает значение пара�
 - `Option::delete($moduleId, ['name' => ..., 'site_id' => ...])` — удаление.
 - `default_option.php` — значения по умолчанию.
 - `options.php` — страница настроек.
+- `lib/Config.php` — единая точка чтения параметров.
 
 ## Пример
 
@@ -79,6 +70,8 @@ $apiKey = \Bitrix\Main\Config\Option::get('my.module', 'api_key', 'default_value
 
 ## Связанные разделы
 
+- @docs/modules/architecture/module-settings.md — `.settings.php`, `Config`, `options.php`.
+- @docs/modules/architecture/module-conventions.md — общие правила модуля.
 - @docs/modules/architecture/files.md — файлы модуля.
 - @docs/modules/architecture/install.md — установка модуля.
 - @docs/modules/architecture/interaction.md — обмен настройками.

@@ -40,6 +40,13 @@ tags: [bitrix, components, custom-parameter, javascript, parameters-php]
 Файл `.parameters.php` содержит параметр `MAP_DATA`.
 
 ```php
+<?php
+
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
+{
+    die();
+}
+
 use Bitrix\Main\Localization\Loc;
 
 $arComponentParameters = [
@@ -130,4 +137,6 @@ $obJSPopup->EndButtons();
 
 - @docs/framework/components/parameter-definition.md — базовые типы параметров.
 - @docs/framework/components/parameters-php.md — структура `.parameters.php`.
+- @docs/framework/components/component-conventions.md — общие правила компонента.
+- @docs/framework/components/component-language-files.md — языковые файлы компонента.
 - @docs/advanced/localization/language-files.md — языковые файлы компонента.
