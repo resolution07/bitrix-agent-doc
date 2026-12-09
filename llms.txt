@@ -4,7 +4,7 @@
 
 ## Правила
 
-- [AGENTS.md](AGENTS.md) — 20 антипаттернов, маршрутизация по документам, правила компонентов, модулей и шаблонов.
+- [AGENTS.md](AGENTS.md) — контракт решений (default, разрешённые альтернативы, запреты), 20 антипаттернов, маршрутизация по документам.
 - [Соглашения по компонентам: guard, Loc, параметры, наследование, шаблон](docs/framework/components/component-conventions.md) — единые правила проектирования компонента.
 - [Соглашения по модулям: namespace, settings, установка, агенты](docs/modules/architecture/module-conventions.md) — единые правила проектирования модуля.
 - [Соглашения по шаблонам: Asset, Loc, include, result_modifier](docs/cms-basics/site-templates/template-conventions.md) — универсальные правила шаблонов сайта и компонентов.
