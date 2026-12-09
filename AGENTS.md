@@ -175,34 +175,50 @@
 
 ---
 
-## Маршрутизация скиллов
+## Как найти нужный документ
 
-Подключай один профильный скилл, а не все сразу. ID скилла — это имя папки (`orm`, `catalog`, …), а не `name` из frontmatter.
+Документация — единственный обязательный слой. Скиллы (`bitrix-agent-skills`) необязательны: они ссылаются на те же файлы и служат только для маршрутизации.
 
-| Задача | Скилл (ID) | Не подключать |
+Порядок поиска:
+
+1. Таблица ниже — стартовый документ по типу задачи.
+2. `llms.txt` — кураторская карта ключевых документов.
+3. `llms-full.txt` — полная карта всех 1200 документов по категориям.
+4. Секция `## Границы` найденного документа — что он не покрывает и куда идти дальше.
+5. Секция `## Как выбрать` — развилка между API внутри темы.
+6. Соседние документы из `## Связанные разделы`.
+
+| Задача | Стартовый документ | Не открывать |
 |---|---|---|
-| Элементы, разделы, свойства инфоблока | `orm` | `catalog`, `sale`, `crm` |
-| Товары, цены, остатки, SKU | `catalog` | `orm`, `iblocks` |
-| Заказы, корзина, оплата, отгрузка | `sale` | `orm`, `catalog` |
-| CRM: элементы, стадии, права | `crm` | `orm`, `sale` |
-| HL-блоки и справочники | `highloadblocks` | `iblocks`, если нет UF-полей |
-| Соединение, SQL, транзакции, PostgreSQL | `database` | `orm` |
-| Кеш, теги, композит | `caching`, `performance` | — |
-| Контроллеры, роутинг, события, валидация | `framework` | `orm` |
-| Команды, `CommandInterface`, прикладные операции | `framework` | `orm` |
-| Модули: namespace, .settings.php, установка, агенты | `framework` | `orm`, если задача не про сущности |
-| Шаблон сайта, меню, пользователи, `.section.php` | `cms-basics` | `framework` |
-| XSS, SQLi, CSRF, 2FA | `security` | — |
-| Поиск и индексация | `search` | — |
-| Pull, push, подписки | `pull` | — |
-| UI-компоненты `BX.*` / `ui.*` | `ui` | — |
-| Даты, HTTP-клиент, логи, изображения | `advanced` | — |
+| ORM: сущности, `getMap()`, связи | `docs/orm/orm-concepts/orm-and-entities.md` | `docs/modules/catalog/` |
+| Выборка, фильтр, пагинация | `docs/orm/querying-data/getlist-basics.md` | `docs/database/` |
+| Товары, цены, остатки, SKU | `docs/modules/catalog/overview.md` | `docs/orm/` |
+| Заказы, корзина, оплата, отгрузка | `docs/modules/sale/overview.md` | `docs/orm/`, `docs/modules/catalog/` |
+| CRM: объекты, стадии, права | `docs/modules/crm/overview/what-is-crm.md` | `docs/orm/`, `docs/modules/sale/` |
+| HL-блоки и справочники | `docs/modules/highloadblocks/overview.md` | `docs/orm/` |
+| Соединение, транзакции | `docs/database/transactions.md` | `docs/orm/` |
+| Прямые SQL-запросы и `Connection` | `docs/database/query-execution/select-queries.md` | `docs/orm/` |
+| Кеш, теги, композит | `docs/performance/caching/overview.md` | — |
+| Контроллеры, роутинг, запрос и ответ | `docs/framework/controllers/controller-basics.md` | `docs/orm/` |
+| Команды, `CommandInterface` | `docs/framework/commands/overview.md` | `docs/orm/` |
+| Модули: namespace, `.settings.php`, установка, агенты | `docs/modules/architecture/module-conventions.md` | `docs/orm/` |
+| Шаблон сайта | `docs/cms-basics/site-templates/overview-and-structure.md` | `docs/framework/` |
+| Меню, включаемые области, навигация | `docs/cms-basics/menu/overview-and-types.md` | — |
+| Пользователи и группы | `docs/cms-basics/users/overview.md` | `docs/security/` |
+| XSS, SQLi, CSRF, 2FA, сканер | `docs/security/xss.md` | — |
+| Поиск и индексация | `docs/modules/search/overview.md` | — |
+| Pull, push, подписки | `docs/modules/pull/push/overview.md` | — |
+| UI-компоненты `BX.*` и `ui.*` | `docs/ui/main/grid.md` | `docs/framework/` |
+| Даты и время | `docs/advanced/datetime/datetime-class.md` | — |
+| Исходящие HTTP-запросы | `docs/advanced/http-client/configuration.md` | — |
+| Логирование | `docs/advanced/logger/overview-and-loggers.md` | — |
+| Архитектура и жизненный цикл запроса | `docs/framework/architecture/principles-and-mvc.md` | — |
 
-При конфликте приоритет такой: **`AGENTS.md` → `SKILL.md` → примеры в `docs/`**.
+При конфликте приоритет такой: **`AGENTS.md` → `docs/` → `SKILL.md`**. Скилл маршрутизирует и напоминает правила, но факты и примеры берутся из `docs/`.
 
 ## Ссылки и размещение
 
-Документация и скиллы поставляются двумя репозиториями и устанавливаются в строгую раскладку проекта.
+Документация обязательна и самодостаточна. Скиллы — необязательный производный слой: они собираются из `docs/` и без него не имеют смысла.
 
 **Документация — `bitrix-agent-doc`:**
 
