@@ -32,6 +32,12 @@ tags: [bitrix, documentgenerator, permissions, template, access, filter]
 пользователя к шаблону. Для текущего администратора метод возвращает `true`
 без проверки кодов доступа.
 
+## Границы
+
+- Покрывает: `canModifyTemplate()`, `getFilterForTemplateList()`, `canCreateDocumentOnTemplate()`, коды доступа `TemplateUserTable` и `ALL_USERS`.
+- Не покрывает: общую модель разрешений и проверку доступа к документам.
+- Модель разрешений — `@docs/modules/documentgenerator/permissions/model.md`; документы — `@docs/modules/documentgenerator/permissions/documents.md`.
+
 ## Параметры
 
 - `canModifyTemplate(int $templateId): bool`.
@@ -77,6 +83,14 @@ if (!$permissions->canCreateDocumentOnTemplate($templateId))
 ### ❌ Ограничение выбора шаблонов для администратора только через API
 **Почему плохо:** администратор проходит проверку без учета кодов доступа шаблона.
 **Как надо:** если правило приложения строже, проверять привязку шаблона отдельно.
+
+## Чек-лист
+
+- [ ] `getFilterForTemplateList()` добавлен в ORM-запрос списка шаблонов?
+- [ ] `canCreateDocumentOnTemplate()` вызывается на сервере перед генерацией?
+- [ ] Область «свои» или «своего отдела» учтена, а не только `canModifyTemplates()`?
+- [ ] Коды доступа шаблона проверяются отдельно от права изменять шаблоны?
+- [ ] Для администратора учтено, что проверка кодов доступа обходится?
 
 ## Связанные разделы
 

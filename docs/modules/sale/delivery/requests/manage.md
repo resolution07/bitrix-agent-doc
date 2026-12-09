@@ -15,6 +15,12 @@ tags: [bitrix, sale, delivery, requests, shipments, update]
 
 `deleteShipmentsFromDeliveryRequest()` последовательно вызывает обработчик, удаляет локальную связь только для успешных `ShipmentResult`, возвращает ошибку, если обработчик вернул успех без вложенных результатов, и удаляет запись заявки, если в ней не осталось отгрузок.
 
+## Границы
+
+- Покрывает: `addShipmentsToDeliveryRequest()`, `deleteShipmentsFromDeliveryRequest()`, чтение `RequestTable` и `ShipmentTable`, `getRequestIdByShipmentId()`, `updateShipmentsFromDeliveryRequest()`.
+- Не покрывает: создание заявки и выполнение действий.
+- Смежное — `@docs/modules/sale/delivery/requests/create.md`: создание заявки; `@docs/modules/sale/delivery/requests/actions-and-statuses.md`: действия и статусы.
+
 ## Параметры
 
 - `addShipmentsToDeliveryRequest($requestId, [$shipmentId])` — добавить отгрузки.
@@ -115,6 +121,13 @@ foreach ($result->getResults() as $shipmentResult)
 ### ❌ Удаление отгрузки из заявки без разбора `ShipmentResult`
 **Почему плохо:** менеджер удаляет связи только по успешным результатам, и часть связей может остаться.
 **Как надо:** проверять вложенные результаты отгрузок.
+
+## Чек-лист
+
+- [ ] Добавление и удаление отгрузок разбирает `ShipmentResult` по каждой отгрузке?
+- [ ] После ручного изменения связанной отгрузки вызван `updateShipmentsFromDeliveryRequest()`?
+- [ ] Заявка читается через `RequestTable` с `filter` и `limit`?
+- [ ] Учтено, что заявка удаляется, когда в ней не осталось отгрузок?
 
 ## Связанные разделы
 

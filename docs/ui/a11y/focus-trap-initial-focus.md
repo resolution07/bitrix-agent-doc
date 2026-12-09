@@ -15,6 +15,18 @@ tags: [bitrix, ui, a11y, focus, focus-trap, initial-focus, javascript]
 
 Если в `initialFocus` передан CSS-селектор, используйте валидный селектор. Если селектор валидный, но элемент не найден или не может получить фокус, ловушка переходит к следующему кандидату.
 
+## Границы
+
+- Покрывает: `initialFocus`, `forceInitialFocus`, `startBoundary`, `endBoundary`, методы `applyInitialFocus()` и `focus*()` ловушки.
+- Не покрывает: `restoreFocus`, изоляцию через `inert`, жизненный цикл ловушки.
+- Смежное — `@docs/ui/a11y/focus-trap.md`, `@docs/ui/a11y/focus-trap-options.md`.
+
+## Как выбрать
+
+- Элемент важен всегда, даже при фокусе внутри контейнера — `forceInitialFocus: true`.
+- Нужен запасной вариант — передавать массив кандидатов в `initialFocus`.
+- Фокус не должен перемещаться при активации — `initialFocus: false`.
+
 ## Параметры
 
 #|
@@ -82,6 +94,14 @@ const trap = new FocusTrap(container, { initialFocus: '#confirm-button' });
 ```
 **Почему плохо:** если фокус уже внутри контейнера, `initialFocus` не выполняется.
 **Как надо:** передавать `forceInitialFocus: true`, когда начальный элемент важен всегда.
+
+## Чек-лист
+
+- [ ] `initialFocus` указывает на элемент, доступный для фокуса?
+- [ ] Для необязательного элемента передан массив кандидатов?
+- [ ] `forceInitialFocus` не включен без необходимости?
+- [ ] CSS-селектор в `initialFocus` валиден?
+- [ ] Границы `startBoundary` и `endBoundary` указывают на фокусируемые элементы?
 
 ## Связанные разделы
 

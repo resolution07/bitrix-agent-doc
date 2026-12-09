@@ -25,6 +25,17 @@ tags: [bitrix, crm, relations, filter, relationmanager]
 
 Методы не учитывают права пользователя и не загружают данные элементов. Они возвращают только тип и ID, которые дают `getEntityTypeId()` и `getEntityId()`.
 
+## Границы
+
+- Покрывает: фильтры `=COMPANY_ID`, `=CONTACT_BINDINGS.CONTACT_ID`, `=PARENT_ID_<entityTypeId>` и методы `RelationManager`.
+- Не покрывает: чтение клиента элемента и виды связей типов.
+- Смежное — `@docs/modules/crm/relations/read-client.md`: чтение клиента; `@docs/modules/crm/relations/relation-types.md`: виды связей.
+
+## Как выбрать
+
+- Если нужны все контакты — фильтровать по `CONTACT_BINDINGS.CONTACT_ID`; `CONTACT_ID` находит только основной.
+- Если набор типов неизвестен — `RelationManager`, иначе фильтр по полю связи.
+
 ## Параметры
 
 - `'=CONTACT_BINDINGS.CONTACT_ID' => $contactId` — все контакты, включая дополнительные;
@@ -88,6 +99,14 @@ foreach ($identifiers as $identifier)
 ### ❌ Ожидание данных элемента от `RelationManager`
 **Почему плохо:** методы возвращают только тип и ID и не загружают поля.
 **Как надо:** после сбора идентификаторов получать элементы фабрикой.
+
+## Чек-лист
+
+- [ ] Для поиска по всем контактам используется `CONTACT_BINDINGS.CONTACT_ID`?
+- [ ] Перед фильтром по `PARENT_ID_*` проверена связь через `areTypesBound()`?
+- [ ] Результаты `RelationManager` отобраны через `getItemsFilteredByPermissions()`?
+- [ ] После `RelationManager` данные элементов загружены фабрикой?
+- [ ] Выборка ограничена `limit`?
 
 ## Связанные разделы
 

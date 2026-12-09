@@ -21,6 +21,18 @@ tags: [bitrix, menu, menu-template, escaping, result-modifier]
 
 Каждый шаблон состоит из трех частей: пролог (проверка доступа), тело (цикл по пунктам меню) и эпилог (закрытие тегов). Стили задают в файле `style.css` в папке шаблона.
 
+## Границы
+
+- Покрывает: системные шаблоны `bitrix:menu`, три части шаблона, файл `style.css`, экранирование `TEXT`, `LINK` и `PARAMS`, правила `template.php`.
+- Не покрывает: параметры компонента `bitrix:menu`, файлы меню и массив `$aMenuLinks`.
+- Смежное — `@docs/cms-basics/menu/component.md`, `@docs/cms-basics/styles/component-and-extension.md`.
+
+## Как выбрать
+
+- Нужна простая вертикальная навигация — шаблон `.default` или `tree`.
+- Нужно подменю по наведению — `vertical_multilevel` или `horizontal_multilevel`.
+- Нужны горизонтальные вкладки — шаблоны `grey_tabs` или `blue_tabs`.
+
 ## Пример
 
 Шаблон на основе `.default` с экранированием данных:
@@ -73,6 +85,14 @@ foreach ($arResult as $arItem) {
 ### ❌ Правка системного шаблона в /bitrix/components/
 **Почему плохо:** изменения теряются при обновлении продукта, а поведение компонента расходится с поставкой.
 **Как надо:** скопировать шаблон в шаблон сайта (`/local/templates/<шаблон_сайта>/components/bitrix/menu/<шаблон>/`) и править копию.
+
+## Чек-лист
+
+- [ ] `TEXT`, `LINK` и `PARAMS` экранируются через `htmlspecialcharsbx()`?
+- [ ] Изменение `$arResult` находится в `result_modifier.php`, а не в `template.php`?
+- [ ] В `template.php` нет альтернативного синтаксиса `foreach` и `if`?
+- [ ] В меню хранятся только разрешенные адреса сайта и HTTPS-ссылки?
+- [ ] Правка ведется в копии шаблона в `/local/templates/`, а не в `/bitrix/components/`?
 
 ## Связанные разделы
 

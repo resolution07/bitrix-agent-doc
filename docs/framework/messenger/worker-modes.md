@@ -19,6 +19,19 @@ tags: [bitrix, messenger, worker, cli, consume]
 
 Для особых сценариев можно реализовать собственный обработчик через интерфейс `ReceiverInterface`. При этом необходимо самостоятельно управлять получением сообщений из брокера, подтверждением успешной обработки `ack` и обработкой ошибок `reject`. Методы интерфейса: `run()` — обработка и `ReceiverException` при неудаче, `setLimit(int $limit)`, `setQueueId(string $queueId)`, `setBroker(BrokerInterface $broker)`.
 
+## Границы
+
+- Покрывает: режимы `web` и `cli`, команду `messenger:consume`, опции `-t/--time-limit` и `--sleep`, `Worker::process()`, `ReceiverInterface`.
+- Не покрывает: параметры очередей и стратегию повторной обработки.
+- Смежное — `@docs/framework/messenger/queue-configuration.md`, `@docs/framework/background-jobs/background-tasks.md`.
+
+## Как выбрать
+
+- Производственная среда — `run_mode = cli` с супервизором.
+- Обработка без дополнительных настроек — `run_mode = web` с фоновыми задачами.
+- Нужно обрабатывать только часть очередей — передайте их имена в `messenger:consume`.
+- Нужен собственный цикл обработки — реализуйте `ReceiverInterface`.
+
 ## Параметры
 
 - `run_mode = web` — воркер через фоновые задачи.
@@ -68,6 +81,14 @@ interface ReceiverInterface
 ### ❌ Собственный `ReceiverInterface` без `ack` и `reject`
 **Почему плохо:** сообщения либо теряются, либо остаются в очереди и обрабатываются повторно бесконечно.
 **Как надо:** подтверждать успешную обработку и явно обрабатывать ошибки через `reject`.
+
+## Чек-лист
+
+- [ ] `messenger:consume` запущен под супервизором в production?
+- [ ] `run_mode` в конфигурации совпадает со способом запуска?
+- [ ] Для ограниченной обработки заданы `--time-limit` и `--sleep`?
+- [ ] Собственный `ReceiverInterface` подтверждает `ack` и обрабатывает `reject`?
+- [ ] Имена очередей в команде совпадают с ключами `queues`?
 
 ## Связанные разделы
 

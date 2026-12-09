@@ -25,6 +25,18 @@ tags: [bitrix, d7, orm, events, modifyfields, validation]
 В классе сущности может быть только один метод `onBeforeUpdate`: варианты
 исключения поля и добавления ошибки нужно выбрать или объединить в одном методе.
 
+## Границы
+
+- Покрывает: `modifyFields()`, `unsetFields()`, `addError()` с `EntityError` и `FieldError`, обязательный возврат `EventResult`.
+- Не покрывает: регистрацию обработчиков и список событий.
+- Смежное — `@docs/orm/entity-operations/events-and-handlers.md`.
+
+## Как выбрать
+
+- Если значение нужно нормализовать — `modifyFields()`.
+- Если поле нужно пропустить без ошибки — `unsetFields()`.
+- Если операцию нужно прервать — `addError()` с `EntityError` или `FieldError`.
+
 ## Пример
 
 Нормализация ISBN до проверки валидатором `/^\d{13}$/`: значение
@@ -177,6 +189,13 @@ class BookTable extends DataManager
 ORM заменит его пустым `EventResult`, и изменения не применятся. У
 `Bitrix\Main\EventResult` другой конструктор и нет `modifyFields()`.
 **Как надо:** всегда возвращать `Bitrix\Main\ORM\EventResult`.
+
+## Чек-лист
+
+- [ ] Все изменения собираются в один вызов `modifyFields()`?
+- [ ] В `addError()` передаётся `EntityError` или `FieldError`, а не `Bitrix\Main\Error`?
+- [ ] Обработчик возвращает именно `Bitrix\Main\ORM\EventResult`?
+- [ ] В классе объявлен только один `onBeforeUpdate`?
 
 ## Связанные разделы
 

@@ -30,6 +30,17 @@ tags: [bitrix, catalog, vat, measures, ratio]
 `getCurrentRatio()` возвращает коэффициент по умолчанию, а если он не найден,
 использует `1`.
 
+## Границы
+
+- Покрывает: `VatTable` и поля `VAT_ID`, `VAT_INCLUDED`, `MeasureTable`, `MeasureRatioTable` и метод `getCurrentRatio()`.
+- Не покрывает: создание ставок НДС и назначение единиц измерения товару.
+- Настройка НДС — `@docs/modules/catalog/settings/vat.md`; единицы — `@docs/modules/catalog/settings/measures.md`.
+
+## Как выбрать
+
+- НДС уже включен в цену — `VAT_INCLUDED = 'Y'`.
+- НДС начисляется сверх цены — `VAT_INCLUDED = 'N'`.
+
 ## Параметры
 
 - `VatTable`: `ACTIVE`, `NAME`, `RATE`, `SORT`, `EXCLUDE_VAT`.
@@ -83,6 +94,18 @@ $result = \Bitrix\Catalog\MeasureTable::add([
 кратно 6, и корзина получит некорректное количество.
 **Как надо:** задавать `RATIO` в `MeasureRatioTable` и проверять его через
 `getCurrentRatio()`.
+
+## Исключения и legacy
+
+- `CCatalogVat::Add()`, `Update()` и `Delete()` устарели; в новом коде используют `\Bitrix\Catalog\Model\Vat`.
+
+## Чек-лист
+
+- [ ] Ставка НДС хранится в `VatTable`, а не в свойстве инфоблока?
+- [ ] `VAT_INCLUDED` задан явно, если цена уже с НДС?
+- [ ] Единица измерения назначена товару полем `MEASURE`?
+- [ ] Для одного `PRODUCT_ID` нет дублей `RATIO`?
+- [ ] Коэффициент читается через `getCurrentRatio()` с запасным значением `1`?
 
 ## Связанные разделы
 

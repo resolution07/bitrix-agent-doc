@@ -17,6 +17,17 @@ tags: [bitrix, sessions, performance, readonly, virtual, separated]
 
 **Разделенный режим.** Чтобы включить разделенный режим сессии, внесите правки в `/bitrix/.settings.php`: измените `session[mode]` на `separated`, задайте время жизни `lifetime` в секундах (например, `14400` — 4 часа) и добавьте `'kernel' => 'encrypted_cookies'` в `handlers`, чтобы hot-данные хранились в зашифрованных cookies.
 
+## Границы
+
+- Покрывает: константы `BX_SECURITY_SESSION_READONLY` и `BX_SECURITY_SESSION_VIRTUAL`, разделенный режим `mode=separated` с `lifetime` и `kernel=encrypted_cookies`.
+- Не покрывает: выбор хранилища сессий и работу с объектом сессии.
+- Смежное — `@docs/framework/sessions/session-storage.md`; `@docs/performance/separated-session.md`.
+
+## Как выбрать
+
+- Хиты только читают сессию — `BX_SECURITY_SESSION_READONLY`; сессия не нужна — `BX_SECURITY_SESSION_VIRTUAL`; запись нужна — обычный режим.
+- Горячие данные должны лежать в зашифрованных cookie — `mode=separated` с `kernel=encrypted_cookies`; обычное хранение — `mode=default`.
+
 ## Параметры
 
 - `BX_SECURITY_SESSION_READONLY` — неблокирующее чтение без записи.
@@ -58,6 +69,13 @@ return [
 ### ❌ Определение константы после подключения ядра
 **Почему плохо:** ядро уже выбрало обработчик сессии, и константа не окажет действия.
 **Как надо:** определять константу до подключения пролога.
+
+## Чек-лист
+
+- [ ] Константа режима определена до подключения пролога?
+- [ ] `BX_SECURITY_SESSION_READONLY` не включена на страницах, которые пишут в сессию?
+- [ ] В разделенном режиме заданы `mode`, `lifetime` и `kernel`?
+- [ ] Для разделенного режима выбран `encrypted_cookies` для hot-данных?
 
 ## Связанные разделы
 

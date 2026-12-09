@@ -28,6 +28,18 @@ echo $datetime->format('d.m.Y H:i:s'); // 25.11.2025 14:30:00
 
 Если строка имеет неверный формат, конструктор выбрасывает исключение `Main\ObjectException`.
 
+## Границы
+
+- Покрывает: `Bitrix\Main\Type\Date` — конструктор, `createFromPhp()`, `createFromText()`, `createFromTimestamp()`, `format()`, `add()`, `setDate()`, `getTimestamp()`, `getDiff()`, `isCorrect()`, форматы `Culture`.
+- Не покрывает: `DateTime`, работу с часовыми поясами пользователя.
+- Смежное — `@docs/advanced/datetime/datetime-class.md`, `@docs/advanced/datetime/user-timezones.md`, `@docs/advanced/localization/regional-settings.md`.
+
+## Как выбрать
+
+- Нужна только дата без времени — `Date`.
+- Нужны часы и минуты — `DateTime`.
+- Нужен разбор словесной даты вроде «вчера» — `Date::createFromText()`.
+
 ## Параметры
 
 Формат вывода берется из региональных настроек — объекта `Bitrix\Main\Context\Culture`, который классы получают через `\Bitrix\Main\Context::getCurrent()->getCulture()`.
@@ -81,6 +93,13 @@ $d2 = new Date('2025-01-10', 'Y-m-d');
 $diff = $d2->getDiff($d1);
 echo $diff->days; // 9
 ```
+
+## Чек-лист
+
+- [ ] Для даты без времени используется `Date`, а не `DateTime`?
+- [ ] Формат вывода берется из `Culture`, а не задан жестко?
+- [ ] Неверный формат строки обрабатывается через `isCorrect()` или перехват `Main\ObjectException`?
+- [ ] Учтено, что `createFromText()` возвращает `DateTime`?
 
 ## Связанные разделы
 

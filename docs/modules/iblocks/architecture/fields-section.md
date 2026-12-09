@@ -18,6 +18,17 @@ tags: [bitrix, iblock, sections, fields, hierarchy]
 и `SECTION_PAGE_URL` вычисляются автоматически: вручную их менять не нужно.
 Корневой раздел определяется пустым `IBLOCK_SECTION_ID` или `NULL`.
 
+## Границы
+
+- Покрывает: поля `SectionTable` — иерархия, `LEFT_MARGIN`, `RIGHT_MARGIN`, `DEPTH_LEVEL`, `GLOBAL_ACTIVE`, изображения, описание, `CODE`.
+- Не покрывает: операции с разделами через ORM и поля элементов.
+- Операции с разделами — `@docs/modules/iblocks/api/sections.md`; поля элементов — `@docs/modules/iblocks/architecture/fields-element.md`; выборки — `@docs/modules/iblocks/performance/selection.md`.
+
+## Как выбрать
+
+- Перемещение раздела — менять `IBLOCK_SECTION_ID`, пересчет иерархии оставить API.
+- Нужны `UF_*` или свойства раздела — скомпилированный класс `Section{ID}Table`.
+
 ## Параметры
 
 | Поле | Тип данных | Описание |
@@ -73,6 +84,13 @@ $sections = \Bitrix\Iblock\SectionTable::getList([
 **Почему плохо:** поле вычисляется из настроек инфоблока, поэтому ручное
 значение в базе может отсутствовать.
 **Как надо:** строить URL по шаблону инфоблока или через компонент.
+
+## Чек-лист
+
+- [ ] Меняется ли только `IBLOCK_SECTION_ID`, без ручной записи `LEFT_MARGIN` и `DEPTH_LEVEL`?
+- [ ] Используется ли скомпилированный класс разделов, если нужны `UF_*`?
+- [ ] Не фильтруется ли выборка по `SECTION_PAGE_URL` как по хранимому полю?
+- [ ] Проверяется ли `GLOBAL_ACTIVE` с учетом активности родителей?
 
 ## Связанные разделы
 

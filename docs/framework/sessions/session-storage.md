@@ -19,6 +19,17 @@ tags: [bitrix, sessions, redis, memcache, database, settings]
 
 Дополнительные настройки: `lifetime` задает время жизни сессии в секундах; `mode` — `default` или `separated`; `regenerateIdAfterLogin` отвечает за перегенерацию `session_id()` после успешного входа (по умолчанию `false`); `ignoreSessionStartErrors` при значении `true` игнорирует фатальные ошибки старта сессии, например ошибку подключения к серверу хранения. При этом хит продолжит работать без сессии, а ошибки будут записываться только в лог.
 
+## Границы
+
+- Покрывает: секцию `session` в `.settings.php`, типы `file`, `redis`, `memcache`, `database`, кластеры и `lifetime`, `regenerateIdAfterLogin`, `ignoreSessionStartErrors`.
+- Не покрывает: режимы readonly и virtual, а также API работы с сессией.
+- Смежное — `@docs/framework/sessions/session-modes.md`; `@docs/database/configuration/redis-connections.md`.
+
+## Как выбрать
+
+- Один сервер, небольшая нагрузка — файловое хранение; несколько серверов — общее хранилище: Redis, Memcache или база.
+- Нужна перегенерация `session_id()` после входа — `regenerateIdAfterLogin`; идентификатор должен сохраняться — оставить `false`.
+
 ## Параметры
 
 - `session.handlers.general.type` — `file`, `redis`, `memcache` или `database`.
@@ -75,6 +86,14 @@ return [
 ### ❌ Файловые сессии на нескольких серверах
 **Почему плохо:** каждый сервер хранит свои файлы, поэтому пользователь теряет сессию при переключении балансировщиком.
 **Как надо:** использовать общее хранилище — Redis, Memcache или базу данных.
+
+## Чек-лист
+
+- [ ] Тип хранилища задан в `session.handlers.general.type`?
+- [ ] Для нескольких серверов выбрано общее хранилище, а не файлы?
+- [ ] `ignoreSessionStartErrors` не включен постоянно?
+- [ ] `lifetime` задан и соответствует политике безопасности?
+- [ ] Для кластера Redis перечислены `servers`?
 
 ## Связанные разделы
 

@@ -13,6 +13,17 @@ tags: [bitrix, crm, relations, itemidentifier, relationidentifier]
 
 Конструктор `ItemIdentifier` выбрасывает исключение при неверном типе или ID меньше единицы. Если тип и ID пришли из запроса, приведите их к целому числу и создайте идентификатор методом `ItemIdentifier::createByParams($entityTypeId, $entityId)`. Метод возвращает `null` вместо исключения. Для загруженного элемента используйте `ItemIdentifier::createByItem($item)`.
 
+## Границы
+
+- Покрывает: `ItemIdentifier`, `RelationIdentifier`, `createByParams()`, `createByItem()` и проверку формата значений.
+- Не покрывает: виды связей и связывание элементов через `RelationManager`.
+- Смежное — `@docs/modules/crm/relations/relation-types.md`: виды связей; `@docs/modules/crm/relations/relation-manager-bind.md`: связывание.
+
+## Как выбрать
+
+- Если тип и ID пришли из запроса — `createByParams()` с проверкой `null`; конструктор только для доверенных значений.
+- Если элемент уже загружен — `createByItem()`.
+
 ## Параметры
 
 - `createByParams($entityTypeId, $entityId)` — `ItemIdentifier` или `null`;
@@ -49,6 +60,14 @@ if ($dealIdentifier === null || $itemIdentifier === null)
 ### ❌ Передача типов в обратном порядке в `RelationIdentifier`
 **Почему плохо:** первым аргументом должен идти тип родителя, вторым — потомка. Иначе проверка связи и привязка работают с неверной парой.
 **Как надо:** соблюдать порядок «родитель — потомок» и проверять связь методом `areTypesBound()`.
+
+## Чек-лист
+
+- [ ] Данные запроса обработаны через `createByParams()`, а не конструктором?
+- [ ] Результат `createByParams()` проверен на `null`?
+- [ ] В `RelationIdentifier` первым передан тип родителя?
+- [ ] Идентификатор не трактуется как подтверждение существования записи?
+- [ ] Существование проверено выборкой или `getItem()`?
 
 ## Связанные разделы
 

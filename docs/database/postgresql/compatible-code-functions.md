@@ -13,6 +13,17 @@ tags: [bitrix, database, postgresql, functions, sqlhelper, compatibility]
 Framework. Если функция используется в прямом SQL-запросе, перепишите запрос
 перед миграцией. Для большинства функций есть методы `SqlHelper`.
 
+## Границы
+
+- Покрывает: замены `ifnull`, `mid`, `if`, `YEAR`, `LOCATE`, `get_lock`, `date_add`, `date_format`, `concat`, `rand`, `sha1` и методы `SqlHelper`.
+- Не покрывает: замену конструкций запросов и совместимость схемы.
+- Смежное — `@docs/database/postgresql/compatible-code-queries.md`, `@docs/database/sql-helper-and-expression/sqlhelper-dates-and-functions.md`.
+
+## Как выбрать
+
+- Функция есть в прямом SQL — заменить стандартной конструкцией (`coalesce`, `case when`, `extract`).
+- Нужна дата, случайное значение или хеш — метод `SqlHelper`.
+
 ## Параметры
 
 - `ifnull()` → `coalesce()`.
@@ -104,6 +115,14 @@ $sql = 'SELECT ID, ' . $helper->addSecondsToDateTime(60, 'TIMESTAMP_X') . ' AS E
 
 **Почему плохо:** в PostgreSQL таких функций нет, запрос завершится ошибкой.
 **Как надо:** переписать запрос на стандартный SQL или метод `SqlHelper`.
+
+## Чек-лист
+
+- [ ] В прямых запросах не осталось функций MySQL?
+- [ ] Для `date_add` используется `addSecondsToDateTime()`, для интервала в днях — `addDaysToDateTime()`?
+- [ ] `date_sub` вызывается с отрицательным значением?
+- [ ] `group_concat()` не используется?
+- [ ] Для `date()` применяется `getDatetimeToDateFunction()`, а не `getCurrentDateFunction()`?
 
 ## Связанные разделы
 

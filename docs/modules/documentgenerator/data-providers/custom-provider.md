@@ -23,6 +23,17 @@ tags: [bitrix, documentgenerator, dataprovider, custom, nameable, hasaccess]
 простое, вложенное и множественное поля. Пространство имен
 `MyCompany\Orders` используется только в примере.
 
+## Границы
+
+- Покрывает: реализацию `DataProvider` с `Nameable`: загрузку в конструкторе, `getFields()`, `isLoaded()`, `hasAccess()`, `isRootProvider()`.
+- Не покрывает: формат описания полей и регистрацию провайдера.
+- Смежное — `@docs/modules/documentgenerator/data-providers/describing-fields.md`; `@docs/modules/documentgenerator/data-providers/access-and-registry.md`.
+
+## Как выбрать
+
+- Провайдер описывает корневой объект — `isRootProvider()` возвращает `true`.
+- Связи нужны не в каждом поле — загружайте их в обработчике `VALUE`.
+
 ## Параметры
 
 - `__construct($source, array $options)` — загрузка объекта в `$this->data`.
@@ -140,6 +151,14 @@ class OrderDataProvider extends DataProvider implements Nameable
 ### ❌ Загрузка всех связанных объектов в конструкторе
 **Почему плохо:** растет число запросов даже для неиспользуемых полей.
 **Как надо:** загружать связи в обработчиках `VALUE` только при чтении поля.
+
+## Чек-лист
+
+- [ ] Класс наследует `DataProvider` и реализует `Nameable`?
+- [ ] `isRootProvider()` возвращает `true` для корневого провайдера?
+- [ ] Объект загружается один раз, а `hasAccess()` проверяет права на него?
+- [ ] Связанные объекты загружаются в `VALUE`, а не в `getFields()`?
+- [ ] `getFields()` не выполняет запросов к базе?
 
 ## Связанные разделы
 

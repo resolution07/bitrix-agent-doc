@@ -13,6 +13,17 @@ tags: [bitrix, get-started, modules, structure, settings, options, namespace]
 
 `include.php` для классов не создают: `Loader::includeModule()` регистрирует namespace и PSR-4-корень `lib/` автоматически.
 
+## Границы
+
+- Покрывает: файлы модуля — `install`, `lib`, `admin`, `lang`, `.settings.php`, `default_option.php`, `options.php`, `prolog.php`, `version.php`.
+- Не покрывает: соглашения проектирования модуля и устройство установщика.
+- Настройки модуля — `@docs/modules/architecture/module-settings.md`; установщик — `@docs/get-started/modules/installer.md`.
+
+## Как выбрать
+
+- Настройка не меняется из админки — `.settings.php`; меняется администратором — `options.php` и `Option`.
+- Нужен класс — файл в `lib/` по namespace; процедурный API или константы — `include.php`.
+
 ## Параметры
 
 - `/install/index.php` — основной файл установки.
@@ -146,6 +157,13 @@ $MESS['VENDOR_MODULE_MODULE_DESCRIPTION'] = 'Описание модуля.';
 **Почему плохо:** версия не может быть равна нулю, модуль не установится корректно.
 
 **Как надо:** указывать реальную версию и дату в `VERSION_DATE`.
+
+## Чек-лист
+
+- [ ] Классы лежат в `lib/` и следуют namespace?
+- [ ] Пользовательские настройки не попали в `.settings.php`?
+- [ ] Языковой файл повторяет путь исходника в `lang/<код_языка>/`?
+- [ ] Версия задана в `install/version.php` и не равна `0.0.0`?
 
 ## Связанные разделы
 

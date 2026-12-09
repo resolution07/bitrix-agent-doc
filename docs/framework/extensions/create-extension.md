@@ -21,6 +21,18 @@ tags: [bitrix, extensions, bitrix-cli, build, javascript]
 
 После изменения исходных файлов повторно выполните `bitrix build`. Для автоматической пересборки используйте `bitrix build --watch`.
 
+## Границы
+
+- Покрывает: установку `@bitrix/cli`, структуру `/local/js/my/message/`, `bundle.config.js`, сборку `bitrix build` и подключение через `Extension::load()`.
+- Не покрывает: полный набор параметров `config.php` и необязательные директории расширения.
+- Смежное — `@docs/framework/extensions/extension-config.md`, `@docs/framework/extensions/extension-usage.md`.
+
+## Как выбрать
+
+- Правки вносятся постоянно — держите включенной сборку `bitrix build --watch`.
+- Расширение переносят на другой сайт — копируйте папку целиком с `config.php` и `dist`.
+- Функционал нужен не сразу — подключайте через `Runtime.loadExtension()`.
+
 ## Параметры
 
 - `npm install -g @bitrix/cli` — установка сборщика.
@@ -80,6 +92,14 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/footer.php';
 ### ❌ Отсутствие пересборки после правки `src`
 **Почему плохо:** браузер получает старый бандл из `dist`, и изменения не видны.
 **Как надо:** запускать `bitrix build` или держать включенным режим `--watch`.
+
+## Чек-лист
+
+- [ ] Исходники лежат в `src`, а бандлы собираются в `dist` без ручных правок?
+- [ ] В `bundle.config.js` заданы `input`, `output` и `namespace`?
+- [ ] После правки `src` выполнена пересборка `bitrix build`?
+- [ ] Расширение подключено через `Extension::load()`, а не тегом `<script>`?
+- [ ] Папка расширения переносится вместе с `config.php` и `dist`?
 
 ## Связанные разделы
 

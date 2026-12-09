@@ -13,6 +13,19 @@ tags: [bitrix, ui, stepprocessing, javascript, fields, dialog]
 
 Поля задают объектом, где ключ — имя поля, либо массивом описаний. Расширение принимает оба формата и пропускает описания без полей `name` и `type`.
 
+## Границы
+
+- Покрывает: `optionsFields`, типы `checkbox`, `select`, `radio`, `text`, `file`, поля `name`, `type`, `title`, `value`, `obligatory`, `list`, `multiple` и `sessionStorage`.
+- Не покрывает: параметры процесса и подписи диалога.
+- Смежное — `@docs/ui/process/stepprocessing.md`; `@docs/ui/process/stepprocessing-options.md`.
+
+## Как выбрать
+
+- Нужен выбор одного значения из списка — `select` или `radio`.
+- Нужно несколько значений — `select` с `multiple`.
+- Нужен один флажок — `checkbox` без `list`.
+- Нужен файл — `file` с `obligatory` и `emptyMessage`.
+
 ## Параметры
 
 | Поле описания | Описание |
@@ -100,6 +113,14 @@ process.getDialog().getOptionField('documentList').setValue(ids);
 ```
 **Почему плохо:** поля создаются вместе с окном, поэтому обращаться к ним нужно после `showDialog()`.
 **Как надо:** вызывать `showDialog()`, затем `getOptionField()`.
+
+## Чек-лист
+
+- [ ] Поля заданы в `optionsFields` при создании процесса?
+- [ ] У каждого описания есть `name` и `type`?
+- [ ] Для нескольких значений используется `select` с `multiple`, а не `checkbox`?
+- [ ] `getOptionField()` вызывается после `showDialog()`?
+- [ ] Обязательные поля помечены `obligatory` с текстом `emptyMessage`?
 
 ## Связанные разделы
 

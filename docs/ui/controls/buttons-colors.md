@@ -11,6 +11,17 @@ tags: [bitrix, ui, buttons, color, size, javascript]
 
 Для кнопки без `Air Design` оформление задают `ButtonColor`, `ButtonSize`, `ButtonIcon` и `ButtonTag`. Значения передаются в конструктор `Button` или в сеттеры `setColor()`, `setSize()`, `setIcon()`.
 
+## Границы
+
+- Покрывает: `ButtonColor`, `ButtonSize`, `ButtonTag`, `ButtonIcon` и сеттеры `setColor()`, `setSize()`, `setIcon()` для кнопок без Air Design.
+- Не покрывает: стили Air-кнопки `AirButtonStyle`, счетчики, полный набор иконок `ui.icon-set`.
+- Смежное — `@docs/ui/controls/buttons-parameters.md`, `@docs/ui/controls/buttons-air-design.md`.
+
+## Как выбрать
+
+- Обычная кнопка — цвет из `ButtonColor`; Air-кнопка — стиль из `AirButtonStyle`.
+- Нужен тег ссылки — `ButtonTag.LINK`; `SPAN` отдельный тег не создает.
+
 ## Параметры
 
 Цвет `ButtonColor`:
@@ -78,6 +89,14 @@ const button = new Button({ text: 'Метка', tag: ButtonTag.SPAN });
 ```
 **Почему плохо:** значение `SPAN` экспортируется, но в текущей реализации не создает отдельный тег `span` — разметка будет отличаться от ожидаемой.
 **Как надо:** использовать поддерживаемые теги `BUTTON`, `LINK`, `SUBMIT`, `INPUT`, `DIV`.
+
+## Чек-лист
+
+- [ ] Цвет задан константой `ButtonColor`, а не произвольной строкой HEX?
+- [ ] Размер выбран из `ButtonSize`?
+- [ ] Тег входит в `BUTTON`, `LINK`, `SUBMIT`, `INPUT`, `DIV`?
+- [ ] Air-кнопке не передан `ButtonColor` вместо `AirButtonStyle`?
+- [ ] Иконка взята из `ButtonIcon` или строкой из `ui.icon-set.api.core`?
 
 ## Связанные разделы
 

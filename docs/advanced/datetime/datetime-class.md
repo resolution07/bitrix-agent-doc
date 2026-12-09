@@ -23,6 +23,17 @@ new DateTime(?string $time = null, ?string $format = null, ?DateTimeZone $timezo
 - `$format` — формат для разбора строки. Если не передать формат, используется текущий региональный формат из настроек сайта.
 - `$timezone` — часовой пояс. По умолчанию используется пояс сервера.
 
+## Границы
+
+- Покрывает: `Bitrix\Main\Type\DateTime` — конструктор с `DateTimeZone`, `createFromPhp()`, `createFromTimestamp()`, `tryParse()`, `setTime()`, `getTimeZone()`, `setTimeZone()`, `setDefaultTimeZone()`.
+- Не покрывает: класс `Date` и региональные форматы, конвертацию времени пользователя.
+- Смежное — `@docs/advanced/datetime/date-class.md`, `@docs/advanced/datetime/user-timezones.md`.
+
+## Как выбрать
+
+- Строка приходит из внешнего источника — `tryParse()` с проверкой на `null`.
+- Формат строки гарантирован — конструктор `new DateTime()`.
+
 ## Параметры
 
 Именованные конструкторы:
@@ -90,6 +101,13 @@ use Bitrix\Main\Type\DateTime;
 $dt = new DateTime('2025-11-25 12:00:00', 'Y-m-d H:i:s');
 $dt->setTimeZone(new \DateTimeZone('Europe/Berlin'));
 ```
+
+## Чек-лист
+
+- [ ] Ввод пользователя разбирается через `tryParse()` с проверкой на `null`?
+- [ ] Часовой пояс задан явно, если время приходит из другого пояса?
+- [ ] `createFromPhp()` используется для объектов `\DateTime`, а не для строк?
+- [ ] Для даты без времени используется `Date`, а не `DateTime`?
 
 ## Связанные разделы
 

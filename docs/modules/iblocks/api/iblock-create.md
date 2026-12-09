@@ -33,6 +33,17 @@ ORM не поддерживает полное создание инфоблок
 Расширенные права настраивают классами `CIBlockRights` (инфоблок),
 `CIBlockSectionRights` (раздел) и `CIBlockElementRights` (элемент).
 
+## Границы
+
+- Покрывает: `CIBlock::Add()` — обязательные `IBLOCK_TYPE_ID`, `NAME`, `LID`, `API_CODE`, простые права `GROUP_ID` и расширенные классы прав.
+- Не покрывает: создание типов инфоблоков и свойств.
+- Типы — `@docs/modules/iblocks/api/iblock-types.md`; свойства — `@docs/modules/iblocks/api/properties.md`; инфоблок товаров — `@docs/modules/catalog/products/simple-product.md`.
+
+## Как выбрать
+
+- Нужен инфоблок, видимый на сайте, — `CIBlock::Add()` с `LID`, `API_CODE` и правами.
+- Простые права — `GROUP_ID`; расширенные — `CIBlockRights`, `CIBlockSectionRights`, `CIBlockElementRights`.
+
 ## Параметры
 
 - `IBLOCK_TYPE_ID` — код существующего типа.
@@ -87,6 +98,13 @@ $iblockId = $result;
 **Почему плохо:** при неверном `IBLOCK_TYPE_ID` метод вернет `false`,
 а последующие операции будут работать с пустым `$iblockId`.
 **Как надо:** проверять результат и читать `getLastError()`.
+
+## Чек-лист
+
+- [ ] Переданы ли `LID` и существующий `IBLOCK_TYPE_ID`?
+- [ ] Задан ли `API_CODE` при создании?
+- [ ] Проверяется ли результат `Add()` и читается ли `getLastError()`?
+- [ ] Настроены ли права через `GROUP_ID` или классы `*Rights`?
 
 ## Связанные разделы
 

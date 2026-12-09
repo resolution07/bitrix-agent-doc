@@ -19,6 +19,17 @@ tags: [bitrix, humanresources, side-effects, deprecated, roles, settings]
 
 В новом коде используйте актуальный API поиска ролей. В `Node\UserService` методы `findByUserIdAndStructureRoles()` и `findAllByUserIdAndStructureRoles()` заменены на `findByUserIdAndRoleXmlIds()` и `findAllByUserIdAndRoleXmlIds()`. В `NodeMemberDataBuilder` вместо `setStructureRoles()` и `addStructureRole()` передавайте `roleFilter`.
 
+## Границы
+
+- Покрывает: `replaceExisting`, каскад настроек на дочерние узлы, `getUserIdsWithFirePermission()` и устаревшие методы ролей.
+- Не покрывает: чтение boolean-настроек и изменение настроек управляемых подразделений.
+- Смежное — `@docs/modules/humanresources/settings/update-settings.md`: каскад настроек; `@docs/modules/humanresources/users/assign-departments.md`: назначение в подразделения.
+
+## Как выбрать
+
+- Нужно заменить все связи пользователя — `replaceExisting: true` с полным набором подразделений.
+- Нужно дополнить связи — режим замены не использовать.
+
 ## Параметры
 
 - `replaceExisting` — `true` заменяет все связи пользователя с подразделениями.
@@ -83,6 +94,20 @@ $builder->setStructureRoles($roles)->setFilter($filterWithRoleFilter);
 ### ❌ Трактовка списка увольнения как полного доступа
 **Почему плохо:** администраторы с правом по статусу не попадают в результат.
 **Как надо:** использовать метод для анализа ролей, а эффективные права проверять отдельно.
+
+## Исключения и legacy
+
+- `findByUserIdAndStructureRoles()` и `findAllByUserIdAndStructureRoles()` устарели: используйте `findByUserIdAndRoleXmlIds()` и `findAllByUserIdAndRoleXmlIds()`.
+- `setStructureRoles()` и `addStructureRole()` в `NodeMemberDataBuilder` заменены на `roleFilter`; сочетание с `roleFilter` дает `InvalidArgumentException`.
+
+## Чек-лист
+
+- [ ] При `replaceExisting: true` передан полный набор подразделений?
+- [ ] Связи перечитаны после изменения?
+- [ ] Возвращенные идентификаторы сверены с ожидаемой областью каскада?
+- [ ] Для поиска ролей используются методы с `roleXmlIds`?
+- [ ] `setStructureRoles()` не сочетается с `roleFilter`?
+- [ ] Список увольнения не трактуется как полный эффективный доступ?
 
 ## Связанные разделы
 

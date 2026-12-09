@@ -39,6 +39,18 @@ tags: [bitrix, components, localization, loc, lang, class-php, template]
 
 Большинство языковых файлов компонента ядро загружает автоматически. Вручную загружать нужно только языковой файл класса.
 
+## Границы
+
+- Покрывает: какие языковые файлы компонента загружает ядро, когда нужен `Loc::loadMessages()`, правила для `template.php`, `result_modifier.php` и `component_epilog.php`.
+- Не покрывает: общие правила компонента и наследование.
+- Смежное — `@docs/framework/components/class-php.md` — `class.php`; `@docs/framework/components/parameters-php.md` — параметры.
+
+## Как выбрать
+
+- Если фразы используются в `class.php` — `Loc::loadMessages(__FILE__)`.
+- Если фразы в шаблоне или `result_modifier.php` — хранить их в `lang/<lang>/template.php`.
+- Если фразы нужны в `component_epilog.php` — брать их из `lang/<lang>/class.php`.
+
 ## Правило
 
 `Loc::loadMessages(__FILE__)` вызывают **только в `class.php`**.
@@ -212,14 +224,11 @@ $title = Loc::getMessage('HOME_BANNER_TITLE_FROM_CLASS_LANG');
 
 ## Чек-лист
 
-- [ ] `Loc::loadMessages(__FILE__)` есть только в `class.php`.
-- [ ] В `.parameters.php` и `.description.php` нет `Loc::loadMessages()`.
-- [ ] В `template.php` нет `Loc::loadMessages()`.
-- [ ] В `result_modifier.php` нет `Loc::loadMessages()`.
-- [ ] Фразы `result_modifier.php` лежат в `lang/<lang>/template.php`.
-- [ ] `component_epilog.php` не зависит от языкового файла шаблона.
-- [ ] Фразы epilog при необходимости лежат в `lang/<lang>/class.php`.
-- [ ] Дочерний `.parameters.php` не подключает общий `parameters_helper.php`.
+- [ ] `Loc::loadMessages(__FILE__)` есть только в `class.php`?
+- [ ] В `.parameters.php`, `.description.php` и `template.php` нет `Loc::loadMessages()`?
+- [ ] Фразы `result_modifier.php` размещены в `lang/<lang>/template.php`?
+- [ ] `component_epilog.php` не зависит от языкового файла шаблона?
+- [ ] Имя языкового файла совпадает с именем исполняемого файла?
 
 ## Связанные разделы
 

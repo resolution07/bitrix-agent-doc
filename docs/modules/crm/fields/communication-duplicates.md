@@ -17,6 +17,17 @@ tags: [bitrix, crm, duplicates, email, phone, integrity]
 
 Поиск не учитывает права пользователя. Перед показом совпадений отберите из найденных ID доступные элементы.
 
+## Границы
+
+- Покрывает: `DuplicateCommunicationCriterion`, нормализацию телефона и email, поиск по индексу дублей, `getEntityIDsByType()`.
+- Не покрывает: изменение способов связи и сопоставление записей при обмене.
+- Смежное — `@docs/modules/crm/fields/fm-modify.md`: добавление способов связи; `@docs/modules/crm/permissions/read-filtered.md`: отбор доступных записей.
+
+## Как выбрать
+
+- Если нужны дубли одного типа — передать `entityTypeId` в `find()`.
+- Если нужны дубли среди лидов, контактов и компаний — `\CCrmOwnerType::Undefined`.
+
 ## Параметры
 
 - тип способа связи — `CommunicationType::EMAIL_NAME` или `CommunicationType::PHONE_NAME`;
@@ -56,6 +67,13 @@ $duplicateContacts = $duplicateIds === [] ? [] : $contactFactory->getItemsFilter
 ### ❌ Показ совпадений без проверки прав
 **Почему плохо:** поиск по индексу не фильтрует записи по правам, поэтому пользователь увидит недоступные элементы.
 **Как надо:** отбирать найденные ID через `getItemsFilteredByPermissions()`.
+
+## Чек-лист
+
+- [ ] Значение нормализовано до поиска?
+- [ ] Для показа совпадений применен `getItemsFilteredByPermissions()`?
+- [ ] Поиск ограничен параметром `$limit`?
+- [ ] Совпадение email не трактуется как доказательство одного клиента?
 
 ## Связанные разделы
 

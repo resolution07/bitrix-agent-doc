@@ -13,6 +13,19 @@ tags: [bitrix, ui, entity-selector, dialog, options, javascript]
 
 `ItemId` — пара `[entityId, id]`. В `entityId` передайте идентификатор типа объекта, в `id` — идентификатор элемента внутри этого типа.
 
+## Границы
+
+- Покрывает: `DialogOptions` для данных и поведения — `items`, `selectedItems`, `preselectedItems`, `undeselectedItems`, `multiple`, поиск и окно.
+- Не покрывает: вид, заголовок, футер, `EntityOptions` и `ItemOptions`.
+- Смежное — `@docs/ui/entity-selector/dialog-options-appearance.md`: заголовок, вид и служебные параметры.
+- Смежное — `@docs/ui/entity-selector/dialog-item-options.md`: параметры элемента.
+
+## Как выбрать
+
+- Если элементы известны на странице — передавайте их в `items`.
+- Если элементы отмечены локально — передавайте полные объекты в `selectedItems`.
+- Если элементы загружаются с сервера — передавайте пары `[entityId, id]` в `preselectedItems`.
+
 ## Параметры
 
 **Источник данных**
@@ -99,6 +112,13 @@ new Dialog({ targetNode: button, autoHide: false });
 ```
 **Почему плохо:** диалог не закрывается кликом вне окна и может остаться открытым поверх интерфейса.
 **Как надо:** оставлять `autoHide` включенным или реализовывать закрытие через `autoHideHandler`.
+
+## Чек-лист
+
+- [ ] Серверные выбранные элементы передаются парами в `preselectedItems`?
+- [ ] `selectedItems` используется только для локальных полных элементов?
+- [ ] При `autoHide: false` закрытие реализовано через `autoHideHandler`?
+- [ ] `enableSearch` включен там, где поиск нужен сценарию?
 
 ## Связанные разделы
 

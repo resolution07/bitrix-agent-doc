@@ -11,6 +11,18 @@ tags: [bitrix, ui, a11y, focus, focus-zone, keyboard-navigation, javascript]
 
 Два параметра определяют, как зона ведет себя при выходе за границы списка и при входе фокуса в контейнер: `focusOutBehavior` и `focusInStrategy`. Оба параметра необязательны и имеют значения по умолчанию, рассчитанные на вертикальное меню.
 
+## Границы
+
+- Покрывает: `focusOutBehavior` со значениями `stop` и `wrap`, `focusInStrategy` со значениями `previous`, `first`, `closest`, `initial`.
+- Не покрывает: константы `FocusKeys`, свою навигацию через `getNextFocusable`, параметры зоны целиком.
+- Смежное — `@docs/ui/a11y/focus-zone.md`, `@docs/ui/a11y/focus-zone-keys.md`.
+
+## Как выбрать
+
+- Фокус должен оставаться на краю списка — `focusOutBehavior: 'stop'`.
+- Нужен циклический переход по стрелкам — `focusOutBehavior: 'wrap'`.
+- При входе нужен ранее активный элемент — `focusInStrategy: 'previous'`; первый — `'first'`.
+
 ## Параметры
 
 `focusOutBehavior` определяет, что делать на первом и последнем элементе зоны.
@@ -79,6 +91,14 @@ focusInStrategy: () => document.querySelector('#outside-button')
 ```
 **Почему плохо:** зона не сможет сделать такой элемент текущим, и навигация начнется с неожиданной позиции.
 **Как надо:** возвращать только элемент из набора зоны.
+
+## Чек-лист
+
+- [ ] `focusInStrategy: 'initial'` используется только с `activeDescendantControl`?
+- [ ] `bindKeys` не включает `FocusKeys.Tab`, если выход по `Tab` обязателен?
+- [ ] Функция `focusInStrategy` возвращает элемент из набора зоны?
+- [ ] `wrap` не мешает выходу из контейнера по `Tab`?
+- [ ] Поведение на краях проверено клавиатурой?
 
 ## Связанные разделы
 

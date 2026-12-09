@@ -21,6 +21,19 @@ Bitrix Framework поддерживает встроенный автовари�
 
 У каждого контроллера свой метод `getAutoWiredParameters()`. Не объединяйте правила двух контроллеров в одном методе.
 
+## Границы
+
+- Покрывает: автоваринг аргументов действия — `CurrentUser`, `JsonPayload`, `PageNavigation`, `ExactParameter`, `ValidationParameter`, `getAutoWiredParameters()`.
+- Не покрывает: валидацию DTO атрибутами и правила связывания аргументов с полями запроса.
+- Смежное — `@docs/framework/controllers/request-dto.md`, `@docs/framework/service-locator/overview.md`.
+
+## Как выбрать
+
+- Нужен готовый объект из параметров запроса — правило `ExactParameter` в `getAutoWiredParameters()`.
+- Нужна валидация входных данных — `ValidationParameter` с DTO.
+- Класс уже зарегистрирован в DI — получайте его через `ServiceLocator`.
+- Класс нигде не зарегистрирован — система создаст его напрямую, без управления жизненным циклом.
+
 ## Параметры
 
 - `ExactParameter($className, $parameterName, $factory)` — правило по строгому имени аргумента.
@@ -83,6 +96,14 @@ public function autowireAction(IblockData $iblock): array
 ### ❌ Возврат `null` из фабрики без объяснения причины
 **Почему плохо:** клиент получает общую ошибку `Could not construct parameter`, и причину невозможно понять.
 **Как надо:** проверять данные внутри фабрики и добавлять понятные ошибки в действии либо валидировать DTO заранее.
+
+## Чек-лист
+
+- [ ] Правило добавлено в `getAutoWiredParameters()` этого контроллера, а не чужого?
+- [ ] Имя параметра в `ExactParameter` совпадает с именем аргумента действия?
+- [ ] Фабрика возвращает `null` только когда объект действительно создать нельзя?
+- [ ] Для собственного класса выбрано правило автоваринга или регистрация в `ServiceLocator`?
+- [ ] Клиент поймет ошибку `Could not construct parameter`?
 
 ## Связанные разделы
 

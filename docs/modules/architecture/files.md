@@ -30,6 +30,17 @@ tags: [bitrix, modules, files, structure, install, settings, namespace]
 
 `include.php` для классов не создают. Он нужен только для процедурного API, констант или особых случаев.
 
+## Границы
+
+- Покрывает: каталоги и файлы модуля — `admin`, `install`, `lang`, `lib`, `.settings.php`, `default_option.php`, `options.php`, `prolog.php`.
+- Не покрывает: автозагрузку классов и жизненный цикл установки.
+- Автозагрузка — `@docs/modules/architecture/classes.md`; установка — `@docs/modules/architecture/module-install-lifecycle.md`.
+
+## Как выбрать
+
+- Нужны таблицы модуля — ORM `*Table::getEntity()->createDbTable()`; SQL-скрипты не используют.
+- Нужна админ-страница — обертка в `install/admin` и копирование в `/bitrix/admin` через `CopyDirFiles`.
+
 ## Параметры
 
 - `admin/menu.php` — пункты административного меню.
@@ -99,6 +110,17 @@ tags: [bitrix, modules, files, structure, install, settings, namespace]
 **Почему плохо:** файлы этой папки недоступны для прямого вызова через браузер.
 
 **Как надо:** создавать готовую обертку в `install/admin` и копировать ее в `/bitrix/admin` через `CopyDirFiles`.
+
+## Исключения и legacy
+
+- `include.php` для классов не создают: он допустим только для процедурного API, констант и особых случаев, иначе дублирует автозагрузку.
+
+## Чек-лист
+
+- [ ] Пользовательский модуль размещен в `/local/modules/`?
+- [ ] `include.php` не содержит бизнес-логику и карту классов?
+- [ ] Схема таблиц создается через ORM, а не SQL-скриптами?
+- [ ] Админ-страница имеет обертку в `install/admin`?
 
 ## Связанные разделы
 

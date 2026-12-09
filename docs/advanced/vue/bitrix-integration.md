@@ -23,6 +23,17 @@ tags: [bitrix, vue, bitrix-integration, rest, pull, frontend]
 - `$Bitrix.RestClient` — REST-клиент.
 - `$Bitrix.PullClient` — Pull-клиент.
 
+## Границы
+
+- Покрывает: глобальную переменную `$Bitrix` — `Loc`, `eventEmitter`, `Application`, `Data`, `RestClient`, `PullClient` и различие `$Bitrix`/`$bitrix` в `beforeCreate`.
+- Не покрывает: событийную модель целиком и контроллер приложения.
+- Смежное — `@docs/advanced/vue/create-app-and-controller.md`; события — `@docs/advanced/vue/events.md`.
+
+## Как выбрать
+
+- Код работает во внешнем виджете — используйте `$Bitrix.RestClient` и `$Bitrix.PullClient`.
+- Код находится внутри модулей Bitrix — импортируйте `rest.client` и `pull.client` напрямую.
+
 ## Параметры
 
 `$Bitrix.Loc`:
@@ -149,6 +160,14 @@ this.$Bitrix.Data.set('items', this.items); // дублирование сост
 ### ❌ `$Bitrix.RestClient` для внутренних модулей
 **Почему плохо:** классы `$Bitrix.RestClient` и `$Bitrix.PullClient` предназначены для внешних виджетов; внутри продуктов Bitrix используются стандартные импорты.
 **Как надо:** импортировать `rest.client` и `pull.client` напрямую в коде модулей.
+
+## Чек-лист
+
+- [ ] В шаблоне, хуках и методах используется `this.$Bitrix`, в `beforeCreate` — `this.$bitrix`?
+- [ ] Состояние хранится в `data`/`props`, а не дублируется в `$Bitrix.Data`?
+- [ ] `RestClient` и `PullClient` используются только во внешних виджетах?
+- [ ] Фразы получены через `$Bitrix.Loc.getMessage()` с заменами плейсхолдеров?
+- [ ] Контроллер получен через `$Bitrix.Application.get()`?
 
 ## Связанные разделы
 

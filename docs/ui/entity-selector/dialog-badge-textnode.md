@@ -13,6 +13,18 @@ tags: [bitrix, ui, entity-selector, dialog, badge, textnode, javascript]
 
 Если поле принимает `string` или `TextNodeOptions`, строку можно передавать напрямую. Объект нужен, когда содержимое должно быть HTML или когда текст задается отдельно от типа.
 
+## Границы
+
+- Покрывает: `ItemBadge` и `TextNode` — `title`, `textColor`, `bgColor`, `border`, `getText()`, `getType()`, `renderTo()`.
+- Не покрывает: структуры `ItemBadgeOptions`, `BadgesOptions`, `CaptionOptions` и поля `ItemOptions`.
+- Смежное — `@docs/ui/entity-selector/options.md`: `TextNodeOptions`.
+- Смежное — `@docs/ui/entity-selector/options-caption-badges.md`: `ItemBadgeOptions` и `BadgesOptions`.
+
+## Как выбрать
+
+- Если нужен обычный текст — передавайте строку или `type: 'TEXT'`.
+- Если нужна доверенная статическая разметка — создавайте `TextNode` с `type: 'HTML'`.
+
 ## Параметры
 
 **ItemBadge**
@@ -92,6 +104,13 @@ badges: [{ bgColor: '#e7f5ff' }]
 ```
 **Почему плохо:** бейдж отрисуется без текста и займет место в строке, не неся смысла.
 **Как надо:** задавать `title` или не добавлять бейдж.
+
+## Чек-лист
+
+- [ ] HTML-тип не используется для пользовательских строк?
+- [ ] У каждого бейджа задан непустой `title`?
+- [ ] `TextNode` создается только там, где действительно нужна разметка?
+- [ ] Цвета бейджа задаются допустимыми CSS-значениями?
 
 ## Связанные разделы
 

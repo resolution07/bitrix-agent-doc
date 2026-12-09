@@ -15,6 +15,19 @@ tags: [bitrix, ui, entity-selector, providers, php, javascript]
 
 Для пользователей, отделов, проектов, чатов и чат-ботов провайдер уже зарегистрирован. Собственный провайдер нужен для типа объекта, которого нет среди стандартных.
 
+## Границы
+
+- Покрывает: регистрацию провайдера в `ui.entity-selector` — `entities[].entityId`, `provider.moduleId`, `provider.className`, `extensions` и `settings.entities`.
+- Не покрывает: код провайдера, фильтры и стандартные провайдеры.
+- Смежное — `@docs/ui/entity-selector/data-providers-provider.md`: создание провайдера.
+- Смежное — `@docs/ui/entity-selector/data-providers-filters.md`: фильтры типа объекта.
+
+## Как выбрать
+
+- Если список небольшой и известен на странице — передавайте локальные `items` без провайдера.
+- Если данные зависят от прав или внешнего хранилища — регистрируйте собственный провайдер.
+- Если подходит готовое поведение — используйте стандартный провайдер вместо своего.
+
 ## Параметры
 
 | Путь в настройках | Тип | Обязательный | Назначение |
@@ -127,6 +140,14 @@ return [
 ```
 **Почему плохо:** JavaScript-часть расширения читает только `id` и `options` элемента массива, остальные соседние ключи она игнорирует. Загрузка и поиск останутся выключенными.
 **Как надо:** передавать `dynamicLoad`, `dynamicSearch`, `searchFields` и `itemOptions` внутри `options`.
+
+## Чек-лист
+
+- [ ] `entityId` в настройках модуля совпадает с `entities[].id` в JavaScript?
+- [ ] `provider.moduleId` и `provider.className` указывают на существующий класс?
+- [ ] `dynamicLoad`, `dynamicSearch` и `searchFields` лежат внутри `options`, а не рядом?
+- [ ] Расширение с `settings.entities` подключено в `extensions`?
+- [ ] Ключ `ui.entity-selector` защищен `readonly => true`?
 
 ## Связанные разделы
 

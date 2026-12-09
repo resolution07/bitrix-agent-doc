@@ -15,6 +15,18 @@ tags: [bitrix, crm, stages, create, category, startstage]
 
 Перед созданием проверьте доступность направления: `getCategory()` вернул объект, `isCategoryAvailable()` — `true`, `category()->canAddItems()` — разрешение пользователю. Операция повторно проверит права и обязательные поля.
 
+## Границы
+
+- Покрывает: создание элемента в направлении: `setCategoryId()`, `setStartStageIdPermittedForUser()`, `canAddInStage()`, проверку `canAddItems()`.
+- Не покрывает: общий порядок создания элемента и чтение направлений.
+- Смежное — `@docs/modules/crm/items/create-item.md`; `@docs/modules/crm/stages/read-categories.md`.
+
+## Как выбрать
+
+- Нужна первая доступная пользователю стадия — `setStartStageIdPermittedForUser()`.
+- Нужна конкретная начальная стадия — проверьте `canAddInStage()` и задайте `setStageId()`.
+- У типа выключены стадии — не задавайте `STAGE_ID` вовсе.
+
 ## Параметры
 
 - `setCategoryId($categoryId)` — направление нового элемента;
@@ -81,6 +93,14 @@ $itemId = $item->getId();
 ### ❌ Создание элемента с `STAGE_ID` при выключенных стадиях
 **Почему плохо:** тип без стадий не поддерживает поле, и значение будет проигнорировано или вызовет ошибку.
 **Как надо:** проверять `isStagesEnabled()` и пропускать установку стадии.
+
+## Чек-лист
+
+- [ ] Направление проверено через `getCategory()`, `isCategoryAvailable()` и `canAddItems()`?
+- [ ] `setCategoryId()` вызван до выбора начальной стадии?
+- [ ] `setStartStageIdPermittedForUser()` и `setStageId()` не вызываются вместе?
+- [ ] При выключенных стадиях `STAGE_ID` не задается?
+- [ ] Результат `getAddOperation()->launch()` проверен через `isSuccess()`?
 
 ## Связанные разделы
 

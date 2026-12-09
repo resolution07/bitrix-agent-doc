@@ -34,6 +34,17 @@ tags: [bitrix, d7, orm, filter, where, sql]
 Фильтр совместим с `getList`: вместо массива в ключ `filter` можно передать
 `Query::filter()`.
 
+## Границы
+
+- Покрывает: `where` с операторами из `Operator::$operators`, `whereIn`, `whereBetween`, `whereLike`, `whereNull`, `whereExists`, `whereNot*`, `whereExpr`, `whereColumn`.
+- Не покрывает: вложенные `ConditionTree`, фильтр в формате массива и кеширование выборок.
+- Смежное — `@docs/orm/querying-data/filter-condition-tree.md`, `@docs/orm/querying-data/filter-array-format.md`.
+
+## Как выбрать
+
+- Если сравниваются два поля одной строки — `whereColumn`.
+- Если условие требует SQL-функции — `whereExpr` с аргументами через `sprintf`.
+
 ## Пример
 
 ```php
@@ -126,6 +137,14 @@ use Bitrix\Main\ORM\Query\Query;
 `JSON_CONTAINS()` есть только в MySQL, на PostgreSQL запрос завершится ошибкой.
 **Как надо:** для кода, работающего с обеими СУБД, использовать конструкции из
 статьи «Как писать код, совместимый с PostgreSQL».
+
+## Чек-лист
+
+- [ ] Для булевых полей `Y/N` используется `true`/`false`, а не строка?
+- [ ] Для проверки `NULL` вызван `whereNull` или `whereNotNull`, а не сравнение с пустой строкой?
+- [ ] `whereExpr` не содержит MySQL-специфичных функций, если поддерживается PostgreSQL?
+- [ ] Фильтр передан в `getList` через `Query::filter()`, а не смешан с массивом?
+- [ ] Названия полей в `where*` взяты из `getMap()`?
 
 ## Связанные разделы
 

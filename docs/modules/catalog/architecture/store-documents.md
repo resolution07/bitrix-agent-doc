@@ -38,6 +38,12 @@ tags: [bitrix, catalog, documents, inventory, store]
 `TYPE_MOVING` (`M`), `TYPE_RETURN` (`R`), `TYPE_DEDUCT` (`D`),
 `TYPE_UNDO_RESERVE` (`U`).
 
+## Границы
+
+- Покрывает: `StoreDocumentTable` и `StoreDocumentElementTable` — типы `TYPE_*`, статусы `STATUS_*`, `WAS_CANCELLED`, поля шапки и строки документа.
+- Не покрывает: порядок создания и проведения документа, остатки по складам.
+- Создание документа — `@docs/modules/catalog/inventory/documents.md`; склады — `@docs/modules/catalog/architecture/stores.md`.
+
 ## Параметры
 
 - `DOC_TYPE` — тип операции из констант `StoreDocumentTable::TYPE_*`.
@@ -73,6 +79,14 @@ $documentRows = \Bitrix\Catalog\StoreDocumentElementTable::getList([
 `add()`, поэтому документ создастся неполным.
 **Как надо:** после создания получать строки через
 `StoreDocumentElementTable::getList()` и проверять состав.
+
+## Чек-лист
+
+- [ ] `DOC_TYPE` задан константой `StoreDocumentTable::TYPE_*`?
+- [ ] Остатки меняются только после проведения документа?
+- [ ] Проведенный документ не правится, а отменяется?
+- [ ] Строки после создания проверяются через `StoreDocumentElementTable::getList()`?
+- [ ] Для перемещения заполнены `STORE_FROM` и `STORE_TO`?
 
 ## Связанные разделы
 

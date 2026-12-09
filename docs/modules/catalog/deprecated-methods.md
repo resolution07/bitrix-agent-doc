@@ -20,6 +20,12 @@ tags: [bitrix, catalog, deprecated, legacy, api]
 и ORM-таблицы, в третьей — на менеджер купонов модуля `sale`, в четвертой —
 на класс `CCatalogSKU`.
 
+## Границы
+
+- Покрывает: таблицу замен устаревших методов — `\CCatalogProduct`, `\CPrice`, `\CCatalogVat`, `\CCatalogMeasure`, `\CCatalogDiscount`, `\CCatalog::GetSkuInfo*`.
+- Не покрывает: правило выбора API для новой задачи и типичные ошибки уровня API.
+- Выбор API — `@docs/modules/catalog/api-choice.md`; ошибки API — `@docs/modules/catalog/common-mistakes.md`.
+
 ## Параметры
 
 | Задача | Устаревшие методы | Актуальная замена |
@@ -76,6 +82,20 @@ if (!$result->isSuccess())
 ### ❌ Определение инфоблока предложений через `\CCatalog::GetSkuInfoByProductID()`
 **Почему плохо:** метод устарел и не покрывает все типы связи каталога.
 **Как надо:** `\CCatalogSKU::GetInfoByProductIBlock()`.
+
+## Исключения и legacy
+
+- `\CCatalogProduct`, `\CPrice`, `\CCatalogVat` в старом коде меняют только вместе с проверкой сценария; новый код пишут через модели.
+- `\CCatalogDiscount::SetCoupon()`, `GetCoupons()` и `ClearCoupon()` заменяются менеджером купонов модуля `sale`.
+- `\CCatalog::GetSkuInfoByProductID()` и `GetSkuInfoByPropID()` заменяются `\CCatalogSKU::GetInfoByProductIBlock()` и `GetInfoByLinkProperty()`.
+
+## Чек-лист
+
+- [ ] `CCatalogProduct::Add()`, `Update()` и `Delete()` заменены моделями `Model\Product`?
+- [ ] Купоны передаются через `\Bitrix\Sale\DiscountCouponsManager::add()`?
+- [ ] Тип цены получен через `GroupTable::getBasePriceType()`?
+- [ ] Инфоблок предложений определяется через `\CCatalogSKU`, а не `\CCatalog::GetSkuInfo*`?
+- [ ] Замена `CCatalogProduct` идет на модель, а не на `ProductTable`?
 
 ## Связанные разделы
 

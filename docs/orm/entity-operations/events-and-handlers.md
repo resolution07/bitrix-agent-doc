@@ -40,6 +40,18 @@ SQL-запросом и после успешной операции. Испол
 данных: вызывайте его один раз в `InstallEvents()` установщика модуля, а в
 `UnInstallEvents()` удаляйте через `unRegisterEventHandler()`.
 
+## Границы
+
+- Покрывает: события `OnBeforeAdd`, `OnAdd`, `OnAfterAdd`, `OnBeforeUpdate`, `OnBeforeDelete` и три способа регистрации через `EventManager`.
+- Не покрывает: `modifyFields`, `unsetFields` и `addError` в обработчиках.
+- Смежное — `@docs/orm/entity-operations/events-modify-and-errors.md`, `@docs/orm/entity-operations/crud-add.md`.
+
+## Как выбрать
+
+- Если это правило самой сущности — статический метод `onBeforeAdd` в `DataManager`.
+- Если регистрация нужна на время запроса — `addEventHandler()` на каждом запросе.
+- Если регистрация нужна постоянная — `registerEventHandler()` из `InstallEvents()`.
+
 ## Параметры
 
 | Событие | Когда срабатывает | Основные параметры |
@@ -92,6 +104,13 @@ EventManager::getInstance()->registerEventHandler(
 **Как надо:** для правил сущности использовать статический метод `onBeforeAdd`
 в классе `DataManager`, а для интеграций — `registerEventHandler()` из
 `InstallEvents()`.
+
+## Чек-лист
+
+- [ ] Постоянные обработчики зарегистрированы через `registerEventHandler()`?
+- [ ] `addEventHandler()` вызывается на каждом запросе, включая CLI и агенты?
+- [ ] В `UnInstallEvents()` вызывается `unRegisterEventHandler()`?
+- [ ] Обработчик получает объект `Bitrix\Main\ORM\Event`?
 
 ## Связанные разделы
 

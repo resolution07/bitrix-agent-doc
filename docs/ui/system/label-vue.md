@@ -15,6 +15,12 @@ Vue-компонент доступен через пространство `Vue
 
 Если Vue-компонент используется на странице, загрузите расширение из PHP или импортируйте его в модульном JavaScript.
 
+## Границы
+
+- Покрывает: Vue-компонент `Label` из `ui.system.label.vue` — свойства `value`, `size`, `style`, `icon`, `bordered`.
+- Не покрывает: JS-класс `Label` и его методы, серверную сборку метки.
+- Смежное — `@docs/ui/system/label.md`; работа с Vue 3 — `@docs/advanced/vue/bitrixvue-overview.md`.
+
 ## Параметры
 
 - `value` — текст метки.
@@ -83,6 +89,14 @@ import { LabelSize, LabelStyle } from 'ui.system.label.vue';
 ```
 **Почему плохо:** компонент ожидает значение из `LabelStyle`, строка может не примениться.
 **Как надо:** передавать `:style="LabelStyle.TINTED"`.
+
+## Чек-лист
+
+- [ ] Импортируются ли `LabelSize`, `LabelStyle`, `LabelIcon` из `ui.system.label`?
+- [ ] Не передаются ли `value` и `icon` одновременно?
+- [ ] Передается ли рамка через `bordered`, а не `border`?
+- [ ] Передается ли стиль константой `LabelStyle`, а не строкой?
+- [ ] Загружено ли расширение `ui.system.label.vue` для страницы с Vue?
 
 ## Связанные разделы
 

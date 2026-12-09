@@ -22,6 +22,18 @@ tags: [bitrix, d7, orm, object, collectvalues, fieldtypemask]
 `& ~`. Например, чтобы получить все типы, кроме пользовательских, маску `ALL`
 объединяют с отрицанием `USERTYPE`.
 
+## Границы
+
+- Покрывает: `collectValues()`, режимы `Values::ACTUAL`, `Values::CURRENT`, `Values::ALL` и маску `FieldTypeMask` с побитовыми операциями.
+- Не покрывает: чтение отдельных полей и `collectValues()` коллекции.
+- Смежное — `@docs/orm/objects/read-object-values.md` — чтение отдельных полей; `@docs/orm/collections/collection-collect-values.md` — `collectValues()` коллекции.
+
+## Как выбрать
+
+- Нужны значения из базы — `Values::ACTUAL`.
+- Нужны несохраненные изменения — `Values::CURRENT`.
+- Нужны оба набора — `Values::ALL`.
+
 ## Параметры
 
 - `collectValues()` — все загруженные и текущие значения.
@@ -75,6 +87,14 @@ $values = $book->collectValues(\Bitrix\Main\ORM\Objectify\Values::ACTUAL);
 ожидается.
 **Как надо:** передавать `FieldTypeMask::SCALAR` для плоского набора и
 исключать ненужные типы через `& ~`.
+
+## Чек-лист
+
+- [ ] Режим `Values` соответствует задаче: `ACTUAL`, `CURRENT` или `ALL`?
+- [ ] Маска `FieldTypeMask` задана, если нужен плоский набор?
+- [ ] Исключение типов сделано через `& ~`, а не перечислением?
+- [ ] Для несохраненных изменений используется `CURRENT`, а не `ACTUAL`?
+- [ ] Результат не считается состоящим только из скалярных полей без маски?
 
 ## Связанные разделы
 

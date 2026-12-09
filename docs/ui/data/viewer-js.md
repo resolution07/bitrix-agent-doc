@@ -11,6 +11,16 @@ tags: [bitrix, ui, viewer, javascript, events, pdf]
 
 Экземпляр просмотрщика доступен как `BX.UI.Viewer.Instance`. Он создается при первом обращении и существует до перезагрузки страницы. Внутри iframe свойство возвращает экземпляр верхнего окна, поэтому обращаться к нему из фрейма можно так же, как из основной страницы.
 
+## Границы
+
+- Покрывает: `BX.UI.Viewer.Instance` (`openByNode`, `open`, `showNext`, `close`, `getCurrentItem`, `reloadCurrentItem`), `buildItemByNode()`, `bind()`, события `Controller`, `SingleDocumentController`, `InlineController`.
+- Не покрывает: разметку `ItemAttributes`, группы файлов и действия.
+- Смежное — `@docs/ui/data/viewer.md`; группы — `@docs/ui/data/viewer-groups-actions.md`.
+
+## Как выбрать
+
+- Один PDF в блоке страницы — `SingleDocumentController`; остальные файлы — `InlineController`; обычное окно — `openByNode()`.
+
 ## Параметры
 
 | Метод | Описание |
@@ -99,6 +109,14 @@ document.querySelectorAll('[data-viewer]').forEach(bindClick);
 ```
 **Почему плохо:** элементы, дорисованные позже, не получат обработчик.
 **Как надо:** использовать делегирование: `BX.UI.Viewer.bind(container, filter)`.
+
+## Чек-лист
+
+- [ ] События просмотрщика ловятся через `BX.addCustomEvent`, а не `EventEmitter`?
+- [ ] После действия `edit` вызывается `reloadCurrentItem()`?
+- [ ] Для динамических элементов используется `BX.UI.Viewer.bind()`?
+- [ ] Свой тип зарегистрирован через `onPreviewRendererBuildList` и `addType()`?
+- [ ] `isOpen()` проверяется перед обращением к открытому окну?
 
 ## Связанные разделы
 

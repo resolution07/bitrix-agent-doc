@@ -15,6 +15,19 @@ tags: [bitrix, components, parameters, type, refresh, hidden, sef-mode]
 
 Параметр, который используется в `class.php`, должен быть описан в `.parameters.php`. Полный список параметров каждого компонента ведется самостоятельно, без общего `parameters_helper.php`.
 
+## Границы
+
+- Покрывает: запись параметра в `PARAMETERS` — `PARENT`, `NAME`, `TYPE`, `REFRESH`, `MULTIPLE`, `VALUES`, `DEFAULT`, `HIDDEN`, `VARIABLE_ALIASES`, `SEF_MODE`.
+- Не покрывает: группы `GROUPS` и общую структуру `.parameters.php`.
+- Смежное — `@docs/framework/components/parameters-php.md` — `.parameters.php`; `@docs/framework/components/custom-parameter-type.md` — `CUSTOM`.
+
+## Как выбрать
+
+- Если значения фиксированы — `LIST`, если свободный ввод — `STRING`.
+- Если нужен переключатель — `CHECKBOX`, если файл или цвет — `FILE` или `COLORPICKER`.
+- Если стандартных элементов недостаточно — `CUSTOM`.
+- Если параметр служебный — `HIDDEN => 'Y'`, а не удаление из описания.
+
 ## Параметры
 
 ```php
@@ -143,6 +156,14 @@ if (isset($arCurrentValues['IBLOCK_ID']) && (int)$arCurrentValues['IBLOCK_ID'] >
 **Почему плохо:** форма параметров не отрисует элемент управления, параметр нельзя задать.
 
 **Как надо:** использовать `LIST`, `STRING`, `CHECKBOX`, `CUSTOM`, `FILE` или `COLORPICKER`.
+
+## Чек-лист
+
+- [ ] У каждого параметра задан `PARENT` с кодом существующей группы?
+- [ ] `TYPE` входит в допустимый список (`LIST`, `STRING`, `CHECKBOX`, `CUSTOM`, `FILE`, `COLORPICKER`)?
+- [ ] Используемый в `class.php` параметр описан в `.parameters.php`?
+- [ ] `REFRESH => 'Y'` стоит только у параметров, от которых зависят другие поля?
+- [ ] Для комплексного компонента описаны `VARIABLE_ALIASES` и `SEF_MODE`?
 
 ## Связанные разделы
 

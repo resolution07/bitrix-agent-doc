@@ -15,6 +15,18 @@ tags: [bitrix, ui, menu, javascript, submenu]
 
 Если нужно встроить кнопку из `ui.buttons`, передайте параметры кнопки в `uiButtonOptions`. В этом режиме стандартные параметры пункта `title`, `subtitle`, `icon`, `counter` и `onClick` не используются.
 
+## Границы
+
+- Покрывает: параметры пункта — `subtitle`, `badgeText`, `isSelected`, `isLocked`, `counter`, `extraIcon`, `subMenu`, `uiButtonOptions`.
+- Не покрывает: создание меню, значения оформления, методы меню.
+- Смежное — `@docs/ui/system/menu.md`; кнопки — `@docs/ui/controls/buttons-overview.md`.
+
+## Как выбрать
+
+- Если нужен вложенный список — `subMenu` у пункта.
+- Если вместо пункта нужна кнопка — `uiButtonOptions`.
+- Если меню должно остаться открытым после выбора — `closeOnSubItemClick: false`.
+
 ## Параметры
 
 - `id` — идентификатор пункта для обновления списка.
@@ -128,6 +140,14 @@ extraIcon: { icon: Outline.CHEVRON_RIGHT_L }
 ```
 **Почему плохо:** после выбора вложенного пункта родительское меню закроется по умолчанию, что не всегда нужно при массовых действиях.
 **Как надо:** явно задавать `closeOnSubItemClick: false`, если меню должно оставаться открытым.
+
+## Чек-лист
+
+- [ ] Не смешиваются ли `uiButtonOptions` и параметры обычного пункта?
+- [ ] Задан ли `isSelected: true` для постоянно видимой `extraIcon`?
+- [ ] Задан ли `onClick` у `extraIcon`, если иконка выполняет действие?
+- [ ] Выставлен ли `closeOnSubItemClick` осознанно?
+- [ ] Передается ли `counter` параметрами `ui.cnt`, а не готовым узлом?
 
 ## Связанные разделы
 

@@ -19,6 +19,12 @@ Bitrix Framework связывает JavaScript-вызов и PHP-метод по
 
 В примере модуль называется `my.module`. Framework преобразует его имя в пространство имен: первая часть `my` становится `My`, вторая `module` — `Module`, итого `My\Module`.
 
+## Границы
+
+- Покрывает: вызов `BX.ajax.runAction()`, шаблон `vendor:module.Controller.action`, каталог `/lib/Controller/` и `defaultNamespace`.
+- Не покрывает: фильтры контроллера и интеграцию с компонентом.
+- Смежное — `@docs/get-started/controllers/controller-class.md`; `@docs/get-started/controllers/component-integration.md`.
+
 ## Параметры
 
 Разбор имени действия `my:module.User.like`:
@@ -89,6 +95,14 @@ BX.ajax.runAction('my:module.user.like');
 ### ❌ Контроллер вне папки `/lib/Controller/`
 **Почему плохо:** автозагрузка и сопоставление имени действия рассчитаны на эту папку, поэтому класс не будет найден.
 **Как надо:** размещать контроллеры в `/lib/Controller/` модуля.
+
+## Чек-лист
+
+- [ ] Контроллер лежит в `/lib/Controller/` модуля?
+- [ ] В `.settings.php` модуля задан `defaultNamespace`, соответствующий пространству имен?
+- [ ] Регистр в `Controller/User.php` и в вызове `User` совпадает?
+- [ ] Метод действия называется `likeAction()`, а в вызове указано `like`?
+- [ ] Имя вызова построено как `vendor:module.Controller.action`?
 
 ## Связанные разделы
 

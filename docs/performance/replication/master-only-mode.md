@@ -15,6 +15,17 @@ tags: [bitrix, performance, replication, master-only, backup, cluster]
 
 В классическом API методы `CDatabase::StartUsingMasterOnly()` и `CDatabase::StopUsingMasterOnly()` вызывают этот же метод с `true` и `false` соответственно. Метод `useMasterOnly()` — их D7-аналог.
 
+## Границы
+
+- Покрывает: `ConnectionPool::useMasterOnly()` и парные вызовы, настройку slave как резервной копии, особенности Master-Master.
+- Не покрывает: первоначальное подключение slave и привилегии MySQL.
+- Смежное — `@docs/performance/replication/overview-and-setup.md`, `@docs/performance/replication/privileges.md`.
+
+## Как выбрать
+
+- Если чтению нужны результаты только что сделанной записи — `useMasterOnly(true)` на время операции.
+- Если slave нужен только для бэкапа — включите опцию «Для резервного копирования».
+
 ## Параметры
 
 - `$mode = true` — включает режим, в котором и чтение, и запись идут в master-базу.
@@ -61,6 +72,18 @@ finally
 ### ❌ Завершение режима только в основном потоке кода
 **Почему плохо:** при исключении режим остается включенным и перегружает master-базу.
 **Как надо:** вызывать `useMasterOnly(false)` в блоке `finally`.
+
+## Исключения и legacy
+
+- `CDatabase::StartUsingMasterOnly()` и `StopUsingMasterOnly()` — классические обертки; в новом коде используйте `useMasterOnly()`.
+
+## Чек-лист
+
+- [ ] Каждому `useMasterOnly(true)` соответствует парный вызов с `false`?
+- [ ] Завершение режима находится в блоке `finally`?
+- [ ] Чтение, которому нужны результаты записи, выполнено до `useMasterOnly(false)`?
+- [ ] Режим не остается включенным после завершения сценария?
+- [ ] Для резервной копии slave отмечена опция и чтение из нее не выполняется?
 
 ## Связанные разделы
 

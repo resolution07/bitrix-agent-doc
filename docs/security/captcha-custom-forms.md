@@ -17,6 +17,18 @@ tags: [bitrix, security, captcha, ccaptcha, forms, cmain]
 Вариант с `captcha_code` нужен при доработке формы, которая уже передает такое
 поле. Не смешивайте имена полей в форме, URL изображения и обработчике.
 
+## Границы
+
+- Покрывает: `CCaptcha` и методы `$APPLICATION` — `CaptchaGetCode()`, `CaptchaCheckCode()`, `SetCodeCrypt()`, `CheckCodeCrypt()`, `SetCodeLength()`, `GetSID()`.
+- Не покрывает: включение CAPTCHA в модулях, компонентах и группах, настройку внешнего вида.
+- Смежное — `@docs/security/captcha.md`; экранирование полей — `@docs/security/xss.md`.
+
+## Как выбрать
+
+- Новая форма — поле `captcha_sid` и методы `$APPLICATION`.
+- Дорабатывается форма с готовым полем `captcha_code` — `CCaptcha` и `CheckCodeCrypt()`.
+- Нужно свое оформление изображения — копия скрипта в `/local/tools/captcha.php`.
+
 ## Параметры
 
 Для формы с полем `captcha_sid` используется класс `CMain` — это нестатические
@@ -140,6 +152,13 @@ $code = $cpt->GetSID();
 
 **Как надо:** держать копию скрипта в `/local/tools/captcha.php` и сверять ее с
 системной после обновлений.
+
+## Чек-лист
+
+- [ ] Имя поля совпадает в форме, URL изображения и обработчике?
+- [ ] Проверка CAPTCHA выполняется до сохранения данных?
+- [ ] Для `captcha_sid` вызываются методы `$APPLICATION`, для `captcha_code` — `CCaptcha`?
+- [ ] Изображение получается по `/bitrix/tools/captcha.php` или копии в `/local/tools/`?
 
 ## Связанные разделы
 

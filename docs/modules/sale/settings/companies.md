@@ -13,6 +13,17 @@ tags: [bitrix, sale, settings, company, restrictions, payments]
 
 Создайте компанию через `\Bitrix\Sale\Internals\CompanyTable::add()`. Минимально нужно передать название. Если используете код компании, заранее проверьте, нет ли такой записи.
 
+## Границы
+
+- Покрывает: `CompanyTable::add()`, поля `NAME`, `CODE`, `ACTIVE`, `ADDRESS` и `Services\Company\Manager::getAvailableCompanyIdByEntity()`.
+- Не покрывает: подбор кассы и правила доступности платежных систем.
+- Смежное — `@docs/modules/sale/payments/company-and-cashbox.md`, `@docs/modules/sale/settings/overview.md`.
+
+## Как выбрать
+
+- Компания уже существует — найти ее по `CODE` через `CompanyTable::getList()`.
+- Компании нет — создать через `CompanyTable::add()` с заполненным `CODE`.
+
 ## Параметры
 
 - `NAME` — название юридического лица продавца.
@@ -81,6 +92,13 @@ if ($availableCompanyId > 0)
 ### ❌ Создание компании по названию без кода
 **Почему плохо:** при повторном запуске скрипта появляется дубль юридического лица.
 **Как надо:** задать `CODE` и искать компанию по нему.
+
+## Чек-лист
+
+- [ ] Компания ищется по `CODE` перед созданием?
+- [ ] `COMPANY_ID` записывается через `getAvailableCompanyIdByEntity()`?
+- [ ] Указан ли `ACTIVE = 'Y'`?
+- [ ] Проверяется ли `isSuccess()` результата `add()`?
 
 ## Связанные разделы
 

@@ -21,6 +21,19 @@ tags: [bitrix, controllers, filters, prefilters, postfilters]
 
 Чтобы изменить набор по умолчанию для всего контроллера, переопределите `getDefaultPreFilters()`. Метод `getDefaultPostFilters()` задает постфильтры по умолчанию. Если префильтры по умолчанию не нужны, верните пустой массив.
 
+## Границы
+
+- Покрывает: префильтры и постфильтры, `configureActions()`, атрибуты `Prefilters` и `Postfilters`, `getDefaultPreFilters()`, набор `Authentication`, `HttpMethod`, `Csrf`.
+- Не покрывает: дополнение и вычитание фильтров, поведение отдельных фильтров.
+- Смежное — `@docs/framework/filters/filter-modifiers.md`, `@docs/framework/filters/security-filters.md`.
+
+## Как выбрать
+
+- Настройка нужна нескольким действиям — `configureActions()`.
+- Настройка нужна одному действию — атрибуты `Prefilters` и `Postfilters`.
+- Нужен свой набор вместо набора по умолчанию — явно перечислите необходимые проверки.
+- Префильтры по умолчанию не нужны — верните пустой массив из `getDefaultPreFilters()`.
+
 ## Параметры
 
 - `configureActions()` — карта действий с ключами `prefilters` и `postfilters`.
@@ -63,6 +76,14 @@ final class Entity extends \Bitrix\Main\Engine\Controller
 ### ❌ Одновременная настройка действия атрибутами и `configureActions()`
 **Почему плохо:** контроллер возвращает ошибку `Invalid configuration of actions`, и действие не выполняется.
 **Как надо:** выбрать один способ настройки на действие.
+
+## Чек-лист
+
+- [ ] Фильтры заданы одним способом: `configureActions()` или атрибутами?
+- [ ] Собственный набор `prefilters` содержит `Authentication` и `Csrf`, если они нужны?
+- [ ] Для AJAX-действий не дублируются проверки из набора по умолчанию?
+- [ ] Постфильтры заданы через `getDefaultPostFilters()` или атрибут?
+- [ ] Изменение набора для всего контроллера сделано в `getDefaultPreFilters()`?
 
 ## Связанные разделы
 

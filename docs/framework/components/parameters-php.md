@@ -28,6 +28,18 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
 
 `Loc::loadMessages()` в `.parameters.php` не нужен: ядро загружает `lang/<lang>/.parameters.php` автоматически.
 
+## Границы
+
+- Покрывает: `.parameters.php`, массив `$arComponentParameters`, ключи `GROUPS` и `PARAMETERS`, стандартные группы, полный список параметров и `CACHE_TIME`/`CACHE_GROUPS`.
+- Не покрывает: описание отдельного параметра и тип `CUSTOM`.
+- Смежное — `@docs/framework/components/parameter-definition.md` — параметр; `@docs/framework/components/custom-parameter-type.md` — `CUSTOM`.
+
+## Как выбрать
+
+- Если подходит стандартная группа — использовать `BASE`, `DATA_SOURCE`, `VISUAL` или `CACHE_SETTINGS`.
+- Если стандартных групп не хватает — объявить свою группу в `GROUPS` с `NAME` и `SORT`.
+- Если нужен нестандартный элемент управления — `TYPE => 'CUSTOM'`.
+
 ## Полный список параметров
 
 В `.parameters.php` должны быть перечислены:
@@ -206,6 +218,14 @@ require __DIR__ . '/../main.list/parameters_helper.php';
 **Почему плохо:** параметры в логике продолжат работать, но настроить компонент через визуальный редактор будет нельзя.
 
 **Как надо:** создавать `.parameters.php` для любого компонента, который предполагается вставлять через редактор.
+
+## Чек-лист
+
+- [ ] В файле есть проверка `B_PROLOG_INCLUDED`?
+- [ ] Перечислены все параметры, включая унаследованные, `CACHE_TIME` и `CACHE_GROUPS`?
+- [ ] Файл не подключает общий `parameters_helper.php`?
+- [ ] `Loc::loadMessages()` в `.parameters.php` не вызывается?
+- [ ] Подписи параметров и групп берутся через `Loc::getMessage()`?
 
 ## Связанные разделы
 

@@ -27,6 +27,19 @@ tags: [bitrix, humanresources, builders, nodefilter, activity]
 
 Если `structureId` равен `null`, конструктор пытается получить структуру по умолчанию. Передавайте известный идентификатор явно, чтобы запрос не зависел от конфигурации.
 
+## Границы
+
+- Покрывает: параметры `NodeFilter` — `idFilter`, `entityTypeFilter`, `structureId`, `direction`, `depthLevel`, `active`, `accessFilter`, `name`.
+- Не покрывает: фильтр доступа `NodeAccessFilter` и общие методы билдера.
+- Смежное — `@docs/modules/humanresources/builders/access-filter.md`: фильтр доступа; `@docs/modules/humanresources/builders/overview.md`: методы настройки.
+
+## Как выбрать
+
+- Нужны подразделения — `NodeTypeFilter::createForDepartment()`.
+- Нужны команды — `NodeTypeFilter::createForTeam()`.
+- Нужны оба типа — `fromNodeTypes()` с массивом `NodeEntityType`.
+- Условие активности не нужно — `NodeActiveFilter::ALL`.
+
 ## Параметры
 
 Активность в `NodeFilter`:
@@ -116,6 +129,14 @@ $builder->setFilter(new NodeMemberFilter());
 ### ❌ Опора на структуру по умолчанию
 **Почему плохо:** результат зависит от текущей конфигурации и может измениться на другой установке.
 **Как надо:** передавать `structureId` явно.
+
+## Чек-лист
+
+- [ ] В `setFilter()` и `addFilter()` передан объект `NodeFilter`?
+- [ ] `structureId` задан явно, а не взят по умолчанию?
+- [ ] Тип узла соответствует задаче: подразделение или команда?
+- [ ] Значение активности сверено с таблицей условий `ACTIVE` и `GLOBAL_ACTIVE`?
+- [ ] Для фильтра доступа задан `entityTypeFilter`?
 
 ## Связанные разделы
 

@@ -11,6 +11,18 @@ tags: [bitrix, ui, progress, progressround, javascript]
 
 `ProgressRound` из `ui.progressround` создает кольцо прогресса. Порядок работы такой же, как с полосой: создайте объект, разместите его на странице и передавайте новое значение в метод `update()`.
 
+## Границы
+
+- Покрывает: `ProgressRound` — `value`, `maxValue`, `width`, `lineSize`, `color`, `statusType` и значения `ProgressRound.Status`.
+- Не покрывает: Air Design, вращение и методы кольца, горизонтальную полосу.
+- Смежное — `@docs/ui/system/progressround-air.md`; полоса — `@docs/ui/system/progressbar.md`.
+
+## Как выбрать
+
+- Если статус должен стоять над кольцом — `PERCENT` или `COUNTER`.
+- Если статус должен стоять внутри кольца — `INCIRCLE` или `INCIRCLECOUNTER`.
+- Если нужна закрашенная дорожка — `setFill(true)` после создания.
+
 ## Параметры
 
 Заполнение:
@@ -86,6 +98,14 @@ const round = new ProgressRound({ value: 20, fill: true });
 ```
 **Почему плохо:** параметр `fill` конструктор не читает, дорожка останется серой.
 **Как надо:** вызывать `round.setFill(true)` после создания.
+
+## Чек-лист
+
+- [ ] Задаются ли `width` и `lineSize` в конструкторе?
+- [ ] Меньше ли `lineSize` половины `width`?
+- [ ] Вызывается ли `setFill(true)`, а не параметр `fill` в конструкторе?
+- [ ] Выбран ли `statusType` из `ProgressRound.Status`?
+- [ ] Подобран ли диаметр под длину числа внутри кольца?
 
 ## Связанные разделы
 

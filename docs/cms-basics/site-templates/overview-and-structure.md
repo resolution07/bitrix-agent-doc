@@ -48,6 +48,12 @@ tags: [bitrix, site-template, header, footer, page-structure]
 
 В файлах шаблона границу задает разделение на `header.php` и `footer.php`. Маркер `#WORK_AREA#` нужен только в поле «Внешний вид шаблона сайта» в административном разделе. При сохранении система записывает код до маркера в `header.php`, а код после маркера — в `footer.php`. Сам маркер в файлы не попадает.
 
+## Границы
+
+- Покрывает: состав шаблона сайта (`header.php`, `footer.php`, `description.php`, стили, `components`, `lang`, `page_templates`), три части страницы, маркер `#WORK_AREA#`.
+- Не покрывает: хранение и создание шаблонов в `/local/templates`, соглашения по Asset, Loc и экранированию.
+- Смежное — `@docs/cms-basics/site-templates/storage-and-management.md`, `@docs/cms-basics/site-templates/template-conventions.md`.
+
 ## Пример
 
 В файле страницы подключите системный `/bitrix/header.php`, добавьте контент и подключите `/bitrix/footer.php`. Система выберет шаблон по настройкам сайта и подключит его шапку и подвал.
@@ -71,10 +77,17 @@ require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/footer.php');
 **Почему плохо:** Header, рабочая область и footer должны всегда следовать в указанном порядке независимо от их размера и формы. Иначе система не сможет корректно собрать страницу: контент окажется вне рабочей области или HTML-документ будет незакрытым.
 **Как надо:** размещать шапку в `header.php`, подвал в `footer.php`, а контент страницы — строго между подключениями `/bitrix/header.php` и `/bitrix/footer.php`.
 
+## Чек-лист
+
+- [ ] В шаблоне есть `header.php`, `footer.php` и `description.php`?
+- [ ] Порядок частей страницы: шапка, рабочая область, подвал?
+- [ ] `#WORK_AREA#` используется только в поле «Внешний вид шаблона сайта»?
+- [ ] Контент страницы находится между `/bitrix/header.php` и `/bitrix/footer.php`?
+- [ ] Шаблон и его папки размещены в `/local/templates/`?
+
 ## Связанные разделы
 
 - @docs/cms-basics/site-templates/storage-and-management.md — где хранятся шаблоны и как ими управлять.
-- @docs/cms-basics/site-templates/overview-and-structure.md — условия применения шаблонов.
 - @docs/cms-basics/site-templates/storage-and-management.md — разработка шаблона и минимальный шаблон.
 - @docs/cms-basics/site-templates/template-conventions.md — Asset, Loc, включаемые области и result_modifier.
 - @docs/cms-basics/styles/css-placement.md — работа со стилями сайта.

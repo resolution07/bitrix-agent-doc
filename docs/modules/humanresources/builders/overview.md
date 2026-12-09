@@ -29,6 +29,18 @@ tags: [bitrix, humanresources, builders, nodedatabuilder, queries]
 
 `prepareQuery()` возвращает настроенный `Bitrix\Main\ORM\Query\Query` без загрузки данных — когда возможностей билдера недостаточно, но фильтры нужно сохранить.
 
+## Границы
+
+- Покрывает: `NodeDataBuilder`, `NodeMemberDataBuilder`, методы `setFilter()`, `setLimit()`, `setOffset()`, `setCacheTtl()`, `get()`, `getAll()`, `prepareQuery()`.
+- Не покрывает: состав фильтров, сортировку, выбор полей и кеш.
+- Смежное — `@docs/modules/humanresources/builders/node-filter.md`: фильтр узлов; `@docs/modules/humanresources/builders/sort-and-cache.md`: сортировка, поля и кеш.
+
+## Как выбрать
+
+- Нужна коллекция объектов API — `getAll()` или `get()`.
+- Нужна дальнейшая настройка ORM — `prepareQuery()` и работа с `Query`.
+- Нужен независимый второй запрос — новый объект билдера, а не повторный вызов.
+
 ## Параметры
 
 - `new NodeDataBuilder()` / `new NodeMemberDataBuilder()` — создать билдер.
@@ -95,6 +107,14 @@ $all = $builder->getAll();
 ### ❌ Ожидание объектов API от `prepareQuery()`
 **Почему плохо:** `fetchAll()` возвращает массивы ORM, а не `Node` или `NodeMember`.
 **Как надо:** вызывать `getAll()` или `get()` для результата в формате API модуля.
+
+## Чек-лист
+
+- [ ] Для независимого запроса создан новый билдер?
+- [ ] `limit` и `offset` не отрицательные?
+- [ ] `setFilter()` не смешан с ожиданием нескольких фильтров одновременно?
+- [ ] Результат `prepareQuery()` обрабатывается как ORM-массивы?
+- [ ] `get()` используется там, где нужен один элемент?
 
 ## Связанные разделы
 

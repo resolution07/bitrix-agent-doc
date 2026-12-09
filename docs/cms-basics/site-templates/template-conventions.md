@@ -13,6 +13,18 @@ tags: [bitrix, template, asset, localization, include, result-modifier, menu, co
 
 Приоритет источников: `AGENTS.md` → `SKILL.md` → `docs/`.
 
+## Границы
+
+- Покрывает: подключение CSS и JS через `Asset`, `Loc::getMessage()`, экранирование `htmlspecialcharsbx()`, включаемые области `bitrix:main.include`, `result_modifier.php`, шаблоны меню и `main.site.selector`.
+- Не покрывает: структуру шаблона сайта, выбор места хранения CSS и оптимизацию ресурсов.
+- Смежное — `@docs/cms-basics/site-templates/overview-and-structure.md`, `@docs/cms-basics/styles/connect-and-optimize.md`.
+
+## Как выбрать
+
+- Значение пришло сырым из компонента — экранировать `htmlspecialcharsbx()` в шаблоне.
+- Компонент вернул готовый HTML или экранированное значение — не экранировать повторно.
+- Нужно изменить `$arResult` — `result_modifier.php`, а не `template.php`.
+
 ## 1. Подключение CSS и JavaScript
 
 Стили и скрипты подключают только через `Bitrix\Main\Page\Asset`.

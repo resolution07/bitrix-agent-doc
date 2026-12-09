@@ -13,6 +13,20 @@ tags: [bitrix, ui, entity-selector, tag-selector, options, javascript]
 
 Все параметры `TagSelectorOptions` необязательны. Для выбора тегов через диалог передайте `dialogOptions`. Для локальных начальных тегов используйте `items`. Если параметр не указан и для него не описано значение по умолчанию, селектор использует стандартное поведение.
 
+## Границы
+
+- Покрывает: `TagSelectorOptions` — `items`, `dialogOptions`, `multiple`, `readonly`, `locked`, кнопки, оформление; `TagItemOptions` — `id`, `entityId`, `title`, `avatar`.
+- Не покрывает: методы `TagSelector`, класс `TagItem` и общие `TextNodeOptions`.
+- Смежное — `@docs/ui/entity-selector/tag-selector.md`: создание и связь с диалогом.
+- Смежное — `@docs/ui/entity-selector/tag-selector-methods.md`: методы селектора.
+
+## Как выбрать
+
+- Если теги выбираются через диалог — передавайте `dialogOptions`.
+- Если теги известны локально — передавайте `items`.
+- Если форму нужно показать без изменения выбора — `readonly`.
+- Если поле нужно временно заблокировать — `locked`.
+
 ## Параметры
 
 **TagSelectorOptions**
@@ -109,6 +123,13 @@ items: [
 ```
 **Почему плохо:** настройка повторяется в каждом элементе и расходится при изменении дизайна.
 **Как надо:** задавать общие значения в `tagTextColor`, `tagBgColor` и `tagAvatarOptions`.
+
+## Чек-лист
+
+- [ ] У каждого тега непустой `entityId`, совпадающий с `entities[].id`?
+- [ ] Общие цвета и аватар заданы параметрами селектора, а не каждым тегом?
+- [ ] `readonly` или `locked` выбраны по смыслу задачи?
+- [ ] `dialogOptions` содержит существующий `targetNode`?
 
 ## Связанные разделы
 

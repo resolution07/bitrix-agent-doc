@@ -17,6 +17,17 @@ tags: [bitrix, settings, cache, redis, http-client, loggers]
 
 **Логгеры.** Секция `loggers` регистрирует логгеры с интерфейсом PSR-3. Для каждого указывают `className`, `constructorParams`, `level` и опционально `formatter` — идентификатор форматтера из сервис-локатора.
 
+## Границы
+
+- Покрывает: секции `cache`, `http_client_options` и `loggers` в `.settings.php`.
+- Не покрывает: API кеширования и настройку HTTP-клиента в коде.
+- Смежное — `@docs/performance/caching/overview.md`; `@docs/advanced/http-client/configuration.md`.
+
+## Как выбрать
+
+- Новый проект — режим PSR-18; совместимость с очередями и cURL — режим обратной совместимости.
+- Нужна диагностика HTTP-запросов — включить `debugLevel`; обычная работа — отладку выключить.
+
 ## Параметры
 
 - `cache.value.type.class_name` / `extension` — движок кеша.
@@ -69,6 +80,18 @@ tags: [bitrix, settings, cache, redis, http-client, loggers]
 ### ❌ `disableSslVerification => true` на боевом сайте
 **Почему плохо:** отключается проверка сертификата, и HTTPS-соединение можно перехватить.
 **Как надо:** держать проверку включенной и устранять проблему с сертификатом.
+
+## Исключения и legacy
+
+- Параметры `redirect`, `redirectMax`, `version`, `cookies`, `headers` работают только в режиме обратной совместимости; для новых проектов — PSR-18.
+
+## Чек-лист
+
+- [ ] `sid` уникален для каждой установки на общем Redis?
+- [ ] `disableSslVerification` не включен на боевом сайте?
+- [ ] Параметры со звездочкой используются только в режиме обратной совместимости?
+- [ ] Логгеры зарегистрированы с `className`, `constructorParams` и `level`?
+- [ ] `formatter` указывает на сервис из сервис-локатора?
 
 ## Связанные разделы
 

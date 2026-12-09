@@ -15,6 +15,12 @@ tags: [bitrix, ui, timeline, javascript, history]
 
 В Bitrix Framework за ленту отвечает расширение `ui.timeline`. Оно экспортирует `Timeline` с классами `Stream`, `Item`, `History`, `StageChange`, `FieldsChange`, `Editor` и `CommentEditor`.
 
+## Границы
+
+- Покрывает: расширение `ui.timeline`, `Timeline.Stream`, параметры `items`, `users`, `nameFormat`, `pageSize`, `tasks`, `editors`, `itemClasses`, поля записи и `render()`.
+- Не покрывает: классы отрисовки записей, управление записями, редактор комментариев.
+- Смежное — `@docs/ui/data/timeline-items.md`; редактор — `@docs/ui/data/timeline-comments.md`.
+
 ## Параметры
 
 ```php
@@ -115,6 +121,14 @@ description: userComment
 ```
 **Почему плохо:** без положительного значения времени лента не определит день записи, и `insertItem()` не покажет ее в разметке.
 **Как надо:** задавать `createdTimestamp` каждой записи.
+
+## Чек-лист
+
+- [ ] `createdTimestamp` задан в миллисекундах для каждой записи?
+- [ ] `description` и `htmlDescription` содержат только доверенную разметку?
+- [ ] Авторы записей присутствуют в `users` с нужными полями?
+- [ ] `action` каждой записи соответствует известному коду или своему классу?
+- [ ] `render()` вызывается один раз, повторный вызов не дублирует записи?
 
 ## Связанные разделы
 

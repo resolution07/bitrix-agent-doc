@@ -26,6 +26,18 @@ tags: [bitrix, crm, smart-process, entitytypeid, type]
 
 Счета, смарт-документы и документы кадрового электронного документооборота используют тот же механизм типов, но это не пользовательские смарт-процессы: для них `isPossibleDynamicTypeId()` возвращает `false`.
 
+## Границы
+
+- Покрывает: различие `getId()` и `getEntityTypeId()`, методы `getType()`, `getTypeByEntityTypeId()`, `isPossibleDynamicTypeId()` и `ResolveName()`.
+- Не покрывает: работу с элементами типа и повторный поиск типа по коду.
+- Смежное — `@docs/modules/crm/smart-processes/find-type.md`; `@docs/modules/crm/smart-processes/dynamic-items.md`.
+
+## Как выбрать
+
+- Работаете с записью о типе — используйте `getId()` и `getType($id)`.
+- Работаете с элементами, связями и ссылками — используйте `getEntityTypeId()`.
+- Нужно проверить существование типа — `getTypeByEntityTypeId()`, а не `isPossibleDynamicTypeId()`.
+
 ## Параметры
 
 - `getId()` — ID записи типа;
@@ -58,6 +70,13 @@ $factory = $container->getFactory($entityTypeId);
 ### ❌ Вычисление `entityTypeId` по названию или диапазону
 **Почему плохо:** значение выдает CRM при создании типа, и любая формула даст неверный идентификатор.
 **Как надо:** сохранять `entityTypeId` в настройках модуля.
+
+## Чек-лист
+
+- [ ] В `getFactory()` и операции передается `getEntityTypeId()`, а не `getId()`?
+- [ ] `entityTypeId` берется из объекта типа или настроек, а не вычисляется?
+- [ ] Существование типа проверяется `getTypeByEntityTypeId()`?
+- [ ] Служебные типы отсеиваются через `isPossibleDynamicTypeId()`?
 
 ## Связанные разделы
 

@@ -11,6 +11,18 @@ tags: [bitrix, ui, stepprocessing, javascript, state, events]
 
 Расширение сообщает о ходе процесса двумя способами: обработчиками и событиями. Состояние возвращает метод `getState()`, значения перечислены в объекте `ProcessState`.
 
+## Границы
+
+- Покрывает: `getState()`, состояния `ProcessState`, `ProcessResultStatus`, обработчики `StateChanged`, `StepCompleted`, `RequestStart`, `RequestStop`, `RequestFinalize` и события `EventEmitter`.
+- Не покрывает: очередь шагов и параметры процесса, подписи диалога.
+- Смежное — `@docs/ui/process/stepprocessing-queue.md`; `@docs/ui/process/stepprocessing-messages.md`.
+
+## Как выбрать
+
+- Нужно реагировать на смену состояния — задайте обработчик `StateChanged`.
+- Нужно дополнить запрос шага — используйте `RequestStart` с объектом `FormData`.
+- Нужен свой запрос отмены — `RequestStop`, но штатный `cancel` тогда не вызовется.
+
 ## Параметры
 
 | Состояние | Значение | Когда наступает |
@@ -100,6 +112,14 @@ actionData.append('sourcePage', location.pathname);
 ```
 **Почему плохо:** у запроса шага `actionData` — `FormData`, а у запросов отмены и завершения — обычный объект.
 **Как надо:** проверять `actionData instanceof FormData` и работать соответственно.
+
+## Чек-лист
+
+- [ ] В `StateChanged` состояние сравнивается с `ProcessState`?
+- [ ] В `StepCompleted` статус сравнивается с `ProcessResultStatus`?
+- [ ] При замене `RequestStop` очистка состояния выполнена вручную?
+- [ ] `actionData` проверяется на `instanceof FormData`?
+- [ ] Обработчик шага не дублирует обработчик процесса с тем же именем?
 
 ## Связанные разделы
 

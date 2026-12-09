@@ -11,6 +11,18 @@ tags: [bitrix, ui, buttons, air-design, javascript]
 
 Air Design включается параметром `useAirDesign: true`. Для Air-кнопок используйте `style` из `AirButtonStyle`, а счетчики задавайте через `leftCounter` или `rightCounter`. Для кнопок без Air Design используйте `color`, `size`, `icon`, `state` и `counter`.
 
+## Границы
+
+- Покрывает: `useAirDesign`, стили `AirButtonStyle`, счетчики `leftCounter` и `rightCounter`, скругления `removeLeftCorners`/`removeRightCorners` и поведение `noCaps`.
+- Не покрывает: обычные кнопки без Air Design, значения `ButtonColor`, самостоятельный счетчик `Counter`.
+- Смежное — `@docs/ui/controls/buttons-counters.md`, `@docs/ui/controls/buttons-colors.md`.
+
+## Как выбрать
+
+- Кнопка в оформлении Air Design — включайте `useAirDesign: true` и задавайте `style`.
+- Обычная кнопка без Air Design — задавайте `color` из `ButtonColor`, а не `style`.
+- Нужен счетчик у Air-кнопки — `leftCounter` или `rightCounter`; у обычной — `counter`.
+
 ## Параметры
 
 - `useAirDesign` — включает оформление Air Design. По умолчанию `false`.
@@ -93,6 +105,14 @@ const button = new Button({
 ```
 **Почему плохо:** Air-кнопка всегда сохраняет регистр текста, параметр `noCaps` на нее не влияет.
 **Как надо:** учитывать поведение Air Design и не рассчитывать на преобразование регистра.
+
+## Чек-лист
+
+- [ ] Вместе со `style` или `setStyle()` передан `useAirDesign: true`?
+- [ ] Счетчики `leftCounter` и `rightCounter` используются только у Air-кнопки?
+- [ ] Код не рассчитывает на преобразование регистра через `noCaps: false`?
+- [ ] Для кнопки без Air Design задан `color`, а не `style`?
+- [ ] Стиль выбран из `AirButtonStyle`, а не произвольной строкой?
 
 ## Связанные разделы
 

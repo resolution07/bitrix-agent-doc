@@ -15,6 +15,12 @@ tags: [bitrix, admin-panel, api, buttons, component-toolbar]
 
 Тулбар компонента (панель кнопок над компонентом) выводится в `component.php` методом `AddIncludeAreaIcons()`. Контекстное меню элемента списка привязывают к блоку через `id`, который возвращает `GetEditAreaId()`, а кнопки описывают методами `AddEditAction()` и `AddDeleteAction()`.
 
+## Границы
+
+- Покрывает: `ShowPanel()`, `AddPanelButton()`, `AddPanelButtonMenu()`, `AddIncludeAreaIcons()`, `GetPopupLink()`, `GetEditAreaId()`, `SetEditArea()`, `AddEditAction()`, `AddDeleteAction()`, `CIBlock::GetPanelButtons()`.
+- Не покрывает: включение панели в интерфейсе и режим правки в публичной части.
+- Смежное — `@docs/cms-basics/admin-panel/overview.md`; режим правки — `@docs/cms-basics/admin-panel/edit-mode.md`.
+
 ## Параметры
 
 - `ShowPanel()` — подключает панель в шаблоне.
@@ -88,6 +94,14 @@ $APPLICATION->AddPanelButton(
 ### ❌ Безусловный вывод тулбара компонента
 **Почему плохо:** кнопки редактирования появляются у всех посетителей, включая тех, кто не работает в режиме правки.
 **Как надо:** оборачивать вывод в проверку `if ($APPLICATION->GetShowIncludeAreas())`.
+
+## Чек-лист
+
+- [ ] `ShowPanel()` вызван в шаблоне сразу после тега `<body>`?
+- [ ] У каждой кнопки `AddPanelButton()` уникальный `ID`?
+- [ ] `AddPanelButtonMenu()` получает тот же `ID`, что и кнопка?
+- [ ] Тулбар компонента выводится под проверкой `GetShowIncludeAreas()`?
+- [ ] Контекстное меню привязано к `id` из `GetEditAreaId()`?
 
 ## Связанные разделы
 

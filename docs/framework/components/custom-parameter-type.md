@@ -19,6 +19,17 @@ tags: [bitrix, components, custom-parameter, javascript, parameters-php]
 
 Функция `JS_EVENT` получает объект с данными.
 
+## Границы
+
+- Покрывает: `TYPE=CUSTOM`, ключи `JS_FILE`, `JS_EVENT`, `JS_DATA`, объект данных функции отрисовки и пример `map.google.view`.
+- Не покрывает: базовые типы параметров и структуру `.parameters.php`.
+- Смежное — `@docs/framework/components/parameter-definition.md` — типы `TYPE`; `@docs/framework/components/parameters-php.md` — `.parameters.php`.
+
+## Как выбрать
+
+- Если хватает списка, строки или чекбокса — `LIST`, `STRING` или `CHECKBOX`.
+- Если нужен интерактивный элемент (карта, ползунок) — `CUSTOM` с `JS_FILE`, `JS_EVENT` и `JS_DATA`.
+
 ## Параметры
 
 ```php
@@ -132,6 +143,14 @@ $obJSPopup->EndButtons();
 ### ❌ Отсутствие `JS_EVENT`
 **Почему плохо:** файл `JS_FILE` загрузится, но функция отрисовки не вызовется — параметр останется пустым.
 **Как надо:** указывать `JS_FILE`, `JS_EVENT` и `JS_DATA` вместе.
+
+## Чек-лист
+
+- [ ] Заданы все три ключа: `JS_FILE`, `JS_EVENT` и `JS_DATA`?
+- [ ] Надписи переданы через `Loc::getMessage()`, а не зашиты в JS?
+- [ ] Значение параметра записывается в `oInput` при сохранении?
+- [ ] Функция `JS_EVENT` получает объект с `oCont`, `oInput` и `fChange`?
+- [ ] Языковые фразы лежат в `lang/ru/.parameters.php` компонента?
 
 ## Связанные разделы
 

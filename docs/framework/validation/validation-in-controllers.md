@@ -19,6 +19,17 @@ tags: [bitrix, validation, controllers, dto, autowiring, errors]
 
 При ошибке валидации контроллер не вызывает метод действия и возвращает ошибку в стандартном формате: `data` равно `null`, `status` — `error`, а в `errors` перечислены поля с сообщениями. Код ошибки совпадает с именем свойства DTO, поэтому клиент может подсветить конкретное поле формы.
 
+## Границы
+
+- Покрывает: правило на параметре действия, DTO с `createFromRequest()`, `ValidationParameter` в `getAutoWiredParameters()`, формат ответа при ошибке.
+- Не покрывает: DTO реквеста и общий формат ошибок контроллера.
+- Смежное — `@docs/framework/controllers/request-dto.md`; `@docs/framework/controllers/errors.md`.
+
+## Как выбрать
+
+- Одно скалярное значение — правило на параметре действия; набор связанных значений — DTO и `ValidationParameter`.
+- DTO собирается из запроса вручную — `createFromRequest()` в действии; автоваринг — `ValidationParameter` в `getAutoWiredParameters()`.
+
 ## Параметры
 
 - `#[PositiveNumber] int $id` — правило на параметре действия.
@@ -70,6 +81,14 @@ public function createAction(CreateUserDto $dto): array
 ### ❌ Ручной разбор запроса в каждом действии
 **Почему плохо:** код дублируется, а правила проверки расходятся между действиями.
 **Как надо:** описывать фабрику `createFromRequest()` в DTO и подключать DTO через автоваринг.
+
+## Чек-лист
+
+- [ ] Валидация выполняется до вызова бизнес-логики?
+- [ ] Для набора значений используется DTO с `createFromRequest()`?
+- [ ] DTO подключен через `ValidationParameter` в `getAutoWiredParameters()`?
+- [ ] Ошибки передаются в `addErrors()` и действие возвращает `null`?
+- [ ] Код ошибки совпадает с именем свойства DTO?
 
 ## Связанные разделы
 

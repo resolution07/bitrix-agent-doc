@@ -28,6 +28,17 @@ Loc::loadMessages(__FILE__);
 
 `Loc::loadMessages(__FILE__)` в `class.php` обязателен, если класс использует `Loc::getMessage()`. Ядро при подключении класса ищет `lang/<lang>/component.php`, а не `lang/<lang>/class.php`, поэтому класс загружает свой языковой файл сам.
 
+## Границы
+
+- Покрывает: класс-наследник `CBitrixComponent`, `executeComponent()`, `Loc::loadMessages(__FILE__)`, `startResultCache()`, `includeComponentTemplate()` и `includeComponentClass()`.
+- Не покрывает: структуру папки компонента и полный список правил проектирования.
+- Смежное — `@docs/framework/components/component-structure.md` — структура папки; `@docs/framework/components/component-conventions.md` — правила компонента.
+
+## Как выбрать
+
+- Если компонент новый — логика в `class.php`.
+- Если в системном компоненте нет класса — используется `component.php`.
+
 ## Пример
 
 ```php
@@ -122,6 +133,14 @@ require_once __DIR__ . '/../main.list/class.php';
 **Почему плохо:** шаблон нельзя переиспользовать и протестировать, а логика дублируется.
 
 **Как надо:** готовить данные в `class.php` и передавать их в `$arResult`.
+
+## Чек-лист
+
+- [ ] `class.php` начинается с проверки `B_PROLOG_INCLUDED`?
+- [ ] `Loc::loadMessages(__FILE__)` вызван в `class.php` при использовании `Loc::getMessage()`?
+- [ ] Родительский класс подключен через `CBitrixComponent::includeComponentClass()`?
+- [ ] `$arResult` формируется в `executeComponent()` до `includeComponentTemplate()`?
+- [ ] Кеш проверяется через `startResultCache()` до формирования `$arResult`?
 
 ## Связанные разделы
 

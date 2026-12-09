@@ -32,6 +32,17 @@ tags: [bitrix, modules, admin, prolog, wrappers]
 Константу задают в файле `prolog.php` модуля и подключают пролог в начале
 каждого административного скрипта.
 
+## Границы
+
+- Покрывает: админ-скрипты в `/admin/`, обертки в `/bitrix/admin/`, константу `ADMIN_MODULE_NAME` в `prolog.php` и копирование оберток из `/install/admin/`.
+- Не покрывает: административные списки и меню модуля.
+- Списки — `@docs/modules/architecture/admin-lists.md`; меню — `@docs/modules/architecture/menu.md`.
+
+## Как выбрать
+
+- Нужна страница в админке — создать скрипт в `/admin/` и обертку в `/bitrix/admin/`.
+- Нужна ссылка на настройки и проверка прав — определять `ADMIN_MODULE_NAME` в `prolog.php`.
+
 ## Параметры
 
 - `/admin/my_page.php` — основной административный скрипт.
@@ -71,6 +82,13 @@ require_once($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/company.module/prolog.
 ### ❌ Обертка с бизнес-логикой
 **Почему плохо:** логика дублируется и теряется при обновлении модуля.
 **Как надо:** оставлять в обертке только `require_once`.
+
+## Чек-лист
+
+- [ ] Ссылка ведет на обертку в `/bitrix/admin/`, а не на файл из `/admin/`?
+- [ ] `ADMIN_MODULE_NAME` определен в `prolog.php` и подключен?
+- [ ] В обертке только `require_once` без логики?
+- [ ] Обертки копируются из `/install/admin/` при установке?
 
 ## Связанные разделы
 

@@ -17,6 +17,19 @@ tags: [bitrix, userfields, geteditformhtml, adminlist, filter]
 
 Значения из отправленной формы собирают методом `EditFormAddFields()` — он берет `$_POST` и `$_FILES` только для полей с `EDIT_IN_LIST = Y`.
 
+## Границы
+
+- Покрывает: `GetEditFormHTML`, `EditFormTab`, `EditFormShowTab`, `AdminListAddHeaders`, `AddUserFields`, методы фильтра и `ShowScript`.
+- Не покрывает: вывод полей в публичной части и настройки поля в интерфейсе.
+- Смежное — `@docs/cms-basics/userfields/rendering.md`, `@docs/cms-basics/admin-panel/panel-api.md`.
+
+## Как выбрать
+
+- Нужно вывести одно поле — `GetEditFormHTML()`.
+- Нужна вся вкладка полей объекта — `EditFormTab()` и `EditFormShowTab()`.
+- Нужны колонки и значения в списке — `AdminListAddHeaders()` и `AddUserFields()`.
+- Нужен фильтр по полям — `AdminListAddFilterFields()`, `AdminListShowFilter()`, `AdminListAddFilter()`.
+
 ## Параметры
 
 `AdminListAddHeaders()` учитывает настройки поля: `SHOW_IN_LIST = Y` добавляет колонку, `LIST_COLUMN_LABEL` задает заголовок, `MULTIPLE = N` разрешает сортировку. `GetEditFormHTML()` берет `EDIT_FORM_LABEL`, `HELP_MESSAGE` и `MANDATORY`.
@@ -62,6 +75,14 @@ $USER_FIELD_MANAGER->AdminListAddFilter($entityId, $filter);
 ### ❌ Показ поля в фильтре при SHOW_FILTER = N или типе file
 **Почему плохо:** методы фильтра пропускают такие поля, поэтому контрол в форме появится без работающего условия, либо условие не совпадет с ожиданием.
 **Как надо:** задавать `SHOW_FILTER` осознанно; помнить, что `I` — точное совпадение, `S` — подстрока, другое значение — маска.
+
+## Чек-лист
+
+- [ ] Перед выводом контролов вызван `ShowScript()`?
+- [ ] Перед сохранением списка вызван `AdminListPrepareFields()`?
+- [ ] `EDIT_IN_LIST` проверяется в шаблоне типа, а не ожидается от `GetEditFormHTML()`?
+- [ ] `SHOW_FILTER` задан осознанно, включая тип `file`?
+- [ ] Для колонки заданы `SHOW_IN_LIST = Y` и `LIST_COLUMN_LABEL`?
 
 ## Связанные разделы
 

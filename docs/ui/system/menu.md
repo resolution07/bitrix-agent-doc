@@ -15,6 +15,17 @@ tags: [bitrix, ui, menu, javascript, system]
 
 В Bitrix Framework за системное меню отвечает расширение `ui.system.menu`. В нем доступны класс `Menu` и константы для оформления пунктов, секций и заголовка. Для Vue-компонента используется отдельное расширение `ui.system.menu.vue`.
 
+## Границы
+
+- Покрывает: `Menu` из `ui.system.menu` — `items`, `sections`, `richHeader`, `closeOnItemClick`, `bindElement` и `show()`.
+- Не покрывает: оформление пунктов, вложенные меню, методы меню и Vue-компонент.
+- Смежное — `@docs/ui/system/menu-design.md`; меню `main.popup` — `@docs/ui/main/popup-menu.md`.
+
+## Как выбрать
+
+- Если меню новое и собирается по дизайн-системе — `ui.system.menu` с `title` и `onClick`.
+- Если код уже написан под `main.popup` — оставить `main.popup` с `text` и `onclick`.
+
 ## Параметры
 
 - `items` — массив пунктов меню.
@@ -83,6 +94,18 @@ menu.show(document.getElementById('missing-button'));
 ```
 **Почему плохо:** при `null` меню откроется не рядом с кнопкой, а в позиции по умолчанию.
 **Как надо:** проверять, что элемент найден, до вызова `show()`.
+
+## Исключения и legacy
+
+- `main.popup` с параметрами `text` и `onclick` допустим в существующем коде; новое меню собирают на `ui.system.menu`.
+
+## Чек-лист
+
+- [ ] Используются ли в пунктах `title` и `onClick`, а не `text` и `onclick`?
+- [ ] Проверено ли, что элемент привязки найден до вызова `show()`?
+- [ ] Передается ли элемент в `bindElement` или аргументом `show()`?
+- [ ] Задается ли `closeOnItemClick` осознанно?
+- [ ] Подключено ли расширение `ui.system.menu`?
 
 ## Связанные разделы
 

@@ -28,6 +28,18 @@ tags: [bitrix, d7, orm, add, addmulti, datamanager]
 
 Перед вызовом убедитесь, что таблица из `getTableName()` создана в базе.
 
+## Границы
+
+- Покрывает: `add($fields)`, `addMulti()`, `getId()`, составной ключ, `$ignoreEvents` и проверку `AddResult`.
+- Не покрывает: обновление и удаление записей, регистрацию обработчиков событий.
+- Смежное — `@docs/orm/entity-operations/crud-update-delete.md`, `@docs/orm/entity-operations/events-and-handlers.md`.
+
+## Как выбрать
+
+- Если добавляется одна запись — `add()`.
+- Если добавляется набор записей — `addMulti()`, при необходимости с отключением событий.
+- Если возможны ошибки БД — обернуть вызов в `try ... catch` с `SqlQueryException`.
+
 ## Параметры
 
 - `$fields` — значения полей по карте ORM-класса.
@@ -92,6 +104,14 @@ if (!$result->isSuccess())
 **Почему плохо:** поле `DateField`/`DatetimeField` не примет строку с датой в
 `add()` и `update()`.
 **Как надо:** передавать `new \Bitrix\Main\Type\Date('2002-11-15', 'Y-m-d')`.
+
+## Чек-лист
+
+- [ ] Результат проверяется через `isSuccess()` и `getErrorMessages()`?
+- [ ] Для `DateField` и `DatetimeField` переданы объекты `Date` и `DateTime`?
+- [ ] Таблица из `getTableName()` создана до вызова `add()`?
+- [ ] `$ignoreEvents = true` передан осознанно?
+- [ ] Вызов обёрнут в `try ... catch` для `SqlQueryException`?
 
 ## Связанные разделы
 

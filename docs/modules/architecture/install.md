@@ -21,6 +21,17 @@ tags: [bitrix, modules, install, doinstall, registermodule, install-db, wizard]
 
 Полное описание методов и порядка удаления — в статье `@docs/modules/architecture/module-install-lifecycle.md`.
 
+## Границы
+
+- Покрывает: `DoInstall()` — проверку sessid и прав, `ModuleManager::registerModule()`, `InstallDB`, `InstallEvents`, `InstallAgents`, `InstallFiles` и пошаговую установку.
+- Не покрывает: удаление модуля и описание класса модуля.
+- Удаление — `@docs/modules/architecture/uninstall.md`; класс модуля — `@docs/modules/architecture/description.md`.
+
+## Как выбрать
+
+- Нужны параметры администратора — разбить установку на шаги через `IncludeAdminFile`.
+- Таблица уже существует — пропустить создание через `isTableExists()` и `continue`.
+
 ## Порядок
 
 ```text
@@ -107,6 +118,13 @@ public function InstallDB(): bool
 **Почему плохо:** при ошибке таблицы остаются частично созданными.
 
 **Как надо:** оборачивать установку в `try/catch`, снимать регистрацию модуля и показывать ошибку.
+
+## Чек-лист
+
+- [ ] `check_bitrix_sessid()` и права проверяются в начале `DoInstall()`?
+- [ ] `ModuleManager::registerModule()` вызывается до `InstallDB()`?
+- [ ] События и агенты вынесены из `InstallDB()`?
+- [ ] Установка обернута в `try/catch` со снятием регистрации?
 
 ## Связанные разделы
 

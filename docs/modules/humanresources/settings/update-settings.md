@@ -17,6 +17,17 @@ tags: [bitrix, humanresources, settings, update, aireports, cascade]
 
 `getUsersByMaxRoleWithAiReportsEnabled()` выбирает активных участников узлов, где `AiReports` имеет значение `true`, и относит каждого пользователя к группе с наиболее приоритетной ролью. Приоритет: руководитель, заместитель руководителя, сотрудник. Каждый пользователь попадает только в одну группу: `MEMBER_HEAD`, `MEMBER_DEPUTY_HEAD` или `MEMBER_EMPLOYEE`.
 
+## Границы
+
+- Покрывает: методы `set...ForMyManagedDepartments()`, каскад на дочерние узлы `DEPARTMENT`, `$affectedNodeIds` и `getUsersByMaxRoleWithAiReportsEnabled()`.
+- Не покрывает: чтение boolean-настроек и общие побочные эффекты изменений.
+- Смежное — `@docs/modules/humanresources/settings/boolean-settings.md`: чтение настроек; `@docs/modules/humanresources/performance/side-effects.md`: каскад и побочные эффекты.
+
+## Как выбрать
+
+- Нужно изменить всю управляемую ветку — `set...ForMyManagedDepartments()`.
+- Нужно изменить одно подразделение — `set<Setting>Setting($nodeId, $value)`.
+
 ## Параметры
 
 - `userId` — идентификатор пользователя.
@@ -77,6 +88,14 @@ clearCacheForNode($nodeId);
 ### ❌ Ожидание участников без AI-отчетов
 **Почему плохо:** метод возвращает только активных участников узлов с `AiReports = true` и стандартными ролями.
 **Как надо:** проверять включение настройки и пустой массив как корректный результат.
+
+## Чек-лист
+
+- [ ] Кеш обновлен для всех идентификаторов из `$affectedNodeIds`?
+- [ ] Пустой массив результата трактуется как отсутствие управляемых подразделений?
+- [ ] Перед повторной записью `AiReports = true` проверено текущее значение?
+- [ ] `getUsersByMaxRoleWithAiReportsEnabled()` относит пользователя только в одну группу?
+- [ ] `structureId` передан, если структура не по умолчанию?
 
 ## Связанные разделы
 

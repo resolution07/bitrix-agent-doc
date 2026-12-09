@@ -15,6 +15,17 @@ tags: [bitrix, sale, discounts, conditions, actions, csalediscount]
 
 Поля `CONDITIONS` и `ACTIONS` состоят из вложенных узлов. Каждый узел указывает контроллер через `CLASS_ID`, передает ему параметры через `DATA` и может содержать дочерние узлы в `CHILDREN`.
 
+## Границы
+
+- Покрывает: `CSaleDiscount::Add()`, деревья `CONDITIONS` и `ACTIONS`, узлы `CLASS_ID`, `DATA`, `CHILDREN`, параметры `logic`, `All`, `True`, `Value`.
+- Не покрывает: порядок применения правил и готовые примеры.
+- Смежное — `@docs/modules/sale/discounts/rule-examples.md`: примеры скидок на товар, раздел и доставку; `@docs/modules/sale/discounts/rule-structure.md`: порядок применения правил.
+
+## Как выбрать
+
+- Если условие по сумме — `CondBsktAmtGroup`; по товарам — `CondIBElement`; по доставке — `CondSaleDelivery`.
+- Если нужен другой тип узла — соберите похожее правило в админке и прочитайте через `CSaleDiscount::GetByID()`.
+
 ## Параметры
 
 Наиболее часто встречающиеся `CLASS_ID`:
@@ -128,6 +139,14 @@ if ((int)$discountId <= 0)
 ### ❌ Ограничение условия без ограничения действия
 **Почему плохо:** действие может примениться шире, чем условие правила, и скидка затронет неподходящие позиции.
 **Как надо:** добавлять в `ActSaleBsktGrp` вложенные `ActSaleSubGrp` с теми же товарами и разделами.
+
+## Чек-лист
+
+- [ ] Правило создается через `CSaleDiscount::Add()`, а не `DiscountTable::add()`?
+- [ ] Переданы исходные `CONDITIONS` и `ACTIONS`, а не подготовленные списки?
+- [ ] Регистр `Value` и `value` соответствует `CLASS_ID`?
+- [ ] Ограничение условия продублировано в действии через `ActSaleSubGrp`?
+- [ ] Идентификатор проверяется через `(int)$discountId <= 0` и `GetException()`?
 
 ## Связанные разделы
 

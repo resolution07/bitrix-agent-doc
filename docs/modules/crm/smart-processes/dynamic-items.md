@@ -23,6 +23,18 @@ tags: [bitrix, crm, smart-process, items, xmlid]
 
 Для реакции на изменение подпишитесь на событие `onCrmDynamicItemUpdate_<entityTypeId>`.
 
+## Границы
+
+- Покрывает: элементы через фабрику типа: `CATEGORY_ID`, `XML_ID`, `setStartStageIdPermittedForUser()`, `getItemsFilteredByPermissions()`.
+- Не покрывает: настройки типа, привязку к родителю и события динамических элементов.
+- Смежное — `@docs/modules/crm/smart-processes/type-settings.md`; `@docs/modules/crm/relations/smart-process-parent.md`.
+
+## Как выбрать
+
+- Внешний ключ из другой системы — храните его в `XML_ID`, полей `ORIGIN_ID` у типа нет.
+- Нужна первая доступная стадия — `setStartStageIdPermittedForUser()`, нужна конкретная — задайте код явно.
+- Ищете ранее созданную запись — фильтр по `XML_ID` с `limit` 2 и отклонением дубля.
+
 ## Параметры
 
 - `getDefaultCategory()` — направление по умолчанию;
@@ -106,6 +118,14 @@ $item = $items[0] ?? null;
 ### ❌ Поиск по `XML_ID` без ограничения выборки
 **Почему плохо:** CRM не гарантирует уникальность, и первый результат может оказаться дублем.
 **Как надо:** ограничивать выборку и отклонять несколько совпадений.
+
+## Чек-лист
+
+- [ ] Внешний идентификатор записан в `XML_ID`, а не в `ORIGIN_ID`?
+- [ ] `CATEGORY_ID` задан из `getDefaultCategory()` или другого направления типа?
+- [ ] Поиск по `XML_ID` ограничен `limit`, и несколько совпадений отклоняются?
+- [ ] `setStartStageIdPermittedForUser()` вызывается только при `isStagesEnabled()`?
+- [ ] Результат операции проверяется через `isSuccess()`?
 
 ## Связанные разделы
 

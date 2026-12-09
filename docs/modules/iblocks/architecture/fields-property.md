@@ -29,6 +29,18 @@ tags: [bitrix, iblock, properties, fields, enumeration]
 `XML_ID` должно быть уникальным в рамках одного свойства — это важно
 для импорта.
 
+## Границы
+
+- Покрывает: `PropertyTable` — `PROPERTY_TYPE`, `MULTIPLE`, `IS_REQUIRED`, `LINK_IBLOCK_ID`, `USER_TYPE`, и `PropertyEnumerationTable`.
+- Не покрывает: ограничения базовых и пользовательских типов, создание свойств.
+- Типы свойств — `@docs/modules/iblocks/architecture/property-types.md`; создание — `@docs/modules/iblocks/api/properties.md`; хранение значений — `@docs/modules/iblocks/storage-versions.md`.
+
+## Как выбрать
+
+- Привязка к элементам — тип `E`; к разделам — тип `G` с `LINK_IBLOCK_ID`.
+- Несколько значений — `MULTIPLE = 'Y'`; одно — по умолчанию.
+- Нужны варианты списка — `PropertyEnumerationTable` с уникальным `XML_ID`.
+
 ## Параметры
 
 - `IBLOCK_ID`, `NAME`, `CODE` — принадлежность, название и символьный код.
@@ -77,6 +89,14 @@ $items = \Bitrix\Iblock\PropertyEnumerationTable::getList([
 должно быть скалярным — массив или объект вызывают ошибку.
 **Как надо:** хранить скаляр, а множественные значения задавать через
 `MULTIPLE = 'Y'`.
+
+## Чек-лист
+
+- [ ] Заполнен ли `CODE` у каждого свойства?
+- [ ] Задан ли `LINK_IBLOCK_ID` для типов `E` и `G`?
+- [ ] Уникален ли `XML_ID` у вариантов одного списка?
+- [ ] Скалярно ли `DEFAULT_VALUE` у простого свойства без `USER_TYPE`?
+- [ ] Задан ли `MULTIPLE = 'Y'`, если нужны несколько значений?
 
 ## Связанные разделы
 

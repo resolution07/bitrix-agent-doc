@@ -32,6 +32,17 @@ tags: [bitrix, d7, orm, update, delete, datamanager]
 `Bitrix\Main\ORM\Data\Internal\DeleteByFilterTrait` — после этого станет доступен
 `deleteByFilter()`.
 
+## Границы
+
+- Покрывает: `update()`, `updateMulti()`, `delete()`, `getAffectedRowsCount()` и `DeleteByFilterTrait` с `deleteByFilter()`.
+- Не покрывает: добавление записей, события `OnBeforeUpdate` и `OnBeforeDelete`.
+- Смежное — `@docs/orm/entity-operations/crud-add.md`, `@docs/orm/entity-operations/events-and-handlers.md`.
+
+## Как выбрать
+
+- Если нужно узнать, изменилась ли запись — проверять `getAffectedRowsCount()`.
+- Если нужно массовое удаление по фильтру — `deleteByFilter()` через `DeleteByFilterTrait`.
+
 ## Пример
 
 ```php
@@ -137,6 +148,14 @@ BookTable::deleteByFilter([
 попытка «очистить таблицу» так не сработает.
 **Как надо:** для полной очистки использовать отдельный сценарий очистки
 таблицы.
+
+## Чек-лист
+
+- [ ] После `update()` проверяется `getAffectedRowsCount()`?
+- [ ] Для составного ключа передан массив со всеми частями ключа?
+- [ ] `deleteByFilter()` не используется с пустым фильтром?
+- [ ] `DeleteByFilterTrait` подключён к классу сущности?
+- [ ] Опечатки в именах полей проверены, так как ORM их молча отбрасывает?
 
 ## Связанные разделы
 

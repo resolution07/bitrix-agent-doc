@@ -24,6 +24,17 @@ tags: [bitrix, catalog, catalogiblock, lifecycle, offers]
 коэффициентами единиц измерения, остатками на складах, строками складских
 документов и подписками.
 
+## Границы
+
+- Покрывает: `CatalogIblockTable` и его поля, типы каталога `TYPE_CATALOG`, `TYPE_PRODUCT`, `TYPE_OFFERS`, `TYPE_FULL`, связь с инфоблоком предложений, жизненный цикл товара.
+- Не покрывает: пересчет предложений и состав полей товарной записи.
+- Пересчет — `@docs/modules/catalog/architecture/offers.md`; каталог с вариантами — `@docs/modules/catalog/products/offers.md`.
+
+## Как выбрать
+
+- Нужен каталог без вариантов — `TYPE_CATALOG` и нулевые поля связи.
+- Нужны торговые предложения — второй инфоблок с `PRODUCT_IBLOCK_ID` и `SKU_PROPERTY_ID`.
+
 ## Параметры
 
 **CatalogIblockTable**
@@ -82,6 +93,14 @@ $catalogInfo = \Bitrix\Catalog\CatalogIblockTable::getList([
 ### ❌ Работа с предложениями без проверки типа каталога
 **Почему плохо:** код выполняет лишние запросы и попадает в неверную ветку.
 **Как надо:** проверять `CATALOG_TYPE` через `\CCatalogSKU::getInfoByIBlock()`.
+
+## Чек-лист
+
+- [ ] У инфоблока предложений заполнены `PRODUCT_IBLOCK_ID` и `SKU_PROPERTY_ID`?
+- [ ] Тип каталога проверяется через `\CCatalogSKU::getInfoByIBlock()`?
+- [ ] После создания элемента добавляется запись в `ProductTable`?
+- [ ] Для каталога без вариантов `PRODUCT_IBLOCK_ID` и `SKU_PROPERTY_ID` равны `0`?
+- [ ] Настройки каталога читаются из `CatalogIblockTable` по `IBLOCK_ID`?
 
 ## Связанные разделы
 

@@ -16,6 +16,17 @@ tags: [bitrix, sale, delivery, shipments, shipmentcollection, restrictions]
 
 Отгрузка всегда принадлежит заказу. Не сохраняйте `Shipment`, `ShipmentCollection` или `ShipmentItemCollection` отдельно: после изменений сохраняйте заказ через `Order::save()`.
 
+## Границы
+
+- Покрывает: `Shipment`, `ShipmentCollection`, `ShipmentItemCollection`, `Services\Manager`, `getRestrictedList()`, базовый сценарий оформления.
+- Не покрывает: расчет стоимости и создание позиций отгрузки.
+- Смежное — `@docs/modules/sale/delivery/shipments.md`: создание отгрузок и позиций; `@docs/modules/sale/delivery/calculate-price.md`: расчет стоимости.
+
+## Как выбрать
+
+- Если сценарий клиентский — `MODE_CLIENT` оставляет только службы, прошедшие ограничения.
+- Если сценарий административный — `MODE_MANAGER` возвращает полный список с ключом `RESTRICTED`.
+
 ## Параметры
 
 | Объект отгрузки | Роль |
@@ -73,6 +84,17 @@ foreach ($availableServices as $serviceFields)
 ### ❌ Выбор службы по идентификатору без проверки ограничений
 **Почему плохо:** служба может быть недоступна для сайта, местоположения или суммы заказа.
 **Как надо:** получать службу из списка с ограничениями для собранной отгрузки.
+
+## Исключения и legacy
+
+- `CSaleDelivery`, `CSaleDeliveryHandler`, `CSaleDeliveryHelper` и `CSaleDelivery2PaySystem` — классический API для старых проектов; новые обработчики наследуют `Services\Base`.
+
+## Чек-лист
+
+- [ ] Служба выбирается через `getRestrictedList()`, а не по `ID` без проверки ограничений?
+- [ ] Отгрузка сохраняется вместе с заказом через `Order::save()`?
+- [ ] Новый обработчик наследует `Services\Base`, а не `CSaleDeliveryHandler`?
+- [ ] Режим `getRestrictedList()` соответствует сценарию: `MODE_CLIENT` или `MODE_MANAGER`?
 
 ## Связанные разделы
 

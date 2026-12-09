@@ -21,6 +21,17 @@ $ composer require phpoffice/phpword
 
 Composer проверит совместимость версии PHP и пакетов и зафиксирует точные версии в файле `composer.lock`. Храните `composer.lock` в репозитории проекта, тогда на всех серверах будут одинаковые версии.
 
+## Границы
+
+- Покрывает: `composer require`, `composer update <пакет>`, `composer.lock` и `vendor/`.
+- Не покрывает: подключение Composer к Bitrix и общее назначение менеджера.
+- Смежное — `@docs/get-started/composer/composer-connect.md`; `@docs/get-started/composer/composer-overview.md`.
+
+## Как выбрать
+
+- Нужен новый пакет — `composer require`; обновить существующий — `composer update vendor/package`.
+- Нужны одинаковые версии на всех серверах — хранить `composer.lock` в репозитории; без него версии разойдутся.
+
 ## Параметры
 
 - `composer require <пакет>` — добавляет зависимость, скачивает пакет и обновляет автозагрузчик.
@@ -65,6 +76,13 @@ require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/footer.php');
 **Почему плохо:** на разных серверах установятся разные версии зависимостей, поведение кода станет непредсказуемым.
 
 **Как надо:** коммитить `composer.lock` вместе с `composer.json`.
+
+## Чек-лист
+
+- [ ] `composer.lock` закоммичен в репозиторий и не в `.gitignore`?
+- [ ] `composer update` запускается с именем конкретного пакета, а не для всех зависимостей?
+- [ ] Классы пакета используются через автозагрузчик, без ручного `require`?
+- [ ] Версии на всех серверах совпадают по `composer.lock`?
 
 ## Связанные разделы
 

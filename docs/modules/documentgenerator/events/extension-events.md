@@ -34,6 +34,18 @@ tags: [bitrix, documentgenerator, events, registry, dataprovider, body, storage]
 хранилищем по умолчанию: `Driver::getDefaultStorage()` использует настройку
 `default_storage_type`, затем `Disk` или `BFile`.
 
+## Границы
+
+- Покрывает: реестры `onGetDataProviderList`, `onGetBodyTypeList`, `onGetStorageTypeList` и формат описания `NAME`, `CLASS`, `MODULE`.
+- Не покрывает: подмену уже зарегистрированных классов и события жизненного цикла.
+- Смежное — `@docs/modules/documentgenerator/events/replace-classes.md`; `@docs/modules/documentgenerator/data-providers/access-and-registry.md`.
+
+## Как выбрать
+
+- Нужно добавить свой класс — событие реестра `onGet...List`.
+- Нужно подменить существующий класс — `onDriverCollectClasses` или подмена провайдера.
+- Нужен другой тип хранилища по умолчанию — задайте `default_storage_type`.
+
 ## Параметры
 
 - `NAME` — локализованное название типа.
@@ -84,6 +96,14 @@ final class DocumentGeneratorRegistryHandlers
 ### ❌ Ожидание, что регистрация хранилища сделает его основным
 **Почему плохо:** реестр только добавляет класс. Хранилище по умолчанию выбирается по настройке.
 **Как надо:** задать `default_storage_type` или явно использовать нужный класс.
+
+## Чек-лист
+
+- [ ] Ключ массива приведен через `mb_strtolower()`?
+- [ ] Описание содержит `NAME`, `CLASS` и реальный `MODULE`?
+- [ ] Класс наследует базовый и реализует `Nameable`?
+- [ ] Регистрация хранилища не выдается за выбор по умолчанию?
+- [ ] Реестр проверяется через `getList()` после регистрации?
 
 ## Связанные разделы
 

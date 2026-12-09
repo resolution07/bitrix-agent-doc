@@ -11,6 +11,18 @@ tags: [bitrix, performance, composite, sessid, cache-reset, javascript]
 
 При переходе на Композитный сайт статическая часть страницы должна быть одинаковой для всех посетителей. Поэтому значения, которые раньше выводились PHP-кодом, переносят в JavaScript и получают через `BX.message`. Аналогично пересматривают работу с сессией и серверными переменными.
 
+## Границы
+
+- Покрывает: замену `bitrix_sessid_get`, `USER_ID`, `SERVER_TIME` и таймзон на `BX.message`, `bitrix_sessid_post`, сброс кеша и `markNonCacheable()`.
+- Не покрывает: причины частой перезаписи кеша и настройку динамических зон.
+- Смежное — `@docs/performance/composite/cache-rewrite.md`, `@docs/performance/composite/debugging.md`.
+
+## Как выбрать
+
+- Если сброс нужен разово — кнопка «Сбросить кеш» в настройках композита.
+- Если нужен регламентный сброс по расписанию — `cron_html_pages.php`.
+- Если сброс выполняет код — `StaticHtmlCache::getInstance()->deleteAll()`.
+
 ## Параметры
 
 **Переменные для замены.** Замените с PHP на JavaScript переменные `bitrix_sessid_get`, `USER_ID`, `SERVER_TIME`, `SERVER_TZ_OFFSET`, `USER_TZ_OFFSET`, `USER_TZ_AUTO`. Используйте `BX.message`, например для `bitrix_sessid_get` — `BX.message('bitrix_sessid')` или `BX.bitrix_sessid()`.
@@ -58,6 +70,18 @@ $staticHtmlCache->deleteAll();
 ### ❌ `$_SERVER['HTTP_USER_AGENT']` в шаблоне компонента
 **Почему плохо:** для разных браузеров формируется разный HTML, и кеш перезаписывается при каждом переходе между браузерами.
 **Как надо:** обрабатывать такие данные в PHP-коде компонента, а не в шаблоне.
+
+## Исключения и legacy
+
+- Серверные переменные вроде `$_SERVER['HTTP_USER_AGENT']` в шаблонах компонентов не используем: переносите обработку в `class.php`.
+
+## Чек-лист
+
+- [ ] `bitrix_sessid_get` в шаблоне заменен на `BX.message('bitrix_sessid')` или `BX.bitrix_sessid()`?
+- [ ] Формы с `bitrix_sessid_post` проверены на работу в композите?
+- [ ] В шаблоне нет обращений к `$_SERVER` и данным сессии?
+- [ ] Кеш сбрасывается через интерфейс, cron или `StaticHtmlCache`, а не удалением папки?
+- [ ] Для страницы, которая не должна кешироваться, вызван `markNonCacheable()`?
 
 ## Связанные разделы
 

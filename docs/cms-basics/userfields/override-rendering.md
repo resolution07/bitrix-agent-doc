@@ -20,6 +20,18 @@ tags: [bitrix, userfields, ongetpublicview, view-callback, rendering]
 
 Описание типа — массив, который возвращает обработчик `OnUserTypeBuildList`. Ключ в описании поля перекрывает такой же ключ в описании типа, поэтому одно поле можно вывести иначе, чем остальные поля того же типа.
 
+## Границы
+
+- Покрывает: цепочку `onBeforeGetPublicView`, `onGetPublicView`, `VIEW_CALLBACK`, `VIEW_COMPONENT_NAME`, `system.field.view` и `onAfterGetPublicView`.
+- Не покрывает: создание собственного типа поля и методы вывода в публичной части.
+- Смежное — `@docs/cms-basics/userfields/rendering.md`, `@docs/cms-basics/userfields/custom-types.md`.
+
+## Как выбрать
+
+- Нужно изменить вывод одного поля — `onGetPublicView` или `VIEW_CALLBACK` в описании поля.
+- Нужно изменить весь тип — свой класс типа и компонент `main.field.*`.
+- Нужно дополнить готовый HTML — `onAfterGetPublicView`.
+
 ## Пример
 
 ```php
@@ -70,6 +82,14 @@ EventManager::getInstance()->addEventHandler(
 ### ❌ VIEW_CALLBACK в описании типа для одного поля
 **Почему плохо:** ключ в описании типа действует на все поля этого типа, поэтому разметка изменится глобально.
 **Как надо:** задавать `VIEW_CALLBACK` в описании конкретного поля, а для типа целиком создавать свой класс типа и компонент `main.field.*`.
+
+## Чек-лист
+
+- [ ] Обработчик `onGetPublicView` возвращает `EventResult::SUCCESS` с HTML?
+- [ ] Множественные поля обрабатываются отдельно от одиночных?
+- [ ] `VIEW_CALLBACK` задан в описании поля, а не типа?
+- [ ] Параметры события читаются через `getParameter(0)` и `getParameter(1)` по контракту?
+- [ ] Возвращаемый HTML экранирован через `htmlspecialcharsbx()`?
 
 ## Связанные разделы
 

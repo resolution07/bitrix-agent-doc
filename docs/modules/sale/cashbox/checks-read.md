@@ -15,6 +15,19 @@ tags: [bitrix, sale, cashbox, checks, status, reporting]
 
 Для списка по заказу и собственных отчетов используйте `CheckManager::getList()` или `CashboxCheckTable::getList()`.
 
+## Границы
+
+- Покрывает: `getPrintedChecks()`, `CheckManager::getCheckInfo()` и `getList()`, `CashboxCheckTable`, поля чека, статусы `N`, `P`, `Y`, `E`, ссылку `LINK`.
+- Не покрывает: создание чеков и повтор ошибок печати.
+- Смежное — `@docs/modules/sale/cashbox/checks-create.md`: создание чеков; `@docs/modules/sale/cashbox/checks-errors.md`: обработка ошибок и повтор печати.
+
+## Как выбрать
+
+- Если нужны чеки заказа — `getPrintedChecks()`; если чеки оплаты или отгрузки — `CheckManager::getCheckInfo()`.
+- Если нужен один чек по идентификатору — `CheckManager::getObjectById()`.
+- Если нужен отчет по многим заказам — `CheckManager::getList()` или `CashboxCheckTable::getList()`.
+- Если нужна ссылка на успешно напечатанный чек — `getLastPrintableCheckInfo()`.
+
 ## Параметры
 
 Поля записи чека:
@@ -119,6 +132,14 @@ if ($checkUrl === '')
 ### ❌ Изменение `STATUS` через ORM
 **Почему плохо:** прямой `update()` обходит журнал, связи и события жизненного цикла чека.
 **Как надо:** использовать `CheckManager::reprint()` и штатные методы обработчика.
+
+## Чек-лист
+
+- [ ] Чеки оплаты или отгрузки читаются через `getCheckInfo()` с объектом из загруженного заказа?
+- [ ] Статус `Y` используется как единственное подтверждение успешной фискализации?
+- [ ] Ссылка берется из `LINK` или `$check->getUrl()`, а не собирается из `LINK_PARAMS`?
+- [ ] Перед выводом ссылки на чек проверяется принадлежность заказа пользователю?
+- [ ] Списки чеков выбираются с `select` и `filter` по `ORDER_ID`?
 
 ## Связанные разделы
 

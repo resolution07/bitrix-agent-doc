@@ -23,6 +23,18 @@ $db = \Bitrix\Main\Application::getConnection();
 Строковые значения в SQL заключайте в одинарные кавычки. Это соответствует
 правилам совместимости с PostgreSQL.
 
+## Границы
+
+- Покрывает: `Application::getConnection()`, `query()`, `queryScalar()`, `queryExecute()`, `$limit`, `$offset` и `$binds`.
+- Не покрывает: работу с объектом `Result` и экранирование значений.
+- Смежное — `@docs/database/query-execution/result-iteration.md`, `@docs/database/sql-helper-and-expression/sqlhelper-escaping.md`.
+
+## Как выбрать
+
+- Нужны строки — `query()`.
+- Нужно одно значение — `queryScalar()`.
+- Нужен запрос без результата — `queryExecute()`.
+
 ## Параметры
 
 - `$sql` — текст SQL-запроса.
@@ -90,6 +102,14 @@ $db->query('SELECT * FROM b_user WHERE NAME = "admin"');
 росту памяти и таймаутам PHP.
 **Как надо:** передавать лимит вторым аргументом и использовать смещение для
 пагинации.
+
+## Чек-лист
+
+- [ ] Строковые литералы записаны в одинарных кавычках?
+- [ ] Для больших таблиц передан `$limit` и при необходимости `$offset`?
+- [ ] Для одного значения используется `queryScalar()`, а не `query()`?
+- [ ] Соединение получено через `Application::getConnection()`?
+- [ ] `$binds` не используется как защита от инъекций?
 
 ## Связанные разделы
 

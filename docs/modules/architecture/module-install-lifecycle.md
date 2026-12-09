@@ -19,6 +19,17 @@ class vendor_module extends CModule
 }
 ```
 
+## Границы
+
+- Покрывает: `DoInstall` и `DoUninstall` по шагам — регистрация, `InstallDB`, события, агенты, файлы, почта, URL, группы и двухшаговое удаление с `savedata`.
+- Не покрывает: соглашения проектирования модуля и настройки модуля.
+- Соглашения — `@docs/modules/architecture/module-conventions.md`; установка — `@docs/modules/architecture/install.md`.
+
+## Как выбрать
+
+- Модуль создает ORM-таблицы — двухшаговое удаление с `unstep1.php` и `savedata`.
+- Сущностей нет — допустим одношаговый `unstep.php`.
+
 ## Общий порядок установки
 
 ```text

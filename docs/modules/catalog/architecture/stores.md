@@ -34,6 +34,17 @@ tags: [bitrix, catalog, stores, stock, barcode]
 Состояние складского учета проверяет
 `Bitrix\Catalog\Config\State::isUsedInventoryManagement()`.
 
+## Границы
+
+- Покрывает: `StoreTable` с адресом и флагами `ISSUING_CENTER`, `SHIPPING_CENTER`, `IS_DEFAULT`, `StoreProductTable` с `AMOUNT` и `QUANTITY_RESERVED`, `StoreBarcodeTable`.
+- Не покрывает: типы складских документов и операции с остатками.
+- Документы — `@docs/modules/catalog/architecture/store-documents.md`; остатки — `@docs/modules/catalog/inventory/stock-direct.md`.
+
+## Как выбрать
+
+- Складской учет не используется — достаточно общего остатка `ProductTable::QUANTITY`.
+- Складской учет включен — остатки ведут в `StoreProductTable` и документами.
+
 ## Параметры
 
 - `StoreTable`: `TITLE`, `ADDRESS`, `ACTIVE`, `ISSUING_CENTER`,
@@ -80,6 +91,14 @@ $stores = \Bitrix\Catalog\StoreTable::getList([
 **Почему плохо:** поле должно быть уникальным; документы и сканер будут
 выбирать неверную позицию.
 **Как надо:** генерировать уникальные коды и проверять их перед документом.
+
+## Чек-лист
+
+- [ ] У склада заполнен обязательный `ADDRESS`?
+- [ ] Два уровня остатков согласованы: `ProductTable::QUANTITY` и `StoreProductTable::AMOUNT`?
+- [ ] `QUANTITY_RESERVED` не меняется прямой записью?
+- [ ] `BARCODE` уникален и не длиннее 100 символов?
+- [ ] Штрихкод привязан к предложению, если у товара есть варианты?
 
 ## Связанные разделы
 

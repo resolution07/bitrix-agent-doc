@@ -13,6 +13,12 @@ tags: [bitrix, sale, ordertable, database, fields, reference]
 
 Обязательные поля отмечены `*`. Поля-связи ORM и вычисляемые поля используются для выборок, но не являются отдельными колонками хранения.
 
+## Границы
+
+- Покрывает: поля `OrderTable` с типами, признаками оплаты, доставки и отмены, служебными данными обмена.
+- Не покрывает: поля оплат и отгрузок.
+- Смежное — `@docs/modules/sale/reference/payment-fields.md` и `@docs/modules/sale/reference/shipment-fields.md`.
+
 ## Параметры
 
 | Поле | Тип | Описание |
@@ -116,6 +122,18 @@ $order = \Bitrix\Sale\Internals\OrderTable::getList([
 ### ❌ Использование `PAY_SYSTEM_ID` и `DELIVERY_ID` уровня заказа в новом коде
 **Почему плохо:** эти поля сохранены для совместимости; в объектной модели оплаты и отгрузки хранятся отдельно.
 **Как надо:** читать `PaymentTable` и `ShipmentTable` или работать с коллекциями заказа.
+
+## Исключения и legacy
+
+- `PAY_SYSTEM_ID` и `DELIVERY_ID` уровня заказа сохранены для совместимости; новый код читает `PaymentTable` и `ShipmentTable`.
+
+## Чек-лист
+
+- [ ] `PRICE`, `SUM_PAID` и `PAYED` не записываются напрямую?
+- [ ] Оплаты меняются через `PaymentCollection`, а пересчет — через `doFinalAction(true)`?
+- [ ] Новый код не опирается на `PAY_SYSTEM_ID` и `DELIVERY_ID` заказа?
+- [ ] `PAYED` и `DEDUCTED` берутся из `OrderTable`, а не из коллекций?
+- [ ] `ACCOUNT_NUMBER` отличается от `ID` и используется для поиска?
 
 ## Связанные разделы
 

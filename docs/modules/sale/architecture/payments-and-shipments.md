@@ -17,6 +17,18 @@ tags: [bitrix, sale, payments, shipments, paysystem, delivery, collections]
 
 Службы доставки подключаются классом `Bitrix\Sale\Delivery\Services\Manager`.
 
+## Границы
+
+- Покрывает: `PaymentCollection`, `Payment`, `PaySystem\Manager`, `ShipmentCollection`, `Shipment`, системную отгрузку.
+- Не покрывает: последовательность создания заказа и настройку служб доставки.
+- Оплаты — `@docs/modules/sale/payments/overview.md`; доставка — `@docs/modules/sale/delivery/overview.md`.
+
+## Как выбрать
+
+- Чтение оплат и отгрузок — `PaymentTable`, `ShipmentTable` и связанные таблицы.
+- Изменение — только коллекции и объекты заказа.
+- Пользовательская доставка — несистемная отгрузка.
+
 ## Параметры
 
 | Объект оплаты | Роль |
@@ -67,6 +79,14 @@ foreach ($shipmentCollection->getNotSystemItems() as $shipment)
 ### ❌ Назначение службы доставки системной отгрузке
 **Почему плохо:** системная отгрузка хранит нераспределенные позиции и не представляет выбранную покупателем доставку.
 **Как надо:** создавать отдельную пользовательскую отгрузку.
+
+## Чек-лист
+
+- [ ] Оплата создается через `getPaymentCollection()->createItem()`?
+- [ ] Отгрузка создается через `getShipmentCollection()->createItem()`?
+- [ ] Служба доставки не назначается системной отгрузке?
+- [ ] Платежная система выбирается через `PaySystem\Manager` с ограничениями?
+- [ ] Количество в `PayableItem` не превышает количество позиции корзины?
 
 ## Связанные разделы
 

@@ -15,6 +15,18 @@ tags: [bitrix, ui, dialog, javascript, events]
 
 Фон задается параметром `background`: `DialogBackground.default` — основной фон, `DialogBackground.vibrant` — вариант с размытием для диалога поверх затемненной страницы.
 
+## Границы
+
+- Покрывает: методы `Dialog` — `show`, `hide`, `setTitle`, `setSubtitle`, `setContent`, `setRightButtons`, события `onShow` и `onAfterHide`, фон `DialogBackground`.
+- Не покрывает: параметры конструктора, кнопки нижней панели, базовое всплывающее окно.
+- Смежное — `@docs/ui/system/dialog.md`; события попапа — `@docs/ui/main/popup-manage.md`.
+
+## Как выбрать
+
+- Если в форме есть несохраненные данные — отключить `hasCloseButton`, `closeByEsc`, `closeByClickOutside` и оставить свою кнопку.
+- Если диалог показывается поверх затемненной страницы — `background: DialogBackground.vibrant`.
+- Если нужно обновить открытый диалог — `setTitle()` и `setContent()` без пересоздания.
+
 ## Параметры
 
 Методы `Dialog`:
@@ -118,6 +130,14 @@ document.querySelector('.ui-system-dialog').remove();
 ```
 **Почему плохо:** компонент хранит ссылки на узлы и обработчики, прямое удаление ломает его состояние.
 **Как надо:** закрывать диалог через `hide()`, а затемнения и прокрутку возвращает сам компонент.
+
+## Чек-лист
+
+- [ ] Закрывается ли диалог через `hide()`, а не удалением узла из DOM?
+- [ ] Передается ли в `setContent()` DOM-узел, а не строка?
+- [ ] Остается ли у пользователя способ закрыть диалог при отключенных сценариях?
+- [ ] Подписаны ли обработчики через `events` с именами `onShow`, `onAfterHide`?
+- [ ] Задается ли `background` значением из `DialogBackground`?
 
 ## Связанные разделы
 

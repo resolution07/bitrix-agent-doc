@@ -24,6 +24,19 @@ tags: [bitrix, messenger, receiver, exceptions, retry]
 
 Если обработчик пишет в лог, задайте непустую константу `LOG_FILENAME` в `/local/php_interface/init.php`. Без нее `createDefault()` возвращает `NullLogger`, который не сохраняет сообщения.
 
+## Границы
+
+- Покрывает: `AbstractReceiver`, метод `process()`, исключения `Unprocessable`, `Unrecoverable` и `Recoverable`, `getRetryDelay()`, `LOG_FILENAME`.
+- Не покрывает: конфигурацию `retry_strategy` и регистрацию очереди.
+- Смежное — `@docs/framework/messenger/retry-and-limits.md`, `@docs/framework/messenger/queue-configuration.md`.
+
+## Как выбрать
+
+- Сообщение не для этого обработчика — `UnprocessableMessageException`.
+- Объект из сообщения удален — `UnrecoverableMessageException`.
+- Сервис временно недоступен — `RecoverableMessageException`, при необходимости с `getRetryDelay()`.
+- Ошибка непредвиденная — другое исключение и `retry_strategy` очереди.
+
 ## Параметры
 
 - `process(MessageInterface $message): void` — обработка сообщения.
@@ -65,6 +78,14 @@ class MyReceiver extends AbstractReceiver
 ### ❌ `UnprocessableMessageException` для временной ошибки
 **Почему плохо:** сообщение будет отбраковано без повторов, хотя проблема была в недоступности сервиса.
 **Как надо:** использовать `RecoverableMessageException`, чтобы система повторила попытку.
+
+## Чек-лист
+
+- [ ] Класс наследует `AbstractReceiver` и реализует `process()`?
+- [ ] При ошибке бросается исключение, а не возвращается `false`?
+- [ ] Для временной ошибки используется `RecoverableMessageException`?
+- [ ] `UnprocessableMessageException` не применяется к временным сбоям?
+- [ ] `LOG_FILENAME` задан, если обработчик пишет в лог?
 
 ## Связанные разделы
 

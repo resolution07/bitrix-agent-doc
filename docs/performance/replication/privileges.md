@@ -13,6 +13,12 @@ tags: [bitrix, performance, replication, mysql, privileges, cluster]
 
 В MySQL 8 создайте учетную запись командой `CREATE USER`, затем назначьте права командой `GRANT`. Пароль задается в `CREATE USER`, конструкция `GRANT ... IDENTIFIED BY` не поддерживается.
 
+## Границы
+
+- Покрывает: привилегии `SUPER`, `REPLICATION CLIENT`, `REPLICATION SLAVE`, `RELOAD` и три учетные записи для репликации MySQL.
+- Не покрывает: подключение slave через мастер и режим master-only.
+- Смежное — `@docs/performance/replication/overview-and-setup.md`, `@docs/security/access-control.md`.
+
 ## Параметры
 
 - `REPLICATION CLIENT` — для отображения статистики master-базы и статистики в интерфейсе.
@@ -63,6 +69,14 @@ GRANT REPLICATION SLAVE ON *.* TO 'bitrixcluster_replica'@'%';
 ### ❌ Пример пароля из документации в рабочей конфигурации
 **Почему плохо:** пароль `Rr6wNCPJH+WU` приведен для примера; оставленный в проекте пароль известен всем, у кого есть доступ к документации.
 **Как надо:** заменить его на собственный уникальный пароль.
+
+## Чек-лист
+
+- [ ] Пароль задан в `CREATE USER`, а не в `GRANT ... IDENTIFIED BY`?
+- [ ] Привилегии `REPLICATION CLIENT` и `RELOAD` выданы через `ON *.*`?
+- [ ] Для slave-нод создана отдельная учетная запись?
+- [ ] Для загрузки бинарных логов есть учетная запись с `REPLICATION SLAVE`?
+- [ ] Пароль из примера заменен на уникальный?
 
 ## Связанные разделы
 

@@ -17,6 +17,19 @@ tags: [bitrix, humanresources, nodes, hierarchy, parents, children]
 
 `findChildrenByNodeIds()` получает дочерние узлы одного или нескольких родителей с учетом структуры, типов, глубины, прав и активности. По умолчанию возвращает подразделения и команды ближайшего уровня. Пустой массив идентификаторов возвращает пустую коллекцию.
 
+## Границы
+
+- Покрывает: `findParentsByNodeId()`, `findChildrenByNodeIds()`, `depthLevel` и различия типов результата.
+- Не покрывает: обход через `NodeDataBuilder` и общие параметры выборки.
+- Смежное — `@docs/modules/humanresources/builders/hierarchy.md`: обход через билдер; `@docs/modules/humanresources/nodes/configure-query.md`: значения `depthLevel`.
+
+## Как выбрать
+
+- Нужны родители узла — `findParentsByNodeId()`.
+- Нужны потомки одного или нескольких узлов — `findChildrenByNodeIds()`.
+- Нужен только ближайший уровень — `depthLevel: FIRST`.
+- Нужна вся ветвь — `depthLevel: FULL`.
+
 ## Параметры
 
 `findParentsByNodeId()`:
@@ -93,6 +106,14 @@ if ($parents->empty())
 ### ❌ Обход всей ветви по умолчанию
 **Почему плохо:** `depthLevel: FULL` на большом дереве читает и преобразует лишние узлы.
 **Как надо:** выбирать минимальную достаточную глубину, например `FIRST`.
+
+## Чек-лист
+
+- [ ] Результат `findParentsByNodeId()` проверяется на `null` и `empty()`?
+- [ ] `nodeTypes: null` используется осознанно?
+- [ ] `depthLevel` не шире, чем нужно сценарию?
+- [ ] Пустой массив `nodeIds` обрабатывается до вызова?
+- [ ] `structureAction` передан, если нужна проверка доступа?
 
 ## Связанные разделы
 

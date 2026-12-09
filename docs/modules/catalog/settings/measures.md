@@ -35,6 +35,17 @@ tags: [bitrix, catalog, measures, ratio, settings]
 созданием проверяют запись по `PRODUCT_ID` с `IS_DEFAULT = 'Y'`: если она есть,
 обновляют `RATIO`, иначе создают новую.
 
+## Границы
+
+- Покрывает: `MeasureTable::add()` и `getList()`, единицу по умолчанию `CCatalogMeasure::getDefaultMeasure()`, назначение `MEASURE`, коэффициент в `MeasureRatioTable` и `getCurrentRatio()`.
+- Не покрывает: поля НДС и связь единиц с остальными товарными параметрами.
+- НДС — `@docs/modules/catalog/settings/vat.md`; поля единиц — `@docs/modules/catalog/architecture/vat-measures.md`.
+
+## Как выбрать
+
+- Коэффициент для товара уже есть — обновляют `RATIO` существующей записи.
+- Записи коэффициента нет — создают новую в `MeasureRatioTable`.
+
 ## Параметры
 
 - `MeasureTable::add()`: `MEASURE_TITLE`, `SYMBOL`, `CODE`, `IS_DEFAULT`.
@@ -83,6 +94,18 @@ $productRatio = $ratios[$productId] ?? 1; // Если коэффициента �
 **Почему плохо:** при отсутствии коэффициента код может получить `null`
 и передать его в расчет количества.
 **Как надо:** использовать значение по умолчанию `1`, как возвращает метод.
+
+## Исключения и legacy
+
+- `CCatalogMeasure::add()`, `update()` и `delete()` устарели; замена — `\Bitrix\Catalog\MeasureTable`.
+
+## Чек-лист
+
+- [ ] Единица создана через `MeasureTable::add()`, а не `CCatalogMeasure::add()`?
+- [ ] Товару назначен `MEASURE` через `Model\Product::update()`?
+- [ ] Запись коэффициента ищется по `PRODUCT_ID` и `IS_DEFAULT = 'Y'`?
+- [ ] Для товара нет дублей `RATIO`?
+- [ ] При отсутствии коэффициента используется значение `1`?
 
 ## Связанные разделы
 

@@ -28,6 +28,17 @@ vendor.module → vendor_module
 
 Название и описание хранят в языковом файле `/lang/<код_языка>/install/index.php`.
 
+## Границы
+
+- Покрывает: `install/index.php` с классом-наследником `CModule`, свойства `MODULE_*`, методы `DoInstall` и `DoUninstall`, файл `version.php`.
+- Не покрывает: пошаговую установку и удаление модуля.
+- Установка — `@docs/modules/architecture/install.md`; удаление — `@docs/modules/architecture/uninstall.md`.
+
+## Как выбрать
+
+- Нужны название и описание — хранить их в `/lang/<код_языка>/install/index.php` и читать через `Loc`.
+- Установка использует классы из `lib/` — регистрировать модуль до `InstallDB`.
+
 ## Пример
 
 ```php
@@ -114,6 +125,13 @@ class vendor_module extends CModule
 **Почему плохо:** если `InstallDB` использует классы из `lib/`, namespace еще не зарегистрирован и автозагрузка не работает.
 
 **Как надо:** `ModuleManager::registerModule()` до `InstallDB()`.
+
+## Чек-лист
+
+- [ ] Имя класса совпадает с `MODULE_ID`, точка заменена на подчеркивание?
+- [ ] `MODULE_GROUP_RIGHTS` задан в классе?
+- [ ] Версия хранится только в `version.php`?
+- [ ] Название и описание берутся через `Loc::getMessage()`?
 
 ## Связанные разделы
 

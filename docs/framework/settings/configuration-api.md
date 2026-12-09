@@ -23,6 +23,17 @@ tags: [bitrix, settings, configuration, api, save]
 
 Помните, что `readonly => true` защищает секцию от изменения через API. Если попытаться изменить такую секцию, изменение не применится, поэтому параметры соединения с базой и другие критичные настройки намеренно делают защищенными.
 
+## Границы
+
+- Покрывает: `Bitrix\Main\Config\Configuration` — `wnc()`, `getValue()`, `setValue()`, `getInstance()`, `add()`, `addReadonly()`, `saveConfiguration()`.
+- Не покрывает: структуру и назначение секций `.settings.php`.
+- Смежное — `@docs/framework/settings/settings-file.md`; `@docs/framework/settings/db-and-errors.md`.
+
+## Как выбрать
+
+- Файла `.settings.php` нет — создать через `wnc()`; файл существует — `setValue()` или `add()`.
+- Меняется одна секция — `setValue()`; несколько — `getInstance()`, `add()` и `saveConfiguration()`.
+
 ## Параметры
 
 - `wnc()` — создать файл настроек, перезаписывает существующий.
@@ -73,6 +84,17 @@ $config->saveConfiguration();
 ### ❌ `add()` без `saveConfiguration()`
 **Почему плохо:** изменения остаются только в памяти и теряются после запроса.
 **Как надо:** всегда вызывать `saveConfiguration()` после изменения секций.
+
+## Исключения и legacy
+
+- `wnc()` на существующем проекте — не используйте: метод полностью перезаписывает `.settings.php` и удаляет соединения.
+
+## Чек-лист
+
+- [ ] `saveConfiguration()` вызван после каждого `add()` или `addReadonly()`?
+- [ ] `wnc()` не вызывается на существующем проекте?
+- [ ] Секция с `readonly => true` не изменяется через API?
+- [ ] Изменяемая секция прочитана через `getValue()` перед правкой?
 
 ## Связанные разделы
 

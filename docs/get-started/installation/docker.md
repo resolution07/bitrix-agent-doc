@@ -11,6 +11,17 @@ tags: [bitrix, get-started, installation, docker, env-docker, development]
 
 Контейнерное окружение для Битрикс — решение на базе технологий Docker, которое позволяет быстро настроить среду для тестирования и разработки. Официальный репозиторий и подробная документация по проекту находятся на GitHub в проекте `bitrix-tools/env-docker`.
 
+## Границы
+
+- Покрывает: Docker-окружение `env-docker` — клонирование, пароли `.env_mysql` и `.env_postgresql`, секрет Push, `docker compose up -d` и `bitrixsetup.php` в `/opt/www`.
+- Не покрывает: установку BitrixEnv на сервер и установку дистрибутива продукта.
+- Установка дистрибутива — `@docs/get-started/installation/distribution-setup.md`; отладка в Docker — `@docs/get-started/debugging/xdebug-setup.md`.
+
+## Как выбрать
+
+- Доступ к сайту из браузера — открывать по IP-адресу компьютера или домену, а не по `localhost`.
+- Нужно сохранить настройки контейнера — подключать файлы томами через `docker-compose.override.yml`.
+
 ## Параметры
 
 - `MYSQL_ROOT_PASSWORD` — пароль пользователя `root` MySQL в файле `.env_mysql`.
@@ -71,6 +82,13 @@ $ wget https://www.1c-bitrix.ru/download/scripts/bitrixsetup.php
 ### ❌ Правка конфигурации внутри контейнера
 **Почему плохо:** изменения теряются при пересоздании контейнера.
 **Как надо:** подключать конфигурационные файлы томами через `docker-compose.override.yml`.
+
+## Чек-лист
+
+- [ ] Заданы `MYSQL_ROOT_PASSWORD`, `POSTGRES_PASSWORD` и секрет Push?
+- [ ] Сайт открыт по сетевому IP или домену, а не по `localhost`?
+- [ ] `bitrixsetup.php` скачан в `/opt/www` внутри контейнера `php`?
+- [ ] Конфигурация подключена томами, а не изменена внутри контейнера?
 
 ## Связанные разделы
 

@@ -21,6 +21,17 @@ tags: [bitrix, settings, database, exception-handling, logging]
 
 `log` задает настройки логирования: `settings.file` — путь к файлу относительно корня сайта, `settings.log_size` — максимальный размер в байтах. Для своего класса укажите `class_name`, `required_file` и произвольные `settings`.
 
+## Границы
+
+- Покрывает: секции `connections` и `exception_handling` — `debug`, маски ошибок, `ignore_silence`, `assert`, `log`.
+- Не покрывает: общую структуру файлов настроек и параметры соединения в коде.
+- Смежное — `@docs/framework/settings/settings-file.md`; `@docs/database/configuration/connection-settings.md`.
+
+## Как выбрать
+
+- Разработка — `debug => true`; боевой сервер — `debug => false` с настроенным `log`.
+- Нужно скрыть уведомления — исключить их маской вроде `E_ALL & ~E_NOTICE`; нужны все типы — `E_ALL`.
+
 ## Параметры
 
 - `connections.value.default.className` — класс соединения, например `MysqliConnection`.
@@ -61,6 +72,14 @@ tags: [bitrix, settings, database, exception-handling, logging]
 ### ❌ Отключенное логирование при `debug => false`
 **Почему плохо:** ошибки нигде не фиксируются, и причины сбоев невозможно найти.
 **Как надо:** настраивать секцию `log` с файлом вне публичной части.
+
+## Чек-лист
+
+- [ ] На боевом сервере `debug` выключен?
+- [ ] При `debug => false` настроена секция `log` с файлом вне публичной части?
+- [ ] Секция `connections` помечена `readonly => true`?
+- [ ] Маски `handled_errors_types` и `exception_errors_types` заданы битовыми операциями?
+- [ ] `log.settings.file` указывает путь вне публичной части?
 
 ## Связанные разделы
 

@@ -13,6 +13,18 @@ tags: [bitrix, ui, entity-selector, options, textnode, avatar, javascript]
 
 Выбирайте уровень настройки по сценарию. Для одного элемента задавайте параметр в самом элементе. Для всех элементов типа объекта используйте `EntityOptions.itemOptions` или `EntityOptions.tagOptions`.
 
+## Границы
+
+- Покрывает: `TextNodeOptions` (`text`, `type` `TEXT` или `HTML`) и `AvatarOptions` (`bgSize`, `bgColor`, `bgImage`, `border`, `borderRadius`, `icon`).
+- Не покрывает: `CaptionOptions`, `BadgesOptions`, `HeaderOptions` и поля `ItemOptions`.
+- Смежное — `@docs/ui/entity-selector/options-caption-badges.md`: подписи и бейджи.
+- Смежное — `@docs/ui/entity-selector/dialog-item-options.md`: поля элемента.
+
+## Как выбрать
+
+- Если нужен текст без разметки — передавайте строку или `type: 'TEXT'`.
+- Если нужна доверенная разметка — передавайте `type: 'HTML'`.
+
 ## Параметры
 
 **TextNodeOptions**
@@ -84,6 +96,13 @@ avatarOptions: { borderRadius: 8 }
 ```
 **Почему плохо:** числовое значение без единиц может быть проигнорировано браузером.
 **Как надо:** передавать строку, например `'8px'` или `'50%'`.
+
+## Чек-лист
+
+- [ ] Для пользовательского ввода используется `type: 'TEXT'` или строка?
+- [ ] `type: 'HTML'` применяется только к доверенной разметке?
+- [ ] CSS-значения передаются строками с единицами измерения?
+- [ ] Общие параметры заданы на уровне `EntityOptions`, а не в каждом элементе?
 
 ## Связанные разделы
 

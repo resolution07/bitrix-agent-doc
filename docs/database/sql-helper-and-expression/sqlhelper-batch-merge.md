@@ -18,6 +18,19 @@ UPDATE` и учитывают первичные поля таблицы.
 - `prepareMergeSelect()` — добавляет или обновляет из подзапроса.
 - `prepareMergeMultiple()` — полностью заменяет записи.
 
+## Границы
+
+- Покрывает: `prepareMerge()`, `prepareMergeValues()`, `prepareMergeSelect()`, `prepareMergeMultiple()`, параметры `primaryFields`, `insertFields`, `insertRows`, `updateFields`.
+- Не покрывает: одиночную вставку через `add()`/`addMulti()` и плейсхолдеры `SqlExpression`.
+- Смежное — `@docs/database/query-execution/insert-queries.md` — вставка; `@docs/database/sql-helper-and-expression/sqlexpression-placeholders.md` — выражения.
+
+## Как выбрать
+
+- Если строка одна — `prepareMerge()`, если несколько — `prepareMergeValues()`.
+- Если данные приходят из подзапроса — `prepareMergeSelect()`.
+- Если записи нужно полностью заменить, а не обновить — `prepareMergeMultiple()`.
+- Если поле обновляется вычислением — оборачивать его в `SqlExpression`.
+
 ## Параметры
 
 - `tableName` — имя таблицы.
@@ -110,6 +123,14 @@ $sqlQueries = $helper->prepareMergeMultiple(
 обычное значение заменит столбец константой.
 **Как надо:** оборачивать выражение в `\Bitrix\Main\DB\SqlExpression` с
 плейсхолдерами.
+
+## Чек-лист
+
+- [ ] В `primaryFields` перечислены все первичные поля таблицы?
+- [ ] Вычисляемые поля в `updateFields` обернуты в `SqlExpression`, а не переданы константой?
+- [ ] Выбран подходящий метод: одна строка, набор строк, подзапрос или полная замена?
+- [ ] Запрос выполняется через соединение, а не собирается вручную строкой?
+- [ ] Большой объем строк отправлен через `prepareMergeMultiple()` с разбиением на пакеты?
 
 ## Связанные разделы
 

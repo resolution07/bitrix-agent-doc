@@ -21,6 +21,17 @@ tags: [bitrix, crm, product-rows, add, update, remove]
 
 Успех метода изменения коллекции означает, что данные подготовлены в памяти. Он не подтверждает запись в CRM или право пользователя на сохранение.
 
+## Границы
+
+- Покрывает: `addToProductRows()`, `updateProductRow()`, `removeFromProductRows()`, `getByPrimary()` и выбор предложения в `PRODUCT_ID`.
+- Не покрывает: полную замену набора и расчет цен, скидок и налогов.
+- Смежное — `@docs/modules/crm/product-rows/product-rows-replace.md`: полная замена; `@docs/modules/crm/product-rows/product-row-prices.md`: цены.
+
+## Как выбрать
+
+- Если меняется одна строка — `updateProductRow()`; при полном наборе использовать замену.
+- Если у товара есть варианты — передавать ID торгового предложения, а не родительского товара.
+
 ## Параметры
 
 - `ProductRow::createFromArray($fields)` — новая позиция из массива;
@@ -90,6 +101,14 @@ $item->removeFromProductRows($productRow);
 ### ❌ Ожидание записи после успеха `addToProductRows()`
 **Почему плохо:** метод только подготавливает коллекцию в памяти, и без операции данные не сохранятся.
 **Как надо:** запускать `getUpdateOperation($item, $context)->launch()` и проверять `Result`.
+
+## Чек-лист
+
+- [ ] Для изменения строки используется `ID` позиции, а не `PRODUCT_ID`?
+- [ ] В `updateProductRow()` не переданы `ID`, `OWNER_ID` и `OWNER_TYPE`?
+- [ ] После изменения коллекции запущена операция сохранения?
+- [ ] Результат `addToProductRows()` и `updateProductRow()` проверен?
+- [ ] Для каталожной позиции выбран ID торгового предложения?
 
 ## Связанные разделы
 

@@ -17,6 +17,18 @@ tags: [bitrix, userfields, custom-type, basetype, render-component]
 
 Менеджер получает типы через событие `OnUserTypeBuildList`; для локальной регистрации обработчика используют `addEventHandlerCompatible()`, потому что событие вызывается через классический механизм `GetModuleEvents()`.
 
+## Границы
+
+- Покрывает: класс наследника `BaseType`, константы `USER_TYPE_ID` и `RENDER_COMPONENT`, событие `OnUserTypeBuildList`, режимы `main.*`.
+- Не покрывает: создание поля с новым типом и замену отрисовки существующего поля.
+- Смежное — `@docs/cms-basics/userfields/api.md`, `@docs/cms-basics/userfields/override-rendering.md`.
+
+## Как выбрать
+
+- Хватает поведения готового типа — наследовать `StringType` или другой готовый тип.
+- Нужен свой формат хранения — наследовать `BaseType` и реализовать `getDbColumnType()`.
+- Нужна своя разметка — задать `RENDER_COMPONENT` и шаблоны всех режимов.
+
 ## Пример
 
 ```php
@@ -73,6 +85,14 @@ EventManager::getInstance()->addEventHandlerCompatible(
 ### ❌ Переопределение RENDER_COMPONENT без шаблонов всех нужных режимов
 **Почему плохо:** шаблоны родительского типа не подключаются — константа уже указывает на ваш компонент. Отсутствующий режим даст ошибку шаблона.
 **Как надо:** добавлять папки для всех режимов, в которых поле должно появляться, либо не переопределять `RENDER_COMPONENT`.
+
+## Чек-лист
+
+- [ ] Класс типа зарегистрирован в автозагрузке из `local/php_interface/init.php`?
+- [ ] Обработчик `OnUserTypeBuildList` добавлен через `addEventHandlerCompatible()`?
+- [ ] У класса есть `getDbColumnType()` или он наследует готовый тип?
+- [ ] Для всех нужных режимов созданы папки шаблонов, включая `.default`?
+- [ ] `RENDER_COMPONENT` переопределен осознанно?
 
 ## Связанные разделы
 

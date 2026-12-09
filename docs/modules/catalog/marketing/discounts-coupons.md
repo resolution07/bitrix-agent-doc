@@ -34,6 +34,17 @@ tags: [bitrix, catalog, discounts, coupons, sale]
 возвращает `CCatalogDiscount::GetDiscountByProduct()` с учетом групп
 пользователя, типов цен и сайта.
 
+## Границы
+
+- Покрывает: скидку `CCatalogDiscount::Add()` с деревом `CONDITIONS`, купон `DiscountCouponTable::add()`, `setUseCoupons()`, `DiscountCouponsManager::add()`, `GetDiscountByProduct()`.
+- Не покрывает: комплекты и итоговый расчет цены со скидками.
+- Комплекты — `@docs/modules/catalog/marketing/sets.md`; итоговая цена — `@docs/modules/catalog/prices/optimal-price.md`.
+
+## Как выбрать
+
+- Скидка действует без кода — создают только скидку.
+- Скидка открывается кодом — создают купон и включают его через `setUseCoupons()`.
+
 ## Параметры
 
 - `CCatalogDiscount::Add()`: `SITE_ID`, `VALUE_TYPE`, `VALUE`, `CURRENCY`,
@@ -83,6 +94,19 @@ if (!\Bitrix\Sale\DiscountCouponsManager::add('SALE-10-PRODUCT'))
 ### ❌ `CCatalogDiscount::GetDiscountProductsList()`
 **Почему плохо:** метод устарел и не учитывает актуальные условия скидок.
 **Как надо:** использовать `GetDiscountByProduct()` и расчет итоговой цены.
+
+## Исключения и legacy
+
+- `CCatalogDiscount::SetCoupon()`, `GetCoupons()` и `ClearCoupon()` устарели; замена — `\Bitrix\Sale\DiscountCouponsManager`.
+- `CCatalogDiscount::GetDiscountProductsList()` устарел; активные скидки читают через `GetDiscountByProduct()`.
+
+## Чек-лист
+
+- [ ] `USE_COUPONS` не передается в `CCatalogDiscount::Add()`?
+- [ ] Купон создан через `DiscountCouponTable::add()` с уникальным кодом?
+- [ ] Купон передан в расчет через `DiscountCouponsManager::add()`?
+- [ ] Для процентной скидки задана `CURRENCY`?
+- [ ] `SetCoupon()` и `GetDiscountProductsList()` не используются в новом коде?
 
 ## Связанные разделы
 

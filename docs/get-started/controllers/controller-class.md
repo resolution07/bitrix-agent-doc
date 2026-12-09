@@ -13,6 +13,17 @@ tags: [bitrix, get-started, controllers, actionfilter, csrf, validation]
 
 В контроллере два метода: `getDefaultPreFilters` определяет стандартные фильтры для всех действий, а `likeAction` обрабатывает действие лайка пользователя.
 
+## Границы
+
+- Покрывает: `getDefaultPreFilters()`, `ActionFilter\Authentication`, `HttpMethod`, `Csrf`, autowire параметров действия и `addError(new Error())`.
+- Не покрывает: правила вызова действий из JavaScript и реализацию сервиса.
+- Смежное — `@docs/get-started/controllers/ajax-actions.md`; `@docs/get-started/controllers/service-layer.md`.
+
+## Как выбрать
+
+- Действие только для авторизованных — оставить `Authentication`; публичное — убрать фильтр.
+- Действие меняет данные — `HttpMethod POST` и `Csrf`; действие только читает — допустим GET без `Csrf`.
+
 ## Параметры
 
 - `ActionFilter\Authentication` — разрешает запросы только авторизованным пользователям.
@@ -108,6 +119,14 @@ class User extends Controller
 ### ❌ Валидация параметров внутри сервиса
 **Почему плохо:** сервис начинает зависеть от формата HTTP-запроса, а ошибки не попадают в стандартный ответ контроллера.
 **Как надо:** проверять входные данные в действии и добавлять ошибки через `addError()`.
+
+## Чек-лист
+
+- [ ] В `getDefaultPreFilters()` включен `ActionFilter\Csrf`?
+- [ ] Изменяющие действия ограничены `HttpMethod::METHOD_POST`?
+- [ ] Валидация входных данных выполняется в действии, а не в сервисе?
+- [ ] Ошибки добавляются через `addError(new Error(...))`?
+- [ ] Бизнес-логика вынесена в сервис?
 
 ## Связанные разделы
 

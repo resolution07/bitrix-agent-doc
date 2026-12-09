@@ -13,6 +13,18 @@ tags: [bitrix, ui, buttons, splitbutton, javascript]
 
 `SplitButton` принимает параметры `Button`, кроме `tag`, `round` и `ButtonState`. Для него используйте состояния `SplitButtonState`.
 
+## Границы
+
+- Покрывает: `SplitButton`, параметры `mainButton`, `menuButton`, `menuTarget`, `switcher`, состояния `SplitButtonState` и методы частей кнопки.
+- Не покрывает: одиночную кнопку `Button`, состояния `ButtonState`, PHP-вариант разделенной кнопки.
+- Смежное — `@docs/ui/controls/buttons-states.md`, `@docs/ui/controls/buttons-php.md`.
+
+## Как выбрать
+
+- Главное действие с набором дополнительных — `SplitButton`; одно действие — `Button`.
+- Меню ко всей кнопке — `menuTarget: MAIN`; только к правой части — `MENU`.
+- Правая часть как переключатель — параметр `switcher`, а не `menuButton`.
+
 ## Параметры
 
 | Параметр | Тип | Описание |
@@ -89,6 +101,14 @@ new SplitButton({ text: 'Создать', tag: ButtonTag.LINK });
 ```
 **Почему плохо:** `SplitButton` принимает параметры `Button`, кроме `tag`, `round` и `ButtonState` — переданный тег не применится.
 **Как надо:** задавать ссылку через `mainButton.link`, а не через общий `tag`.
+
+## Чек-лист
+
+- [ ] Состояния заданы `SplitButtonState`, а не `ButtonState`?
+- [ ] Параметр `tag` не передан в `SplitButton`?
+- [ ] `menuTarget` соответствует месту привязки меню?
+- [ ] Ссылка задана через `mainButton.link`, а не общим `tag`?
+- [ ] При `switcher` переключатель получен через `getSwitcher()`?
 
 ## Связанные разделы
 

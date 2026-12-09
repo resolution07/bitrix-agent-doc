@@ -15,6 +15,17 @@ tags: [bitrix, sale, statuses, orderstatus, deliverystatus, orm]
 
 Для операций с заказом или отгрузкой используйте соответствующий объект и класс статусов: `OrderStatus` для заказа или `DeliveryStatus` для отгрузки.
 
+## Границы
+
+- Покрывает: `OrderStatus` с кодами `N` и `F`, `DeliveryStatus` с `DN` и `DF`, `StatusTable`, `StatusLangTable`, флаг `TYPE` и локализованные названия.
+- Не покрывает: смену статуса с проверкой прав, матрицу переходов.
+- Смена статуса — `@docs/modules/sale/orders/status-change.md`; события — `@docs/modules/sale/orders/events.md`.
+
+## Как выбрать
+
+- Нужен статус заказа — `OrderStatus` и `TYPE_ORDER`; нужен статус отгрузки — `DeliveryStatus` и `TYPE_SHIPMENT`.
+- Право перехода проверяется через `getAllowedUserStatuses()`; наличие записи в `StatusTable` прав не подтверждает.
+
 ## Параметры
 
 - `Bitrix\Sale\OrderStatus` — статусы заказа, начальный и финальный коды `N` и `F`, доступные пользователю переходы и статусы, с которых разрешена оплата.
@@ -73,6 +84,14 @@ while ($status = $statusResult->fetch())
 ### ❌ Строковые литералы `'O'` и `'D'` в фильтрах
 **Почему плохо:** при изменении констант или чтении кода смысл строки неочевиден, легко перепутать тип статуса.
 **Как надо:** `StatusTable::TYPE_ORDER` и `StatusTable::TYPE_SHIPMENT`.
+
+## Чек-лист
+
+- [ ] Для статусов заказа используется `TYPE_ORDER`, для отгрузки — `TYPE_SHIPMENT`?
+- [ ] В фильтрах нет строковых литералов `'O'` и `'D'`?
+- [ ] Названия статусов выбираются с фильтром по `STATUS_LANG.LID`?
+- [ ] Право перехода проверяется через `getAllowedUserStatuses()`, а не по `StatusTable`?
+- [ ] Статус отгрузки не используется как признак оплаты заказа?
 
 ## Связанные разделы
 

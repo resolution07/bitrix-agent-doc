@@ -13,6 +13,17 @@ tags: [bitrix, sale, events, handlers, recursion, idempotency]
 
 Результаты обработчиков `OnSaleOrderSaved` не изменяют результат завершенного сохранения. Отложенные события состояния также не подходят для отмены `Order::save()`.
 
+## Границы
+
+- Покрывает: обработчики `OnSaleOrderSaved`, `OnSaleOrderPaid`, `OnSaleOrderCanceled`, `OnSaleStatusOrderChange`, `OnSaleStatusShipmentChange`, `OnSaleOrderBeforeSaved`, защиту от рекурсии и дублей.
+- Не покрывает: полную таблицу событий и их параметров, надежность почтовых уведомлений.
+- Полная таблица событий — `@docs/modules/sale/orders/events.md`; повторные отправки — `@docs/modules/sale/orders/notifications-reliability.md`.
+
+## Как выбрать
+
+- Значение должно попасть в текущее сохранение — меняйте объект в `OnSaleOrderBeforeSaved`; действие после записи — `OnSaleOrderSaved`.
+- Нужно действие после сохранения — `OnSaleOrderSaved`; нужно остановить сохранение — возвращайте ошибку из `OnSaleOrderBeforeSaved`.
+
 ## Параметры
 
 - `$event->getParameter('ENTITY')` — объект `Order` или `Shipment` в состоянии, для которого вызвано событие.
@@ -142,6 +153,14 @@ tags: [bitrix, sale, events, handlers, recursion, idempotency]
 ### ❌ Обход прав на смену статуса в обработчике
 **Почему плохо:** обработчик может перевести заказ в статус, недоступный пользователю операции.
 **Как надо:** перед изменением `STATUS_ID` вызывать `getAllowedUserStatuses()` для пользователя, от имени которого выполняется операция.
+
+## Чек-лист
+
+- [ ] Обработчик не вызывает `$order->save()` из `OnSaleOrderSaved`?
+- [ ] Для `OnSaleOrderPaid` проверяется `isPaid()`, чтобы не сработать при снятии признака?
+- [ ] Для смены статуса сравниваются `VALUE` и `OLD_VALUE`?
+- [ ] Действие защищено уникальным ключом операции с уникальным индексом?
+- [ ] Изменение поля выполняется в `OnSaleOrderBeforeSaved` без повторного `save()`?
 
 ## Связанные разделы
 

@@ -15,6 +15,18 @@ tags: [bitrix, ui, entity-selector, providers, im-recent, chats]
 
 Элементы, которые добавляет `im-recent`, получают `entityId` не от самого провайдера, а по типу элемента списка: `user`, `im-chat` или `im-bot`. Для чатов провайдер добавляет в `customData` ключ `imChat`, для пользователей — `imUser`, для чат-ботов — `imUser` и `imBot`.
 
+## Границы
+
+- Покрывает: `RecentChatProvider` — `entityId` `im-recent`, параметр `limit`, элементы с `entityId` `user`, `im-chat`, `im-bot`, фильтр `im.userDataFilter`.
+- Не покрывает: поиск по чатам и провайдеры `im-chat`, `im-bot`, `user`.
+- Смежное — `@docs/ui/entity-selector/standard-providers-im-chat.md`: провайдер `im-chat`.
+- Смежное — `@docs/ui/entity-selector/standard-providers-user.md`: провайдер `user`.
+
+## Как выбрать
+
+- Если нужна вкладка последних чатов — `im-recent` с `dynamicLoad`.
+- Если нужен поиск по чатам — провайдеры `user`, `im-chat`, `im-bot` с `fillDialog: false`.
+
 ## Параметры
 
 | Параметр | Тип | Что делает |
@@ -96,6 +108,13 @@ saveRecentItem(item);
 ```
 **Почему плохо:** провайдер создает элементы с `saveable: false`, и они не попадут в недавние повторно.
 **Как надо:** не рассчитывать на `im-recent` для формирования истории.
+
+## Чек-лист
+
+- [ ] Для поиска дополнительно подключены `user`, `im-chat` и `im-bot`?
+- [ ] У поисковых провайдеров стоит `fillDialog: false`?
+- [ ] `limit` соответствует ожидаемому размеру вкладки?
+- [ ] Сценарий не рассчитывает на сохранение элементов `im-recent` в истории?
 
 ## Связанные разделы
 

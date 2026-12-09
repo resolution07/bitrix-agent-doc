@@ -13,6 +13,13 @@ tags: [bitrix, ui, entity-selector, providers, php, item, tab, entity]
 
 `Entity::create()` создает тип объекта по массиву настроек. Сервер связывает его с провайдером и фильтрами.
 
+## Границы
+
+- Покрывает: серверные `Item`, `Tab` и `Entity` — поля элемента, `Entity::create()`, `addBadges()`, `addTab()`, `addChild()`, `setCustomData()`.
+- Не покрывает: провайдер, серверный `Dialog` и клиентские JS-классы `Item` и `Tab`.
+- Смежное — `@docs/ui/entity-selector/data-providers-provider.md`: провайдер.
+- Смежное — `@docs/ui/entity-selector/dialog-item-options.md`: клиентские параметры элемента.
+
 ## Параметры
 
 **Item**
@@ -110,6 +117,14 @@ $parent->addChild(new Item(['id' => 2, 'title' => 'Дочерний']));
 ```
 **Почему плохо:** дочерний элемент не идентифицируется и не связывается с типом объекта.
 **Как надо:** создавать дочерние `Item` с `id` и `entityId`.
+
+## Чек-лист
+
+- [ ] Каждый `Item` создается с `id` и `entityId`?
+- [ ] Дочерние элементы передаются через `addChild()` с `id` и `entityId`?
+- [ ] Вкладки элемента созданы через `Tab` и зарегистрированы в диалоге?
+- [ ] Выбранные значения приходят из `getPreselectedItems()`, а не из `setSelected(true)`?
+- [ ] `customData` не заменяет обязательную идентификацию элемента?
 
 ## Связанные разделы
 

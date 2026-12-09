@@ -30,6 +30,17 @@ $elementNewsClass = \Bitrix\Iblock\Elements\ElementNewsTable::class;
 `PropertyValue` отдает `ID` файла и описание, а путь строят через
 `CFile::GetPath()`.
 
+## Границы
+
+- Покрывает: выборки для `bitrix:news.list` и `news.detail` в `result_modifier.php` — свойства, `SOURCE.VALUE`, связь `IBLOCK_SECTION`, `PHOTO`.
+- Не покрывает: кеширование компонента и общую оптимизацию выборок.
+- Оптимизация выборок — `@docs/modules/iblocks/performance/selection.md`; кеш компонента — `@docs/modules/iblocks/performance/cache.md`; чтение полей — `@docs/modules/iblocks/api/fields-read.md`.
+
+## Как выбрать
+
+- Нужен список с разделом и источником — `setSelect()` со `SOURCE.VALUE` и псевдонимом раздела.
+- Нужна детальная страница с фото — `PHOTO.VALUE` и `PHOTO.DESCRIPTION` плюс `CFile::GetPath()`.
+
 ## Параметры
 
 - `setSelect()` — список полей, свойств и связей.
@@ -102,6 +113,13 @@ $element = $elementNewsClass::query()
 ### ❌ Загрузка раздела отдельным запросом в цикле
 **Почему плохо:** для каждой новости выполняется дополнительный запрос.
 **Как надо:** добавлять `'SECTION_' => 'IBLOCK_SECTION'` в `setSelect()`.
+
+## Чек-лист
+
+- [ ] Перечислены ли в `setSelect()` только поля, которые использует шаблон?
+- [ ] Загружается ли раздел через псевдоним `'SECTION_' => 'IBLOCK_SECTION'` в одном запросе?
+- [ ] Выбираются ли у списочного свойства `SOURCE.VALUE`, а не `SOURCE`?
+- [ ] Фильтруется ли HTML-свойство через `HtmlFilter` перед выводом?
 
 ## Связанные разделы
 

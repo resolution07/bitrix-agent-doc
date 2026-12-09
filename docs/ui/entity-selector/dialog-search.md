@@ -15,6 +15,18 @@ tags: [bitrix, ui, entity-selector, dialog, search, cache, javascript]
 
 Диалог кеширует поисковые запросы, если запрос можно кешировать и для него не нужен серверный поиск. При следующем уточнении уже загруженной строки диалог не отправляет повторный AJAX-запрос.
 
+## Границы
+
+- Покрывает: поиск в диалоге — `enableSearch`, `dynamicSearch`, кеширование запросов, `searchCacheLimits`, `allowCreateItem` и `Search:onItemCreateAsync`.
+- Не покрывает: объект `SearchQuery` и полный список событий диалога.
+- Смежное — `@docs/ui/entity-selector/dialog-options.md`: `DialogOptions` и `SearchOptions`.
+- Смежное — `@docs/ui/entity-selector/data-providers-search-query.md`: объект `SearchQuery`.
+
+## Как выбрать
+
+- Если данные уже на клиенте — хватает `enableSearch` с поиском по `title` и `subtitle`.
+- Если данные на сервере — включайте `dynamicSearch` и реализуйте `doSearch()`.
+
 ## Параметры
 
 - `enableSearch` — включает строку поиска, по умолчанию `false`.
@@ -109,6 +121,13 @@ entities: [{ id: 'project', dynamicSearch: true }]
 ```
 **Почему плохо:** серверный поиск не вернет элементы, и строка поиска будет пустой при вводе.
 **Как надо:** реализовать `doSearch()` и проверить `isAvailable()`.
+
+## Чек-лист
+
+- [ ] `dynamicSearch` включен только при доступном провайдере с `doSearch()`?
+- [ ] Неполная выдача помечается через `setCacheable(false)`?
+- [ ] `Date.now()` не используется как постоянный `id` элемента?
+- [ ] `searchCacheLimits` заданы для строк, которые нельзя кешировать?
 
 ## Связанные разделы
 

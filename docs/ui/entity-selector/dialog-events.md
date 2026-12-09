@@ -13,6 +13,18 @@ tags: [bitrix, ui, entity-selector, dialog, events, javascript]
 
 События с префиксом `onBefore...` можно отменять через `event.preventDefault()`. Обработчик `Search:onItemCreateAsync` должен вернуть `Promise`, если создание элемента выполняется асинхронно.
 
+## Границы
+
+- Покрывает: события `Dialog` — `onBeforeSearch`, `onLoad`, `onShow`, `Item:*`, `Tab:*`, `Search:onItemCreateAsync`, `Entity:onError`.
+- Не покрывает: события `TagSelector` и методы диалога.
+- Смежное — `@docs/ui/entity-selector/dialog.md`: создание диалога.
+- Смежное — `@docs/ui/entity-selector/dialog-search.md`: поиск и создание элемента.
+
+## Как выбрать
+
+- Если нужно отменить действие до его применения — обрабатывайте событие `onBefore...` с `preventDefault()`.
+- Если нужно отреагировать на уже случившееся действие — обрабатывайте событие без префикса `onBefore`.
+
 ## Параметры
 
 | Событие | Данные события | Когда происходит |
@@ -137,6 +149,13 @@ events: {
 ```
 **Почему плохо:** ошибка провайдера остается незамеченной, а пользователь видит пустой диалог.
 **Как надо:** обрабатывать `onLoadError` и `Entity:onError`, показывать понятное сообщение.
+
+## Чек-лист
+
+- [ ] Отмена действия выполняется в событии с префиксом `onBefore`?
+- [ ] `Search:onItemCreateAsync` возвращает `Promise` и вызывает `resolve()`?
+- [ ] `onLoadError` и `Entity:onError` обрабатываются и показывают сообщение?
+- [ ] Обработчики получают данные через `event.getData()`?
 
 ## Связанные разделы
 

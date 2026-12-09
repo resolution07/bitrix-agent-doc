@@ -18,6 +18,18 @@ Redis в Bitrix Framework используется для кеширования
 используют параметр `readTimeout` для таймаута чтения. Обработчик сессий не
 использует ключ `read_timeout`.
 
+## Границы
+
+- Покрывает: `RedisConnection`, параметры `host`, `port`, `password`, `persistent`, `timeout`, `readTimeout`, `serializer`, `compression` и `failover`.
+- Не покрывает: хранение сессий и использование Redis как хранилища.
+- Смежное — `@docs/database/nosql/redis.md`, `@docs/framework/sessions/session-basics.md`.
+
+## Как выбрать
+
+- Один сервер — `host` и `port`.
+- Кластер — массив `servers` и политика `failover`.
+- Нужны сессии — секция `session`, а не `connections`.
+
 ## Параметры
 
 - `host` — хост сервера, по умолчанию `localhost`.
@@ -81,6 +93,14 @@ Redis в Bitrix Framework используется для кеширования
 **Почему плохо:** при сбое узла поведение клиента не определено, запросы могут
 завершаться ошибками вместо переключения на доступную реплику.
 **Как надо:** задавать политику `failover` при нескольких серверах.
+
+## Чек-лист
+
+- [ ] Для сессий задан `readTimeout`, а не `read_timeout`?
+- [ ] Для кластера задана политика `failover`?
+- [ ] `serializer` и `compression` соответствуют возможностям расширения?
+- [ ] Пароль передан через `password`, а не в строке хоста?
+- [ ] Таймауты `timeout` и `readTimeout` заданы в секундах?
 
 ## Связанные разделы
 

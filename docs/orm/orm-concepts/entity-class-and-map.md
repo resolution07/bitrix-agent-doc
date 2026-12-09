@@ -16,6 +16,12 @@ tags: [bitrix, d7, orm, datamanager, getmap, entity]
 ее имя и набор полей. Поля создаются объектами классов из
 `Bitrix\Main\ORM\Fields`, а метод `getMap()` собирает их в массив.
 
+## Границы
+
+- Покрывает: класс-наследник `DataManager`, окончание `Table`, `getTableName()`, `getMap()`, скалярные поля и цепочки `configure*`.
+- Не покрывает: создание таблицы по описанию и объектную модель записи.
+- Смежное: сами сущности и связи — `@docs/orm/orm-concepts/orm-and-entities.md`; создание таблицы по map — `@docs/orm/annotations/generated-entity-classes.md`.
+
 ## Параметры
 
 -  Класс `BookTable` описывает сущность «Книга».
@@ -87,8 +93,16 @@ use Bitrix\Main\ORM\Fields\IntegerField;
 **Как надо:** добавлять поле объектом `*Field` в массив `getMap()` и создавать
 таблицу через `createDbTable()`.
 
-## Связанные разделы
+## Чек-лист
 
-- @docs/orm/orm-concepts/entity-class-and-map.md — пространства имен полей и цепочки `configure*`.
-- @docs/orm/orm-concepts/entity-class-and-map.md — полная модель `BookTable`.
-- @docs/orm/orm-concepts/entity-class-and-map.md — создание таблицы по описанию.
+- [ ] Класс сущности наследует `DataManager` и заканчивается на `Table`?
+- [ ] Имя таблицы задано в `getTableName()` или осознанно оставлено автоматическим?
+- [ ] Каждое поле создано объектом класса из `Bitrix\Main\ORM\Fields`?
+- [ ] Первичный ключ настроен через `configurePrimary()` и `configureAutocomplete()`?
+- [ ] Колонки не создаются вручную в обход `getMap()`?
+- [ ] Таблица создана через `createDbTable()` по описанию сущности?
+
+## Связанные разделы
+- @docs/orm/orm-concepts/orm-and-entities.md — ORM и сущности.
+- @docs/orm/entity-relations/overview.md — связи между сущностями.
+- @docs/orm/querying-data/getlist-basics.md — выборка через `getList()`.

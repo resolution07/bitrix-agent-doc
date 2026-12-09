@@ -14,6 +14,19 @@ tags: [bitrix, database, postgresql, insert, merge, delete-limit, timezone]
 `REPLACE INTO` и `DELETE ... LIMIT`, а также вставки в таблицы без
 автоинкремента.
 
+## Границы
+
+- Покрывает: `getInsertIgnore`, `prepareMerge`, `prepareMergeMultiple`, `prepareDeleteLimit`, `prepareInsert` и часовые пояса.
+- Не покрывает: замену функций MySQL и совместимость схемы.
+- Смежное — `@docs/database/postgresql/compatible-code-functions.md`, `@docs/advanced/datetime/date-class.md`.
+
+## Как выбрать
+
+- Нужен `INSERT IGNORE` — `getInsertIgnore()`.
+- Нужен `REPLACE INTO` — `prepareMerge()` или `prepareMergeMultiple()`.
+- Нужен `DELETE ... LIMIT` — `prepareDeleteLimit()`.
+- Нужен `UPDATE IGNORE` — `INSERT IGNORE ... SELECT` плюс `DELETE`.
+
 ## Параметры
 
 - `getInsertIgnore()` — замена `INSERT IGNORE`.
@@ -134,6 +147,14 @@ $fields = [
 **Почему плохо:** `SqlHelper` не применяет поправку пользовательского часового
 пояса автоматически, и дата сохранится со сдвигом.
 **Как надо:** создавать дату через `DateTime::createFromUserTime()`.
+
+## Чек-лист
+
+- [ ] `UPDATE IGNORE` заменен парой `INSERT IGNORE` и `DELETE`?
+- [ ] Для `REPLACE INTO` используется `prepareMerge()`?
+- [ ] Для таблицы без автоинкремента применяется `prepareInsert()` с `queryExecute()`?
+- [ ] Пользовательская дата создается через `DateTime::createFromUserTime()`?
+- [ ] Массив привязок из `prepareInsert()` передается в `queryExecute()`?
 
 ## Связанные разделы
 

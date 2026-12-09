@@ -16,6 +16,18 @@ Memcache и Memcached — key-value хранилища, которые в Bitrix
 Класс подключения Memcache — `\Bitrix\Main\Data\MemcacheConnection`, Memcached —
 `\Bitrix\Main\Data\MemcachedConnection`.
 
+## Границы
+
+- Покрывает: `MemcacheConnection`, `MemcachedConnection`, параметры `host`, `port`, `persistent`, `connectionTimeout`, `serializer` и кластер `servers`.
+- Не покрывает: использование Memcached как хранилища и выбор между Redis и Memcached.
+- Смежное — `@docs/database/nosql/memcached.md`, `@docs/database/configuration/redis-connections.md`.
+
+## Как выбрать
+
+- Доступно расширение Memcache — `MemcacheConnection`.
+- Доступно расширение Memcached — `MemcachedConnection`.
+- Несколько серверов — массив `servers` с `weight` вместо `host` и `port`.
+
 ## Параметры
 
 Memcache:
@@ -98,6 +110,14 @@ Memcached:
 **Почему плохо:** у `MemcachedConnection` таймаут задается в миллисекундах;
 значение `1` фактически означает 1 мс и приводит к отказам подключения.
 **Как надо:** указывать значение в миллисекундах, например `1000`.
+
+## Чек-лист
+
+- [ ] Класс соединения совпадает с установленным расширением PHP?
+- [ ] `connectionTimeout` для `MemcachedConnection` задан в миллисекундах?
+- [ ] Для кластера используется `servers`, а не `host` и `port`?
+- [ ] `getResource()` применяется только для специфичных операций?
+- [ ] `persistent` задан осознанно?
 
 ## Связанные разделы
 

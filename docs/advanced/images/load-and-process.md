@@ -17,6 +17,18 @@ tags: [bitrix, images, imageprocessing, exif, d7]
 
 Если файл поврежден или превышает лимит `maxSize`, `load()` вернет `false`.
 
+## Границы
+
+- Покрывает: `\Bitrix\Main\File\Image` — создание объекта, `getInfo()` и геттеры `Info`, `getExifData()`, `load()`, `rotate()`, `resize()`, `filter()`, `drawWatermark()`, классы `Rectangle`, `Mask`, `ImageWatermark`.
+- Не покрывает: выбор движка GD2 или Imagick, сохранение результата и `clear()`.
+- Смежное — `@docs/advanced/images/engines.md`, `@docs/advanced/images/save-and-cleanup.md`.
+
+## Как выбрать
+
+- Нужно вписать по меньшей стороне — `Image::RESIZE_PROPORTIONAL`.
+- Нужно вписать по большей стороне — `Image::RESIZE_PROPORTIONAL_ALT`.
+- Нужен точный размер с обрезкой — `Image::RESIZE_EXACT`.
+
 ## Параметры
 
 Метод `getInfo()` возвращает объект `Bitrix\Main\File\Image\Info` с геттерами:
@@ -132,6 +144,14 @@ $image->load(); // сразу, без getInfo()
 ```
 **Почему плохо:** большой файл может исчерпать память PHP до того, как обнаружится превышение лимита.
 **Как надо:** проверять размеры заранее через `getInfo()`/`exceedsMaxSize()` и только потом вызывать `load()`.
+
+## Чек-лист
+
+- [ ] Метаданные получены через `getInfo()` до вызова `load()`?
+- [ ] Результат `load()` проверяется на `false`?
+- [ ] Для JPEG учтена EXIF-ориентация через `autoRotate()`?
+- [ ] Режим `resize()` соответствует задаче: вписать, заполнить или точный размер?
+- [ ] Результаты методов обработки проверяются на `bool`?
 
 ## Связанные разделы
 

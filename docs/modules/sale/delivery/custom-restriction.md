@@ -13,6 +13,12 @@ tags: [bitrix, sale, delivery, restrictions, custom, events]
 
 Унаследуйте класс от `Bitrix\Sale\Delivery\Restrictions\Base`. Метод `extractParams()` получает данные из отгрузки, а `check()` сравнивает их с настройками ограничения.
 
+## Границы
+
+- Покрывает: наследование `Restrictions\Base`, `check()`, `extractParams()`, `getParamsStructure()`, `save()`, регистрацию события.
+- Не покрывает: ограничения платежных систем и выбор службы для отгрузки.
+- Смежное — `@docs/modules/sale/delivery/custom-service.md`: собственная служба доставки; `@docs/modules/sale/payments/custom-restriction.md`: ограничение платежной системы.
+
 ## Параметры
 
 - `getClassTitle()` и `getClassDescription()` — название и описание ограничения.
@@ -123,6 +129,14 @@ $result = \Local\Sale\Delivery\Restrictions\ByOrderPropertyValue::save([
 ### ❌ Повторная привязка ограничения без проверки
 **Почему плохо:** создаются дубли с одинаковыми параметрами.
 **Как надо:** проверять существующую привязку перед `save()`.
+
+## Чек-лист
+
+- [ ] Класс наследует `Bitrix\Sale\Delivery\Restrictions\Base`?
+- [ ] `extractParams()` проверяет `instanceof Shipment` и получает заказ через коллекцию?
+- [ ] `check()` возвращает `true`, если настройка ограничения пуста?
+- [ ] Класс зарегистрирован событием `onSaleDeliveryRestrictionsClassNamesBuildList`?
+- [ ] Перед `save()` проверяется отсутствие такой же привязки?
 
 ## Связанные разделы
 

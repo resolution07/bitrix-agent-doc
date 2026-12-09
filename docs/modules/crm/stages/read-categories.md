@@ -23,6 +23,18 @@ tags: [bitrix, crm, stages, categories, permissions]
 
 Метод `createDefaultCategoryIfNotExist()` может создать категорию или назначить существующую категорией по умолчанию. Для простого чтения используйте `getDefaultCategory()`. В смарт-процессе запрос стадий без явного ID категории также может вызвать создание направления по умолчанию.
 
+## Границы
+
+- Покрывает: `getCategories()`, `getCategory()`, `getDefaultCategory()`, `isCategoryAvailable()` и фильтры доступных для чтения и добавления направлений.
+- Не покрывает: стадии направления и проверку доступа пользователя к элементам.
+- Смежное — `@docs/modules/crm/stages/read-stages.md`; `@docs/modules/crm/stages/create-in-category.md`.
+
+## Как выбрать
+
+- Нужен список для чтения — `filterAvailableForReadingCategories()`.
+- Нужен список для создания элемента — `filterAvailableForAddingCategories()`.
+- Нужна категория по умолчанию без создания — `getDefaultCategory()`.
+
 ## Параметры
 
 - `getCategories()` — все направления типа;
@@ -71,6 +83,14 @@ if ($factory->isCategoriesSupported())
 ### ❌ Чтение стадий без явного ID категории
 **Почему плохо:** у смарт-процесса такой запрос может создать направление по умолчанию, то есть чтение изменит конфигурацию.
 **Как надо:** сначала найти существующую категорию и передать ее ID.
+
+## Чек-лист
+
+- [ ] Для пользовательского списка применен фильтр доступных категорий?
+- [ ] Чтение и добавление различаются через `filterAvailableForReadingCategories()` и `filterAvailableForAddingCategories()`?
+- [ ] `isCategoryAvailable()` не используется как проверка прав пользователя?
+- [ ] Для чтения вызывается `getDefaultCategory()`, а не `createDefaultCategoryIfNotExist()`?
+- [ ] Перед чтением стадий передан явный `$categoryId`?
 
 ## Связанные разделы
 

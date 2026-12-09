@@ -24,6 +24,18 @@ tags: [bitrix, crm, events, aftersave, delete]
 
 В операциях фабрики события `OnAfterCrmDealAdd` и `OnAfterCrmDealUpdate` входят в действия после сохранения. Они могут выполниться до последующей ошибки операции. Изменение массива в таком обработчике не сохраняет новые поля сделки.
 
+## Границы
+
+- Покрывает: `OnAfterCrmDealAdd`, `OnAfterCrmDealUpdate`, `OnBeforeCrmDealDelete`, `OnAfterCrmDealDelete`, их аргументы и влияние на операцию.
+- Не покрывает: события до записи и защиту обработчика от повторов.
+- Смежное — `@docs/modules/crm/events/before-save-events.md`: события до записи; `@docs/modules/crm/events/prevent-duplicates.md`: защита от повторов.
+
+## Как выбрать
+
+- Если нужно запретить удаление — `OnBeforeCrmDealDelete` с `ThrowException()` и `false`.
+- Если нужно отреагировать на выполненное изменение — `OnAfterCrmDealUpdate`.
+- Если нужно проверить данные до записи — событие `OnBefore...`, а не `OnAfter...`.
+
 ## Параметры
 
 - `OnAfterCrmDealAdd`, `OnAfterCrmDealUpdate` — после записи, аргумент — массив полей;
@@ -67,6 +79,13 @@ EventManager::getInstance()->addEventHandlerCompatible(
 ### ❌ Запись в `RESULT_MESSAGE` при отказе в удалении
 **Почему плохо:** обработчик удаления не получает массив полей, и сообщение не будет использовано.
 **Как надо:** вызывать `$APPLICATION->ThrowException()` и возвращать `false`.
+
+## Чек-лист
+
+- [ ] Отказ реализован в событии `OnBefore...`, а не после записи?
+- [ ] В `OnBeforeCrmDealDelete` вызван `ThrowException()` и возвращен строго `false`?
+- [ ] Обработчик после записи не пытается изменить сохраняемые поля?
+- [ ] ID извлечен из `$fields['ID']` и проверен на положительное значение?
 
 ## Связанные разделы
 

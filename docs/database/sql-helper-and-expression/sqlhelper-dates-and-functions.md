@@ -14,6 +14,19 @@ PostgreSQL. Методы работы с датами и функциями пр
 автоматического экранирования, чтобы сохранить возможность использовать
 SQL-конструкции в качестве параметров.
 
+## Границы
+
+- Покрывает: `convertToDbDate()`, `convertToDbDateTime()`, `formatDate()`, `addSecondsToDateTime()`, `addDaysToDateTime()`, `getCurrentDateTimeFunction()`, `getConcatFunction()`, `getSubstrFunction()`.
+- Не покрывает: экранирование значений и идентификаторов, сортировку и фильтры по датам в ORM.
+- Смежное — `@docs/database/sql-helper-and-expression/sqlhelper-escaping.md` — `forSql()` и `convertToDb()`; `@docs/database/postgresql/compatible-code-schema.md` — переносимость.
+
+## Как выбрать
+
+- Если нужно значение даты для запроса — `convertToDbDate()` или `convertToDbDateTime()` с объектом `Date`/`DateTime`.
+- Если нужен SQL-формат вывода — `formatDate()`, для сдвига даты — `addSecondsToDateTime()` или `addDaysToDateTime()`.
+- Если проект работает с PostgreSQL — брать преобразования из `getCharToDateFunction()` и `getDateToCharFunction()`.
+- Если аргумент приходит от пользователя — сначала `convertToDb()` или `forSql()`.
+
 ## Параметры
 
 - `convertToDbDate()`, `convertToDbDateTime()` — принимают `null` или объекты
@@ -94,6 +107,14 @@ $helper->getDateToCharFunction($helper->quote('column_name')); // TO_CHAR([colum
 исключение при типах, отличных от `null`, `Date` и `DateTime`.
 **Как надо:** создавать объекты `\Bitrix\Main\Type\Date` или
 `\Bitrix\Main\Type\DateTime`.
+
+## Чек-лист
+
+- [ ] В методы дат передаются объекты `Date`/`DateTime`, а не строки?
+- [ ] Пользовательские значения экранированы `forSql()` или `convertToDb()` до передачи в метод?
+- [ ] Для формата даты используется `formatDate()`, а не конкатенация SQL-строк?
+- [ ] Для PostgreSQL выбраны `getCharToDateFunction()` или `getDateToCharFunction()`?
+- [ ] Имена столбцов передаются через `quote()`, а не сырой строкой?
 
 ## Связанные разделы
 

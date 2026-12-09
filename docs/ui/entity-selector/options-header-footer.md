@@ -13,6 +13,18 @@ tags: [bitrix, ui, entity-selector, options, header, footer, javascript]
 
 Строку в `content`, `header` или `footer` используйте для доверенной статической разметки. Если содержимое зависит от пользовательского ввода, создавайте DOM-узел и передавайте пользовательский текст как текстовое содержимое, а не как HTML-строку.
 
+## Границы
+
+- Покрывает: `HeaderOptions` и `FooterOptions` — `content`, `containerClass`, `containerStyles`, `getOption()`, переопределение `getContent()` и `render()`.
+- Не покрывает: классы `DefaultHeader` и `BaseFooter` целиком, футер вкладки и диалога.
+- Смежное — `@docs/ui/entity-selector/options.md`: общие параметры.
+- Смежное — `@docs/ui/entity-selector/dialog-footer.md`: варианты футера.
+
+## Как выбрать
+
+- Если нужен стандартный контейнер — наследуйте `DefaultHeader` или `DefaultFooter`.
+- Если нужна своя разметка блока — наследуйте `BaseHeader` или `BaseFooter`.
+
 ## Параметры
 
 Для `DefaultHeader` и `DefaultFooter` доступны параметры:
@@ -106,6 +118,13 @@ class ProjectHeader extends DefaultHeader
 ```
 **Почему плохо:** стандартный класс уже строит контейнер и содержимое; полная замена `render()` дублирует его логику.
 **Как надо:** переопределять `getContent()` в наследниках `DefaultHeader` и `DefaultFooter`.
+
+## Чек-лист
+
+- [ ] Пользовательский текст передается DOM-узлом, а не HTML-строкой?
+- [ ] Свои параметры читаются через `getOption()`?
+- [ ] Наследник `DefaultHeader` или `DefaultFooter` переопределяет `getContent()`?
+- [ ] `render()` переопределяется только в наследниках `Base*`?
 
 ## Связанные разделы
 

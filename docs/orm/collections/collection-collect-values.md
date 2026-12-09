@@ -18,6 +18,18 @@ tags: [bitrix, d7, orm, collection, collectvalues, values]
 значений, типы полей и учёт связанных объектов. Это удобно для экспорта,
 логирования и сравнения снимков данных.
 
+## Границы
+
+- Покрывает: `collectValues()` с режимами `Values::ACTUAL`, `CURRENT`, `ALL`, маску `FieldTypeMask` и рекурсивный обход связей.
+- Не покрывает: методы `get*List()` и `get*Collection()`, состояния одного объекта.
+- Смежное — `@docs/orm/objects/object-states.md`, `@docs/orm/objects/object-collect-values.md`.
+
+## Как выбрать
+
+- Если нужны значения из базы — `Values::ACTUAL`.
+- Если нужны несохранённые изменения — `Values::CURRENT`.
+- Если нужны оба набора — `Values::ALL`.
+
 ## Параметры
 
 - `$valuesType` выбирает набор значений: `Values::ACTUAL` — фактические
@@ -78,6 +90,13 @@ $snapshot = $books->collectValues(Values::ACTUAL, FieldTypeMask::SCALAR);
 поэтому структура получается глубже, чем ожидается.
 **Как надо:** передавать `FieldTypeMask::SCALAR` для плоского результата и
 `$recursive = true` только когда нужны связанные объекты.
+
+## Чек-лист
+
+- [ ] Режим `Values` выбран по источнику нужных значений?
+- [ ] `FieldTypeMask::SCALAR` передан, если нужен плоский массив?
+- [ ] `$recursive = true` передаётся только когда нужны связанные объекты?
+- [ ] Для составного ключа учтено, что ключ массива — JSON-строка?
 
 ## Связанные разделы
 

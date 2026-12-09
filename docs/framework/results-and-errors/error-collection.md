@@ -19,6 +19,18 @@ tags: [bitrix, d7, errors, errorcollection, orm, controllers]
 
 Методы `Bitrix\Main\ORM\Data\DataManager` возвращают специализированные объекты результата: `add()` — `AddResult`, `update()` — `UpdateResult`, `delete()` — `DeleteResult`. Эти классы наследуют `Bitrix\Main\Result` через `Bitrix\Main\ORM\Data\Result`. Проверяйте `isSuccess()`, получайте объекты ошибок через `getErrors()`. После успешного добавления `AddResult::getId()` возвращает идентификатор созданной записи.
 
+## Границы
+
+- Покрывает: `ErrorCollection` — `add()`, `setError()`, `getErrorByCode()`, передачу ошибок `Result` в контроллер, проверку `isSuccess()` у результатов ORM.
+- Не покрывает: сам класс `Result` и формирование JSON-ответа с ошибками.
+- Смежное — `@docs/framework/results-and-errors/result-class.md`, `@docs/framework/controllers/errors.md`.
+
+## Как выбрать
+
+- Сервис вернул `Result` с ошибками — `addErrors($result->getErrors())` и `return null`.
+- Нужна конкретная ошибка — `getErrorByCode($code)`.
+- Нужен идентификатор созданной записи — `AddResult::getId()` после `isSuccess()`.
+
 ## Параметры
 
 - `add(array $errors)` — добавить ошибки.
@@ -71,6 +83,14 @@ if (!$result->isSuccess())
 ### ❌ Получение данных без проверки `isSuccess()`
 **Почему плохо:** при ошибке данные отсутствуют, и код падает на `null` или пустом массиве.
 **Как надо:** сначала проверять `isSuccess()`, затем читать `getData()`.
+
+## Чек-лист
+
+- [ ] В `addErrors()` передаются объекты из `getErrors()`, а не строки?
+- [ ] Перед чтением `getData()` проверяется `isSuccess()`?
+- [ ] Результаты `add()`, `update()` и `delete()` проверяются через `isSuccess()`?
+- [ ] Идентификатор записи берется из `AddResult::getId()`?
+- [ ] Коллекция ошибок не заменяется ручным массивом строк?
 
 ## Связанные разделы
 

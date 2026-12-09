@@ -19,6 +19,12 @@ tags: [bitrix, stepper, d7, background-jobs, long-operations]
 
 Один вызов `execute()` обрабатывает порцию элементов и увеличивает `steps` на количество обработанных элементов.
 
+## Границы
+
+- Покрывает: `\Bitrix\Main\Update\Stepper`, создание наследника, `$moduleId`, `execute(array &$option)`, константы `CONTINUE_EXECUTION` и `FINISH_EXECUTION`, `getTitle()`, `$deleteFile`.
+- Не покрывает: запуск итератора, передачу параметров и хранение прогресса.
+- Смежное — `@docs/advanced/stepper/running-stepper.md`; состояние итератора — `@docs/advanced/stepper/stepper-state.md`.
+
 ## Параметры
 
 - `protected static $moduleId` — идентификатор модуля, к которому относится итератор.
@@ -70,6 +76,14 @@ class ExampleStepper extends Stepper
 ```php
 protected $deleteFile = true;
 ```
+
+## Чек-лист
+
+- [ ] Класс-итератор наследует `\Bitrix\Main\Update\Stepper`?
+- [ ] Указан `protected static $moduleId` с идентификатором модуля?
+- [ ] `execute()` возвращает `CONTINUE_EXECUTION` или `FINISH_EXECUTION`?
+- [ ] Класс доступен автозагрузке модуля?
+- [ ] Для одноразовой задачи задано `$deleteFile = true`?
 
 ## Связанные разделы
 

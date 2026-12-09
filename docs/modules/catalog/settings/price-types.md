@@ -33,6 +33,17 @@ tags: [bitrix, catalog, price-types, access, groups]
 от флага `AVAILABLE`: товар может быть доступен по остатку, но недоступен
 пользователю без доступа к нужному типу цены.
 
+## Границы
+
+- Покрывает: базовый тип цены `GroupTable::getBasePriceType()`, создание типа `CCatalogGroup::Add()`, список `GroupTable::getList()`, права `GroupAccessTable` с `ACCESS_VIEW` и `ACCESS_BUY`.
+- Не покрывает: поля цен и правила выбора цены для покупателя.
+- Поля цен — `@docs/modules/catalog/architecture/prices.md`; выбор цены — `@docs/modules/catalog/architecture/price-selection.md`.
+
+## Как выбрать
+
+- Нужна только розничная цена — достаточно базового типа цены.
+- Нужен оптовый тип с отдельными правами — создают тип через `CCatalogGroup::Add()`.
+
 ## Параметры
 
 - `GroupTable::getBasePriceType()` — базовый тип цены.
@@ -94,6 +105,14 @@ if (!$wholesalePriceTypeId)
 в `GroupLangTable`.
 **Как надо:** читать названия через `GroupLangTable` или создавать тип
 через `CCatalogGroup::Add()`.
+
+## Чек-лист
+
+- [ ] Базовый тип цены получен через `GroupTable::getBasePriceType()`?
+- [ ] У нового типа цены `BASE = 'N'`?
+- [ ] Тип создан через `CCatalogGroup::Add()` с `USER_GROUP` и `USER_GROUP_BUY`?
+- [ ] Права проверяются по `GroupAccessTable` на `ACCESS_VIEW` и `ACCESS_BUY`?
+- [ ] Языковые названия читаются из `GroupLangTable`, а не из `GroupTable`?
 
 ## Связанные разделы
 

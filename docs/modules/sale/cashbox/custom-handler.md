@@ -13,6 +13,18 @@ tags: [bitrix, sale, cashbox, handler, integration, ffd]
 
 Путь обработки чека одинаков для тестового и рабочего обработчика: `buildCheckQuery()` преобразует объект `Check` в массив запроса провайдера, `printImmediately()` передает массив в транспорт, транспорт возвращает ответ, `applyCheckResult()` вызывает `extractCheckData()`, а `CheckManager::savePrintResult()` переводит локальный чек из `P` в `Y` или `E`.
 
+## Границы
+
+- Покрывает: наследование `Cashbox`, `buildCheckQuery()`, `printImmediately()`, `buildZReportQuery()`, `extractCheckData()`, регистрацию через `OnGetCustomCashboxHandlers`.
+- Не покрывает: кассы платежных систем и события чеков.
+- Смежное — `@docs/modules/sale/cashbox/paysystem.md`: касса платежной системы; `@docs/modules/sale/cashbox/events.md`: событие `OnGetCustomCashboxHandlers` и другие.
+
+## Как выбрать
+
+- Если сервис печатает синхронно — реализуйте `IPrintImmediately` и `printImmediately()`.
+- Если сервис отдает состояние позже — реализуйте `ICheckable` и `check()`.
+- Если сервис не печатает Z-отчеты — `buildZReportQuery()` возвращает пустой массив.
+
 ## Параметры
 
 - `buildCheckQuery(Check $check): array` — обязательный метод, формирует запрос провайдера.
@@ -138,6 +150,15 @@ EventManager::getInstance()->addEventHandler(
 ### ❌ Регистрация тестового обработчика на рабочей установке
 **Почему плохо:** он переводит чек в успешное состояние без реальной фискализации.
 **Как надо:** включать только на локальной или тестовой установке и отключать после проверки.
+
+## Чек-лист
+
+- [ ] Класс наследует `Bitrix\Sale\Cashbox\Cashbox` и реализует `buildCheckQuery()`?
+- [ ] `IPrintImmediately` и `ICheckable` объявлены только при реальной поддержке функции сервисом?
+- [ ] `extractCheckData()` возвращает `EXTERNAL_UUID` и `LINK_PARAMS` при успехе и `ERROR` при отказе?
+- [ ] Версия из `getFfdVersion()` сверена с документацией кассового сервиса?
+- [ ] Тестовый обработчик не зарегистрирован на рабочей установке?
+- [ ] После регистрации создана настройка кассы и выбран новый обработчик?
 
 ## Связанные разделы
 

@@ -15,6 +15,18 @@ tags: [bitrix, ui, popup, parameters, javascript]
 
 По умолчанию контейнер окна добавляется в `document.body`. Параметр `targetContainer` нужен, если окно должно находиться внутри конкретного DOM-элемента: например, внутри iframe или области со своей прокруткой.
 
+## Границы
+
+- Покрывает: параметры `Popup` — `width`, `height`, `resizable`, `targetContainer`, `disableScroll`, `closeIcon`, `overlay`, `angle`, `animation`, `padding`, `darkMode`.
+- Не покрывает: создание окна, методы и события, выпадающее меню.
+- Смежное — `@docs/ui/main/popup-create.md` — создание окна; `@docs/ui/main/popup-manage.md` — методы окна.
+
+## Как выбрать
+
+- Окно должно жить внутри своего DOM-элемента — задайте `targetContainer`.
+- Нужно закрытие по клику вне окна или Esc — включите `autoHide` и `closeByEsc`.
+- Нужно затемнение страницы — передайте `overlay` с `opacity`.
+
 ## Параметры
 
 Размеры и контейнер:
@@ -87,6 +99,14 @@ new Popup({ targetContainer: window.parent.document.body });
 ```
 **Почему плохо:** прямое обращение к чужому документу ломается при кросс-доменном iframe.
 **Как надо:** передавать элемент из того же документа, где создается окно.
+
+## Чек-лист
+
+- [ ] `offsetTop` и `offsetLeft` переданы на верхнем уровне, а не в `bindOptions`?
+- [ ] `targetContainer` взят из документа, где создается окно?
+- [ ] Для затемнения задан `overlay` с нужной `opacity`?
+- [ ] `closeByEsc` и `autoHide` включены осознанно?
+- [ ] `cacheable` не отключен без причины?
 
 ## Связанные разделы
 

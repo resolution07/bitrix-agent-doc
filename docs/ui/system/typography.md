@@ -21,6 +21,17 @@ tags: [bitrix, ui, typography, headline, text, javascript]
 import { Headline, Text } from 'ui.system.typography';
 ```
 
+## Границы
+
+- Покрывает: `Headline.render()` и `Text.render()` из `ui.system.typography`, параметры `size`, `tag`, `accent`, `align`, `transform`, `wrap`, `className`.
+- Не покрывает: Vue-компоненты типографики, подключение расширений.
+- Смежное — `@docs/ui/system/typography-vue.md`; подключение расширений — `@docs/framework/extensions/extension-usage.md`.
+
+## Как выбрать
+
+- Если нужен заголовок блока — `Headline` с `tag` от `h1` до `h3`.
+- Если нужна подпись или описание — `Text` с размером из шкалы.
+
 ## Параметры
 
 - `size` — размер заголовка или текста. Для `Headline` доступны `xl`, `lg`, `md`, `sm`, `xs`; для `Text` — `2xl`, `xl`, `lg`, `md`, `sm`, `xs`, `2xs`, `3xs`, `4xs`.
@@ -106,6 +117,14 @@ Headline.render('Отчет по сделкам', { size: 'xl' });
 ```
 **Почему плохо:** без `tag` компонент создает `div`, страница теряет структуру заголовков для скринридеров и поиска.
 **Как надо:** указывать `tag: 'h1'`–`h3` в соответствии с уровнем заголовка.
+
+## Чек-лист
+
+- [ ] Передается ли в `render()` чистый текст без HTML?
+- [ ] Задан ли `size` для `Headline`?
+- [ ] Соответствует ли `tag` уровню заголовка на странице?
+- [ ] Выбран ли размер из допустимых значений для `Headline` и `Text`?
+- [ ] Передается ли `className` строкой, массивом или объектом?
 
 ## Связанные разделы
 

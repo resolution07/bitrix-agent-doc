@@ -25,6 +25,17 @@ tags: [bitrix, d7, orm, relations, manytomany, onetomany, mediator]
 книги и магазина описывают по связи `OneToMany`. Выборка будет аналогична
 отношениям 1:N, но вернутся объекты отношения `StoreBook`, а не сущности-партнера.
 
+## Границы
+
+- Покрывает: сущность-посредник `StoreBookTable` с полями `STORE_ID`, `BOOK_ID`, `QUANTITY`, ссылками `Reference` и связями `OneToMany`.
+- Не покрывает: CRUD записей связи и базовое поле `ManyToMany` без вспомогательных данных.
+- Смежное — `@docs/orm/entity-relations/many-to-many-extra-data-crud.md` — CRUD записей связи; `@docs/orm/entity-relations/one-to-many.md` — связь `OneToMany`.
+
+## Как выбрать
+
+- В связи есть собственные поля вроде `QUANTITY` — отдельная сущность и `OneToMany`.
+- Вспомогательных полей нет — достаточно `ManyToMany`.
+
 ## Параметры
 
 - `STORE_ID`, `BOOK_ID` — первичные ключи из таблиц `StoreTable` и `BookTable`.
@@ -174,6 +185,14 @@ foreach ($book->getStoreItems() as $storeItem) // Перебираем все с
 **Почему плохо:** количество зависит от пары «магазин — книга»; в основной
 таблице его нельзя корректно хранить для нескольких магазинов.
 **Как надо:** держать `QUANTITY` в промежуточной сущности связи.
+
+## Чек-лист
+
+- [ ] `QUANTITY` хранится в промежуточной сущности, а не в таблице книг или магазинов?
+- [ ] У посредника объявлены `Reference` `STORE` и `BOOK`?
+- [ ] Третий аргумент `OneToMany` совпадает с именем поля `Reference`?
+- [ ] Оба поля `STORE_ID` и `BOOK_ID` помечены `configurePrimary(true)`?
+- [ ] Выборка возвращает объекты `StoreBook`, а не сущности-партнеры?
 
 ## Связанные разделы
 

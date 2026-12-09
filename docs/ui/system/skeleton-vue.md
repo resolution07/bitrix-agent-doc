@@ -39,6 +39,17 @@ export const UserCardPlaceholder = {
 };
 ```
 
+## Границы
+
+- Покрывает: расширение `ui.system.skeleton.vue` и компоненты `BLine` (`width`, `height`, `radius`) и `BCircle` (`size`).
+- Не покрывает: функции `Line` и `Circle` в JavaScript, `renderSkeleton()`, обычные JS-интерфейсы.
+- Смежное — `@docs/ui/system/skeleton.md`; работа с Vue 3 — `@docs/advanced/vue/bitrixvue-overview.md`.
+
+## Как выбрать
+
+- Если интерфейс на Vue — `BLine` и `BCircle` из `ui.system.skeleton.vue`.
+- Если интерфейс на обычном JavaScript — `Line()` и `Circle()` из `ui.system.skeleton`.
+
 ## Параметры
 
 - `BLine`
@@ -91,6 +102,14 @@ export const UserCardPlaceholder = {
 ```
 **Почему плохо:** базовое расширение не содержит Vue-компонентов, и `BLine`/`BCircle` не зарегистрируются.
 **Как надо:** для Vue загружать `ui.system.skeleton.vue`.
+
+## Чек-лист
+
+- [ ] Используется ли привязка `:width`, `:height`, `:radius`, `:size`, а не строки?
+- [ ] Загружено ли расширение `ui.system.skeleton.vue`, а не базовое?
+- [ ] Задан ли `width` у `BLine`, если линия не должна занимать 100%?
+- [ ] Задан ли `size` у `BCircle`, если нужен размер не 18px?
+- [ ] Импортируются ли компоненты из `ui.system.skeleton.vue`?
 
 ## Связанные разделы
 

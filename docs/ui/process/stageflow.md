@@ -25,6 +25,18 @@ import { StageFlow } from 'ui.stageflow';
 
 Классы лежат внутри объекта: `StageFlow.Chart` и `StageFlow.Stage`. Вне модульного JavaScript объект доступен как `BX.UI.StageFlow`.
 
+## Границы
+
+- Покрывает: расширение `ui.stageflow`, класс `StageFlow.Chart`, параметры `backgroundColor`, `currentStage`, `isActive`, `onStageChange`, `labels` и поля стадии.
+- Не покрывает: смену стадии и запрет переходов, финальную стадию.
+- Смежное — `@docs/ui/process/stageflow-final.md`; `@docs/ui/process/stageflow-change.md`.
+
+## Как выбрать
+
+- Нужно только показать состояние — создайте поток с `isActive: false`.
+- Пользователь должен менять стадию — включите `isActive` и задайте `onStageChange`.
+- Нужна финальная стадия с выбором результата — отметьте стадии `isSuccess` и `isFail`.
+
 ## Параметры
 
 | Параметр `Chart` | Тип | Описание |
@@ -108,6 +120,14 @@ new StageFlow.Chart({ backgroundColor: 'd3d7dc' }, stages);
 ```
 **Почему плохо:** без `currentStage` поток не показывает, где находится объект.
 **Как надо:** передавать идентификатор текущей стадии всегда, даже если объект на первой стадии.
+
+## Чек-лист
+
+- [ ] Контейнеру заданы `position: relative` и высота?
+- [ ] `backgroundColor` передан HEX без решетки?
+- [ ] `currentStage` задан всегда?
+- [ ] У каждой стадии есть `id`, `name` и `color`?
+- [ ] Хотя бы одна стадия помечена `isSuccess: true`?
 
 ## Связанные разделы
 

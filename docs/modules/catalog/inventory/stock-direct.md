@@ -36,6 +36,18 @@ tags: [bitrix, catalog, stock, barcode, batches]
 `AVAILABLE_AMOUNT`, `PURCHASING_PRICE`, `PURCHASING_CURRENCY`. Связь партий
 со строками документов — в `StoreBatchDocumentElementTable`.
 
+## Границы
+
+- Покрывает: прямую запись остатка `CCatalogStoreProduct::Add()` и `UpdateFromForm()`, проверку штрихкода, свободный остаток `AMOUNT - QUANTITY_RESERVED`, `StoreBatchTable`.
+- Не покрывает: проведение складских документов и поля складов.
+- Документы — `@docs/modules/catalog/inventory/documents.md`; склады — `@docs/modules/catalog/architecture/stores.md`.
+
+## Как выбрать
+
+- Складской учет выключен — общий остаток меняют через `Model\Product::update()`.
+- Нужна начальная загрузка или служебная корректировка — прямая запись через `CCatalogStoreProduct`.
+- Складской учет включен и товар движется — создают и проводят складской документ.
+
 ## Параметры
 
 - `CCatalogStoreProduct::Add()`: `PRODUCT_ID`, `STORE_ID`, `AMOUNT`.
@@ -97,6 +109,14 @@ $freeAmount = max(0, $amount - $reserved);
 **Почему плохо:** резерв связан с заказом и отгрузкой; ручная правка ломает
 согласованность.
 **Как надо:** документ `TYPE_UNDO_RESERVE`.
+
+## Чек-лист
+
+- [ ] Прямая запись остатка используется только при выключенном складском учете?
+- [ ] Свободное количество считается как `AMOUNT - QUANTITY_RESERVED`?
+- [ ] `QUANTITY_RESERVED` не уменьшается прямой записью?
+- [ ] `BARCODE` уникален и относится к нужному товару?
+- [ ] Штрихкод записан на предложение, если у товара есть варианты?
 
 ## Связанные разделы
 

@@ -15,6 +15,19 @@ tags: [bitrix, ui, entity-selector, dialog, entities, dynamic-load, javascript]
 
 Глобальные настройки типа объекта задаются в `config.php` JavaScript-расширения и применяются во всех диалогах. Локальные настройки из `entities` при создании `Dialog` уточняют сценарий конкретной формы.
 
+## Границы
+
+- Покрывает: параметр `entities` в `Dialog` — `id`, `dynamicLoad`, `dynamicSearch`, `itemOptions`, `tagOptions`, `filters`, `searchFields`, `searchCacheLimits`.
+- Не покрывает: полный список `EntityOptions` и класс `Entity`.
+- Смежное — `@docs/ui/entity-selector/dialog-entity-options.md`: все параметры `EntityOptions`.
+- Смежное — `@docs/ui/entity-selector/data-providers.md`: регистрация провайдера.
+
+## Как выбрать
+
+- Если элементы известны на странице — передавайте их в `items`, без `entities`.
+- Если элементы нужно получать с сервера — `entities` с `dynamicLoad: true`.
+- Если нужен серверный поиск — `dynamicSearch: true` и `doSearch()` в провайдере.
+
 ## Параметры
 
 - `entities[].id` — идентификатор типа объекта; должен совпадать с `entityId` провайдера.
@@ -95,6 +108,13 @@ items: [{ id: 1, entityId: 'projects', title: 'Проект' }]
 ```
 **Почему плохо:** локальные и серверные элементы одного типа начинают считаться разными типами, ломаются выбор и история.
 **Как надо:** использовать единый `entityId`.
+
+## Чек-лист
+
+- [ ] `entities[].id` совпадает с `entityId` зарегистрированного провайдера?
+- [ ] `items[].entityId` совпадает с `entities[].id` для того же типа?
+- [ ] `dynamicLoad` и `dynamicSearch` включены только при доступном провайдере?
+- [ ] Ошибки загрузки обрабатываются через `onLoadError` или `Entity:onError`?
 
 ## Связанные разделы
 

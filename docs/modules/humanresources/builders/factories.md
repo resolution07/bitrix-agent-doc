@@ -29,6 +29,19 @@ tags: [bitrix, humanresources, builders, filters, reference]
 
 Чтобы отфильтровать узлы по кодам доступа, получите идентификаторы методом `NodeService::getNodeIdsByAccessCodes()`, затем передайте результат в `IdFilter::fromIds()`.
 
+## Границы
+
+- Покрывает: `IdFilter`, `EntityIdFilter`, `NodeTypeFilter`, `NodeNameFilter`, `RoleFilter` и их фабричные методы.
+- Не покрывает: компоновку условий в `NodeFilter` и `NodeMemberFilter`.
+- Смежное — `@docs/modules/humanresources/builders/node-filter.md`: применение в `NodeFilter`; `@docs/modules/humanresources/builders/member-filter.md`: фильтр связей.
+
+## Как выбрать
+
+- Нужно включить узлы — `ConditionMode::Inclusion`, значение по умолчанию.
+- Нужно исключить узлы — `ConditionMode::Exclusion`.
+- Нужен один тип узла — `createForDepartment()`, `createForTeam()` или `fromNodeType()`.
+- Нужны оба типа узлов — `fromNodeTypes()` с массивом `NodeEntityType`.
+
 ## Параметры
 
 - `ids` — массив идентификаторов узлов.
@@ -87,6 +100,14 @@ $roleFilter = RoleFilter::fromRoles();
 ### ❌ `Exclusion` в сложной комбинации без проверки
 **Почему плохо:** режим исключения может работать не во всех сочетаниях фильтров.
 **Как надо:** комбинировать осторожно и проверять итоговую коллекцию.
+
+## Чек-лист
+
+- [ ] В `IdFilter::fromIds()` переданы только числовые идентификаторы?
+- [ ] Массив в `fromEntityIds()` и `fromNodeTypes()` непустой?
+- [ ] Пустой список ролей обрабатывается до запроса?
+- [ ] `Exclusion` применен в проверенном сочетании фильтров?
+- [ ] `NodeTypeFilter` соответствует ожидаемому типу узла?
 
 ## Связанные разделы
 

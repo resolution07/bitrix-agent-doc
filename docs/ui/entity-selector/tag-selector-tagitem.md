@@ -13,6 +13,13 @@ tags: [bitrix, ui, entity-selector, tag-selector, tagitem, javascript]
 
 `TagItem` хранит данные одного тега: идентификацию типа объекта, текст, аватар, цвета и поведение при клике. DOM-элементы тега доступны через методы `getContainer()`, `getContentContainer()`, `getAvatarContainer()`, `getTitleContainer()` и `getRemoveIcon()`.
 
+## Границы
+
+- Покрывает: `TagItem` — `getId()`, `getEntityId()`, `getTitle()`, `setTitle()`, `setDeselectable()`, `setClickable()`, `render()`, `remove()`.
+- Не покрывает: `TagSelectorOptions`, `TagItemOptions` и события селектора.
+- Смежное — `@docs/ui/entity-selector/tag-selector-methods.md`: методы `TagSelector`.
+- Смежное — `@docs/ui/entity-selector/tag-selector-options.md`: `TagItemOptions`.
+
 ## Параметры
 
 **Идентификация и текст**
@@ -98,6 +105,13 @@ selector.addTag({ id: 1, entityId: 'user', title: 'Иван', clickable: true })
 ```
 **Почему плохо:** пользователь видит активный тег, но клик ничего не делает.
 **Как надо:** передавать `onclick` вместе с `clickable: true`.
+
+## Чек-лист
+
+- [ ] Тег создается через `selector.addTag()`, а не конструктором напрямую?
+- [ ] Результат `remove()` обрабатывается как `Promise`?
+- [ ] При `clickable: true` задан `onclick`?
+- [ ] Изменение цвета или текста идет через методы `TagItem`, а не через DOM?
 
 ## Связанные разделы
 

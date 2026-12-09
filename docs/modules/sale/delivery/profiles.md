@@ -13,6 +13,17 @@ tags: [bitrix, sale, delivery, profiles, parent, service]
 
 Если все профили обрабатывает один PHP-класс, в родительский обработчик добавляют методы `canHasProfiles()` и `getProfilesList()`, а `getChildrenClassNames()` возвращает класс профиля. Если профилям нужны независимые настройки или интеграции, класс выбирают по идентификатору профиля в `createProfileObject()`.
 
+## Границы
+
+- Покрывает: `PARENT_ID`, `PROFILE_ID`, `canHasProfiles()`, `getProfilesList()`, `getChildrenClassNames()`, `createProfileObject()`.
+- Не покрывает: настройки службы и расчет стоимости.
+- Смежное — `@docs/modules/sale/delivery/custom-service.md`: родительская служба доставки; `@docs/modules/sale/delivery/service-config.md`: настройки службы.
+
+## Как выбрать
+
+- Если все профили обрабатывает один класс — `getChildrenClassNames()` возвращает класс профиля.
+- Если профилям нужны независимые классы — выбирайте класс в `createProfileObject()` по `PROFILE_ID`.
+
 ## Параметры
 
 - `canHasProfiles()` — разрешает создавать профили.
@@ -171,6 +182,14 @@ class CityCourier extends \Bitrix\Sale\Delivery\Services\Base
 ### ❌ Использование `PROFILE_ID` при загрузке профиля
 **Почему плохо:** после сохранения выбор класса выполняется по `CLASS_NAME`, а `PROFILE_ID` может отсутствовать в базе.
 **Как надо:** сохранять код в `CONFIG`, а класс — в `CLASS_NAME`.
+
+## Чек-лист
+
+- [ ] Родительская служба сохранена до создания профилей и `PARENT_ID` заполнен?
+- [ ] `PROFILE_ID` сохраняется в `CONFIG`, а класс — в `CLASS_NAME`?
+- [ ] `canHasProfiles()` и `getProfilesList()` реализованы в родителе?
+- [ ] Существующие профили проверяются перед `Manager::add()`?
+- [ ] Класс профиля зарегистрирован для автозагрузки?
 
 ## Связанные разделы
 

@@ -20,6 +20,12 @@ tags: [bitrix, vue, extensions, debugging, devtools]
 
 По умолчанию BitrixVue запускается в режиме production. Для отладки включите режим разработчика.
 
+## Границы
+
+- Покрывает: сборку внешней библиотеки как Bitrix JS Extension (ESM-версия, зависимости от модулей Bitrix, `@source`, `Modify list`) и отладку через `VUEJS_DEBUG`, `VUEJS_LOCALIZATION_DEBUG`, Vue Devtools.
+- Не покрывает: подключение BitrixVue и настройку роутинга.
+- Смежное — `@docs/advanced/vue/bitrixvue-overview.md`; VueRouter как расширение — `@docs/advanced/vue/routing.md`.
+
 ## Параметры
 
 - `VUEJS_DEBUG` — включает режим разработчика.
@@ -59,6 +65,14 @@ import VueRouter from 'vue-router';
 ```
 **Почему плохо:** сторонняя библиотека может подключить свой Vue и конфликтовать с единой версией BitrixVue.
 **Как надо:** собирать библиотеку как Bitrix JS Extension с зависимостью от `ui.vue3` и экспортом нужных функций.
+
+## Чек-лист
+
+- [ ] Библиотека собрана как Bitrix JS Extension с зависимостью от `ui.vue3`?
+- [ ] В комментарии указаны `@source` и `Modify list`?
+- [ ] `VUEJS_DEBUG` и `VUEJS_LOCALIZATION_DEBUG` не определены на production?
+- [ ] Библиотека импортируется через расширение, а не напрямую?
+- [ ] Для отладки подключено расширение Vue.js Devtools?
 
 ## Связанные разделы
 

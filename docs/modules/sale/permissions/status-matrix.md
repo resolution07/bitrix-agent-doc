@@ -13,6 +13,18 @@ tags: [bitrix, sale, permissions, orderstatus, deliverystatus, statuses]
 
 Матрица статусов не заменяет проверку доступа к конкретному заказу и его сайту. Ее результат используют для фильтрации списков и для вариантов формы.
 
+## Границы
+
+- Покрывает: `OrderStatus` и `DeliveryStatus`, `getAllowedUserStatuses()`, `getStatusesUserCanDoOperations()`, `canGroupDoOperations()` и имена операций.
+- Не покрывает: проверку доступа к конкретному заказу и уровни модуля.
+- Смежное — `@docs/modules/sale/permissions/overview.md` и `@docs/modules/sale/permissions/order-checks.md`.
+
+## Как выбрать
+
+- Нужны доступные целевые статусы — `getAllowedUserStatuses()`.
+- Нужны статусы с одной операцией — `getStatusesUserCanDoOperations()`.
+- Нужно проверить набор операций сразу — `canGroupDoOperations()`.
+
 ## Параметры
 
 | Задача | Метод | Особенность |
@@ -91,6 +103,14 @@ $allowedStatuses = \Bitrix\Sale\DeliveryStatus::getAllowedUserStatuses(
 ### ❌ Использовать `getAllowedUserStatuses()` как единственную проверку
 **Почему плохо:** метод не проверяет доступ к конкретному заказу и его сайту.
 **Как надо:** дополнительно вызывать `CanUserChangeOrderStatus()` для заказа.
+
+## Чек-лист
+
+- [ ] В `getStatusesUserCanDoOperations()` передается одна операция?
+- [ ] `getAllowedUserStatuses()` дополнен проверкой доступа к заказу?
+- [ ] Используются имена операций, а не префикс `sale_status_*`?
+- [ ] Для отгрузки используется `DeliveryStatus`?
+- [ ] Для набора операций выбран `canGroupDoOperations()`?
 
 ## Связанные разделы
 

@@ -19,6 +19,18 @@ tags: [bitrix, controllers, filters, cors, content-type, session]
 
 Не включайте `CloseSession` в действие, которое записывает данные в сессию, — например, корзину или пошаговую форму. Закрытие сессии произойдет до выполнения действия, и запись потеряется без ошибки.
 
+## Границы
+
+- Покрывает: `CloseSession`, `Cors`, `ContentType`, их аргументы `$enabled`, `$origin`, `$credentials`, `$allowedTypes` и аналоги-атрибуты.
+- Не покрывает: фильтры доступа `HttpMethod`, `Authentication`, `Csrf`, `Scope`.
+- Смежное — `@docs/framework/filters/filters-overview.md`, `@docs/framework/sessions/session-basics.md`.
+
+## Как выбрать
+
+- Действие не пишет в сессию — можно включить `CloseSession`.
+- Нужен кросс-доменный доступ — `Cors` как постфильтр с конкретным `origin`.
+- Действие принимает только JSON — `ContentType` с `['application/json']` в префильтрах.
+
 ## Параметры
 
 - `CloseSession::$enabled` — по умолчанию `true`.
@@ -65,6 +77,14 @@ final class Entity extends \Bitrix\Main\Engine\Controller
 ### ❌ `Cors` с `origin: '*'` и `credentials: true`
 **Почему плохо:** браузер отклонит такой ответ, а при неверной настройке возможна утечка данных авторизованных пользователей.
 **Как надо:** указывать конкретный доверенный origin при передаче credentials.
+
+## Чек-лист
+
+- [ ] `CloseSession` не подключен к действию, которое пишет в сессию?
+- [ ] `Cors` добавлен как постфильтр, а не префильтр?
+- [ ] При `credentials: true` указан конкретный `origin`, а не `*`?
+- [ ] `ContentType` перечисляет реально допустимые типы контента?
+- [ ] Атрибут и объект фильтра задают одинаковые параметры?
 
 ## Связанные разделы
 

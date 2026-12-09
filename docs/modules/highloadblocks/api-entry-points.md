@@ -26,6 +26,12 @@ tags: [bitrix, highloadblock, api, compileentity, dataclass, components]
 в публичной части используйте компоненты `bitrix:highloadblock.list` и
 `bitrix:highloadblock.view`.
 
+## Границы
+
+- Покрывает: `HighloadBlockTable`, `compileEntity()`, `getDataClass()`, операции динамического класса, `HighloadBlockRightsTable::getOperationsName()`, компоненты списка и просмотра.
+- Не покрывает: проверку прав перед ORM-вызовом и устройство динамического класса.
+- Права — `@docs/modules/highloadblocks/events/access.md`; динамический класс — `@docs/modules/highloadblocks/architecture/dynamic-entity.md`.
+
 ## Параметры
 
 - `HighloadBlockTable::getById($id)` — описание блока.
@@ -75,6 +81,14 @@ $record = $dataClass::getList([
 ### ❌ Обращение к таблице блока напрямую
 **Почему плохо:** обход ORM теряет события, проверку пользовательских полей и синхронизацию множественных значений.
 **Как надо:** использовать динамический класс данных.
+
+## Чек-лист
+
+- [ ] Модуль `highloadblock` подключен до обращения к API?
+- [ ] Перед чтением или изменением записей проверена операция `hl_element_*`?
+- [ ] Для работы с записями используется динамический класс, а не таблица блока напрямую?
+- [ ] События записей настраиваются на динамическом ORM-объекте?
+- [ ] Для типового вывода используются компоненты `bitrix:highloadblock.list` и `bitrix:highloadblock.view`?
 
 ## Связанные разделы
 

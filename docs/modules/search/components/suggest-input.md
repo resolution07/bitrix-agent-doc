@@ -15,6 +15,12 @@ tags: [bitrix, search, components, suggest, phrases]
 
 Подсказки появятся после того, как шаблон страницы результатов передаст фразу и число совпадений в `CSearchSuggest::SetResultCount()`. Если собственный шаблон не вызывает этот метод, одного включения статистики недостаточно.
 
+## Границы
+
+- Покрывает: `bitrix:search.suggest.input`, параметры `NAME`, `VALUE`, `INPUT_SIZE`, `DROPDOWN_SIZE` и связь с `CSearchSuggest`.
+- Не покрывает: статистику поисковых фраз и параметры страницы результатов.
+- Смежное — `@docs/modules/search/components/search-page.md`, `@docs/modules/search/quality/statistics.md`.
+
 ## Параметры
 
 - `NAME` — имя поля формы. Для страницы `bitrix:search.page` используйте строку `q`.
@@ -59,6 +65,13 @@ $APPLICATION->IncludeComponent(
 ### ❌ Использование `NAME`, отличного от `q`
 **Почему плохо:** страница результатов не прочитает выбранную подсказку и поиск не выполнится.
 **Как надо:** задавать `NAME = q` для связи с `bitrix:search.page`.
+
+## Чек-лист
+
+- [ ] `NAME` равен `q` для связи с `bitrix:search.page`?
+- [ ] Шаблон вызывает `CSearchSuggest::SetResultCount()`?
+- [ ] Подсказки не считаются поиском документов по мере ввода?
+- [ ] `DROPDOWN_SIZE` ограничивает число подсказок осознанно?
 
 ## Связанные разделы
 

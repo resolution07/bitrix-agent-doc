@@ -17,6 +17,18 @@ tags: [bitrix, httpclient, d7, configuration, http]
 
 Задайте значения по умолчанию в файле `/bitrix/.settings.php`, чтобы не передавать параметры при каждом создании клиента. Настройки работают для всех запросов через `HttpClient` и применяются к legacy-методам и к PSR-18.
 
+## Границы
+
+- Покрывает: секцию `http_client_options` в `.settings.php` — таймауты, редиректы, прокси, сжатие, cURL, `bodyLengthMax`, `debugLevel`; проверку через `Configuration::getValue()`.
+- Не покрывает: методы legacy-режима, запросы PSR-18 и асинхронные вызовы.
+- Смежное — `@docs/advanced/http-client/legacy-mode.md`, `@docs/advanced/http-client/psr18-mode.md`, `@docs/advanced/http-client/async-requests.md`.
+
+## Как выбрать
+
+- Нужно получить данные, отправить форму или скачать файл — legacy-режим.
+- Нужен полный контроль над запросом или совместимость со сторонними библиотеками — PSR-18.
+- Нужны асинхронные вызовы — PSR-18 с `sendAsyncRequest()`.
+
 ## Параметры
 
 В файл `.settings.php` можно передать те же параметры, что и в конструктор класса `HttpClient`. Параметры, которые работают только в legacy-режиме, отмечены `*`.
@@ -65,6 +77,13 @@ use Bitrix\Main\Config\Configuration;
 
 print_r(Configuration::getValue('http_client_options'));
 ```
+
+## Чек-лист
+
+- [ ] Повторяющиеся параметры заданы в `http_client_options`, а не в каждом конструкторе?
+- [ ] Таймауты `socketTimeout` и `streamTimeout` заданы осознанно?
+- [ ] `bodyLengthMax` ограничивает тело ответа там, где ответ может быть большим?
+- [ ] Настройки проверены через `Configuration::getValue('http_client_options')`?
 
 ## Связанные разделы
 

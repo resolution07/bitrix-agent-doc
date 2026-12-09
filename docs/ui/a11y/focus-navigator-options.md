@@ -13,6 +13,18 @@ tags: [bitrix, ui, a11y, focus, focus-navigator, options, javascript]
 
 Если `from` не передан и текущий активный элемент находится вне контейнера, поиск следующего элемента начинается с начала контейнера. Для `getPrevious()` и `focusPrevious()` в такой ситуации подходящий предыдущий элемент не определяется, если не включен `wrap`.
 
+## Границы
+
+- Покрывает: `FocusNavigatorOptions` — `from`, `tabbableOnly`, `wrap`, `accept`, `preventScroll`, `focusVisible`.
+- Не покрывает: методы поиска и перемещения, проверку `isFocusable()` и `isTabbable()`.
+- Смежное — `@docs/ui/a11y/focus-navigator.md`, `@docs/ui/a11y/interactivity-checker-focus.md`.
+
+## Как выбрать
+
+- Нужен переход только по обычным `Tab`-элементам — `tabbableOnly: true`.
+- Нужны программно фокусируемые элементы с `tabindex="-1"` — `tabbableOnly: false`.
+- Нужен переход с последнего элемента на первый — `wrap: true`.
+
 ## Параметры
 
 ```ts
@@ -100,6 +112,14 @@ FocusNavigator.focusBySelector(container, 'input[name=');
 ```
 **Почему плохо:** исключение прерывает сценарий перемещения фокуса.
 **Как надо:** использовать валидный селектор и проверять результат на `null`.
+
+## Чек-лист
+
+- [ ] `from` принадлежит тому же контейнеру, где идет поиск?
+- [ ] `tabbableOnly` задан явно для `focusBySelector()` и `createWalker()`?
+- [ ] `accept` возвращает `true` для элементов, участвующих в навигации?
+- [ ] `wrap` включен только там, где циклический переход нужен?
+- [ ] Для `focusBySelector()` передан валидный CSS-селектор?
 
 ## Связанные разделы
 

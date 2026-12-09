@@ -18,6 +18,18 @@ SQL-запросов:
 
 Трекинг автоматически останавливается при завершении скрипта.
 
+## Границы
+
+- Покрывает: `SqlTracker` — `startTracker`, `getQueries`, `getCounter`, `getTime`, `setDepthBackTrace`, `startFileLog` и `stopFileLog`.
+- Не покрывает: поиск медленных запросов в мониторе производительности и настройку репликации.
+- Смежное — `@docs/database/query-execution/select-queries.md`, `@docs/performance/query-optimization/indexes.md`.
+
+## Как выбрать
+
+- Нужен новый замер — `startTracker(true)`.
+- Нужно продолжить текущий замер — `startTracker(false)`.
+- Нужен лог в файл — `startFileLog()` и `stopFileLog()`.
+
 ## Параметры
 
 Метод `startTracker` запускает трекинг:
@@ -110,6 +122,14 @@ $connection->query("SELECT * FROM b_module_to_module");
 // Останавливаем запись логов
 $tracker->stopFileLog();
 ```
+
+## Чек-лист
+
+- [ ] Трекинг запускается через `Application::getConnection()->startTracker()`?
+- [ ] Глубина стека задана через `setDepthBackTrace()`, если нужен контекст вызова?
+- [ ] Для поиска медленных запросов `getQueries()` сортируется по `getTime()`?
+- [ ] Запись в файл закрывается вызовом `stopFileLog()`?
+- [ ] Трекинг не остается включенным в продуктивном коде?
 
 ## Связанные разделы
 

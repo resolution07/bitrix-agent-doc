@@ -13,6 +13,19 @@ Xdebug — расширение PHP для пошаговой отладки. О
 
 Расширение входит в состав официального Docker-окружения и виртуальной машины BitrixVM. Для отладки включите расширение и настройте подключение к IDE.
 
+## Границы
+
+- Покрывает: включение Xdebug в Docker-окружении `env-docker` и BitrixVM, файл `xdebug.ini`, `client_host`, `client_port=9003`, `idekey`, `max_nesting_level`.
+- Не покрывает: особенности отладки кеша, AJAX и cron-скриптов; запуск самого Docker-окружения.
+- Отладка кеша и AJAX — `@docs/get-started/debugging/xdebug-bitrix-specifics.md`; Docker-окружение — `@docs/get-started/installation/docker.md`.
+
+## Как выбрать
+
+- Xdebug нужен в Docker — подключить `xdebug.ini` томом через `docker-compose.override.yml`.
+- Docker работает в Linux — добавить `extra_hosts` с `host.docker.internal:host-gateway`.
+- Xdebug нужен в BitrixVM — переименовать `/etc/php.d/xdebug.ini.disabled` и перезапустить PHP-FPM.
+- Отладка не должна влиять на все запросы — задать `start_with_request=trigger`.
+
 ## Параметры
 
 - `xdebug.mode=debug` — включает режим пошаговой отладки.
@@ -72,6 +85,14 @@ services:
 ### ❌ `xdebug.start_with_request=yes` в общем окружении
 **Почему плохо:** каждый запрос пытается подключиться к IDE и ждет таймаут, если IDE не запущена.
 **Как надо:** использовать режим `trigger` и запускать отладку по запросу.
+
+## Чек-лист
+
+- [ ] `xdebug.mode=debug` задан в конфигурации?
+- [ ] `xdebug.start_with_request` равен `trigger`, а не `yes`?
+- [ ] `xdebug.client_host` указывает на компьютер с IDE?
+- [ ] `xdebug.max_nesting_level` увеличен до 512?
+- [ ] Корень проекта сопоставлен с `/opt/www` или `/home/bitrix/www`?
 
 ## Связанные разделы
 

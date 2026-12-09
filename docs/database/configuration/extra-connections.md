@@ -16,6 +16,17 @@ tags: [bitrix, d7, database, connection, orm, datamanager]
 Чтобы получить конкретное подключение в коде, укажите его название в методе
 `Application::getConnection`.
 
+## Границы
+
+- Покрывает: дополнительное соединение в `connections['value']`, `Application::getConnection('имя')` и `DataManager::getConnectionName()`.
+- Не покрывает: базовые параметры соединения и работу с транзакциями.
+- Смежное — `@docs/database/configuration/connection-settings.md`, `@docs/database/transactions.md`.
+
+## Как выбрать
+
+- Соединение нужно только в коде — `Application::getConnection('имя')`.
+- ORM-класс должен работать с другой базой — переопределить `getConnectionName()`.
+
 ## Параметры
 
 - Ключ соединения в `connections['value']` — имя, по которому соединение
@@ -97,6 +108,14 @@ ORM-класса; запросы продолжат идти через `default
 ошибкой.
 **Как надо:** использовать в `getConnectionName()` ровно тот ключ, который задан
 в `connections['value']`.
+
+## Чек-лист
+
+- [ ] Ключ соединения в `connections['value']` совпадает с именем в коде?
+- [ ] `getConnectionName()` возвращает существующий ключ, а не `default` по умолчанию?
+- [ ] В целевой базе есть таблица и поля из `getTableName()` и `getMap()`?
+- [ ] Не ожидается, что `getConnection()` переключит соединение ORM-класса?
+- [ ] Секция `connections` помечена `readonly => true`?
 
 ## Связанные разделы
 

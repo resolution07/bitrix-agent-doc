@@ -21,6 +21,18 @@ tags: [bitrix, d7, response, httpresponse, headers, cookies]
 
 Метод `Application::end(0, $response)` отправляет подготовленный ответ и завершает приложение. Это удобно для обработчиков, которые формируют ответ полностью самостоятельно.
 
+## Границы
+
+- Покрывает: `Bitrix\Main\HttpResponse` — `addHeader()`, `setHeaders()`, `addCookie()`, `setContent()`, отправку через `Application::end()`.
+- Не покрывает: объект запроса и готовые форматы ответов.
+- Смежное — `@docs/framework/request-response/request.md`, `@docs/framework/request-response/response-formats.md`.
+
+## Как выбрать
+
+- Нужно изменить ответ текущей страницы — `Context::getCurrent()->getResponse()`.
+- Ответ формируется полностью вручную — создайте объект и передайте в `Application::end(0, $response)`.
+- Нужен готовый JSON или файл — см. `@docs/framework/request-response/response-formats.md`.
+
 ## Параметры
 
 - `addHeader($name, $value)` — добавить заголовок.
@@ -53,6 +65,14 @@ Application::getInstance()->end(0, $response);
 ### ❌ Установка заголовков после вывода контента
 **Почему плохо:** после начала вывода заголовки уже отправлены, и изменение не применится.
 **Как надо:** настраивать заголовки до вывода и до вызова `Application::end()`.
+
+## Чек-лист
+
+- [ ] Ответ получен из контекста или явно передан в `Application::end()`?
+- [ ] Заголовки установлены до вывода контента?
+- [ ] Cookie добавлены через `addCookie()` и читаются только в следующем запросе?
+- [ ] `setHeaders()` получает объект `HttpHeaders`, а не массив?
+- [ ] `send()` вызван, если объект создан через `new HttpResponse()`?
 
 ## Связанные разделы
 

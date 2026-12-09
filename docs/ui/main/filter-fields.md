@@ -13,6 +13,18 @@ tags: [bitrix, ui, filter, fields, php]
 
 Типы полей: `string`, `textarea`, `list`, `number`, `date`, `custom_date`, `entity_selector`, `dest_selector`, `custom_entity`.
 
+## Границы
+
+- Покрывает: типы полей `main.ui.filter` — `string`, `textarea`, `list`, `number`, `date`, `custom_date`, `entity_selector`, `dest_selector`, `custom_entity` и ключи `id`, `name`, `type`, `items`, `params`, `exclude`.
+- Не покрывает: вывод компонента фильтра, получение значений и пресеты.
+- Смежное — `@docs/ui/main/filter.md` — вывод фильтра и параметры компонента; `@docs/ui/main/filter-values.md` — получение значений.
+
+## Как выбрать
+
+- Нужен выбор из готового списка — `list`, для нескольких значений добавьте `params.multiple`.
+- Нужен выбор пользователя или другого объекта — `entity_selector` через `params.dialogOptions`.
+- Нужны диапазоны — `number` с ключами `_from` и `_to` либо `date` с `exclude`.
+
 ## Параметры
 
 - `string` и `textarea` возвращают значение по ключу поля.
@@ -106,6 +118,18 @@ $ormFilter['=STATUS'] = $filter['STATUS'];
 ```
 **Почему плохо:** при `multiple` в значении приходит массив, и сравнение с одним значением не сработает.
 **Как надо:** проверять тип значения и передавать массив в `@STATUS` или `=STATUS` в зависимости от логики.
+
+## Исключения и legacy
+
+- `dest_selector` оставлен для существующих интерфейсов: в новом фильтре используйте `entity_selector`, старый тип не получает новых возможностей.
+
+## Чек-лист
+
+- [ ] У каждого поля заданы обязательные `id` и `name`?
+- [ ] `type` записан в нижнем регистре?
+- [ ] Для `list` с `params.multiple` значение обрабатывается как массив?
+- [ ] `entity_selector` получает `dialogOptions` с `context` и `entities`?
+- [ ] `dest_selector` не используется в новом интерфейсе?
 
 ## Связанные разделы
 

@@ -18,6 +18,18 @@ tags: [bitrix, ui, entity-selector, dialog, stub, header, footer, javascript]
 - `DefaultHeader` / `DefaultFooter` — оставить стандартный контейнер и заменить содержимое;
 - `BaseHeader` / `BaseFooter` — полностью своя разметка.
 
+## Границы
+
+- Покрывает: пары `BaseStub`/`DefaultStub`, `BaseHeader`/`DefaultHeader`, `BaseFooter`/`DefaultFooter`, `stubOptions`, `render()` и `getContent()`.
+- Не покрывает: `HeaderOptions`, `FooterOptions` и футер диалога или вкладки.
+- Смежное — `@docs/ui/entity-selector/dialog-footer.md`: футер диалога.
+- Смежное — `@docs/ui/entity-selector/options-header-footer.md`: `HeaderOptions` и `FooterOptions`.
+
+## Как выбрать
+
+- Если нужно изменить текст или иконку — наследуйте `DefaultStub` и используйте `stubOptions`.
+- Если нужна своя разметка заглушки — наследуйте `BaseStub` и переопределите `render()`.
+
 ## Параметры
 
 **BaseStub / DefaultStub**
@@ -96,6 +108,13 @@ class ProjectFooter extends DefaultFooter
 ```
 **Почему плохо:** параметры из `stubOptions`, `headerOptions` и `footerOptions` передаются в конструктор и доступны через `getOption()`.
 **Как надо:** читать значения методом `getOption(name, defaultValue)`.
+
+## Чек-лист
+
+- [ ] У наследника `BaseStub`, `BaseHeader` или `BaseFooter` переопределен `render()`?
+- [ ] Параметры читаются через `getOption()`, а не из свойств класса?
+- [ ] Наследник `Default*` переопределяет `getContent()`, а не `render()`?
+- [ ] Для пустой вкладки заданы `stubOptions.title` и `subtitle`?
 
 ## Связанные разделы
 

@@ -17,6 +17,18 @@ tags: [bitrix, ui, label, php, template]
 
 Перечисления `Size` и `Icon` повторяют объекты `LabelSize` и `LabelIcon` из JavaScript. Перечисление `Style` короче: значений `TINTED_ALERT`, `TINTED_VIOLET`, `FILLED_BITRIX_GPT`, `TINTED_BITRIX_GPT` и `OUTLINE_BITRIX_GPT` в нем нет.
 
+## Границы
+
+- Покрывает: `Bitrix\UI\Public\System\Label\Label` — `create()`, конструктор, перечисления `Style`, `Size`, `Icon`, сеттеры и `render()`.
+- Не покрывает: JS-класс `Label`, Vue-компонент, стили системной метки.
+- Смежное — `@docs/ui/system/label.md`; вывод в шаблоне — `@docs/framework/components/include-component.md`.
+
+## Как выбрать
+
+- Если метка выводится в готовом HTML шаблона — PHP-класс `Label`.
+- Если метка создается в браузере — JS-класс `Label` или Vue-компонент.
+- Если нужна цепочка вызовов — `new Label()` и сеттеры до `render()`.
+
 ## Параметры
 
 Массив параметров конструктора и `create()`:
@@ -92,6 +104,14 @@ echo Label::create(['value' => 'Новый'])->render();
 ```
 **Почему плохо:** метод `render()` загружает расширение сам, повторный вызов создает лишнюю работу.
 **Как надо:** вызывать только `render()`.
+
+## Чек-лист
+
+- [ ] Передаются ли в параметрах значения перечислений `Style`, `Size`, `Icon`?
+- [ ] Не вызывается ли `Extension::load('ui.system.label')` вместе с `render()`?
+- [ ] Передается ли в `value` чистый текст без HTML?
+- [ ] Учтено ли, что `setAttribute('class', ...)` добавляет классы, а не перезаписывает?
+- [ ] Вызывается ли `render()` один раз в конце цепочки?
 
 ## Связанные разделы
 

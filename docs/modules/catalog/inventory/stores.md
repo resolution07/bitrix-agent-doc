@@ -35,6 +35,17 @@ tags: [bitrix, catalog, stores, contractors, inventory]
 (`CONTRACTOR_INDIVIDUAL`, обязательное `PERSON_NAME`). Общие поля: `EMAIL`,
 `PHONE`, `COUNTRY`, `CITY`, `ADDRESS`, `INN`, `KPP`.
 
+## Границы
+
+- Покрывает: `CCatalogStore::Add()` с `ADDRESS` и флагами, список через `StoreTable::getList()`, создание поставщика `CCatalogContractor::add()`.
+- Не покрывает: поля и остатки складов, приходные документы.
+- Поля складов — `@docs/modules/catalog/architecture/stores.md`; документы — `@docs/modules/catalog/inventory/documents.md`.
+
+## Как выбрать
+
+- Проект на «1С-Битрикс24» — поставщика создают в CRM.
+- Проект без CRM — поставщика создают через `CCatalogContractor::add()`.
+
 ## Параметры
 
 - `CCatalogStore::Add()`: `TITLE`, `ACTIVE`, `ADDRESS`, `PHONE`, `EMAIL`,
@@ -101,6 +112,14 @@ $contractorId = \CCatalogContractor::add([
 **Почему плохо:** склад нельзя однозначно выбрать в документах и фильтрах
 многосайтового проекта.
 **Как надо:** задавать `SITE_ID` и уникальный `CODE`.
+
+## Чек-лист
+
+- [ ] У склада передан обязательный `ADDRESS`?
+- [ ] Флаги `ISSUING_CENTER` и `SHIPPING_CENTER` соответствуют роли склада?
+- [ ] `SITE_ID` и уникальный `CODE` заданы в многосайтовом проекте?
+- [ ] Поставщик создается в том источнике, где он хранится: CRM или `CCatalogContractor`?
+- [ ] `PERSON_TYPE` соответствует набору обязательных реквизитов?
 
 ## Связанные разделы
 

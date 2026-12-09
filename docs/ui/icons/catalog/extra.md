@@ -13,6 +13,12 @@ tags: [bitrix, ui, icons, social, crm, reference]
 
 Каждому набору соответствует CSS-расширение: `ui.icon-set.social`, `ui.icon-set.contact-center`, `ui.icon-set.crm`, `ui.icon-set.editor`, `ui.icon-set.animated`. Значение из объекта совпадает с CSS-классом без начального `--`.
 
+## Границы
+
+- Покрывает: таблицы наборов `Social`, `ContactCenter`, `CRM`, `Editor`, `Animated` — значения объектов и CSS-классы.
+- Не покрывает: подключение библиотеки, наборы `Actions`, `Main`, `Outline`, `Solid` и их каталоги.
+- Смежное — `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
+
 ## Параметры
 
 Таблицы содержат значения из объектов наборов и соответствующие CSS-классы.
@@ -232,6 +238,13 @@ const icon = new Icon({
 
 document.getElementById('icon-container').append(icon.render());
 ```
+
+## Чек-лист
+
+- [ ] Подключено расширение того набора, из которого взята иконка?
+- [ ] Значение взято из объекта набора, а не из строки CSS-класса?
+- [ ] Для каждого набора используется свое CSS-расширение?
+- [ ] В одном интерфейсе не смешаны контурные и залитые стили?
 
 ## Связанные разделы
 

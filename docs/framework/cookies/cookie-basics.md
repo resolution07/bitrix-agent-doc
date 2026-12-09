@@ -21,6 +21,18 @@ tags: [bitrix, cookies, http, response, request]
 
 `HttpRequest::getCookie('example_cookie')` получает только cookie с префиксом и принимает имя без него. Чтобы получить cookie без префикса или прочитать исходное значение по полному имени, используйте `getCookieRaw()`. В отличие от `getCookie()`, этот метод не расшифровывает защищенные cookie.
 
+## Границы
+
+- Покрывает: `Bitrix\Main\Web\Cookie`, `HttpResponse::addCookie()`, чтение через `getCookie()` и `getCookieRaw()`, префикс `BITRIX_SM_`, значения по умолчанию.
+- Не покрывает: отдельные методы `set*`/`get*` параметров cookie и установку cookie из AJAX.
+- Смежное — `@docs/framework/cookies/cookie-parameters.md`, `@docs/framework/cookies/cookie-ajax.md`.
+
+## Как выбрать
+
+- Нужна сессионная cookie — передайте срок `0`.
+- Нужно имя без префикса — `$addPrefix = false` и чтение через `getCookieRaw()`.
+- Нужно прочитать cookie — `getCookie()` для префиксных, `getCookieRaw()` для остальных.
+
 ## Параметры
 
 - `new Cookie($name, $value, $expires, $addPrefix = true)` — объект cookie.
@@ -54,6 +66,14 @@ $response->addCookie($cookie);
 ### ❌ Использование `setName()` для cookie, которую потом читают через `getCookie()`
 **Почему плохо:** `setName()` заменяет имя без добавления префикса, и `getCookie('session_id')` не найдет такую cookie.
 **Как надо:** читать её через `getCookieRaw()` или не менять имя вручную.
+
+## Чек-лист
+
+- [ ] Cookie добавлена в ответ через `addCookie()`?
+- [ ] Значение читается в следующем запросе, а не в том же?
+- [ ] Имя при чтении через `getCookie()` передается без префикса `BITRIX_SM_`?
+- [ ] Для cookie без префикса используется `getCookieRaw()`?
+- [ ] `Secure` включен, если сайт работает по HTTPS?
 
 ## Связанные разделы
 

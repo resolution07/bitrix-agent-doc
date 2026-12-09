@@ -13,6 +13,17 @@ tags: [bitrix, ui, sidepanel, slider, javascript]
 
 Основной API доступен через глобальный объект `BX.SidePanel.Instance`. PHP-код только загружает расширение на страницу, а открытие и управление панелью выполняет JavaScript в браузере.
 
+## Границы
+
+- Покрывает: расширение `main.sidepanel`, `BX.SidePanel.Instance.open(url, options)`, возвращаемое значение и `contentCallback`.
+- Не покрывает: параметры слайдера, события и автопривязку, управление стеком.
+- Смежное — `@docs/ui/main/sidepanel-options.md`; `@docs/ui/main/sidepanel-events-and-anchors.md`.
+
+## Как выбрать
+
+- Нужна отдельная страница в панели — передайте чистый `url`.
+- Нужно содержимое без iframe — используйте `contentCallback` со стабильным `url`.
+
 ## Параметры
 
 Метод `BX.SidePanel.Instance.open(url, options)`:
@@ -94,6 +105,14 @@ showSuccess();
 ```
 **Почему плохо:** слайдер может не открыться, а код продолжит сценарий, будто окно показано.
 **Как надо:** проверять возвращаемое значение и обрабатывать отказ.
+
+## Чек-лист
+
+- [ ] В `url` нет параметров `IFRAME` и `IFRAME_TYPE`?
+- [ ] Результат `open()` проверяется на `false`?
+- [ ] `url` при `contentCallback` стабилен?
+- [ ] Расширение загружено через `Extension::load('main.sidepanel')`?
+- [ ] `contentCallback` возвращает DOM-узел, строку или `Promise`?
 
 ## Связанные разделы
 

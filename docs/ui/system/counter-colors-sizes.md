@@ -13,6 +13,18 @@ tags: [bitrix, ui, counter, color, size, air-design]
 
 Цвет и стиль не работают вместе. С `useAirDesign: true` фон счетчика задает `style`, а `color` на него не влияет. Без Air Design работает `color`, а `style` не применяется.
 
+## Границы
+
+- Покрывает: `CounterColor`, `CounterSize` с высотами SMALL, MEDIUM, LARGE и `CounterStyle` для Air Design, а также правило их совместимости.
+- Не покрывает: параметры конструктора счетчика, методы изменения, счетчик кнопки.
+- Смежное — `@docs/ui/system/counter.md`; счетчик кнопки — `@docs/ui/controls/buttons-counters.md`.
+
+## Как выбрать
+
+- Если Air Design включен — фон задает `style`, а `color` не действует.
+- Если Air Design выключен — цвет задает `color`, а `style` не применяется.
+- Если фон темный — подходят `LIGHT`, `WHITE` и `DARK`, иначе основные цвета.
+
 ## Параметры
 
 `CounterColor` — действует, когда Air Design выключен:
@@ -94,6 +106,14 @@ const counter = new Counter({ style: CounterStyle.FILLED_WARNING });
 ```
 **Почему плохо:** без `useAirDesign: true` стиль не применяется, счетчик останется в обычном оформлении.
 **Как надо:** включать `useAirDesign: true` или задавать цвет через `CounterColor`.
+
+## Чек-лист
+
+- [ ] Не переданы ли `color` и `style` одновременно?
+- [ ] Включен ли `useAirDesign`, если используется `CounterStyle`?
+- [ ] Выбран ли размер из `CounterSize`, а не произвольное число?
+- [ ] Учтено ли, что `LIGHT`, `WHITE` и `DARK` рассчитаны на темный фон?
+- [ ] Проверена ли высота счетчика в обоих режимах: с Air Design и без?
 
 ## Связанные разделы
 

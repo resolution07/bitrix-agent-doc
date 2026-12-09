@@ -18,6 +18,12 @@ tags: [bitrix, documentgenerator, result, getfile, downloadurl, pdfurl]
 Ссылки на производные форматы могут отсутствовать без ошибки, пока выполняется
 асинхронное преобразование.
 
+## Границы
+
+- Покрывает: ключи `Result` после `getFile()`: `id`, `downloadUrl`, `title`, `number`, `isTransformationError`, `pullTag`, `pdfUrl`, `imageUrl`, `printUrl`.
+- Не покрывает: создание документа и разбор ошибок по этапам.
+- Смежное — `@docs/modules/documentgenerator/documents/create-and-save.md`; `@docs/modules/documentgenerator/documents/errors.md`.
+
 ## Параметры
 
 | Ключ | Тип | Описание |
@@ -68,6 +74,14 @@ $pdfUrl = isset($data['pdfUrl']) ? (string)$data['pdfUrl'] : null;
 ### ❌ Сохранение `downloadUrl` как постоянного адреса
 **Почему плохо:** реализация хранилища и параметры доступа могут измениться. Старый URL перестанет работать.
 **Как надо:** повторно загружать документ и получать актуальные ссылки.
+
+## Чек-лист
+
+- [ ] `isSuccess()` проверен до чтения `getData()`?
+- [ ] `downloadUrl` не сохраняется как постоянный адрес?
+- [ ] `pdfUrl` читается с учетом `isTransformationError`?
+- [ ] Значения `Uri` приводятся к строке на границе приложения?
+- [ ] `checkFields()` не используется как проверка сохранения файла?
 
 ## Связанные разделы
 

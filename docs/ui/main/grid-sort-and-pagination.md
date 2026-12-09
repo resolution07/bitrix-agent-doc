@@ -17,6 +17,18 @@ tags: [bitrix, ui, grid, sorting, pagination, php]
 
 Если передан `ROW_LAYOUT`, компонент отключает сортировку колонок и строк.
 
+## Границы
+
+- Покрывает: `ALLOW_SORT`, `SORT`, `Options::getSorting()`, `PageNavigation`, `getNavParams()`, `NAV_OBJECT`, `PAGE_SIZES`, `SHOW_PAGINATION` и `TOTAL_ROWS_COUNT`.
+- Не покрывает: описание колонок и строк, действия строк.
+- Смежное — `@docs/ui/main/grid.md` — вывод таблицы; `@docs/ui/main/grid-columns-and-rows.md` — ключи колонок и строк.
+
+## Как выбрать
+
+- Нужна сортировка — задайте `sort` у колонки, включите `ALLOW_SORT` и передайте `SORT`.
+- Нужна пагинация — используйте `PageNavigation` с `setRecordCount()` и `NAV_OBJECT`.
+- Нужен выбор размера страницы — берите значение из `getNavParams()`.
+
 ## Параметры
 
 - `ALLOW_SORT` — включает сортировку по колонкам с ключом `sort`.
@@ -134,6 +146,14 @@ $nav->setPageSize(20);
 ```
 **Почему плохо:** пользовательский выбор размера страницы из интерфейса игнорируется и теряется между запросами.
 **Как надо:** брать размер через `$gridOptions->getNavParams()`.
+
+## Чек-лист
+
+- [ ] Колонки с `sort` сопровождены `ALLOW_SORT`?
+- [ ] `SORT` передается в `order` выборки `getList()`?
+- [ ] К выборке применены `$nav->getLimit()` и `$nav->getOffset()`?
+- [ ] Размер страницы берется из `$gridOptions->getNavParams()`?
+- [ ] `setRecordCount()` вызван с общим количеством записей?
 
 ## Связанные разделы
 

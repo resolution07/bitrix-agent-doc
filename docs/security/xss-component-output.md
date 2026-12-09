@@ -22,6 +22,18 @@ tags: [bitrix, security, xss, components, arresult, getnext]
 `<b>Название</b>`, поле `$arResult['NAME']` содержит
 `&lt;b&gt;Название&lt;/b&gt;`, а `$arResult['~NAME']` — исходную строку с тегами.
 
+## Границы
+
+- Покрывает: поля `NAME` и `~NAME` в `$arResult`, аргументы `CDBResult::GetNext()` и `CIBlockResult::GetNext()`, экранирование URL.
+- Не покрывает: общее экранирование HTML и JavaScript.
+- Смежное — `@docs/security/xss.md`; экранирование JS — `@docs/security/xss-javascript.md`.
+
+## Как выбрать
+
+- Нужно вывести подготовленный HTML из `NAME` — выводить как есть.
+- Нужно вывести исходное значение — `~NAME` через `htmlspecialcharsbx()`.
+- В поле пользовательский HTML — применять санитайзер.
+
 ## Параметры
 
 `CDBResult::GetNext($bTextHtmlAuto = true, $use_tilda = true)`:
@@ -82,6 +94,13 @@ tags: [bitrix, security, xss, components, arresult, getnext]
 HTML-экранирования, и кавычка в адресе выходит из атрибута.
 
 **Как надо:** применять `htmlspecialcharsbx` к URL перед подстановкой в атрибут.
+
+## Чек-лист
+
+- [ ] `$arResult['NAME']` не экранируется повторно?
+- [ ] `$arResult['~NAME']` экранируется перед выводом?
+- [ ] URL из `GetNext(true, false)` экранирован в атрибуте?
+- [ ] Проверено, как конкретный компонент заполняет `$arResult`?
 
 ## Связанные разделы
 

@@ -17,6 +17,18 @@ tags: [bitrix, sale, properties, events, eventresult, validation]
 
 События изменения объекта в памяти не означают, что данные записаны в базу. Надежный результат дает `Order::save()` с последующей проверкой сохраненного состояния.
 
+## Границы
+
+- Покрывает: `OnBeforeSalePropertyValueSetField`, `OnSalePropertyValueSetField`, `OnSalePropertyValueEntitySaved`, `OnSalePropertyValueDeleted`, параметры и нормализацию значения.
+- Не покрывает: очистку значений и события заказа.
+- Смежное — `@docs/modules/sale/properties/edit.md` и `@docs/modules/sale/orders/events.md`.
+
+## Как выбрать
+
+- Нужна нормализация до изменения — `OnBeforeSalePropertyValueSetField` с `EventResult`.
+- Нужно сравнить новое и прежнее значение — `OnSalePropertyValueSetField`.
+- Нужно изменить значение при сохранении — `OnSaleOrderBeforeSaved`.
+
 ## Параметры
 
 - `OnBeforeSalePropertyValueSetField` — `ENTITY`, `NAME`, `VALUE`; обработчик возвращает новое значение в `EventResult`.
@@ -83,6 +95,14 @@ EventManager::getInstance()->addEventHandler(
 ### ❌ Использование `OnSalePropertyValueDeleted` для очистки пустым значением
 **Почему плохо:** пустое значение не вызывает это событие, обработчик не сработает.
 **Как надо:** для удаления вызывать `PropertyValue::delete()` и сохранять заказ.
+
+## Чек-лист
+
+- [ ] Обработчик проверяет `NAME` и код свойства?
+- [ ] Нормализация возвращается через `EventResult` с ключом `VALUE`?
+- [ ] Внутри обработчика не вызывается `setValue()` для того же объекта?
+- [ ] `OnSalePropertyValueEntitySaved` не считается подтверждением записи?
+- [ ] Для удаления используется `delete()`, а не пустое значение?
 
 ## Связанные разделы
 

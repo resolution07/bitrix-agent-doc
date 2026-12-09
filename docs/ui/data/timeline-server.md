@@ -1,6 +1,6 @@
 ---
 title: "Серверная часть комментариев ui.timeline"
-description: "Классы Bitrix\UI\Timeline\Comment и CommentParser: ответы редактора, сохранение вложений, упоминания, разбор BB-кодов в HTML и текст."
+description: "Классы Bitrix\\UI\\Timeline\\Comment и CommentParser: ответы редактора, сохранение вложений, упоминания, разбор BB-кодов в HTML и текст."
 ai_summary: "Bitrix\\UI\\Timeline\\Comment собирает ответы для редактора: getVisualEditorResponse, getFilesContentResponse, saveFiles, getFileUserFields, sendMentions. CommentParser разбирает BB-коды: getHtml, getText, getMentionedUserIds, setUserFields. Разбор зависит от модулей blog, forum, socialnetwork; упоминания работают с im, вложения — с disk."
 tags: [bitrix, ui, timeline, php, comments, bbcode]
 ---
@@ -12,6 +12,17 @@ tags: [bitrix, ui, timeline, php, comments, bbcode]
 Серверную часть комментариев обслуживают два класса пространства имен `Bitrix\UI\Timeline`. Через них отвечают на асинхронные события редактора: собирают HTML визуального редактора, разбирают текст и рассылают уведомления об упоминаниях.
 
 Класс `Comment` строит ответы для интерфейса. Конструктор принимает идентификатор объекта пользовательских полей и имя поля для вложений — через них класс находит файлы, приложенные к комментарию.
+
+## Границы
+
+- Покрывает: `Bitrix\UI\Timeline\Comment` (`getVisualEditorResponse`, `getFilesContentResponse`, `saveFiles`, `sendMentions`) и `CommentParser` (`getHtml`, `getText`, `getMentionedUserIds`).
+- Не покрывает: JavaScript-редактор и ленту, коды ошибок загрузки файлов.
+- Смежное — `@docs/ui/data/timeline.md`; редактор — `@docs/ui/data/timeline-comments.md`.
+
+## Как выбрать
+
+- Нужен HTML для `htmlDescription` — `getHtml()`; нужен текст для поиска и `textDescription` — `getText()`.
+- Нужны уведомления об упоминаниях — `sendMentions()` при установленном `im`; без модуля функцию отключают.
 
 ## Параметры
 
@@ -72,6 +83,14 @@ $comment->sendMentions($id, $userId, $text, $message);
 ```
 **Почему плохо:** лента ожидает миллисекунды, поэтому запись с секундами попадет в 1970 год.
 **Как надо:** умножать на `1000`: `$createdTime->getTimestamp() * 1000`.
+
+## Чек-лист
+
+- [ ] `createdTimestamp` собирается умножением секунд на `1000`?
+- [ ] Модули `blog`, `forum`, `socialnetwork` учтены при разборе BB-кодов?
+- [ ] Вызов `sendMentions()` защищен проверкой модуля `im`?
+- [ ] `saveFiles()` не вызывается без модуля `disk`, если вложения не нужны?
+- [ ] Для `htmlDescription` используется `getHtml()`, для текста — `getText()`?
 
 ## Связанные разделы
 

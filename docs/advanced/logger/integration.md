@@ -21,6 +21,18 @@ tags: [bitrix, logger, dependency-injection, factory, psr3, d7]
 
 Фабрика — встроенный механизм, который создает логгер по текстовому идентификатору. Она позволяет получать логгер внутри класса, а не передавать его вручную.
 
+## Границы
+
+- Покрывает: `LoggerAwareInterface` и `LoggerAwareTrait`, `Logger::create()`, `NullLogger`, внедрение логгера через конструктор и секцию `services` в `.settings.php`.
+- Не покрывает: встроенные логгеры и уровни, форматирование сообщений.
+- Смежное — `@docs/advanced/logger/overview-and-loggers.md`, `@docs/advanced/logger/settings.md`, `@docs/get-started/composer/composer-overview.md`.
+
+## Как выбрать
+
+- Новый класс под контролем — `LoggerAwareInterface` и `setLogger()`.
+- Код проекта менять нельзя — получение логгера через `Logger::create()`.
+- Сервис в DI — внедрение `LoggerInterface` через конструктор.
+
 ## Параметры
 
 - `LoggerAwareInterface::setLogger(LoggerInterface $logger)` — установка логгера.
@@ -171,6 +183,13 @@ if ($this->logger !== null) {
 ```
 **Почему плохо:** проверки загромождают код, а message и context все равно формируются даже при отключенном логе.
 **Как надо:** использовать `\Psr\Log\NullLogger`, который принимает сообщения и ничего не записывает.
+
+## Чек-лист
+
+- [ ] Класс реализует `LoggerAwareInterface` или получает `LoggerInterface` в конструкторе?
+- [ ] Логгер не создается через `new FileLogger()` внутри бизнес-логики?
+- [ ] Вместо проверок `if ($logger)` используется `NullLogger`?
+- [ ] Конкретная реализация логгера задана в `.settings.php` модуля?
 
 ## Связанные разделы
 

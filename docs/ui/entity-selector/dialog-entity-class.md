@@ -13,6 +13,18 @@ tags: [bitrix, ui, entity-selector, dialog, entity, javascript]
 
 `Entity` объединяет элементы одного типа и хранит общие параметры отображения, поиска и загрузки. Параметры `options` получает PHP-провайдер.
 
+## Границы
+
+- Покрывает: JS-класс `Entity` — `getId()`, `getOptions()`, `getItemOptions()`, `hasDynamicLoad()`, `hasDynamicSearch()`, `getFilters()`, `addFilter()`.
+- Не покрывает: структуру `EntityOptions`, загрузку элементов и клиентский поиск.
+- Смежное — `@docs/ui/entity-selector/dialog-entity-options.md`: параметры `EntityOptions`.
+- Смежное — `@docs/ui/entity-selector/dialog-entities.md`: загрузка элементов.
+
+## Как выбрать
+
+- Если тип нужен при создании диалога — передавайте его в `DialogOptions.entities`.
+- Если тип добавляется позже — используйте `Dialog.addEntity(new Entity(...))`.
+
 ## Параметры
 
 **Идентификация и параметры**
@@ -79,6 +91,13 @@ entity.addFilter({ id: 'activeProjects' });
 ```
 **Почему плохо:** сервер не найдет класс фильтра, и ограничение не применится.
 **Как надо:** регистрировать фильтр в настройках модуля и передавать его `id`.
+
+## Чек-лист
+
+- [ ] Тип объекта создается с обязательным `id`?
+- [ ] `dynamicLoad` и `dynamicSearch` заданы до открытия диалога?
+- [ ] `addFilter()` получает `id` фильтра, зарегистрированного в модуле?
+- [ ] `getOptions()` возвращает параметры, которые ожидает PHP-провайдер?
 
 ## Связанные разделы
 

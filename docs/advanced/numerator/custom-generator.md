@@ -17,6 +17,17 @@ tags: [bitrix, numerator, generators, events, d7]
 
 Если генератор должен настраиваться из интерфейса, реализуйте интерфейс `UserConfigurable`. Он включает поля настроек в форму нумератора и позволяет хранить конфигурацию вместе с остальными параметрами. Генератор может обрабатывать не все слова шаблона: остальные оставляют без изменений другие генераторы.
 
+## Границы
+
+- Покрывает: регистрацию генератора в `onNumberGeneratorsClassesCollect`, наследование от `NumberGenerator`, методы `getConfig`, `setConfig`, `parseTemplate`, `validateConfig` и `UserConfigurable`.
+- Не покрывает: встроенные генераторы и создание самого нумератора.
+- Смежное — `@docs/advanced/numerator/overview.md`; создание нумератора — `@docs/advanced/numerator/create-and-manage.md`.
+
+## Как выбрать
+
+- Генератор должен настраиваться из интерфейса — реализуйте `UserConfigurable` и `getSettingsFields()`.
+- Достаточно подстановки без настроек — наследуйте `NumberGenerator` без `UserConfigurable`.
+
 ## Параметры
 
 Класс-генератор наследуется от `NumberGenerator` и реализует методы:
@@ -121,6 +132,15 @@ class TimeNumberGenerator extends NumberGenerator implements UserConfigurable
 ```
 
 После подключения класса в интерфейсе отображается кнопка `time`. Клик по кнопке вставляет слово `{TIME}` в шаблон.
+
+## Чек-лист
+
+- [ ] Класс зарегистрирован в событии `onNumberGeneratorsClassesCollect`?
+- [ ] Класс наследуется от `\Bitrix\Main\Numerator\Generator\NumberGenerator`?
+- [ ] `parseTemplate()` подставляет значение вместо служебного слова?
+- [ ] `getTemplateWordsForParse()` перечисляет все обрабатываемые слова?
+- [ ] `getAvailableForType()` возвращает поддерживаемые типы нумераторов?
+- [ ] Реализован `validateConfig()` с проверкой настроек?
 
 ## Связанные разделы
 

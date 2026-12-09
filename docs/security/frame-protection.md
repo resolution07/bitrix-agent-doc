@@ -25,6 +25,17 @@ tags: [bitrix, security, frame-protection, clickjacking, x-frame-options, csp]
 `X-Frame-Options`, если получили оба заголовка. Заголовок `X-Frame-Options` нужен
 для браузеров без поддержки `frame-ancestors`.
 
+## Границы
+
+- Покрывает: защиту от фреймов и кликджекинга, заголовки `X-Frame-Options: SAMEORIGIN` и `Content-Security-Policy: frame-ancestors`.
+- Не покрывает: настройку заголовка в NGINX BitrixVM, требования уровней безопасности.
+- Смежное — `@docs/security/frame-protection-bitrixvm.md`; высокий уровень — `@docs/security/proactive-security-high-level.md`.
+
+## Как выбрать
+
+- Внешние сервисы используют фреймы — добавить исключения для разделов.
+- Нужен полный запрет встраивания — значение `DENY`.
+
 ## Параметры
 
 - **Включить ограничение работы во фрейме** — основной переключатель защиты.
@@ -61,6 +72,13 @@ tags: [bitrix, security, frame-protection, clickjacking, x-frame-options, csp]
 
 **Как надо:** использовать оба заголовка, как это делает Bitrix: `X-Frame-Options`
 для старых браузеров и `Content-Security-Policy: frame-ancestors` для современных.
+
+## Чек-лист
+
+- [ ] Защита включена в разделе Проактивная защита?
+- [ ] Для сервисов, работающих через фреймы, заданы исключения?
+- [ ] Сайт отправляет оба заголовка — `X-Frame-Options` и CSP?
+- [ ] Заголовок не дублируется настройкой NGINX?
 
 ## Связанные разделы
 

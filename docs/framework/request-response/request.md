@@ -19,6 +19,18 @@ Request — это абстрактный класс, который предо�
 
 Класс `HttpRequest` — наследник `Request` для HTTP-запросов. Он предоставляет доступ к методу запроса, URL и переданным параметрам вместо глобальных переменных `$_GET` и `$_POST`. Создавать объект вручную не требуется: его получают через приложение и контекст.
 
+## Границы
+
+- Покрывает: `Bitrix\Main\Request` и `HttpRequest` — `get()`, `getQuery()`, `getPost()`, `getFile()`, `getCookie()`, `getRequestMethod()`, `isAjaxRequest()`, экранирование.
+- Не покрывает: объект ответа и установку cookie.
+- Смежное — `@docs/framework/request-response/response.md`, `@docs/framework/cookies/cookie-basics.md`.
+
+## Как выбрать
+
+- Нужен параметр из GET или POST — `get()`; из конкретного источника — `getQuery()` или `getPost()`.
+- Нужно узнать тип запроса — `isPost()`, `isAjaxRequest()` или `isHttps()`.
+- Нужен адрес страницы — `getRequestUri()` или `getRequestedPage()`.
+
 ## Параметры
 
 - `get($name)` — параметр из объединенных GET и POST.
@@ -52,6 +64,14 @@ if (is_string($email))
 ### ❌ Вывод значения запроса без экранирования
 **Почему плохо:** `getQuery()` может вернуть строку, массив или `null`; прямой вывод в HTML создает XSS и ошибки типов.
 **Как надо:** проверять `is_string()` и применять `htmlspecialcharsbx()` или `HtmlFilter::encode()`.
+
+## Чек-лист
+
+- [ ] Значения читаются через `getQuery()` или `getPost()`, а не из `$_GET` и `$_POST`?
+- [ ] Перед выводом проверяется `is_string()` и применяется `htmlspecialcharsbx()`?
+- [ ] Метод `set()` не используется, так как бросает `NotSupportedException`?
+- [ ] Для загруженных файлов используется `getFile()`, а не `$_FILES`?
+- [ ] Тип запроса проверяется через `isPost()` или `getRequestMethod()`?
 
 ## Связанные разделы
 

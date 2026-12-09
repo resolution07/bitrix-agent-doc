@@ -13,6 +13,17 @@ tags: [bitrix, sale, checkout, events, component, ajax]
 
 Используйте события компонента, если логика относится именно к публичному оформлению. Для общих правил заказа, которые должны работать в административном разделе и фоновых задачах, используйте события объектной модели `sale`.
 
+## Границы
+
+- Покрывает: события `OnSaleComponentOrder*`, их параметры, `addEventHandlerCompatible()`, флаги `RECREATE_ORDER` и `CALCULATE_PAYMENT`, изменение `JS_DATA` и AJAX-ответа.
+- Не покрывает: события объектной модели `sale`, подтверждение и оплату заказа.
+- События объектной модели — `@docs/modules/sale/orders/events.md`; подтверждение — `@docs/modules/sale/orders/checkout/confirm-and-pay.md`.
+
+## Как выбрать
+
+- Логика только для публичного оформления — событие компонента; правило для всех сценариев — событие объектной модели.
+- Изменились данные нескольких частей заказа — `RECREATE_ORDER = 'Y'`; изменился только выбор оплаты — `CALCULATE_PAYMENT = 'Y'`.
+
 ## Параметры
 
 | Событие | Момент вызова | Сценарий |
@@ -108,6 +119,18 @@ EventManager::getInstance()->addEventHandlerCompatible(
 ### ❌ Действие в `OnSaleComponentOrderOneStepComplete` без проверки `$orderId`
 **Почему плохо:** при ошибке сохранения идентификатор может быть пустым.
 **Как надо:** проверять `$orderId` и результат сохранения перед внешним действием.
+
+## Исключения и legacy
+
+- События `OnSaleComponentOrderOneStep*` — старый совместимый механизм; в новых проектах используйте `OnSaleComponentOrderCreated` и `OnSaleComponentOrderResultPrepared`.
+
+## Чек-лист
+
+- [ ] Обработчик зарегистрирован через `addEventHandlerCompatible()` в `init.php`, а не в шаблоне?
+- [ ] В событии компонента не вызывается `Order::save()`?
+- [ ] Для изменения нескольких частей заказа выставляется `RECREATE_ORDER = 'Y'`?
+- [ ] Для изменения только оплат выставляется `CALCULATE_PAYMENT = 'Y'`?
+- [ ] В `OnSaleComponentOrderOneStepComplete` проверяется `$orderId`?
 
 ## Связанные разделы
 

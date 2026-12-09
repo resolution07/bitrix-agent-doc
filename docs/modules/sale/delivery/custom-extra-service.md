@@ -19,6 +19,12 @@ tags: [bitrix, sale, delivery, extraservices, custom, events]
 - `prepareParamsToSave()` — подготовка параметров перед сохранением, например приведение стоимости к числу;
 - `getAdminParamsControl()` — поле настройки в административной форме службы доставки.
 
+## Границы
+
+- Покрывает: наследование `ExtraServices\Base`, `getClassTitle()`, `getCostShipment()`, `prepareParamsToSave()`, `getAdminParamsControl()`, регистрацию события.
+- Не покрывает: встроенные типы услуг и расчет стоимости доставки.
+- Смежное — `@docs/modules/sale/delivery/extra-services.md`: встроенные услуги; `@docs/modules/sale/delivery/custom-service.md`: собственная служба доставки.
+
 ## Параметры
 
 - `$this->params` — параметры услуги, включая `PRICE`.
@@ -120,6 +126,14 @@ $eventManager->addEventHandler(
 ### ❌ Возврат строки из `getCostShipment()`
 **Почему плохо:** стоимость участвует в арифметике, и строка приводит к неверному расчету.
 **Как надо:** приводить значение к `float`.
+
+## Чек-лист
+
+- [ ] Класс наследует `Bitrix\Sale\Delivery\ExtraServices\Base`?
+- [ ] В конструкторе задан `$this->params['TYPE']`?
+- [ ] `getCostShipment()` возвращает `float`, а не строку?
+- [ ] Класс зарегистрирован событием `onSaleDeliveryExtraServicesClassNamesBuildList`?
+- [ ] Класс указан в `CLASS_NAME` записи дополнительной услуги?
 
 ## Связанные разделы
 

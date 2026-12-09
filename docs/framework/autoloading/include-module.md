@@ -17,6 +17,17 @@ tags: [bitrix, d7, autoloading, loader, modules]
 
 Если модуль обязателен для работы кода, используйте `Loader::requireModule()`. По умолчанию этот метод выбрасывает `LoaderException`, когда `includeModule()` возвращает `false`. Метод `Loader::setRequireThrowException(false)` отключает это поведение: `requireModule()` возвращает `false` при неудачном подключении. Проверка имени модуля продолжает выбрасывать исключение.
 
+## Границы
+
+- Покрывает: `Loader::includeModule()`, `requireModule()`, `setRequireThrowException()`, поиск модуля в `/local/modules/` и `/bitrix/modules/`, роль `include.php`.
+- Не покрывает: соглашение о классах модуля и явную регистрацию классов.
+- Смежное — `@docs/framework/autoloading/module-classes.md` — классы в `lib/`; `@docs/framework/autoloading/custom-autoloading.md` — регистрация классов.
+
+## Как выбрать
+
+- Если модуль обязателен — `requireModule()`, если может отсутствовать — `includeModule()` с проверкой результата.
+- Если исключение при отсутствии модуля не нужно — `setRequireThrowException(false)`.
+
 ## Параметры
 
 - `includeModule(string $moduleName)` — подключает модуль. Возвращает `true`, если модуль подключен, и `false`, если модуль не установлен, его папка отсутствует или файл `include.php` вернул `false`.
@@ -58,6 +69,18 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/crm/lib/foo.php';
 ### ❌ Игнорирование результата `includeModule()`
 **Почему плохо:** `false` означает, что модуль не установлен или `include.php` вернул `false`; дальнейший вызов классов модуля приведет к фатальной ошибке. Ошибки и исключения из кода `include.php` при этом не следует считать результатом `false`.
 **Как надо:** проверять результат или использовать `requireModule()`, если модуль обязателен.
+
+## Исключения и legacy
+
+- `include.php` для классов не создают: файл нужен только для процедурного API, констант и legacy-кода.
+
+## Чек-лист
+
+- [ ] Результат `includeModule()` проверяется или используется `requireModule()`?
+- [ ] В коде нет `require` файлов модуля по абсолютному пути?
+- [ ] `include.php` не создан ради классов, которые грузятся по namespace?
+- [ ] Обрабатывается `LoaderException` при пустом или некорректном имени модуля?
+- [ ] Модуль подключается до первого обращения к его классам?
 
 ## Связанные разделы
 

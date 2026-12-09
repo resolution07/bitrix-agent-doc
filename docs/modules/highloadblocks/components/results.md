@@ -36,6 +36,12 @@ tags: [bitrix, highloadblock, components, arresult, templates, escaping]
 `/local/templates/<шаблон_сайта>/components/bitrix/<имя_компонента>/<имя_копии>/`
 и передайте имя копии вторым аргументом `IncludeComponent()`.
 
+## Границы
+
+- Покрывает: ключи `$arResult` списка и детального просмотра, HTML полей из `getListView()`, копирование шаблона в `/local`.
+- Не покрывает: параметры компонентов и экранирование в шаблонах CMS.
+- Параметры списка — `@docs/modules/highloadblocks/components/list.md`; просмотр — `@docs/modules/highloadblocks/components/view.md`.
+
 ## Параметры
 
 - `rows`, `fields`, `tableColumns` — результат списка.
@@ -101,6 +107,14 @@ $fileHtml = $USER_FIELD_MANAGER->getListView(
 ### ❌ Правка файлов в `/bitrix/components/bitrix/`
 **Почему плохо:** обновление продукта перезапишет изменения.
 **Как надо:** копировать шаблон в `/local/templates`.
+
+## Чек-лист
+
+- [ ] Подготовленный HTML отображаемого поля не экранируется повторно?
+- [ ] Сырые значения из `row` экранируются через `htmlspecialcharsbx()`?
+- [ ] Шаблон скопирован в `/local/templates`, а файлы в `/bitrix/components/bitrix/` не изменены?
+- [ ] Ключ `nav_object` используется только при положительном `ROWS_PER_PAGE`?
+- [ ] При заполненном `ERROR` шаблон выводит ошибку и прекращает работу?
 
 ## Связанные разделы
 

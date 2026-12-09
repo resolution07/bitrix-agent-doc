@@ -30,6 +30,17 @@ tags: [bitrix, catalog, service, products, price]
 Услуга, как и обычный товар, участвует в корзине и заказе, но правила
 складского учета к ней не применяются.
 
+## Границы
+
+- Покрывает: три шага создания услуги — `CIBlockElement::Add()`, `Model\Product::add()` с `TYPE_SERVICE`, `Model\Price::add()`.
+- Не покрывает: создание простого товара и работу с ценами.
+- Простой товар — `@docs/modules/catalog/products/simple-product.md`; цены — `@docs/modules/catalog/prices/product-prices.md`.
+
+## Как выбрать
+
+- Продается работа или цифровой результат — `TYPE_SERVICE`.
+- Продается физический товар с остатком — `TYPE_PRODUCT`.
+
 ## Параметры
 
 - `CIBlockElement::Add()`: `IBLOCK_ID`, `NAME`, `CODE`, `ACTIVE`.
@@ -87,6 +98,13 @@ $priceResult = \Bitrix\Catalog\Model\Price::add([
 **Почему плохо:** позиция попадет в каталог, но корзина не сможет рассчитать
 стоимость.
 **Как надо:** добавлять цену через `Model\Price::add()`.
+
+## Чек-лист
+
+- [ ] Товарная запись создана с типом `TYPE_SERVICE`?
+- [ ] Услуге не задаются складские остатки и `QUANTITY_TRACE`?
+- [ ] Для услуги добавлена цена через `Model\Price::add()`?
+- [ ] Результаты `Model\Product::add()` и `Model\Price::add()` проверены?
 
 ## Связанные разделы
 

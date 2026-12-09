@@ -19,6 +19,18 @@ tags: [bitrix, cookies, ajax, controllers, csrf, crypto]
 
 Шифрованные cookie `\Bitrix\Main\Web\CryptoCookie` позволяют передавать данные пользователю без раскрытия их содержимого и без изменения. Для шифрования данных ядром необходимо указать `crypto_key` в файле настроек `/bitrix/.settings.php`. Защищенные cookie нельзя прочитать через `getCookie()`: для исходного значения используется `getCookieRaw()`.
 
+## Границы
+
+- Покрывает: установку cookie из AJAX-действия через `addCookie()`, `DisablePrefilters` для гостей, `CryptoCookie` и ключ `crypto_key`.
+- Не покрывает: базовые операции с cookie и полный набор параметров cookie.
+- Смежное — `@docs/framework/cookies/cookie-basics.md`, `@docs/security/csrf-controller-actions.md`.
+
+## Как выбрать
+
+- Действие должно быть доступно гостям — `DisablePrefilters` только для `Authentication`.
+- Действие меняет cookie — оставляйте `Csrf` и ограничьте метод `POST`.
+- Значение нельзя раскрывать клиенту — `CryptoCookie` с `crypto_key`.
+
 ## Параметры
 
 - `#[DisablePrefilters([AuthenticationFilter::class])]` — действие доступно гостям.
@@ -71,6 +83,14 @@ setCityCookie('Granada')
 ### ❌ Запись в cookie значения без проверки типа
 **Почему плохо:** массив или объект в cookie приведет к ошибке сериализации, а произвольная строка — к неожиданному поведению фильтра.
 **Как надо:** проверять `is_string()` и непустое значение после `trim()`.
+
+## Чек-лист
+
+- [ ] Действие ограничено методом `POST`?
+- [ ] `Csrf`-фильтр не отключен у действия, меняющего cookie?
+- [ ] Значение из запроса проверено через `is_string()` и `trim()`?
+- [ ] Ключ `crypto_key` задан в секции `crypto` до использования `CryptoCookie`?
+- [ ] Для защищенных cookie используется `getCookieRaw()`, а не `getCookie()`?
 
 ## Связанные разделы
 

@@ -17,6 +17,18 @@ tags: [bitrix, user-groups, cgroup, grouptable, usergrouptable]
 
 `CGroup::Add()` принимает `ACTIVE`, `NAME`, `DESCRIPTION`, `STRING_ID` и опциональный `USER_ID` — массив пользователей, которых нужно сразу добавить в группу. При ошибке текст сохраняется в `LAST_ERROR`.
 
+## Границы
+
+- Покрывает: `CGroup` (`Add`, `Update`, `Delete`), `GroupTable`, `UserGroupTable`, `CUser::getPolicy` и `RulesCollection`.
+- Не покрывает: интерфейс настройки групп и политики безопасности, выборку пользователей.
+- Смежное — `@docs/cms-basics/user-groups/overview-and-settings.md`, `@docs/cms-basics/users/api.md`.
+
+## Как выбрать
+
+- Нужно создать, изменить или удалить группу — `CGroup`.
+- Нужна выборка групп — `GroupTable` или `UserGroupTable`.
+- Нужны настройки безопасности группы — `CUser::getPolicy` и `RulesCollection`.
+
 ## Параметры
 
 - `CGroup::Add($arFields)` — создает группу, возвращает `ID` или `false`.
@@ -77,6 +89,14 @@ $userGroups = \Bitrix\Main\UserGroupTable::getList([
 ### ❌ Фильтрация участников группы по DATE_ACTIVE_TO на уровне запроса без учета периода
 **Почему плохо:** `UserGroupTable::getList()` включает записи независимо от периода участия. Истекшее участие останется в выборке и даст неверный состав группы.
 **Как надо:** учитывать `DATE_ACTIVE_FROM` и `DATE_ACTIVE_TO` в коде или использовать проверки прав средствами ядра.
+
+## Чек-лист
+
+- [ ] Группа создается и изменяется через `CGroup`, а не прямым SQL?
+- [ ] Выборка групп и участников идет через `GroupTable` и `UserGroupTable`?
+- [ ] Перед `CGroup::Delete()` проверяется, что `ID` не равен 1 или 2?
+- [ ] При подсчете состава группы учитываются `DATE_ACTIVE_FROM` и `DATE_ACTIVE_TO`?
+- [ ] Текст ошибки читается из `LAST_ERROR`, а не игнорируется?
 
 ## Связанные разделы
 

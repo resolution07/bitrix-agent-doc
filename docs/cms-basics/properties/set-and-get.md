@@ -19,6 +19,18 @@ tags: [bitrix, properties, setpageproperty, setdirproperty, getproperty]
 
 Свойства раздела сохраняют в файле `.section.php` папки: массив `$arDirProperties` задает свойства, переменная `$sSectionName` — название раздела для навигационной цепочки. Метод `SetDirProperty(property_id, property_value, path)` меняет значение только в памяти на время текущего запроса и не записывает данные в файл.
 
+## Границы
+
+- Покрывает: `SetPageProperty()`, `SetDirProperty()`, `GetPageProperty()`, `GetDirProperty()`, `GetProperty()`, файл `.section.php` с `$arDirProperties` и `$sSectionName`.
+- Не покрывает: вывод значений и приоритет, назначение свойств и типы.
+- Смежное — `@docs/cms-basics/properties/overview.md`, `@docs/cms-basics/properties/output-and-priority.md`.
+
+## Как выбрать
+
+- Значение должно редактироваться в форме — строковые литералы в первом PHP-блоке.
+- Значение вычисляется динамически — задавать в коде компонента и не рассчитывать на форму.
+- Нужно значение с учетом наследования раздела — `GetProperty()`.
+
 ## Пример
 
 ```php
@@ -67,6 +79,14 @@ $title = $APPLICATION->GetProperty('title');
 ### ❌ SetDirProperty() для другого раздела без пути при чтении
 **Почему плохо:** `GetDirProperty()` без пути читает текущий раздел, поэтому установка значения для `/products/` не изменит описание страницы из другого раздела.
 **Как надо:** передавать один и тот же путь и в `SetDirProperty()`, и в `GetDirProperty()`.
+
+## Чек-лист
+
+- [ ] Вызовы `SetPageProperty()` стоят в первом PHP-блоке и записаны одной строкой?
+- [ ] Код и значение переданы строковыми литералами без переменных и конкатенации?
+- [ ] Для постоянного значения раздела используется `.section.php`, а не `SetDirProperty()`?
+- [ ] Один и тот же путь передан в `SetDirProperty()` и `GetDirProperty()`?
+- [ ] Для чтения с учетом наследования используется `GetProperty()`?
 
 ## Связанные разделы
 

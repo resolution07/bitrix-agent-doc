@@ -20,6 +20,18 @@ tags: [bitrix, iblock, elements, fields, sections]
 каждая связь — отдельная строка. `ADDITIONAL_PROPERTY_ID` копирует значение
 свойства типа «Привязка к разделу», `null` означает прямую привязку.
 
+## Границы
+
+- Покрывает: поля `ElementTable` — активность и даты, описания и изображения, `CODE`, `XML_ID`, `SHOW_COUNTER`, `WF_*`, привязку к разделам, `SectionElementTable`.
+- Не покрывает: поля разделов и свойства элементов.
+- Поля разделов — `@docs/modules/iblocks/architecture/fields-section.md`; свойства — `@docs/modules/iblocks/architecture/fields-property.md`; создание — `@docs/modules/iblocks/api/elements-create.md`.
+
+## Как выбрать
+
+- Элемент в одном основном разделе — `IBLOCK_SECTION_ID`.
+- Элемент в нескольких разделах — записи в `SectionElementTable`.
+- Фильтр по разделу — связь разделов, а не поле `IBLOCK_SECTION_ID`.
+
 ## Параметры
 
 | Поле | Тип данных | Описание |
@@ -84,6 +96,13 @@ $rows = \Bitrix\Iblock\ElementTable::getList([
 данные из свойств не попадут в анонс и детальную страницу.
 **Как надо:** использовать стандартные поля, а дополнительные тексты хранить
 свойствами.
+
+## Чек-лист
+
+- [ ] Фильтруется ли принадлежность к нескольким разделам через `SectionElementTable`?
+- [ ] Не заполняется ли `SEARCHABLE_CONTENT` вручную?
+- [ ] Используются ли `PREVIEW_TEXT` и `DETAIL_TEXT` вместо своих полей для описаний?
+- [ ] Учитывается ли, что `IBLOCK_SECTION_ID` хранит только один раздел?
 
 ## Связанные разделы
 

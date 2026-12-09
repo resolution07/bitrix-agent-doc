@@ -18,6 +18,12 @@ tags: [bitrix, sale, delivery, service, handler, custom]
 - `getConfigStructure()` описывает настройки службы;
 - `calculateConcrete()` рассчитывает стоимость и возвращает `CalculationResult`.
 
+## Границы
+
+- Покрывает: наследование `Services\Base`, `$handlerCode`, `getConfigStructure()`, `calculateConcrete()`, регистрацию класса и `Manager::add()`.
+- Не покрывает: профили службы и расчет стоимости отгрузки.
+- Смежное — `@docs/modules/sale/delivery/service-config.md`: структура настроек службы; `@docs/modules/sale/delivery/profiles.md`: профили службы доставки.
+
 ## Параметры
 
 - `$this->config` — сохраненная конфигурация службы по группам и кодам.
@@ -141,6 +147,14 @@ $deliveryId = $result->getId();
 ### ❌ Хранение настроек службы в константах класса
 **Почему плохо:** настройки нельзя изменить в интерфейсе, а несколько служб одного класса получат одинаковые параметры.
 **Как надо:** описывать поля в `getConfigStructure()` и читать значения из `$this->config`.
+
+## Чек-лист
+
+- [ ] Класс наследует `Bitrix\Sale\Delivery\Services\Base` и задает `$handlerCode`?
+- [ ] `calculateConcrete()` возвращает `CalculationResult` и не обращается к внешнему сервису без таймаута?
+- [ ] Настройки описаны в `getConfigStructure()`, а не в константах класса?
+- [ ] Класс зарегистрирован событием `onSaleDeliveryHandlersClassNamesBuildList`?
+- [ ] Служба сохранена через `Manager::add()` с `CLASS_NAME` и `CONFIG`?
 
 ## Связанные разделы
 

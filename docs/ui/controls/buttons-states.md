@@ -11,6 +11,16 @@ tags: [bitrix, ui, buttons, state, javascript]
 
 Состояние обычной кнопки задается значением `ButtonState`. Состояние разделенной кнопки задается значением `SplitButtonState`: общее состояние применяется ко всей кнопке, состояние с префиксом `MAIN_` — к основной части, с префиксом `MENU_` — к части меню.
 
+## Границы
+
+- Покрывает: `ButtonState`, `SplitButtonState`, методы `setState()`, `setDisabled()`, `setWaiting()`, `setClocking()` и их проверки.
+- Не покрывает: счетчики, меню кнопки, полный список сеттеров оформления.
+- Смежное — `@docs/ui/controls/buttons-methods.md`, `@docs/ui/controls/buttons-split.md`.
+
+## Как выбрать
+
+- Обычная кнопка — `ButtonState`; разделенная — `SplitButtonState`, включая `MAIN_` и `MENU_`.
+
 ## Параметры
 
 `ButtonState`:
@@ -71,6 +81,14 @@ BX.ajax.runAction('example.Export.start')
 ```
 **Почему плохо:** при ошибке запроса состояние ожидания не снимается, кнопка остается заблокированной с индикатором.
 **Как надо:** снимать ожидание и в `catch`: `button.setWaiting(false)`.
+
+## Чек-лист
+
+- [ ] Отключение сделано через `setDisabled()`, а не `setState(DISABLED)`?
+- [ ] Ожидание снимается и в `catch` асинхронной операции?
+- [ ] Для `SplitButton` используется `SplitButtonState`?
+- [ ] Состояние проверяется методами `isWaiting()` и `isDisabled()`?
+- [ ] Для очистки состояния применяется `setState(null)`?
 
 ## Связанные разделы
 

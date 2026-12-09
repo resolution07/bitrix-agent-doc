@@ -13,6 +13,18 @@ tags: [bitrix, ui, entity-selector, dialog, tab-options, javascript]
 
 Параметры вкладки позволяют изменить заголовок, порядок элементов, иконку и цвета, а также заменить стандартные шапку и подвал.
 
+## Границы
+
+- Покрывает: `TabOptions` — `id`, `title`, `visible`, `itemMaxDepth`, `itemOrder`, иконку, цвета, `stub`, `header`, `footer`, `showAvatars`.
+- Не покрывает: JS-класс `Tab`, системные вкладки `recents` и `search`, `HeaderOptions`.
+- Смежное — `@docs/ui/entity-selector/dialog-tabs.md`: вкладки и системные вкладки.
+- Смежное — `@docs/ui/entity-selector/dialog-tab-class.md`: методы `Tab`.
+
+## Как выбрать
+
+- Если нужен стандартный заголовок вкладки — оставляйте `showDefaultHeader: true`.
+- Если нужен свой заголовок — `showDefaultHeader: false` и параметр `header`.
+
 ## Параметры
 
 | Параметр | Тип | Описание |
@@ -89,6 +101,13 @@ itemOrder: { priority: 'asc' }
 ```
 **Почему плохо:** `itemOrder` по полю, которого нет у элементов, не дает ожидаемого порядка.
 **Как надо:** использовать поле, которое есть в `ItemOptions` или `customData`.
+
+## Чек-лист
+
+- [ ] `id` вкладки уникален и совпадает со значением в `items[].tabs`?
+- [ ] При `showDefaultHeader: false` задан собственный `header`?
+- [ ] `itemMaxDepth` соответствует реальной вложенности данных?
+- [ ] `itemOrder` сортирует по полю, которое есть у элементов?
 
 ## Связанные разделы
 

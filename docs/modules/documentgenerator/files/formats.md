@@ -34,6 +34,18 @@ tags: [bitrix, documentgenerator, body, docx, plaintext, formats]
 `process()`, `getPlaceholders()`, `getFileExtension()` и `getFileMimeType()`,
 затем зарегистрируйте класс обработчиком `onGetBodyTypeList`.
 
+## Границы
+
+- Покрывает: классы тел `Body\Docx` и `Body\PlainText`, их расширения и MIME-типы, производные PDF и JPG, требования к собственному формату `Body`.
+- Не покрывает: получение файла через `getFile()` и асинхронное преобразование в PDF и JPG.
+- Хранение файлов — `@docs/modules/documentgenerator/files/storage.md`; преобразование — `@docs/modules/documentgenerator/files/pdf-jpg.md`.
+
+## Как выбрать
+
+- Нужен оформленный документ с разметкой — тело `Body\Docx`.
+- Нужен простой текст без разметки — тело `Body\PlainText`.
+- Нужен собственный формат — свой класс `Body` и обработчик `onGetBodyTypeList`.
+
 ## Параметры
 
 - `Body::process()` — обработать содержимое и вернуть `Result`.
@@ -65,6 +77,14 @@ $downloadUrl = $result->getData()['downloadUrl'];
 ### ❌ Реализация только абстрактных методов для нового формата
 **Почему плохо:** конструктор получает содержимое шаблона, `process()` должен вернуть `Result`, а `save()` ожидает `fileName`. Без этих требований формат не подключится.
 **Как надо:** сверять контракт с `Registry\Body` установленной версии модуля.
+
+## Чек-лист
+
+- [ ] Для шаблона задан класс тела `Body`, а не выбран по расширению файла?
+- [ ] Для нового формата реализованы `process()`, `getPlaceholders()`, `getFileExtension()` и `getFileMimeType()`?
+- [ ] PDF и JPG запрашиваются повторным `getFile(false)` после преобразования?
+- [ ] Проверяется `Result::isSuccess()` перед чтением `downloadUrl`?
+- [ ] Класс тела зарегистрирован через `onGetBodyTypeList`, если формат собственный?
 
 ## Связанные разделы
 

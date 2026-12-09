@@ -17,6 +17,19 @@ tags: [bitrix, humanresources, nodes, filters, pagination, depthlevel]
 
 Параметр `structureAction` фильтрует узлы по доступному текущему пользователю действию. Значение `null` отключает фильтр. Доступность действия зависит от типа узла.
 
+## Границы
+
+- Покрывает: параметры выборки `NodeService` — `structureId`, `nodeTypes`, `structureAction`, `activeFilter`, `depthLevel`, `limit`, `offset`.
+- Не покрывает: обход иерархии и значения по умолчанию всех методов.
+- Смежное — `@docs/modules/humanresources/nodes/hierarchy.md`: обход родителей и потомков; `@docs/modules/humanresources/overview/defaults.md`: значения по умолчанию.
+
+## Как выбрать
+
+- Нужны активные узлы с активными родителями — `ONLY_GLOBAL_ACTIVE`.
+- Нужна собственная активность узла — `ONLY_ACTIVE`.
+- Нужны все узлы — `ALL`.
+- Нужен ближайший уровень — `FIRST`, вся ветвь — `FULL`.
+
 ## Параметры
 
 | Действие | Операция |
@@ -85,6 +98,15 @@ $nodes = $nodeService->findAll(
 ### ❌ Фильтр по действию без учета типа узла
 **Почему плохо:** доступность действия зависит от типа узла, и для неподходящей комбинации возникает `NodeAccessFilterException`.
 **Как надо:** передавать согласованные `nodeTypes` и `structureAction`.
+
+## Чек-лист
+
+- [ ] `structureId` передан явно в методах, где он обязателен?
+- [ ] `nodeTypes` содержит `TEAM`, если нужны команды?
+- [ ] `structureAction` согласован с типами узлов?
+- [ ] `activeFilter` выбран по нужному состоянию активности?
+- [ ] `limit` и `offset` заданы для большой выборки?
+- [ ] `depthLevel` минимально достаточен?
 
 ## Связанные разделы
 

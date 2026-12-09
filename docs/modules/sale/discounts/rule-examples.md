@@ -15,6 +15,12 @@ tags: [bitrix, sale, discounts, examples, delivery, csalediscount]
 
 Для изменения существующего правила используйте `CSaleDiscount::Update()`, для удаления — `Bitrix\Sale\Internals\DiscountTable::delete()`; метод `CSaleDiscount::Delete()` устарел.
 
+## Границы
+
+- Покрывает: готовые правила на товар и раздел, скидку на доставку, обновление через `Update()` и удаление через `DiscountTable::delete()`.
+- Не покрывает: общее описание деревьев и порядок применения правил.
+- Смежное — `@docs/modules/sale/discounts/rule-create.md`: структура деревьев и `CLASS_ID`; `@docs/modules/sale/discounts/calculation.md`: применение правил к корзине и заказу.
+
 ## Параметры
 
 - `CondBsktProductGroup` с `Found => Found` — в корзине должна быть подходящая позиция.
@@ -187,6 +193,17 @@ if (!$deleteResult->isSuccess())
 ### ❌ Проверка успеха создания только по непустому массиву
 **Почему плохо:** `CSaleDiscount::Add()` возвращает идентификатор или `0`, а причину нужно читать из исключения приложения.
 **Как надо:** проверять `(int)$discountId <= 0` и выводить `$APPLICATION->GetException()`.
+
+## Исключения и legacy
+
+- `CSaleDiscount::Delete()` устарел: удаляйте правило через `Bitrix\Sale\Internals\DiscountTable::delete()` с проверкой `isSuccess()`.
+
+## Чек-лист
+
+- [ ] Ограничение условия продублировано в `ActSaleBsktGrp` через `ActSaleSubGrp`?
+- [ ] Скидка на доставку использует `ActSaleDelivery` с `Type` и `Unit`?
+- [ ] Обновление выполняется через `CSaleDiscount::Update()`, удаление — через `DiscountTable::delete()`?
+- [ ] Результат удаления проверяется через `isSuccess()`?
 
 ## Связанные разделы
 

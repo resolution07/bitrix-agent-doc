@@ -11,6 +11,17 @@ tags: [bitrix, ui, forms, select, textarea, date, css]
 
 Для каждого типа поля расширение задает свою обертку. Она меняет высоту, ширину и внутреннюю раскладку, а элемент ввода остается обычным HTML-тегом.
 
+## Границы
+
+- Покрывает: обертки `ui-ctl-dropdown`, `ui-ctl-multiple-select`, `ui-ctl-finer`, `ui-ctl-textarea`, `ui-ctl-date`, `ui-ctl-time`, `ui-ctl-datetime`.
+- Не покрывает: сборку поля, файл и флажки, выпадающий список `ui.select`.
+- Смежное — `@docs/ui/forms/forms-layout.md`, `@docs/ui/forms/forms-file-checkbox.md`.
+
+## Как выбрать
+
+- Если список строится на серверной разметке — `select` с `ui-ctl-dropdown`; если меню из JavaScript — `@docs/ui/controls/select.md`.
+- Если выбранные значения показывают метками — `ui-ctl-finer`; если обычный множественный выбор — `ui-ctl-multiple-select`.
+
 ## Параметры
 
 Список: поле собирают из тега `select` и иконки со стрелкой `ui-ctl-icon-angle`; класс `ui-ctl-dropdown` на обертке отмечает поле как список. Собственных правил у `ui-ctl-dropdown` в `ui.forms` нет — класс нужен как метка типа для стилей модулей и компонентов. Если список нужно создать из JavaScript и открывать собственным меню, используют `ui.select`.
@@ -85,6 +96,13 @@ tags: [bitrix, ui, forms, select, textarea, date, css]
 ```
 **Почему плохо:** без `ui-ctl-multiple-select` обертка не получит высоту в три размера и прокрутку списка значений.
 **Как надо:** оборачивать в `<div class="ui-ctl ui-ctl-multiple-select">`.
+
+## Чек-лист
+
+- [ ] Многострочное поле обернуто в `ui-ctl-textarea`?
+- [ ] Множественный выбор обернут в `ui-ctl-multiple-select`?
+- [ ] Календарь и его обработчик подключены отдельно от класса `ui-ctl-datetime`?
+- [ ] Для ограничения изменения размера выбран `ui-ctl-no-resize`, `ui-ctl-resize-y` или `ui-ctl-resize-x`?
 
 ## Связанные разделы
 

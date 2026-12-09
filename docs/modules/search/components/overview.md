@@ -15,6 +15,19 @@ tags: [bitrix, search, components, interface, overview]
 
 Компоненты подходят для публичной части, когда сайту нужны форма, результаты, подсказки или теги. Для собственного формата ответа и сложной обработки результатов используйте PHP API на основе `CSearch`.
 
+## Границы
+
+- Покрывает: компоненты `search.form`, `search.page`, `search.title`, `suggest.input`, `tags.input`, `tags.cloud` и подготовку сайта.
+- Не покрывает: параметры страницы результатов и проверку интерфейса поиска.
+- Смежное — `@docs/modules/search/components/search-page.md`, `@docs/modules/search/components/testing.md`.
+
+## Как выбрать
+
+- Нужна форма вне страницы выдачи — `bitrix:search.form`.
+- Нужны результаты с навигацией — `bitrix:search.page`.
+- Нужен быстрый поиск по заголовкам — `bitrix:search.title`.
+- Нужны подсказки фраз — `suggest.input`; теги — `tags.input` или `tags.cloud`.
+
 ## Параметры
 
 | Компонент | Задача | Источник данных |
@@ -58,6 +71,13 @@ $APPLICATION->IncludeComponent(
 ### ❌ Правка файлов в `/bitrix/components/bitrix/`
 **Почему плохо:** обновление продукта заменит изменения.
 **Как надо:** копировать шаблон в каталог шаблона сайта и передавать его имя вторым аргументом `IncludeComponent()`.
+
+## Чек-лист
+
+- [ ] Модуль `search` установлен, а источники передали документы в индекс?
+- [ ] Публичная страница создана с `/bitrix/header.php` и `/bitrix/footer.php`?
+- [ ] Шаблон скопирован из `/bitrix/components/bitrix/`, а не правится на месте?
+- [ ] `search.title` и `suggest.input` не перепутаны по задаче?
 
 ## Связанные разделы
 

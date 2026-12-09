@@ -20,6 +20,17 @@ interface LogFormatterInterface
 
 Форматтер преобразует сообщение и контекст в строку для записи.
 
+## Границы
+
+- Покрывает: `\Bitrix\Main\Diag\LogFormatter`, `LogFormatterInterface`, плейсхолдеры `{date}`, `{host}`, `{exception}`, `{trace}`, `{delimiter}`, `JsonLinesFormatter` с версии 25.300.0.
+- Не покрывает: встроенные логгеры и уровни, настройку секции `loggers`.
+- Смежное — `@docs/advanced/logger/overview-and-loggers.md`, `@docs/advanced/logger/settings.md`.
+
+## Как выбрать
+
+- Нужен человекочитаемый лог — `LogFormatter` с плейсхолдерами.
+- Нужен машинный разбор логов — `JsonLinesFormatter`.
+
 ## Параметры
 
 Конструктор форматтера принимает параметры:
@@ -79,6 +90,13 @@ $logger->error('User ' . $userId . ' not found in ' . $file);
 ```
 **Почему плохо:** теряются структурированные данные контекста, усложняется поиск и фильтрация по логам.
 **Как надо:** передавать плейсхолдеры и контекст: `$logger->error('User {userId} not found', ['userId' => $userId])`.
+
+## Чек-лист
+
+- [ ] Сообщения передают контекст через плейсхолдеры, а не конкатенацию?
+- [ ] `{date}`, `{host}` и `{delimiter}` не дублируются в `$context`?
+- [ ] Форматтер подключен через `setFormatter()` или секцию `loggers`?
+- [ ] `JsonLinesFormatter` используется только на версии 25.300.0 и выше?
 
 ## Связанные разделы
 

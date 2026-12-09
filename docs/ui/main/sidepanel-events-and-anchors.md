@@ -17,6 +17,17 @@ tags: [bitrix, ui, sidepanel, events, javascript]
 
 Метод `bindAnchors({rules})` добавляет правила, по которым обычные ссылки открываются в боковой панели.
 
+## Границы
+
+- Покрывает: события `main.sidepanel` от `onOpen` до `onCloseComplete`, `denyAction()`, `bindAnchors({rules})`, `stopParameters` и `disableAnchorBinding()`.
+- Не покрывает: открытие панели и параметры слайдера, управление стеком.
+- Смежное — `@docs/ui/main/sidepanel-open.md`; `@docs/ui/main/sidepanel-options.md`.
+
+## Как выбрать
+
+- Нужно запретить закрытие при несохраненных данных — вызывайте `denyAction()` в `onClose`.
+- Нужен код после фактического закрытия — подписывайтесь на `onCloseComplete`.
+
 ## Параметры
 
 Основные события:
@@ -103,6 +114,14 @@ BX.SidePanel.Instance.disableAnchorBinding();
 ```
 **Почему плохо:** без парного `enableAnchorBinding()` все ссылки страницы перестают открываться в панели.
 **Как надо:** отключать привязку точечно и включать обратно в том же сценарии.
+
+## Чек-лист
+
+- [ ] Запрет закрытия сделан в `onClose`, а не в `onCloseComplete`?
+- [ ] `stopParameters` перечисляет `IFRAME` и `print`?
+- [ ] `disableAnchorBinding()` парный с `enableAnchorBinding()`?
+- [ ] Обработчик получает слайдер через `event.getSlider()`?
+- [ ] Правило автопривязки ограничено массивом `condition`?
 
 ## Связанные разделы
 

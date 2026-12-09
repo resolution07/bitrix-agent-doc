@@ -15,6 +15,19 @@ tags: [bitrix, humanresources, nodes, search, xmlid, members]
 
 `findAllByMemberEntityId()` получает узлы пользователя с учетом типа участника, структуры, типов узлов, прав и активности. По умолчанию ищет только подразделения; чтобы получить команды, передайте `nodeTypes` с `TEAM`. Результат содержит узлы, с которыми связан участник указанного типа; роли доступны через сервисы участников.
 
+## Границы
+
+- Покрывает: `findAllByName()`, `findAllByXmlId()`, `findAllByMemberEntityId()` и их параметры `strict`, `parentIds`, `depthLevel`, `nodeTypes`.
+- Не покрывает: выборку по идентификаторам и кодам доступа, общие фильтры сервиса.
+- Смежное — `@docs/modules/humanresources/nodes/configure-query.md`: фильтры структуры и активности; `@docs/modules/humanresources/members/service.md`: роли участников.
+
+## Как выбрать
+
+- Нужен поиск по названию — `findAllByName()`, `strict: false` для подстроки.
+- Нужны дочерние узлы ветви — `findChildrenByNodeIds()` вместо `name: null`.
+- Нужен поиск по внешнему идентификатору — `findAllByXmlId()`, результат коллекция.
+- Нужны узлы пользователя — `findAllByMemberEntityId()` с `nodeTypes`.
+
 ## Параметры
 
 - `name` — строка поиска; `null` выбирает узлы по `parentIds`.
@@ -93,6 +106,14 @@ $node = $nodeService->findAllByXmlId(xmlId: 'sales-department')->getFirst();
 ### ❌ Ожидание команд от `findAllByMemberEntityId()`
 **Почему плохо:** по умолчанию метод ищет только подразделения.
 **Как надо:** передавать `nodeTypes: [NodeEntityType::TEAM]`.
+
+## Чек-лист
+
+- [ ] Для поиска по подстроке задан `strict: false`?
+- [ ] `findAllByXmlId()` обрабатывает коллекцию, а не первый элемент?
+- [ ] В `nodeTypes` добавлен `TEAM`, если нужны команды?
+- [ ] `depthLevel` ограничивает ветвь поиска?
+- [ ] `parentIds` заданы, если поиск идет внутри ветви?
 
 ## Связанные разделы
 

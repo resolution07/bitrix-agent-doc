@@ -35,6 +35,12 @@ cron.
 подключает файл шаблона и обновляет дату последнего запуска. Метод возвращает
 строку для запуска агента или `false`.
 
+## Границы
+
+- Покрывает: шаблон `_run.php` в `/bitrix/php_interface/include/catalog_export/`, переменные `$SETUP_FILE_NAME` и `$strExportErrorMessage`, профиль `CCatalogExport::Add()`, запуск `PreGenerateExport()`.
+- Не покрывает: импорт каталога и подготовку товаров к выгрузке.
+- Импорт — `@docs/modules/catalog/exchange/import.md`; большие выборки — `@docs/modules/catalog/performance/queries.md`.
+
 ## Параметры
 
 - `FILE_NAME` — имя шаблона без суффикса `_run.php`.
@@ -82,6 +88,14 @@ if (!$exportProfileId)
 ### ❌ Молчаливое завершение при ошибке
 **Почему плохо:** система считает экспорт успешным, хотя файл не создан.
 **Как надо:** устанавливать `$strExportErrorMessage` при некорректных данных.
+
+## Чек-лист
+
+- [ ] `FILE_NAME` профиля задан без суффикса `_run.php`?
+- [ ] Шаблон лежит в `/bitrix/php_interface/include/catalog_export/`?
+- [ ] При ошибке устанавливается `$strExportErrorMessage`?
+- [ ] Путь выгрузки ограничен каталогом `/upload/export/` и проверен по префиксу?
+- [ ] Параметры профиля собраны через `http_build_query()`?
 
 ## Связанные разделы
 

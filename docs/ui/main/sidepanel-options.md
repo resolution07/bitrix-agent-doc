@@ -13,6 +13,18 @@ tags: [bitrix, ui, sidepanel, parameters, javascript]
 
 Настройки делятся на три группы: размеры и отображение, загрузка содержимого, история и действия. Кеширование включено по умолчанию: закрытый слайдер сохраняется и переиспользуется при следующем открытии с тем же URL.
 
+## Границы
+
+- Покрывает: параметры `open(url, options)` — `width`, `startPosition`, `animationDuration`, `overlayOpacity`, `requestMethod`, `requestParams`, `cacheable`, `title`, `allowChangeHistory`, `printable`.
+- Не покрывает: открытие панели, события и управление стеком.
+- Смежное — `@docs/ui/main/sidepanel-open.md`; `@docs/ui/main/sidepanel-events-and-anchors.md`.
+
+## Как выбрать
+
+- Нужна POST-загрузка — передайте `requestMethod: 'post'` вместе с `requestParams`.
+- Нужна панель снизу или сверху — задайте `startPosition`.
+- Нужно свежее содержимое — оставляйте `cacheable: true` и сбрасывайте кеш через `destroy(url)`.
+
 ## Параметры
 
 Размеры и отображение:
@@ -95,6 +107,14 @@ BX.SidePanel.Instance.open('/tasks/1/', { cacheable: false });
 ```
 **Почему плохо:** каждый показ заново загружает страницу, хотя данные не менялись, — лишние запросы и мигание.
 **Как надо:** оставлять `cacheable: true` и сбрасывать кеш через `destroy(url)` после изменения данных.
+
+## Чек-лист
+
+- [ ] `requestParams` передан вместе с `requestMethod: 'post'`?
+- [ ] Данные читаются через `slider.getData().get('key')`?
+- [ ] `cacheable` не отключен без причины?
+- [ ] `startPosition` соответствует сценарию?
+- [ ] `width` задан, если ширина важна для содержимого?
 
 ## Связанные разделы
 

@@ -21,6 +21,18 @@ tags: [bitrix, d7, database, configuration, connection, settings]
 загрузке ядро сбрасывает переменные `$DBHost`, `$DBName`, `$DBLogin` и
 `$DBPassword` из `dbconn.php`. Сохраняйте сам файл для совместимости.
 
+## Границы
+
+- Покрывает: секцию `connections` в `/bitrix/.settings.php`, драйверы `MysqliConnection`, `PgsqlConnection`, `MssqlConnection`, `OracleConnection`, режимы `options` и `readonly`.
+- Не покрывает: дополнительные именованные соединения и подключение Redis.
+- Смежное — `@docs/database/configuration/extra-connections.md`, `@docs/database/configuration/redis-connections.md`.
+
+## Как выбрать
+
+- Нужно постоянное соединение — `options => 1` (`Connection::PERSISTENT`).
+- Нужно отложенное соединение — `options => 2` (`Connection::DEFERRED`).
+- Нужно обычное соединение — `options => 0`.
+
 ## Параметры
 
 - `className` — класс драйвера: `\Bitrix\Main\DB\MysqliConnection` (MySQL),
@@ -67,6 +79,18 @@ tags: [bitrix, d7, database, configuration, connection, settings]
 **Почему плохо:** настройки подключения можно изменить во время работы скрипта,
 что приводит к непредсказуемому поведению и ошибкам.
 **Как надо:** устанавливать `readonly => true`.
+
+## Исключения и legacy
+
+- `/bitrix/php_interface/dbconn.php` относится к классическому ядру: файл оставляют только для совместимости, параметры задают в `connections`.
+
+## Чек-лист
+
+- [ ] Параметры подключения заданы в секции `connections`, а не в `dbconn.php`?
+- [ ] `className` соответствует используемой СУБД?
+- [ ] У секции `connections` стоит `readonly => true`?
+- [ ] Режим `options` выбран осознанно?
+- [ ] `dbconn.php` сохранен для совместимости, но не используется как источник параметров?
 
 ## Связанные разделы
 

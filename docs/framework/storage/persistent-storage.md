@@ -19,6 +19,17 @@ tags: [bitrix, d7, storage, persistentstorage, ttl, service-locator]
 
 Метод `getMultiple()` в текущей реализации не проверяет `EXPIRED_AT` и может вернуть просроченные значения, пока агент не удалит записи. Метод `clear()` не поддерживается и вызывает `NotSupportedException`; для удаления используйте `delete()` или `deleteMultiple()`.
 
+## Границы
+
+- Покрывает: `PersistentStorageInterface`, `set()`, `get()`, `delete()`, пакетные методы, формат ключей и TTL.
+- Не покрывает: отложенную запись и общую архитектуру хранилищ.
+- Смежное — `@docs/framework/storage/deferred-storage.md`; `@docs/framework/storage/storage-overview.md`.
+
+## Как выбрать
+
+- Нужна проверка срока при чтении — `get()`; нужна пакетная выборка — `getMultiple()` с самостоятельной проверкой `EXPIRED_AT`.
+- TTL в секундах — `int`; TTL в днях — `DateInterval`.
+
 ## Параметры
 
 - `set($key, $value, $ttl = null)` — сохранить значение.
@@ -50,6 +61,14 @@ $storage->set('key', 'value', $interval);
 ### ❌ Вызов `clear()` для сброса хранилища
 **Почему плохо:** метод не поддерживается и выбрасывает `NotSupportedException`.
 **Как надо:** удалять записи через `delete()` или `deleteMultiple()`.
+
+## Чек-лист
+
+- [ ] Ключ имеет формат `модуль.фича.уникальный_ключ` и не длиннее 255 символов?
+- [ ] TTL не превышает 604800 секунд?
+- [ ] Для сброса используется `delete()` или `deleteMultiple()`, а не `clear()`?
+- [ ] `getMultiple()` не используется там, где важна проверка срока?
+- [ ] Запись читается через интерфейс, а не через `PersistentStorageTable`?
 
 ## Связанные разделы
 

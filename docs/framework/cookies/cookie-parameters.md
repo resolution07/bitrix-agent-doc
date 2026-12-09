@@ -29,6 +29,18 @@ tags: [bitrix, cookies, samesite, httponly, secure, settings]
 
 Значения `Secure`, `HttpOnly` и `SameSite` можно задать через секцию `cookies` в `/bitrix/.settings.php`: ключи `secure`, `http_only` и `samesite`. Явный вызов `setSecure()`, `setHttpOnly()` или `setSameSite()` меняет значение для конкретного объекта.
 
+## Границы
+
+- Покрывает: методы `set*`/`get*` класса `Web\Cookie` — домен, срок, `HttpOnly`, имя, путь, `Secure`, `SameSite` — и секцию `cookies`.
+- Не покрывает: создание cookie, чтение из запроса, установку cookie из AJAX-действия.
+- Смежное — `@docs/framework/cookies/cookie-basics.md`, `@docs/security/csrf-samesite.md`.
+
+## Как выбрать
+
+- Нужна сессионная cookie — `setExpires(0)`.
+- Настройка нужна для всех cookie — секция `cookies`; для одного объекта — явный `set*()`.
+- Атрибут должен остаться незаданным — `setSameSite(null)`.
+
 ## Параметры
 
 - `setDomain($domain)` / `getDomain()` — домен без порта.
@@ -59,6 +71,14 @@ $cookie->getExpires();
 ### ❌ `Secure = false` на HTTPS-сайте
 **Почему плохо:** cookie может уйти по незащищенному соединению и быть перехвачена.
 **Как надо:** включать `setSecure(true)` для сайтов на HTTPS, а настройку задавать в секции `cookies`.
+
+## Чек-лист
+
+- [ ] Для `SameSite` используются константы `Cookie::SAME_SITE_*`, а не произвольная строка?
+- [ ] `setExpires()` получает Unix timestamp, а `0` оставлен для сессионной cookie?
+- [ ] `Secure` включен на HTTPS-сайте?
+- [ ] Значения по умолчанию заданы в секции `cookies`, а не только в коде?
+- [ ] После настройки cookie добавлена в ответ через `addCookie()`?
 
 ## Связанные разделы
 

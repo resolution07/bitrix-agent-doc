@@ -15,6 +15,16 @@ tags: [bitrix, ui, dialogs, messagebox, javascript]
 
 `MessageBox.alert()` возвращает экземпляр `MessageBox`, а `MessageBox.show(options)` — нет. Создавайте экземпляр, когда после открытия нужно управлять окном из кода.
 
+## Границы
+
+- Покрывает: `MessageBox`, `MessageBoxButtons`, методы `alert()`, `confirm()`, `show()`, параметры `message`, `title`, `buttons`, `modal`, `popupOptions`, `minWidth`.
+- Не покрывает: поведение обработчиков кнопок и изменение окна после открытия.
+- Смежное — `@docs/ui/dialogs/messagebox-control.md`; всплывающие окна — `@docs/ui/main/popup-options.md`.
+
+## Как выбрать
+
+- После открытия окно нужно менять — `alert()` или `new MessageBox`; разовое сообщение — `show(options)`.
+
 ## Параметры
 
 Порядок аргументов `alert()`:
@@ -98,6 +108,14 @@ MessageBox.show({ message: 'Текст', buttons: MessageBoxButtons.NONE, onOk: 
 ```
 **Почему плохо:** при `NONE` в окне нет стандартных кнопок, и обработчики `onOk`, `onCancel`, `onYes`, `onNo` не сработают.
 **Как надо:** передавать свой массив кнопок `BX.UI.Button` с обработчиками.
+
+## Чек-лист
+
+- [ ] В `alert()` первым аргументом передается сообщение, а не объект?
+- [ ] При `MessageBoxButtons.NONE` переданы свои кнопки `BX.UI.Button`?
+- [ ] Окно, которым управляют из кода, создается через `new MessageBox()`?
+- [ ] `message` задан строкой, `Element` или `Node`?
+- [ ] `popupOptions` не конфликтуют с размерами окна без необходимости?
 
 ## Связанные разделы
 

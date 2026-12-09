@@ -13,6 +13,19 @@ tags: [bitrix, sale, cashbox, events, checks, notification]
 
 Событие `OnPrintableCheckSend` не отправляет чек в кассу — оно только уведомляет покупателя после успешной фискализации.
 
+## Границы
+
+- Покрывает: `OnSaleCheckPrepareData`, `OnCheckCollateDocuments`, `OnGetCustomCashboxHandlers`, `OnGetCustomCheckList`, `OnPrintableCheckSend`, `OnCheckPrintError`.
+- Не покрывает: регистрацию собственного обработчика кассы и повтор печати.
+- Смежное — `@docs/modules/sale/cashbox/custom-handler.md`: регистрация обработчика кассы; `@docs/modules/sale/cashbox/checks-create.md`: создание чеков и сопоставление документов.
+
+## Как выбрать
+
+- Если нужно изменить данные чека — используйте `OnSaleCheckPrepareData`.
+- Если нужно заменить стандартное сопоставление документов — `OnCheckCollateDocuments`.
+- Если нужен новый тип чека — `OnGetCustomCheckList`.
+- Если нужно уведомить покупателя после фискализации — `OnPrintableCheckSend`.
+
 ## Параметры
 
 - `OnSaleCheckPrepareData` — после сборки данных чека: массив данных и тип чека; обработчик изменяет массив и возвращает его.
@@ -91,6 +104,14 @@ EventManager::getInstance()->addEventHandler(
 ### ❌ Регистрация пустого класса чека ради нового названия
 **Почему плохо:** пользовательский тип отвечает за фискальный признак и допустимые документы, а не только за подпись.
 **Как надо:** использовать стандартный класс или `OnCheckCollateDocuments`, если они решают задачу.
+
+## Чек-лист
+
+- [ ] Тип чека читается из второго аргумента `OnSaleCheckPrepareData`, а не из внутреннего массива?
+- [ ] Обработчик `OnSaleCheckPrepareData` меняет только данные чека и не трогает заказ?
+- [ ] `OnCheckCollateDocuments` учитывает чеки, которые модуль уже создал?
+- [ ] `EventResult::SUCCESS` в `OnPrintableCheckSend` возвращается только после ответа собственного сервиса?
+- [ ] Для актуальных `STATUS` и `LINK_PARAMS` чек перечитывается через `getLastPrintableCheckInfo()`?
 
 ## Связанные разделы
 

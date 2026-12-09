@@ -13,6 +13,17 @@ tags: [bitrix, sale, delivery, extraservices, rights, shipment]
 
 Встроенные типы услуг: `Bitrix\Sale\Delivery\ExtraServices\Checkbox` — флаг `Y` или `N`, `Enum` — выбор одного значения из списка, `Quantity` — количество, умноженное на цену, `Store` — выбор склада самовывоза.
 
+## Границы
+
+- Покрывает: встроенные типы `Checkbox`, `Enum`, `Quantity`, `Store`, запись в `ExtraServices\Table`, `RIGHTS`, `setExtraServices()`.
+- Не покрывает: собственный тип услуги и расчет стоимости доставки.
+- Смежное — `@docs/modules/sale/delivery/custom-extra-service.md`: собственный тип услуги; `@docs/modules/sale/delivery/calculate-price.md`: расчет стоимости.
+
+## Как выбрать
+
+- Если нужен флаг — `Checkbox`; если выбор из списка — `Enum`.
+- Если услуга считается по количеству — `Quantity`; если выбор склада самовывоза — `Store`.
+
 ## Параметры
 
 - `CODE` — символьный код услуги.
@@ -83,6 +94,13 @@ $shipment->setField('BASE_PRICE_DELIVERY', $calculationResult->getPrice());
 ### ❌ Расчет стоимости без передачи выбранных услуг
 **Почему плохо:** стоимость услуг не попадет в расчет, и итог разойдется с составом отгрузки.
 **Как надо:** передавать `$shipment->getExtraServices()` в расчет.
+
+## Чек-лист
+
+- [ ] Тип услуги выбран из встроенных: `Checkbox`, `Enum`, `Quantity` или `Store`?
+- [ ] `RIGHTS` заданы по ролям, а не `YYY` для служебных услуг?
+- [ ] Выбранные услуги передаются в расчет через `$shipment->getExtraServices()`?
+- [ ] Запись создается в `Delivery\ExtraServices\Table` с проверкой `isSuccess()`?
 
 ## Связанные разделы
 

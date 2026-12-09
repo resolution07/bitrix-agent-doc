@@ -33,6 +33,18 @@ tags: [bitrix, documentgenerator, dataprovider, access, registry, langphrases]
 переопределите `getLangPhrasesPath()` и верните каталог с файлами
 `phrase_<регион>.php`.
 
+## Границы
+
+- Покрывает: `hasAccess()`, `checkDataProviderAccess()`, регистрацию через `onGetDataProviderList` и `getLangPhrasesPath()`.
+- Не покрывает: реализацию провайдера и общее дерево провайдеров.
+- Смежное — `@docs/modules/documentgenerator/data-providers/custom-provider.md`; `@docs/modules/documentgenerator/data-providers/provider-tree.md`.
+
+## Как выбрать
+
+- Провайдер корневой — переопределите `hasAccess()` для исходного объекта.
+- У вложенного объекта своя модель доступа — тоже переопределите `hasAccess()`.
+- Нужно добавить класс в список — регистрируйте `onGetDataProviderList`.
+
 ## Параметры
 
 - `hasAccess($userId): bool` — проверка прав на исходный объект.
@@ -74,6 +86,14 @@ $eventManager->registerEventHandler(
 ### ❌ Регистрация обработчика без снятия при удалении модуля
 **Почему плохо:** после удаления модуля событие ссылается на отсутствующий класс.
 **Как надо:** снимать тот же обработчик с теми же аргументами при удалении.
+
+## Чек-лист
+
+- [ ] Корневой провайдер переопределяет `hasAccess()` для исходного объекта?
+- [ ] `checkDataProviderAccess()` вызывается с положительным `$userId`?
+- [ ] Обработчик `onGetDataProviderList` возвращает `NAME`, `CLASS`, `MODULE`?
+- [ ] Класс наследует `DataProvider` и реализует `Nameable`?
+- [ ] Обработчик события снимается при удалении модуля?
 
 ## Связанные разделы
 

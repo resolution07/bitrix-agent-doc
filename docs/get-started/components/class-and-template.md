@@ -13,6 +13,18 @@ tags: [bitrix, get-started, components, class-php, template, xss]
 
 Шаблон `/templates/.default/template.php` определяет внешний вид компонента. Данные из `$arResult` отображают имя, email пользователя и аватар при наличии. Значения массива `$arResult` автоматически не экранируются: перед выводом строковых значений в HTML применяйте функцию `htmlspecialcharsbx`, чтобы предотвратить XSS и HTML-инъекции.
 
+## Границы
+
+- Покрывает: `class.php` с `executeComponent()`, `onPrepareComponentParams()`, `startResultCache()`, `abortResultCache()`, `includeComponentTemplate()` и `template.php`.
+- Не покрывает: структуру и параметры компонента и размещение на странице.
+- Смежное — `@docs/get-started/components/structure-and-description.md`; `@docs/framework/components/component-conventions.md`.
+
+## Как выбрать
+
+- Языковые фразы в `class.php` — `Loc::loadMessages(__FILE__)`; в шаблоне — ядро загружает файл само.
+- Сырое значение — экранировать `htmlspecialcharsbx()` в шаблоне; подготовленное или `*_HTML` — выводить как есть.
+- Подготовка и сортировка — в `result_modifier.php`; вывод — в `template.php`.
+
 ## Параметры
 
 - `onPrepareComponentParams($arParams)` — подготавливает входные параметры и задает значения по умолчанию.
@@ -213,6 +225,15 @@ $errors = array_map(static fn($message) => trim($message), $errors);
 **Почему плохо:** `static function` и `static fn` — замыкания. Они скрывают разметку и подготовку данных, выбиваются из стиля шаблона и усложняют чтение. Запрет действует не только на функции вывода, но и на callback-и, сортировку, `array_map` и подготовку.
 
 **Как надо:** подготовку и сортировку выполнять в `result_modifier.php`, а в `template.php` — только выводить данные. Для callback-ов ядра использовать именованные callable-массивы, например `[$APPLICATION, 'SetPageProperty']`.
+
+## Чек-лист
+
+- [ ] В начале `class.php` и `template.php` есть проверка `B_PROLOG_INCLUDED` и `die()`?
+- [ ] Сырые данные экранируются через `htmlspecialcharsbx()` в шаблоне?
+- [ ] Подготовленные и `*_HTML` значения не экранируются повторно?
+- [ ] Бизнес-логика отсутствует в `template.php`?
+- [ ] `Loc::loadMessages()` вызывается только в `class.php`, а не в шаблоне?
+- [ ] В `template.php` нет переменных-переименований и замыканий?
 
 ## Связанные разделы
 

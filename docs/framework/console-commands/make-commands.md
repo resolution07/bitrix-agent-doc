@@ -19,6 +19,19 @@ tags: [bitrix, console, make, generators, scaffolding]
 
 Управлять структурой файлов при генерации кода можно опциями `--prefix` (добавляет префикс к стандартному пространству имен) и `--context` (помещает класс в подпространство).
 
+## Границы
+
+- Покрывает: команды `make:component`, `make:controller`, `make:tablet`, `make:agent`, `make:entity`, `make:event`, `make:message`, `make:module`, `make:request`, `make:service` и опции генерации.
+- Не покрывает: собственную консольную команду и структуру созданного компонента.
+- Смежное — `@docs/framework/console-commands/custom-commands.md` — своя команда; `@docs/framework/components/component-structure.md` — структура.
+
+## Как выбрать
+
+- Если компонент живет в модуле — `make:component my:user.card --module=my.module`.
+- Если компонент общий для проекта — `--no-module --local` и папка `/local/components/`.
+- Если нужна вложенность в namespace — `--prefix` или `--context`.
+- Если генератор запускается в автоматизации — добавить `-n`.
+
 ## Параметры
 
 - `-m <module-id>` — модуль, в котором создается класс.
@@ -56,6 +69,14 @@ $ php bitrix.php make:agent MyAgent -m my.module --context=FeatureName -n
 ### ❌ Запуск генератора без `-n` в автоматизации
 **Почему плохо:** команда задает интерактивные вопросы и не завершается в скрипте или CI.
 **Как надо:** передавать все обязательные параметры и добавлять `-n`.
+
+## Чек-лист
+
+- [ ] Компонент создается в `/local/components/` или модуле, а не в `/bitrix/components/bitrix/`?
+- [ ] В автоматизации добавлена опция `-n`?
+- [ ] Пространство имен компонента указано до двоеточия в имени?
+- [ ] Опции `--prefix` или `--context` применены, если нужна вложенность?
+- [ ] Модуль для генерации задан через `-m` или `--module`?
 
 ## Связанные разделы
 

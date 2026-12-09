@@ -16,6 +16,18 @@ tags: [bitrix, d7, database, nosql, redis, cluster, session]
 Разные подключения Redis можно использовать для разных целей или распределения
 нагрузки.
 
+## Границы
+
+- Покрывает: Redis для кеша, сессий и очередей, именованные соединения, режимы Multi-Master и Master-Slave, `getResource()`.
+- Не покрывает: параметры соединения Redis и выбор хранилища Memcached.
+- Смежное — `@docs/database/configuration/redis-connections.md`, `@docs/framework/sessions/session-basics.md`.
+
+## Как выбрать
+
+- Все узлы равноправны — кластер Multi-Master со списком `servers`.
+- Запись идет в один мастер — Master-Slave с одним сервером.
+- Нужно хранение сессий — обработчик в секции `session`.
+
 ## Параметры
 
 - `connections['value']['custom.redis']` — именованное соединение для
@@ -134,6 +146,14 @@ $resource->setnx('foo', 'bar');
 именованные соединения; настройка только одной секции не покрывает вторую задачу.
 **Как надо:** задавать обработчик в `session`, а соединения для кода — в
 `connections`.
+
+## Чек-лист
+
+- [ ] Обработчик сессий задан в `session`, а соединения — в `connections`?
+- [ ] Для Multi-Master перечислены все мастер-узлы в `servers`?
+- [ ] Для Master-Slave указан только основной сервер?
+- [ ] Обычные операции идут через `RedisConnection`, а не `getResource()`?
+- [ ] Ключ соединения совпадает с именем в `getConnection()`?
 
 ## Связанные разделы
 

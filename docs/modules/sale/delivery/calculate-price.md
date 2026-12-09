@@ -15,6 +15,18 @@ tags: [bitrix, sale, delivery, price, calculationresult, shipments]
 
 Чтобы пересчитать все несистемные отгрузки заказа, используйте `ShipmentCollection::calculateDelivery()`. Коллекция пропускает системную отгрузку. Если у отгрузки установлен флаг ручной цены `CUSTOM_PRICE_DELIVERY = 'Y'`, коллекция не вызывает обработчик доставки и берет текущую цену отгрузки.
 
+## Границы
+
+- Покрывает: `calculateDeliveryPrice()`, состав `CalculationResult`, `ShipmentCollection::calculateDelivery()`, `CUSTOM_PRICE_DELIVERY`, `BASE_PRICE_DELIVERY`.
+- Не покрывает: состав отгрузки и стоимость дополнительных услуг.
+- Смежное — `@docs/modules/sale/delivery/shipments.md`: состав отгрузки; `@docs/modules/sale/delivery/extra-services.md`: стоимость дополнительных услуг.
+
+## Как выбрать
+
+- Если нужна стоимость одной отгрузки — `calculateDeliveryPrice()`.
+- Если нужно пересчитать все несистемные отгрузки — `ShipmentCollection::calculateDelivery()`.
+- Если цена задана вручную — установите `CUSTOM_PRICE_DELIVERY = 'Y'`.
+
 ## Параметры
 
 - `$shipment` — отгрузка с составом и адресными данными.
@@ -76,6 +88,14 @@ $order->doFinalAction(true);
 ### ❌ Финальный расчет заказа без пересчета доставки
 **Почему плохо:** итоговая сумма останется рассчитанной для прежней стоимости доставки.
 **Как надо:** сначала `calculateDelivery()`, затем `doFinalAction(true)`.
+
+## Чек-лист
+
+- [ ] Стоимость считается через `calculateDeliveryPrice()` или `calculateDelivery()`, а не пишется вручную?
+- [ ] Состав и количество отгрузки заполнены до расчета доставки?
+- [ ] После расчета доставки вызывается `$order->doFinalAction(true)`?
+- [ ] Значение из `CalculationResult` записывается в `BASE_PRICE_DELIVERY`?
+- [ ] Отгрузки с `CUSTOM_PRICE_DELIVERY = 'Y'` не пересчитываются обработчиком?
 
 ## Связанные разделы
 

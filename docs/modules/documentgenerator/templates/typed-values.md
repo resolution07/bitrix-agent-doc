@@ -28,6 +28,19 @@ tags: [bitrix, documentgenerator, value, date, name, phone, money]
 `Bitrix\Main\PhoneNumber\Parser`. Значение `format` — `E.164`, `International`
 или `National`; по умолчанию `International`.
 
+## Границы
+
+- Покрывает: `Value\DateTime`, `Value\Name`, `Value\PhoneNumber`, адреса и деньги CRM, параметры `format`, `case`, `GENDER`.
+- Не покрывает: синтаксис модификаторов и регион шаблона.
+- Модификаторы — `@docs/modules/documentgenerator/templates/modifiers.md`; регион — `@docs/modules/documentgenerator/templates/template-model.md`.
+
+## Как выбрать
+
+- Нужна дата с форматом по региону — тип `DATE` и параметр `format`.
+- Нужно имя в нужном падеже — тип `NAME` с массивом частей и `GENDER`.
+- Нужен телефон в заданном формате — тип `PHONE` со значением `E.164`, `International` или `National`.
+- Нужны адрес или деньги CRM — типы с модификаторами `Format`, `CurId`, `W`.
+
 ## Параметры
 
 - `format` — формат даты или порядок частей имени с подстановками `#NAME#`, `#LAST_NAME#`, `#SECOND_NAME#`, `#NAME_SHORT#`.
@@ -54,6 +67,14 @@ tags: [bitrix, documentgenerator, value, date, name, phone, money]
 ### ❌ Передача в `NAME` простой строки
 **Почему плохо:** класс ожидает массив частей имени, иначе падеж и формат не применяются.
 **Как надо:** передавать массив с `NAME`, `LAST_NAME`, `SECOND_NAME` и `GENDER`.
+
+## Чек-лист
+
+- [ ] Дата возвращается объектом или исходной строкой, а не отформатированной строкой из провайдера?
+- [ ] В `NAME` передается массив с `NAME`, `LAST_NAME`, `SECOND_NAME` и `GENDER`?
+- [ ] Падеж имени задан значением `case` от `-1` до `4`?
+- [ ] Формат телефона задан одним из значений `E.164`, `International`, `National`?
+- [ ] Модификаторы адреса и денег записаны с учетом регистра, например `CurId`?
 
 ## Связанные разделы
 

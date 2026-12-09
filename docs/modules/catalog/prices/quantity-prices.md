@@ -33,6 +33,17 @@ tags: [bitrix, catalog, prices, quantity, rounding]
 Текущие правила возвращает `getRoundRules($priceTypeId)`. Методы `roundPrice()`
 и `roundValue()` возвращают число, `getRoundRules()` — массив правил.
 
+## Границы
+
+- Покрывает: диапазонные цены `QUANTITY_FROM` и `QUANTITY_TO`, выбор `GetNearestQuantityPrice()`, округление `roundPrice()`, `roundValue()`, `getRoundRules()`.
+- Не покрывает: чтение и обновление отдельных цен, итоговую цену со скидками.
+- Цены товара — `@docs/modules/catalog/prices/product-prices.md`; итоговая цена — `@docs/modules/catalog/prices/optimal-price.md`.
+
+## Как выбрать
+
+- Сумма зависит от количества — заводят диапазоны `QUANTITY_FROM`–`QUANTITY_TO`.
+- Нужна итоговая сумма со скидками — `GetOptimalPrice()`.
+
 ## Параметры
 
 - `QUANTITY_FROM`, `QUANTITY_TO` — границы диапазона; `null` — без ограничения.
@@ -87,6 +98,14 @@ $roundedValue = \Bitrix\Catalog\Product\Price::roundValue(
 **Почему плохо:** метод выбирает диапазонную цену, но не учитывает скидки,
 купоны и права пользователя.
 **Как надо:** для итоговой суммы использовать `GetOptimalPrice()`.
+
+## Чек-лист
+
+- [ ] Диапазоны `QUANTITY_FROM`–`QUANTITY_TO` не пересекаются?
+- [ ] `QUANTITY_TO = null` использован для границы без ограничения?
+- [ ] Округление выполняется `roundPrice()`, а не вручную?
+- [ ] Для итоговой суммы используется `GetOptimalPrice()`?
+- [ ] Каждый диапазон создан отдельной записью `Model\Price::add()`?
 
 ## Связанные разделы
 

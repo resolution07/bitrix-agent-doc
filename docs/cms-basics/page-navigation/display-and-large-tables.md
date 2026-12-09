@@ -25,6 +25,18 @@ $APPLICATION->IncludeComponent('bitrix:main.pagenavigation', '.default', [
 
 Компонент `main.ui.grid` выводит интерактивную таблицу и тоже принимает `NAV_OBJECT`, но исходные данные не ограничивает — `getLimit()` и `getOffset()` нужно применить к запросу самому.
 
+## Границы
+
+- Покрывает: `main.pagenavigation` и шаблоны `.default`, `admin`, `grid`, `modern`, `main.ui.grid`, параметры `SEF_MODE`, `SHOW_ALWAYS`, `SHOW_COUNT`, навигацию без COUNT.
+- Не покрывает: настройку объекта `PageNavigation`, сборку URL через `addParams()`.
+- Смежное — `@docs/cms-basics/page-navigation/overview.md`, `@docs/cms-basics/page-navigation/class-pagenavigation.md`.
+
+## Как выбрать
+
+- Нужен счетчик записей и переключатель размера — шаблон `admin`.
+- Нужна интерактивная таблица — `main.ui.grid` с `NAV_OBJECT` и применением границ к запросу.
+- Большая таблица без COUNT — выборка на одну запись больше, `SHOW_COUNT = 'N'`, `allowAllRecords(false)`.
+
 ## Параметры
 
 Для собственного шаблона доступны методы объекта: `getRecordCount()`, `getPageCount()`, `getCurrentPage()`, `getPageSize()`, `allRecordsShown()`, `getPageSizes()`, `allRecordsAllowed()`, `getId()`, `getOffset()`, `getLimit()`. На последней неполной странице `getLimit()` возвращает размер страницы, а не число оставшихся записей.
@@ -81,6 +93,14 @@ $pagination->setRecordCount(
 ### ❌ Использование getLimit() как числа записей на странице
 **Почему плохо:** на последней неполной странице ограничение больше фактического числа строк, и счетчик покажет неверное значение.
 **Как надо:** брать фактическое число строк результата.
+
+## Чек-лист
+
+- [ ] `SEF_MODE` и `SHOW_ALWAYS` переданы строкой `Y`/`N` или логическим значением?
+- [ ] Для навигации без COUNT вызывается `allowAllRecords(false)`?
+- [ ] Запрос выбирает `getLimit() + 1` запись для определения следующей страницы?
+- [ ] Число строк берется из результата, а не из `getLimit()`?
+- [ ] `NAV_OBJECT` передан компоненту вывода?
 
 ## Связанные разделы
 

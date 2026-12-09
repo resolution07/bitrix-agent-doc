@@ -13,6 +13,17 @@ Bitrix Framework поддерживает локализацию не тольк
 
 В JavaScript-скриптах глобально доступна функция `BX.message`. Она предоставляет доступ к языковым сообщениям, которые система автоматически загружает на страницу.
 
+## Границы
+
+- Покрывает: `BX.message()` в JavaScript, `$Bitrix.Loc` в BitrixVue 3 (`getMessage()`, `getMessages()`, `setMessage()`), `BitrixVue.getFilteredPhrases()`.
+- Не покрывает: языковые файлы и `Loc` в PHP, региональные настройки и `Culture`.
+- Смежное — `@docs/advanced/localization/language-files.md`, `@docs/advanced/vue/bitrix-integration.md`.
+
+## Как выбрать
+
+- Нужна одна фраза — `BX.message('CODE')` или `$Bitrix.Loc.getMessage()`.
+- Нужны сотни фраз с общим префиксом — `BitrixVue.getFilteredPhrases()`.
+
 ## Параметры
 
 JavaScript:
@@ -125,6 +136,13 @@ const MyComponent = {
 ```
 
 `BitrixVue.getFilteredPhrases($phrasePrefix, $phrases)` возвращает фразы с заданным префиксом. Префиксом может быть массив, например `['PREFIX_1', 'PREFIX_2']`. Параметр `$phrases` по умолчанию — `BX.message`; для внешнего виджета нужно передать контекст компонента `this`. Подход снижает нагрузку при рендеринге, так как обращение к фразам происходит как к статическим свойствам объекта.
+
+## Чек-лист
+
+- [ ] Фразы в JavaScript берутся через `BX.message()` или `$Bitrix.Loc`, а не хардкодятся?
+- [ ] В `beforeCreate` используется `this.$bitrix` с маленькой буквы?
+- [ ] Для большого набора фраз применен `BitrixVue.getFilteredPhrases()` с префиксом?
+- [ ] Замены во фразе выполняются параметрами `getMessage()`, а не конкатенацией?
 
 ## Связанные разделы
 

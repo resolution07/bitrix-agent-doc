@@ -33,6 +33,19 @@ tags: [bitrix, documentgenerator, events, lifecycle, oncreatedocument, onbeforep
 в стандартной цепочке, поэтому обработчик не должен ожидать готовые PDF и JPG.
 Для производных форматов используйте `onDocumentTransformationComplete`.
 
+## Границы
+
+- Покрывает: `onBeforeProcessDocument`, `onCreateDocument`, `onUpdateDocument`, `onDeleteTemplate`, `onDocumentTransformationComplete`, `onModifyCustomFields`, `onPublicView`.
+- Не покрывает: события реестров классов и подмену драйвера.
+- Смежное — `@docs/modules/documentgenerator/events/extension-events.md`; `@docs/modules/documentgenerator/documents/update-and-actualize.md`.
+
+## Как выбрать
+
+- Нужно изменить значения до обработки — `onBeforeProcessDocument`.
+- Нужно связать сохраненный документ — `onCreateDocument` или `onUpdateDocument`.
+- Нужны производные форматы — `onDocumentTransformationComplete`.
+- Нужно очистить связь при удалении — `Model\Document::OnBeforeDelete`.
+
 ## Параметры
 
 - `document` — объект `Bitrix\DocumentGenerator\Document`.
@@ -79,6 +92,14 @@ final class DocumentGeneratorHandlers
 ### ❌ Удаление файлов документа в обработчике `OnBeforeDelete`
 **Почему плохо:** ORM-модель сама очищает публичную ссылку и связанные файлы. Повторное удаление нарушает жизненный цикл.
 **Как надо:** удалять только данные собственного модуля.
+
+## Чек-лист
+
+- [ ] Обработчик не рассчитывает отменить уже выполненное действие?
+- [ ] PDF и JPG ожидаются в `onDocumentTransformationComplete`, а не в `onCreateDocument`?
+- [ ] `onBeforeProcessDocument` не запускает повторную генерацию?
+- [ ] В `OnBeforeDelete` удаляются только данные своего модуля?
+- [ ] Параметры события проверяются на тип до использования?
 
 ## Связанные разделы
 

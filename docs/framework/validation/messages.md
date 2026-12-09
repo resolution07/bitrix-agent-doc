@@ -19,6 +19,17 @@ tags: [bitrix, validation, errors, localization, errormessage]
 
 Для атрибутов, наследующих `AbstractPropertyValidationAttribute` или `AbstractClassValidationAttribute`, сообщение задается через свойство `$errorMessage`: абстрактный класс заменяет стандартные ошибки валидаторов одной ошибкой с указанным текстом.
 
+## Границы
+
+- Покрывает: параметр `errorMessage`, `LocalizableMessage`, `phraseSrcFile`, `getFailedValidator()` и `$errorMessage` абстрактных атрибутов.
+- Не покрывает: создание валидаторов и список готовых правил.
+- Смежное — `@docs/framework/validation/custom-validators.md`; `@docs/advanced/localization/language-files.md`.
+
+## Как выбрать
+
+- Один язык — строка в `errorMessage`; несколько языков — `LocalizableMessage` с `phraseSrcFile`.
+- Нужна разная реакция на правила — проверить `getFailedValidator()`; общий текст — достаточно `errorMessage`.
+
 ## Параметры
 
 - `errorMessage: 'Invalid ID!'` — строка сообщения.
@@ -58,6 +69,13 @@ foreach ($errors as $error)
 ### ❌ Технические подробности в сообщении пользователю
 **Почему плохо:** сообщение раскрывает внутренние имена полей и структуру данных, а также плохо переводится.
 **Как надо:** показывать понятный текст, а детали передавать в коде ошибки.
+
+## Чек-лист
+
+- [ ] Сообщение переводится через `LocalizableMessage`, если проект многоязычный?
+- [ ] Языковой файл лежит в `lang/<код языка>` с сохранением относительного пути?
+- [ ] В сообщении нет технических деталей и внутренних имен полей?
+- [ ] Для абстрактного атрибута задан `$errorMessage`?
 
 ## Связанные разделы
 

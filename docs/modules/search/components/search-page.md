@@ -15,6 +15,18 @@ tags: [bitrix, search, components, search-page, pagination]
 
 Передайте в `$APPLICATION->IncludeComponent()` три аргумента: имя компонента, имя шаблона (`clear`; пустая строка выберет `.default`) и массив параметров.
 
+## Границы
+
+- Покрывает: параметры `bitrix:search.page` — `DEFAULT_SORT`, `PAGE_RESULT_COUNT`, `CHECK_DATES`, `RESTART`, навигацию и кеш.
+- Не покрывает: форму и область поиска, сортировку в PHP API.
+- Смежное — `@docs/modules/search/components/search-form-and-scope.md`, `@docs/modules/search/search/sorting-and-results.md`.
+
+## Как выбрать
+
+- Нужна выдача по релевантности — `DEFAULT_SORT = rank`.
+- Нужна выдача по новизне — `DEFAULT_SORT = date`.
+- Нужно исключить неактивные документы — `CHECK_DATES = Y`.
+
 ## Параметры
 
 - `DEFAULT_SORT` — начальная сортировка: `rank` по релевантности, `date` по новизне.
@@ -73,6 +85,13 @@ require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/footer.php');
 ### ❌ Отключение `CHECK_DATES` без необходимости
 **Почему плохо:** при `N` в выдачу попадают документы, неактивные на дату запроса, включая снятые с публикации материалы.
 **Как надо:** оставлять `CHECK_DATES = Y`, если проект не требует показывать архивные документы осознанно.
+
+## Чек-лист
+
+- [ ] `CHECK_DATES` включен, если показ архива не нужен осознанно?
+- [ ] `CACHE_TIME` не используется как кеш результатов запроса?
+- [ ] `PAGE_RESULT_COUNT` задан явно, а не оставлен нулевым?
+- [ ] Навигация настроена через `DISPLAY_TOP_PAGER` и `DISPLAY_BOTTOM_PAGER`?
 
 ## Связанные разделы
 

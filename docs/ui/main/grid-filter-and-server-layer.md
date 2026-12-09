@@ -15,6 +15,17 @@ tags: [bitrix, ui, grid, filter, php, orm]
 
 Для сложных списков используйте серверный слой `Bitrix\Main\Grid`, если в модуле уже есть класс грида и провайдеры данных. Класс `Bitrix\Main\Grid\Component\ComponentParams` преобразует объект грида в параметры компонента.
 
+## Границы
+
+- Покрывает: связку `FILTER_ID` и `GRID_ID`, `FilterOptions::getFilter()`, `GridOptions::getSorting()`, серверный слой `Bitrix\Main\Grid` и `ComponentParams::get($grid)`.
+- Не покрывает: параметры самого компонента таблицы и типы полей фильтра.
+- Смежное — `@docs/ui/main/grid.md` — вывод таблицы; `@docs/ui/main/filter.md` — компонент фильтра.
+
+## Как выбрать
+
+- Список простой — соберите `ROWS` вручную и передайте в `main.ui.grid`.
+- В модуле есть класс грида и провайдеры данных — используйте `Bitrix\Main\Grid` и `ComponentParams::get($grid)`.
+
 ## Параметры
 
 - `FilterOptions::getFilter($filterFields)` — значения, выбранные пользователем.
@@ -133,6 +144,14 @@ $rows = array_filter($rows, fn($row) => $row['STATUS'] === $filter['STATUS']);
 ```
 **Почему плохо:** теряются пагинация, панель действий, сортировка и AJAX-настройки, которые готовит `ComponentParams`.
 **Как надо:** передавать результат `ComponentParams::get($grid)`.
+
+## Чек-лист
+
+- [ ] `FILTER_ID` и `GRID_ID` совпадают?
+- [ ] Условия фильтра применяются в `getList()`, а не к массиву строк?
+- [ ] Сортировка получена через `GridOptions::getSorting()`?
+- [ ] `setRecordCount()` вызывается с общим числом записей?
+- [ ] При серверном слое параметры берутся из `ComponentParams::get($grid)`?
 
 ## Связанные разделы
 

@@ -17,6 +17,12 @@ tags: [bitrix, sale, order, shipment, payment, dofinalaction]
 
 Итоговую сумму оплаты устанавливайте после финального расчета заказа. До расчета оплата может находиться в коллекции с нулевой или предварительной суммой.
 
+## Границы
+
+- Покрывает: `ShipmentCollection::createItem()`, позиции `ShipmentItem`, `getRestrictedObjectsList()`, `calculateDelivery()`, `PaymentCollection::createItem()`, `setPaySystemService()`, `doFinalAction(true)`.
+- Не покрывает: создание заказа и заполнение свойств, полный сценарий с повторной проверкой ограничений.
+- Создание заказа — `@docs/modules/sale/orders/create/build-order.md`; полный пример — `@docs/modules/sale/orders/create/full-example.md`.
+
 ## Параметры
 
 - `ShipmentItemCollection::createItem($basketItem)` — позиция отгрузки или `null`, если создать нельзя.
@@ -100,6 +106,14 @@ $payment->setPaySystemService($paySystem);
 ### ❌ Смена только платежной системы без повторной проверки ограничений
 **Почему плохо:** доступность доставки и оплаты зависит друг от друга и от итоговой суммы.
 **Как надо:** после смены системы повторно проверить ограничения обеих служб.
+
+## Чек-лист
+
+- [ ] Пользовательская отгрузка создается через `createItem()` без параметров?
+- [ ] Служба доставки назначается только из `getRestrictedObjectsList()`?
+- [ ] Системной отгрузке служба доставки не назначается?
+- [ ] Сумма оплаты записывается после `doFinalAction(true)`?
+- [ ] Платежная система проверена через `getListWithRestrictions()` до `setPaySystemService()`?
 
 ## Связанные разделы
 

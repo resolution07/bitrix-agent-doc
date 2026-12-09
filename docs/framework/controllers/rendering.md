@@ -19,6 +19,19 @@ tags: [bitrix, controllers, rendering, views, components, extensions]
 
 `renderExtension()` подключает JS-расширение и передает ему параметры. Точку входа `controllerEntrypoint` укажите в `config.php` расширения.
 
+## Границы
+
+- Покрывает: `renderView()`, `renderComponent()`, `renderComponentAjax()`, `renderExtension()`, версию `25.700.0` и отключение шаблона сайта.
+- Не покрывает: JSON, файлы и изображения в ответе, сборку и подключение JS-расширений.
+- Смежное — `@docs/framework/extensions/extension-usage.md`, `@docs/framework/controllers/responses.md`.
+
+## Как выбрать
+
+- Нужна HTML-страница по HTTP-маршруту — `renderView()`.
+- Страница состоит из одного компонента — `renderComponent()`.
+- Результат компонента нужен через AJAX — `renderComponentAjax()`.
+- Нужен интерфейс без требований к SEO — `renderExtension()`.
+
 ## Параметры
 
 - `renderView($view, $params, $withSiteTemplate = true)` — HTML из представления.
@@ -55,6 +68,14 @@ public function componentAction(int $id): \Bitrix\Main\Engine\Response\Component
 ### ❌ Ожидание серверного рендеринга от `renderExtension()`
 **Почему плохо:** расширение выполняется в браузере, поэтому SEO-требования к странице не выполняются.
 **Как надо:** использовать `renderExtension()` для интерфейсов без требований к SEO, а для контента — `renderView()` с компонентом.
+
+## Чек-лист
+
+- [ ] HTML-действие вызывается по HTTP-маршруту, а не через `BX.ajax.runAction()`?
+- [ ] Для AJAX используется `renderComponentAjax()`, а не `renderView()`?
+- [ ] Путь представления соответствует расположению файла контроллера?
+- [ ] `withSiteTemplate: false` передан там, где шаблон сайта не нужен?
+- [ ] Для контента с требованиями к SEO выбран `renderView()`, а не `renderExtension()`?
 
 ## Связанные разделы
 

@@ -17,6 +17,18 @@ tags: [bitrix, d7, database, result, fetch, converter]
 `fetchRaw()` возвращает данные в оригинальном формате. Конвертеры столбцов и
 модификаторы выборки позволяют преобразовывать данные перед использованием.
 
+## Границы
+
+- Покрывает: `Result`, `fetch()`, `fetchRaw()`, `setConverters()`, `addFetchDataModifier()`, `getSelectedRowsCount()`, `getResource()` и `getFields()`.
+- Не покрывает: выполнение SELECT-запросов и параметр `$binds`.
+- Смежное — `@docs/database/query-execution/select-queries.md`, `@docs/database/query-execution/query-binds.md`.
+
+## Как выбрать
+
+- Нужны типизированные значения — `fetch()`.
+- Нужны исходные значения — `fetchRaw()`.
+- Нужно преобразовать столбец — `setConverters()`, всю строку — `addFetchDataModifier()`.
+
 ## Параметры
 
 - `setConverters()` — принимает массив `'COLUMN' => callable` и преобразует
@@ -99,6 +111,14 @@ $resultIterator->addFetchDataModifier(static function(array $row) {
 **Почему плохо:** `fetch()` применяет конвертеры и преобразование типов, поэтому
 сырые значения (например, строковая дата) будут потеряны.
 **Как надо:** для оригинального формата использовать `fetchRaw()`.
+
+## Чек-лист
+
+- [ ] Результат читается один раз, без повторного обхода?
+- [ ] Для исходных данных используется `fetchRaw()`?
+- [ ] Конвертеры заданы до чтения строк?
+- [ ] Модификатор возвращает массив строки?
+- [ ] Для количества строк используется `getSelectedRowsCount()`?
 
 ## Связанные разделы
 

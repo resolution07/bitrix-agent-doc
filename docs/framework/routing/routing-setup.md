@@ -19,6 +19,17 @@ tags: [bitrix, routing, htaccess, nginx, settings, routes]
 
 Система ищет маршруты по порядку: `/local/routes/web.php`, затем `/bitrix/routes/web.php`. Если есть оба файла, подключается каждый из них. В отличие от файлов настроек, файл маршрутов из `/local/` не заменяет одноименный файл из `/bitrix/`.
 
+## Границы
+
+- Покрывает: включение роутинга через `.htaccess` или nginx, секцию `routing` в `.settings.php` и `.settings_extra.php`, каталоги `/local/routes/` и `/bitrix/routes/`.
+- Не покрывает: синтаксис объявления маршрутов и обработчики маршрутов.
+- Смежное — `@docs/framework/routing/route-handlers.md`; `@docs/framework/settings/services-and-routing.md`.
+
+## Как выбрать
+
+- Правка основного файла допустима — секция `routing` в `.settings.php`; без правки ядра — `.settings_extra.php`.
+- Apache — правила в `.htaccess`; nginx — `try_files` на `routing_index.php`.
+
 ## Параметры
 
 - `routing.value.config` — массив имен файлов маршрутов, например `['web.php', 'api.php']`.
@@ -56,6 +67,18 @@ RewriteRule ^(.*)$ /bitrix/routing_index.php [L]
 ### ❌ Частичная секция `routing` в `.settings_extra.php`
 **Почему плохо:** дополнительный файл целиком заменяет одноименную секцию, поэтому часть файлов маршрутов перестанет подключаться.
 **Как надо:** перечислять в дополнительном файле весь список файлов маршрутов.
+
+## Исключения и legacy
+
+- Правила `urlrewrite.php` в `.htaccess` заменяют на `routing_index.php`; старые строки комментируют, а не удаляют бесследно.
+
+## Чек-лист
+
+- [ ] Несуществующие пути перенаправлены на `/bitrix/routing_index.php`?
+- [ ] Секция `routing` присутствует в `.settings.php` или `.settings_extra.php`?
+- [ ] В `.settings_extra.php` перечислен весь список файлов маршрутов?
+- [ ] Пользовательские маршруты лежат только в `/local/routes/`?
+- [ ] Версия главного модуля поддерживает роутинг, то есть не ниже 21.400.0?
 
 ## Связанные разделы
 

@@ -30,6 +30,12 @@ tags: [bitrix, highloadblock, events, orm, onbeforeadd, onafteradd]
 | `OnDelete` | Непосредственно перед удалением | `primary`, `oldFields` | Нет |
 | `OnAfterDelete` | После удаления и связанных значений | `primary`, `oldFields` | Нет |
 
+## Границы
+
+- Покрывает: события `OnBeforeAdd`, `OnAdd`, `OnAfterAdd` и аналоги для изменения и удаления, их параметры и возможность отмены.
+- Не покрывает: изменение полей и отмену через `EventResult` и `EntityError`.
+- Изменение и отмена — `@docs/modules/highloadblocks/events/modify-cancel.md`; права — `@docs/modules/highloadblocks/events/access.md`.
+
 ## Параметры
 
 - `fields` — переданные или проверенные значения.
@@ -67,6 +73,14 @@ $handlerId = EventManager::getInstance()->addEventHandler(
 ### ❌ Использование `fields` вместо `oldFields` при удалении
 **Почему плохо:** события удаления не передают `fields`. Проверка состояния получит пустые данные.
 **Как надо:** читать `oldFields`.
+
+## Чек-лист
+
+- [ ] Проверки, которые могут отменить операцию, размещены в `OnBefore*`?
+- [ ] События удаления читают `oldFields`, а не `fields`?
+- [ ] `object` изменяется только в обработчике `OnBefore*`?
+- [ ] Идентификатор добавленной записи берется из `id` или `primary` в `OnAfterAdd`?
+- [ ] Обработчик зарегистрирован на динамическом классе данных?
 
 ## Связанные разделы
 

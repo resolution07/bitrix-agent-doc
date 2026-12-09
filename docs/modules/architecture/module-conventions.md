@@ -13,6 +13,17 @@ tags: [bitrix, modules, conventions, namespace, autoload, settings, install, age
 
 Правила не регламентируют внутреннюю архитектуру `lib/`. Исключения — `lib/Config.php` и `lib/Agent/*`.
 
+## Границы
+
+- Покрывает: единые правила модуля — идентификатор и namespace, структура, автозагрузка, `.settings.php`, `Config`, раздельная установка, агенты.
+- Не покрывает: внутреннюю архитектуру `lib/` и полный жизненный цикл установки.
+- Настройки модуля — `@docs/modules/architecture/module-settings.md`; жизненный цикл — `@docs/modules/architecture/module-install-lifecycle.md`.
+
+## Как выбрать
+
+- Настройка статическая — `.settings.php`; пользовательская — `Option`, `options.php` и `default_option.php`.
+- Установка использует классы из `lib/` — регистрировать модуль до `InstallDB`.
+
 ## 1. Идентификатор и пространство имен
 
 Собственный модуль именуют `vendor.module` и размещают в `/local/modules/vendor.module/`.
@@ -186,6 +197,10 @@ final class RateAgent
 
 - `lib/Config.php`;
 - `lib/Agent/*`.
+
+## Исключения и legacy
+
+- `include.php` для классов не создают: он допустим только для процедурного API, констант и особых случаев, которые нельзя оформить классом.
 
 ## Чек-лист
 

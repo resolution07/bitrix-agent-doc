@@ -26,6 +26,18 @@ PHP-классов `DOMDocument` и `ZipArchive` и не повторяет вс
 Для хранилища по умолчанию `Driver` использует модуль `disk`, если он установлен,
 или файловое хранилище Bitrix Framework.
 
+## Границы
+
+- Покрывает: подключение модуля через `Loader::includeModule()`, `Driver::isEnabled()`, зависимости `DOMDocument`, `ZipArchive`, `humanresources`, `transformer`, `disk`.
+- Не покрывает: преобразование файлов в PDF и JPG и выбор хранилища.
+- Смежное — `@docs/modules/documentgenerator/files/pdf-jpg.md`; `@docs/modules/documentgenerator/files/storage.md`.
+
+## Как выбрать
+
+- Нужен только исходный файл — `transformer` не подключайте.
+- Нужны PDF и изображения — подключайте `transformer` перед `getFile(true)`.
+- Нужно нестандартное хранилище — смотрите его выбор в `@docs/modules/documentgenerator/files/storage.md`.
+
 ## Параметры
 
 - `Loader::includeModule('documentgenerator')` — подключение модуля, `bool`.
@@ -62,6 +74,14 @@ if (!$driver->isEnabled())
 ### ❌ Использование `transformer` как обязательной зависимости
 **Почему плохо:** без преобразователя исходный документ формируется штатно. Жесткая зависимость блокирует сценарий, которому нужен только DOCX.
 **Как надо:** подключать `transformer` только перед вызовом `getFile(true)`.
+
+## Чек-лист
+
+- [ ] Модуль подключен через `Loader::includeModule('documentgenerator')` и результат проверен?
+- [ ] После подключения вызван `Driver::isEnabled()`?
+- [ ] `transformer` подключается только перед `getFile(true)`?
+- [ ] Для хранилища учтено наличие модуля `disk`?
+- [ ] Отказ `isEnabled()` обрабатывается, а не игнорируется?
 
 ## Связанные разделы
 

@@ -15,6 +15,17 @@ tags: [bitrix, search, quality, tags, autocomplete, cache]
 
 Компонент `bitrix:search.tags.input` использует тот же класс для автодополнения. Компонент `bitrix:search.tags.cloud` строит выборку тегов через режим облака класса `CSearch`.
 
+## Границы
+
+- Покрывает: `CSearchTags::GetList()` — поля `NAME`, `CNT`, `DATE_CHANGE`, фильтр `TAG` по префиксу, лимит и кеш выборки.
+- Не покрывает: индексацию тегов в документе и компоненты ввода и облака тегов.
+- Индексация тегов — `@docs/modules/search/quality/tags.md`; компоненты — `@docs/modules/search/components/tags.md`.
+
+## Как выбрать
+
+- Если нужны подсказки незавершённого тега — `CSearchTags::GetList()` с фильтром `TAG`.
+- Если нужно облако популярных тегов — режим облака класса `CSearch`.
+
 ## Параметры
 
 - `$arSelect` — список полей `NAME`, `CNT` и `DATE_CHANGE`. Пустой массив выбирает `NAME` и `CNT`.
@@ -70,6 +81,14 @@ while ($tag = $tagResult->Fetch())
 ### ❌ Определение констант кеша после подключения модуля
 **Почему плохо:** модуль при подключении задает значения по умолчанию, и поздняя константа не изменит поведение.
 **Как надо:** определять `CACHED_b_search_tags` и `CACHED_b_search_tags_len` до `Loader::includeModule('search')`.
+
+## Чек-лист
+
+- [ ] `$limit` задан числом, а не `false`?
+- [ ] Константы `CACHED_b_search_tags` и `CACHED_b_search_tags_len` определены до подключения модуля?
+- [ ] В `$arFilter` переданы `SITE_ID` и `MODULE_ID`?
+- [ ] Результат читается через `Fetch()` до `false`?
+- [ ] Выборка учитывает `max_result_size`?
 
 ## Связанные разделы
 

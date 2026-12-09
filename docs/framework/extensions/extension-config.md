@@ -17,6 +17,19 @@ tags: [bitrix, extensions, bundle-config, config-php, javascript]
 
 Файл `config.php` определяет, какие файлы необходимо подключить на странице. При использовании `@bitrix/cli` он создается автоматически при сборке и обновляется по мере необходимости: если в JS появится зависимость, не указанная в `config.php`, она будет добавлена в `rel`.
 
+## Границы
+
+- Покрывает: параметры `bundle.config.js` — `input`, `output`, `namespace`, `concat`, `treeshake`, `cssImages` — и параметры `config.php`: `js`, `css`, `rel`, `lang`, `skip_core`, `oninit`, `settings`.
+- Не покрывает: структуру директорий расширения и подключение расширения на странице.
+- Смежное — `@docs/framework/extensions/extension-structure.md`, `@docs/framework/extensions/extension-usage.md`.
+
+## Как выбрать
+
+- Нужны стили в бандле — импортируйте CSS в файле, указанном в `input`.
+- Нужна зависимость — `rel` в `config.php` или `import` в коде; при `adjustConfigPhp` правки перезаписываются.
+- Нужно передать данные из PHP в JS — ключ `settings` и `Extension.getSettings()`.
+- Нужно отключить автоматическое подключение ядра — `skip_core`.
+
 ## Параметры
 
 - `input`, `output` — точка входа и путь бандла.
@@ -59,6 +72,14 @@ return [
 ### ❌ Ручная правка `config.php` при включенном `adjustConfigPhp`
 **Почему плохо:** при следующей сборке сборщик перезапишет файл и удалит ручные изменения.
 **Как надо:** описывать зависимости в коде через `import`, а `config.php` генерировать сборкой.
+
+## Чек-лист
+
+- [ ] CSS импортируется в файле `input`, а не указан только в `bundle.config.js`?
+- [ ] `config.php` не правился вручную при включенном `adjustConfigPhp`?
+- [ ] Зависимости описаны через `rel` или `import` в коде?
+- [ ] Пути в `bundle.config.js` относительные?
+- [ ] Данные для JS передаются через `settings`, а не вшиты в код?
 
 ## Связанные разделы
 

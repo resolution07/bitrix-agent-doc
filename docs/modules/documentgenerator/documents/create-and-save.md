@@ -27,6 +27,18 @@ tags: [bitrix, documentgenerator, document, create, getfile, save]
 сохраняются последовательно, а не как одно неделимое действие. Если сохранить
 запись не удалось, модуль не удаляет уже созданный файл автоматически.
 
+## Границы
+
+- Покрывает: `createByTemplate()`, `setUserId()`, `hasAccess()`, `checkFields()`, `getFile(false)` и последовательное сохранение файла и записи.
+- Не покрывает: ключи результата и повторный запуск после ошибки.
+- Смежное — `@docs/modules/documentgenerator/documents/result-data.md`; `@docs/modules/documentgenerator/documents/errors.md`.
+
+## Как выбрать
+
+- Документ новый — `createByTemplate()` и `getFile(false)`.
+- Документ уже сохранен — `loadById()` и `update()` или `actualize()`.
+- Нужны PDF и JPG — `getFile(true)`.
+
 ## Параметры
 
 - `createByTemplate(Template $template, $value, array $data = []): ?Document`.
@@ -107,6 +119,14 @@ $downloadUrl = $documentData['downloadUrl'];
 ### ❌ Игнорирование `Result` после `getFile()`
 **Почему плохо:** файл мог не создаться, а запись документа могла не сохраниться. Ошибка проявится при скачивании.
 **Как надо:** проверять `isSuccess()` и `getErrorMessages()` перед чтением данных результата.
+
+## Чек-лист
+
+- [ ] `hasAccess()` вызван до `checkFields()` и `getFile()`?
+- [ ] `createByTemplate()` проверен на `null`?
+- [ ] `getFile(false)` вызван без преобразования, если нужен исходный файл?
+- [ ] Результат `getFile()` проверен через `isSuccess()`?
+- [ ] `id` и `downloadUrl` взяты из `getData()`?
 
 ## Связанные разделы
 

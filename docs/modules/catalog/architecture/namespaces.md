@@ -24,6 +24,17 @@ tags: [bitrix, catalog, orm, namespaces, tables]
 за права, наценки, округление, контрагентов, штрихкоды, партии и файлы
 документов.
 
+## Границы
+
+- Покрывает: классы `Bitrix\Catalog` — `ProductTable`, `PriceTable`, `GroupTable`, `VatTable`, `MeasureTable`, `StoreTable`, `StoreProductTable`, `SubscribeTable` и их карты полей.
+- Не покрывает: настройки каталога для инфоблока и запись товарных данных.
+- Настройки каталога — `@docs/modules/catalog/architecture/catalog-iblock.md`; где хранятся данные — `@docs/modules/catalog/storage-model.md`.
+
+## Как выбрать
+
+- Нужны торговые поля (тип, остаток, НДС) — `ProductTable`.
+- Нужны свойства карточки (цвет, бренд) — ORM инфоблоков.
+
 ## Параметры
 
 - `CatalogIblockTable` — настройки каталога для инфоблока.
@@ -67,6 +78,13 @@ use Bitrix\Catalog\CatalogViewedProductTable; // История просмотр
 **Почему плохо:** прямая запись в таблицу обходит проверки и события модуля,
 поэтому доступность и связанные данные могут не пересчитаться.
 **Как надо:** `\Bitrix\Catalog\Model\Product::update()`.
+
+## Чек-лист
+
+- [ ] Торговые данные читаются через классы `Bitrix\Catalog\*Table`?
+- [ ] Свойства инфоблока не ищутся в карте `ProductTable`?
+- [ ] Для записи используется модель, а не `ProductTable::update()`?
+- [ ] Модуль `catalog` подключен до обращения к таблицам?
 
 ## Связанные разделы
 

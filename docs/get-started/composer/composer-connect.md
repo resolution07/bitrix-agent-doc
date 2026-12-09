@@ -65,6 +65,17 @@ $ composer install
 
 Composer создаст папку `vendor/` рядом с `composer.json` и установит туда зависимости. Автозагрузчик `vendor/autoload.php` подключится автоматически — в коде подключать его вручную не нужно.
 
+## Границы
+
+- Покрывает: `composer.config_path` в `.settings.php`, размещение `composer.json`, подключение `composer-bx.json` через Composer Merge Plugin.
+- Не покрывает: установку Composer и работу с отдельными пакетами.
+- Смежное — `@docs/get-started/composer/composer-overview.md`; `@docs/get-started/composer/composer-packages.md`.
+
+## Как выбрать
+
+- Можно вынести файл за `DOCUMENT_ROOT` — разместить там; нельзя — `/local/php_interface/` с закрытием от веба.
+- Нужны стандартные зависимости ядра — подключить `composer-bx.json` через merge-plugin; только свои пакеты — плагин не нужен.
+
 ## Параметры
 
 - `composer.config_path` — абсолютный путь к `composer.json`; ключ настройки в `.settings.php`.
@@ -96,6 +107,13 @@ return [
 **Почему плохо:** путь из примера — шаблон. С таким значением Composer не найдет `composer-bx.json`, и стандартные зависимости ядра не установятся.
 
 **Как надо:** подставить реальный полный путь к папке `bitrix`, например `/home/bitrix/www/bitrix/`.
+
+## Чек-лист
+
+- [ ] `composer.json` лежит вне `DOCUMENT_ROOT` или закрыт от веба?
+- [ ] В `.settings.php` задан `composer.config_path`?
+- [ ] В `merge-plugin.include` указан реальный полный путь к `composer-bx.json`?
+- [ ] Автозагрузчик не подключается вручную через `require`?
 
 ## Связанные разделы
 

@@ -17,6 +17,18 @@ tags: [bitrix, documentgenerator, document, example, getfile, template]
 Ошибка может возникнуть при загрузке шаблона, получении исходных данных,
 проверке обязательных полей, обработке тела, сохранении или преобразовании.
 
+## Границы
+
+- Покрывает: полный сценарий: `Template::loadById()`, `setSourceType()`, `Document::createByTemplate()`, `hasAccess()`, `setValues()`, `getFile(false)`.
+- Не покрывает: детали создания и обновления документа, производные форматы.
+- Смежное — `@docs/modules/documentgenerator/documents/create-and-save.md`; `@docs/modules/documentgenerator/files/pdf-jpg.md`.
+
+## Как выбрать
+
+- Нужен только исходный файл — `getFile(false)`.
+- Нужны PDF и JPG — `getFile(true)` и ожидание события преобразования.
+- Документ уже существует — `loadById()` и `update()` или `actualize()`, а не новый `createByTemplate()`.
+
 ## Параметры
 
 - `$templateId` — идентификатор существующего шаблона.
@@ -105,6 +117,14 @@ if ((int)$document->FILE_ID <= 0 || !$downloadUrl)
 ### ❌ Ожидание `pdfUrl` в первом результате
 **Почему плохо:** преобразование асинхронное, ссылки появляются после задачи `transformer`.
 **Как надо:** сначала получить исходный файл, затем дождаться события преобразования.
+
+## Чек-лист
+
+- [ ] `hasAccess()` вызван до чтения полей и `getFile()`?
+- [ ] `setSourceType()` вызван и проверен через `getSourceType()`?
+- [ ] Результат `getFile(false)` проверен через `isSuccess()`?
+- [ ] `downloadUrl` извлечен из `getData()`, а не собран вручную?
+- [ ] `pdfUrl` не ожидается в первом результате?
 
 ## Связанные разделы
 

@@ -11,6 +11,12 @@ tags: [bitrix, ui, stepprocessing, javascript, php, localization]
 
 Параметр `messages` задает тексты диалога и служебные сообщения процесса. Переданные ключи расширение накладывает поверх значений по умолчанию, поэтому задавать можно только часть подписей. Подписи копируются в диалог при его создании, поэтому `setMessage()` и `setMessages()` работают только до первого `showDialog()`.
 
+## Границы
+
+- Покрывает: параметр `messages`, ключи `DialogTitle`, `DialogSummary`, кнопки, `WaitingResponse`, `RequestError`, `AuthError` и сборку процесса из PHP через `Json::encode`.
+- Не покрывает: поля параметров запуска, состояния и обработчики.
+- Смежное — `@docs/ui/process/stepprocessing.md`; `@docs/ui/process/stepprocessing-state.md`.
+
 ## Параметры
 
 | Ключ | По умолчанию | Где видит пользователь |
@@ -87,6 +93,14 @@ BX.UI.StepProcessing.ProcessManager.create(<?= $json ?>);
 ```
 **Почему плохо:** параметры содержат строки с кавычками; без `Json::encode()` разметка скрипта ломается.
 **Как надо:** передавать `Json::encode($options)` и брать тексты из `Loc::getMessage()`.
+
+## Чек-лист
+
+- [ ] `DialogTitle` и `DialogSummary` заданы?
+- [ ] `setMessage()` вызывается до первого `showDialog()`?
+- [ ] Параметры из PHP переданы через `Json::encode()`?
+- [ ] Тексты взяты из `Loc::getMessage()`?
+- [ ] Переданные ключи `messages` не дублируют значения по умолчанию без причины?
 
 ## Связанные разделы
 

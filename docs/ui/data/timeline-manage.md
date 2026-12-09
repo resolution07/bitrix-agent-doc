@@ -11,6 +11,17 @@ tags: [bitrix, ui, timeline, javascript, tasks, scroll]
 
 Лента хранит записи в трех списках: общий список, прикрепленные записи и запланированные задания. У каждого списка свои методы чтения, а методы изменения принимают уже созданный объект записи.
 
+## Границы
+
+- Покрывает: `createItem()`, `addItem()`, `renderItems()`, `insertItem()`, `deleteItem()`, `pinItem()`, `unPinItem()`, `update()`, `updateTasks()`, подгрузку по `onScrollToTheBottom`.
+- Не покрывает: классы отрисовки записей, события ленты и их данные.
+- Смежное — `@docs/ui/data/timeline.md`; типы записей — `@docs/ui/data/timeline-items.md`.
+
+## Как выбрать
+
+- Запись нужна в начале ленты — `insertItem()`; в конце — `addItem()` с последующим `renderItems()`.
+- Состав прикрепленных восстанавливают из данных сервера — `pinItem()`; в `onPinClick` только сохраняют состояние.
+
 ## Параметры
 
 | Метод | Описание |
@@ -102,6 +113,14 @@ stream.subscribe('onPinClick', () => stream.pinItem(item));
 ```
 **Почему плохо:** лента уже применила изменение и добавила копию до события.
 **Как надо:** в `onPinClick` только сохранять состояние; `pinItem()` и `unPinItem()` использовать при восстановлении состава из данных сервера.
+
+## Чек-лист
+
+- [ ] После `addItem()` вызывается `renderItems()`?
+- [ ] При правке обновляются обе копии: `getItem()` и `getPinnedItem()`?
+- [ ] Вокруг загрузки вызываются `startProgress()` и `stopProgress()`?
+- [ ] `pinItem()` не вызывается внутри обработчика `onPinClick`?
+- [ ] `update()` получает только `description`, `htmlDescription`, `data`, `userId`?
 
 ## Связанные разделы
 

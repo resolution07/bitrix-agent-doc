@@ -19,6 +19,18 @@ tags: [bitrix, humanresources, builders, sorting, cache, select]
 
 Оба класса используют кеш на `86400` секунд. Значение `0` отключает кеш запроса.
 
+## Границы
+
+- Покрывает: `NodeSort`, `NodeMemberSort`, условия `First` и `Last`, `setSelect()`, `setCacheTtl()`.
+- Не покрывает: общие методы билдера и ограничение выборки фильтрами.
+- Смежное — `@docs/modules/humanresources/builders/overview.md`: общие методы; `@docs/modules/humanresources/performance/optimization.md`: кеш и пагинация.
+
+## Как выбрать
+
+- Нужна стабильная пагинация связей — `NodeMemberSort` по идентификатору.
+- Нужна сортировка узлов по дереву — `NodeSort` по `depth`, `sort` и `type`.
+- Нужен первый элемент — `get()`, а не условие `Last`.
+
 ## Параметры
 
 - `NodeSort(depth:, sort:, type:)` — поля и направления сортировки.
@@ -100,6 +112,14 @@ $members = (new NodeMemberDataBuilder())
 ### ❌ Кеш `86400` для быстро меняющихся данных
 **Почему плохо:** изменения структуры не видны почти сутки.
 **Как надо:** уменьшать `setCacheTtl()` по допустимому сроку устаревания.
+
+## Чек-лист
+
+- [ ] При пагинации сортировка однозначна?
+- [ ] В `setSelect()` для `NodeMember` оставлены `ENTITY_TYPE`, `ENTITY_ID`, `NODE_ID`?
+- [ ] `setCacheTtl()` соответствует допустимому устареванию данных?
+- [ ] `Last` не используется вместо `get()`?
+- [ ] `NodeSort` не применяется там, где `depth`, `sort` и `type` совпадают?
 
 ## Связанные разделы
 

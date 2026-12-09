@@ -34,6 +34,12 @@ tags: [bitrix, documentgenerator, components, custom, view, permissions]
 Компонент не должен использовать общий кеш: ссылки и результат проверки прав
 зависят от пользователя и текущего состояния документа.
 
+## Границы
+
+- Покрывает: собственный компонент в `/local/components/`: `canViewDocuments()`, `hasAccess()`, `getFile(false)`, ключи `DOWNLOAD_URL`, `PDF_URL`, `IMAGE_URL`, `PRINT_URL`.
+- Не покрывает: выбор способа встраивания и управление публичной ссылкой.
+- Смежное — `@docs/modules/documentgenerator/components/embedding.md`; `@docs/modules/documentgenerator/files/get-file.md`.
+
 ## Параметры
 
 - `DOCUMENT_ID` — входной идентификатор документа.
@@ -118,6 +124,14 @@ public function executeComponent(): void
 ### ❌ Кеширование результата `hasAccess()` и URL
 **Почему плохо:** права и файлы меняются между запросами. Кеш покажет данные пользователю без доступа.
 **Как надо:** проверять права и получать ссылки для каждого запроса.
+
+## Чек-лист
+
+- [ ] Компонент получает только `DOCUMENT_ID`, приведенный к целому числу?
+- [ ] `canViewDocuments()` и `hasAccess($userId)` проверены до `getFile()`?
+- [ ] Ссылки берутся из `Result`, а не собираются из `FILE_ID`?
+- [ ] Результат `hasAccess()` и URL не кешируются?
+- [ ] Отсутствие документа и отказ дают одинаковое сообщение?
 
 ## Связанные разделы
 

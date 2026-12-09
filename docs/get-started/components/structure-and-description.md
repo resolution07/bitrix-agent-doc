@@ -17,6 +17,17 @@ tags: [bitrix, get-started, components, structure, parameters, local, inheritanc
 
 Компонент «Карточка пользователя» можно назвать `my:user.card`. Для этого создайте папки `my` в `/local/components/` и `user.card` в `/local/components/my/`.
 
+## Границы
+
+- Покрывает: размещение в `/local/components/`, именование `my:user.card`, `.description.php`, `.parameters.php`, проверку `B_PROLOG_INCLUDED`.
+- Не покрывает: логику класса, шаблон и размещение компонента на странице.
+- Смежное — `@docs/get-started/components/class-and-template.md`; `@docs/framework/components/component-inheritance.md`.
+
+## Как выбрать
+
+- Свой компонент — в `/local/components/`; доработка системного — шаблон в `/local/`, а не правка `/bitrix/components/bitrix/`.
+- Нужно кеширование компонента — добавить `CACHE_TIME` и `CACHE_GROUPS`; кеш не нужен — параметры не добавляют.
+
 ## Параметры
 
 Структура файлов компонента:
@@ -139,6 +150,14 @@ require_once __DIR__ . '/../main.list/class.php';
 ```
 **Почему плохо:** ручной путь обходит карту классов компонентов и может привести к повторному объявлению класса.
 **Как надо:** подключать родительский класс только в `class.php` через `CBitrixComponent::includeComponentClass('vendor:main.list')`.
+
+## Чек-лист
+
+- [ ] Компонент расположен в `/local/components/`?
+- [ ] Каждый `.parameters.php` содержит полный список параметров, включая `CACHE_TIME` и `CACHE_GROUPS`?
+- [ ] В начале каждого исполняемого файла есть проверка `B_PROLOG_INCLUDED`?
+- [ ] Родительский класс подключается только в `class.php` через `includeComponentClass()`?
+- [ ] Языковые файлы `lang/**/*.php` не содержат проверку пролога?
 
 ## Связанные разделы
 

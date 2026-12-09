@@ -13,6 +13,18 @@ tags: [bitrix, performance, composite, dynamic-areas, javascript, frame]
 
 Если нужно создать зону вне компонента, например в `header.php`, используйте методы `startDynamicWithID` и `finishDynamicWithID`. Буферизация позволяет управлять заглушками и разделять логику основного контента и заглушки.
 
+## Границы
+
+- Покрывает: `createFrame()`, `startDynamicWithID()`/`finishDynamicWithID()`, `FrameBuffered`, заглушки, `localStorage` и события `onFrame*`.
+- Не покрывает: включение композита и настройку режимов перезаписи кеша.
+- Смежное — `@docs/performance/composite/overview.md`, `@docs/performance/composite/adaptation-and-reset.md`.
+
+## Как выбрать
+
+- Если зона внутри шаблона компонента — `$this->createFrame()->begin()` и `end()`.
+- Если зона вне компонента — `startDynamicWithID()` или `FrameBuffered`.
+- Если нужна отдельная заглушка — `FrameBuffered` с `beginStub()`.
+
 ## Параметры
 
 - `createFrame($id)` — создает динамическую зону с идентификатором.
@@ -96,6 +108,14 @@ BX.addCustomEvent("onFrameDataProcessed", function(blocks, fromCache) {
 ### ❌ Инициализация обработчиков только по `BX.ready`
 **Почему плохо:** при повторном запросе часть DOM заменяется, и события, привязанные к динамическим зонам, теряются.
 **Как надо:** переинициализировать обработчики в `onFrameDataProcessed`.
+
+## Чек-лист
+
+- [ ] Динамические зоны не вложены одна в другую?
+- [ ] Заглушка не выглядит как реальное значение данных?
+- [ ] Обработчики, зависящие от DOM, переинициализируются в `onFrameDataProcessed`?
+- [ ] Идентификаторы динамических зон уникальны на странице?
+- [ ] Вне компонента используются `startDynamicWithID()` и `finishDynamicWithID()` с одним ID?
 
 ## Связанные разделы
 

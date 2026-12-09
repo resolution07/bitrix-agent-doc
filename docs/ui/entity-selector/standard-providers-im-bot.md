@@ -15,6 +15,13 @@ tags: [bitrix, ui, entity-selector, providers, im-bot, chatbots]
 
 Каждый элемент содержит в `customData` ключи `imBot`, `imUser` и `imChat` с данными бота. `imBot` относится к боту, `imUser` — к связанному пользователю, `imChat` — к чату бота.
 
+## Границы
+
+- Покрывает: `BotProvider` — `entityId` `im-bot`, `searchableBotTypes`, `fillDialog`, `fillDialogWithDefaultValues` и `customData` `imBot`, `imUser`, `imChat`.
+- Не покрывает: чаты `im-chat`, провайдер `im-recent` и фильтр `im.userDataFilter`.
+- Смежное — `@docs/ui/entity-selector/standard-providers.md`: обзор провайдеров.
+- Смежное — `@docs/ui/entity-selector/standard-providers-im-chat.md`: провайдер `im-chat`.
+
 ## Параметры
 
 | Параметр | Тип | Что делает |
@@ -68,6 +75,13 @@ const bot = item.getCustomData().imUser;
 ```
 **Почему плохо:** `imUser` описывает связанного пользователя, а не бота; сценарий получит не те поля.
 **Как надо:** использовать `customData.imBot` для бота, `customData.imChat` — для чата.
+
+## Чек-лист
+
+- [ ] `im-bot` не включен в сценарии для экстранет-пользователей?
+- [ ] `searchableBotTypes` перечисляет все нужные типы `H`, `B`, `S`?
+- [ ] Данные бота читаются из `customData.imBot`, а не `imUser`?
+- [ ] Модуль `im` установлен до включения типа?
 
 ## Связанные разделы
 

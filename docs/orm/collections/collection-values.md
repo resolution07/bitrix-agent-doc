@@ -26,6 +26,17 @@ tags: [bitrix, d7, orm, collection, gettitlelist, relations]
 Метод `get*Collection()` доступен для отношений `Reference`, `OneToMany` и
 `ManyToMany`.
 
+## Границы
+
+- Покрывает: `get*List()` для скалярного поля и `get*Collection()` для отношений `Reference`, `OneToMany`, `ManyToMany`.
+- Не покрывает: дозагрузку полей методом `fill()`, все значения массивом через `collectValues()`.
+- Смежное — `@docs/orm/collections/collection-fill.md`, `@docs/orm/collections/collection-collect-values.md`.
+
+## Как выбрать
+
+- Если нужны значения скалярного поля по коллекции — `get*List()`.
+- Если нужны связанные объекты — `get*Collection()` с выбором отношения в запросе.
+
 ## Параметры
 
 - `get*List()` — список значений скалярного поля по объектам коллекции.
@@ -83,6 +94,13 @@ $books = $authors->getBooksCollection(); // пустая коллекция
 `addSelect('BOOKS')` оно не выбрано.
 **Как надо:** выбирать отношение в запросе или вызывать
 `fill(FieldTypeMask::RELATION)` у коллекции.
+
+## Чек-лист
+
+- [ ] Поле выбрано в запросе через `addSelect()` или `setSelect()`?
+- [ ] Отношение выбрано до вызова `get*Collection()`?
+- [ ] `null` в `get*List()` трактуется как незагруженное поле?
+- [ ] Для незагруженного отношения не ожидается непустая коллекция?
 
 ## Связанные разделы
 

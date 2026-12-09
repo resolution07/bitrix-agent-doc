@@ -17,6 +17,12 @@ tags: [bitrix, database, postgresql, migration, wizard, settings]
 добавляет подключение в `/bitrix/.settings.php` и копирует таблицы. На время
 копирования сайт закрыт от посетителей.
 
+## Границы
+
+- Покрывает: мастер `bitrix:perfon.pgsql`, проверку требований, создание базы, подключение `default_pgsql` и копирование таблиц.
+- Не покрывает: подготовку окружения и ручную миграцию из консоли.
+- Смежное — `@docs/database/postgresql/migration.md`, `@docs/database/postgresql/migration-cli.md`.
+
 ## Параметры
 
 - Логин и пароль администратора — для создания пользователя и базы.
@@ -74,6 +80,14 @@ tags: [bitrix, database, postgresql, migration, wizard, settings]
 все изменения пойдут в старую базу.
 **Как надо:** переименовать `default` в `default_mysql`, а `default_pgsql` в
 `default`.
+
+## Чек-лист
+
+- [ ] Модули без поддержки PostgreSQL удалены до запуска мастера?
+- [ ] После копирования `default` переименован в `default_mysql`, а `default_pgsql` — в `default`?
+- [ ] На время копирования сайт закрыт для посетителей?
+- [ ] Подключение `default_pgsql` присутствует в `connections`?
+- [ ] Монитор производительности обновлен до 24.0.0 или выше?
 
 ## Связанные разделы
 

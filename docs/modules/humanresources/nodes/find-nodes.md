@@ -19,6 +19,18 @@ tags: [bitrix, humanresources, nodes, pagination, access-code]
 
 `getNodeIdsByAccessCodes()` преобразует коды в массив `int[]`. Для кодов узлов структуры идентификатор берется из числовой части, для кодов подразделений классического API используется таблица соответствий.
 
+## Границы
+
+- Покрывает: `findAll()`, `findAllByIds()`, `findAllByAccessCodes()`, `getNodeIdsByAccessCodes()` и их пагинацию.
+- Не покрывает: получение одного узла по коду доступа и поиск по названию.
+- Смежное — `@docs/modules/humanresources/nodes/single-node.md`: один узел по коду; `@docs/modules/humanresources/nodes/find-by-name-and-xmlid.md`: поиск по названию.
+
+## Как выбрать
+
+- Нужна страница узлов структуры — `findAll()` с обязательным `structureId`.
+- Нужны узлы по идентификаторам — `findAllByIds()`.
+- Нужны узлы по кодам доступа — `findAllByAccessCodes()` или `getNodeIdsByAccessCodes()`.
+
 ## Параметры
 
 - `structureId` — идентификатор структуры; для `findAll()` обязателен.
@@ -100,6 +112,14 @@ $nodeIds = $nodeService->getNodeIdsByAccessCodes(['SN15', 'SN27']);
 ### ❌ Использование числовой части кода `D`/`DR` как ID
 **Почему плохо:** для классических кодов число может не совпадать с идентификатором узла.
 **Как надо:** применять `getNodeIdsByAccessCodes()`.
+
+## Чек-лист
+
+- [ ] `structureId` передан в `findAll()`?
+- [ ] Пагинация увеличивает `offset` на `limit` и завершается по количеству элементов?
+- [ ] Размер коллекции не сравнивается с числом переданных идентификаторов?
+- [ ] Коды `D` и `DR` преобразуются через `getNodeIdsByAccessCodes()`?
+- [ ] `InvalidArgumentException` для неподдерживаемого кода обработан?
 
 ## Связанные разделы
 

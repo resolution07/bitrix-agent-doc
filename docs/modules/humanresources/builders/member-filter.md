@@ -26,6 +26,19 @@ tags: [bitrix, humanresources, builders, nodememberfilter, roles, exclusion]
 
 `IdFilter::fromIds()` с `ConditionMode::Exclusion` добавляет условие `NOT IN` и не обходит иерархию. Режим может работать не во всех сочетаниях фильтров.
 
+## Границы
+
+- Покрывает: `NodeMemberFilter` — `entityIdFilter`, `entityType`, `nodeFilter`, `findRelatedMembers`, `active`, `roleFilter`.
+- Не покрывает: фабрики отдельных фильтров и поиск подчиненных через сервис.
+- Смежное — `@docs/modules/humanresources/builders/factories.md`: готовые фильтры; `@docs/modules/humanresources/users/subordinates.md`: подчиненные через сервис.
+
+## Как выбрать
+
+- Нужны связи одного пользователя — `EntityIdFilter::fromEntityId()`.
+- Нужны связи нескольких пользователей — `fromEntityIds()`, но без `findRelatedMembers`.
+- Нужны связи в родительских узлах — `findRelatedMembers: true` с `entityIdFilter` и `nodeFilter`.
+- Нужны подчиненные — сервис `getSubordinateUserIds()`, а не `findRelatedMembers`.
+
 ## Параметры
 
 - `entityIdFilter` — `EntityIdFilter::fromEntityId()` или `fromEntityIds()`.
@@ -97,6 +110,14 @@ $filter = new NodeMemberFilter(
 ### ❌ `Direction::CHILD` для поиска подчиненных через `findRelatedMembers`
 **Почему плохо:** режим не реализует отдельное условие связанных участников для потомков.
 **Как надо:** использовать сервисы `getSubordinateUserIds()`.
+
+## Чек-лист
+
+- [ ] `EntityIdFilter::fromEntityIds()` получает непустой массив?
+- [ ] `findRelatedMembers` используется только с `entityIdFilter` и `nodeFilter`?
+- [ ] При нескольких пользователях запросы разделены?
+- [ ] `Exclusion` применен в проверенном сочетании фильтров?
+- [ ] Все условия собраны в одном объекте `NodeMemberFilter`?
 
 ## Связанные разделы
 

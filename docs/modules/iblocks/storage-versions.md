@@ -30,6 +30,18 @@ Bitrix Framework поддерживает две версии хранения �
 не работают. Управлять свойствами таких инфоблоков можно через классическое API
 или административный интерфейс.
 
+## Границы
+
+- Покрывает: поле `VERSION`, таблицы `b_iblock_element_property` и `prop_s`/`prop_m`, ограничения методов свойств.
+- Не покрывает: типы свойств и их создание через API.
+- Поля свойств — `@docs/modules/iblocks/architecture/fields-property.md`; совместимость ORM — `@docs/modules/iblocks/architecture/compatibility.md`; создание свойств — `@docs/modules/iblocks/api/properties.md`.
+
+## Как выбрать
+
+- Свойств не больше 50 и нужна быстрая выборка со всеми свойствами — `VERSION = 2`.
+- Свойств больше 50 — `VERSION = 1`.
+- Инфоблок 1.0 — допустимы методы `PropertyTable`; 2.0 — только `CIBlockProperty::Add()` или админка.
+
 ## Параметры
 
 - `VERSION = 1` — общая таблица `b_iblock_element_property`.
@@ -77,6 +89,17 @@ $iblock = \Bitrix\Iblock\IblockTable::getList([
 и связи ORM, данные расходятся между таблицами.
 **Как надо:** писать через ORM-объект элемента (`set()`, `addTo()`) или
 классическое API.
+
+## Исключения и legacy
+
+- `PropertyTable::add()`, `update()`, `delete()` не работают для инфоблоков `VERSION = 2`: свойства создаются классическим API или через админку, чтение остается через `PropertyTable::getList()`.
+
+## Чек-лист
+
+- [ ] Соответствует ли `VERSION` количеству свойств инфоблока?
+- [ ] Не вызываются ли `PropertyTable::add()`, `update()`, `delete()` для инфоблока 2.0?
+- [ ] Нет ли прямой записи в таблицы `b_iblock_element_prop_*`?
+- [ ] Читается ли `VERSION` через `IblockTable` перед выбором способа управления свойствами?
 
 ## Связанные разделы
 

@@ -29,6 +29,18 @@ tags: [bitrix, documentgenerator, getfile, downloadurl, document, files]
 Ссылка учитывает реализацию хранилища. Не собирайте путь к файлу из `FILE_ID`
 и не обращайтесь напрямую к таблице файлов модуля.
 
+## Границы
+
+- Покрывает: `Document::getFile()`, аргументы `$sendToTransformation` и `$skipTransformationError`, ключи `downloadUrl` и `id`.
+- Не покрывает: асинхронное создание PDF и JPG, устройство хранилища файлов.
+- Преобразование — `@docs/modules/documentgenerator/files/pdf-jpg.md`; хранилище — `@docs/modules/documentgenerator/files/storage.md`.
+
+## Как выбрать
+
+- Нужен только исходный файл — `getFile(false)`.
+- Нужны PDF и JPG — `getFile(true)`.
+- Ошибка преобразования не должна срывать результат — `$skipTransformationError = true`.
+
 ## Параметры
 
 - `$sendToTransformation` — отправлять ли недостающие PDF и JPG на преобразование. По умолчанию `true`.
@@ -86,6 +98,14 @@ $downloadUrl = $result->getData()['downloadUrl'];
 ### ❌ Формирование ссылки вручную
 **Почему плохо:** адрес зависит от хранилища и маршрута модуля. Ручная сборка обходит проверки доступа.
 **Как надо:** использовать `downloadUrl` из успешного результата.
+
+## Чек-лист
+
+- [ ] `Result::isSuccess()` проверяется до чтения `downloadUrl`?
+- [ ] Идентификатор документа из данных результата больше нуля?
+- [ ] Ссылка берется из `downloadUrl`, а не собирается вручную из `FILE_ID`?
+- [ ] Для документа, загруженного через `Document::loadById()`, обработан случай `null`?
+- [ ] Первый аргумент `getFile()` соответствует нужде в PDF и JPG?
 
 ## Связанные разделы
 

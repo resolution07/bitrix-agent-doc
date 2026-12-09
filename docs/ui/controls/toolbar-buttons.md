@@ -11,6 +11,17 @@ tags: [bitrix, ui, toolbar, buttons, php, air-design]
 
 Метод `addButton()` принимает объект `Bitrix\UI\Buttons\Button` или массив его параметров. Вторым аргументом метод принимает место в панели. Панель размещает элементы в фиксированном порядке слева направо: блок заголовка, кнопки после заголовка, фильтр вместе со своими кнопками, правые кнопки, произвольный HTML справа.
 
+## Границы
+
+- Покрывает: `addButton()`, места `ButtonLocation`, сворачивание кнопок, `deleteButtons()`, `shuffleButtons()`, `getButtons()` и air-оформление панели.
+- Не покрывает: заголовок панели, фильтр и стандартные элементы, компонент и JavaScript API.
+- Смежное — `@docs/ui/controls/toolbar.md`, `@docs/ui/controls/toolbar-elements.md`.
+
+## Как выбрать
+
+- Главное действие страницы — `AFTER_TITLE`; вторичные — `RIGHT`; кнопки фильтра — `AFTER_FILTER`.
+- Нужно поменять порядок — `shuffleButtons()` только для `RIGHT` и `AFTER_FILTER`.
+
 ## Параметры
 
 | Константа `ButtonLocation` | Куда попадает кнопка |
@@ -112,6 +123,18 @@ Toolbar::shuffleButtons($callback, ButtonLocation::AFTER_TITLE);
 ```
 **Почему плохо:** метод работает только для мест `RIGHT` и `AFTER_FILTER`; для других мест порядок не изменится.
 **Как надо:** менять порядок только в поддерживаемых местах или добавлять кнопки в нужной последовательности.
+
+## Исключения и legacy
+
+- `ButtonLocation::FILTER_RIGHT` устарела и работает как синоним `AFTER_FILTER`; в новом коде используйте `AFTER_FILTER`.
+
+## Чек-лист
+
+- [ ] Вместо `FILTER_RIGHT` используется `AFTER_FILTER`?
+- [ ] У сворачиваемой кнопки есть `icon` или `dataset` с `toolbar-collapsed-icon`?
+- [ ] `shuffleButtons()` вызывается только для `RIGHT` и `AFTER_FILTER`?
+- [ ] Функция-фильтр `deleteButtons()` возвращает `bool`?
+- [ ] Кнопка передана объектом `Button` или массивом параметров?
 
 ## Связанные разделы
 

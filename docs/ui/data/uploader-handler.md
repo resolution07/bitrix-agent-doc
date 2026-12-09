@@ -1,6 +1,6 @@
 ---
 title: "Свой обработчик загрузки Uploader"
-description: "Класс Bitrix\Main\UI\Uploader\Uploader: параметры, checkPost, точка приема, подпись FileInputReceiver и сохранение файла в хранилище."
+description: "Класс Bitrix\\Main\\UI\\Uploader\\Uploader: параметры, checkPost, точка приема, подпись FileInputReceiver и сохранение файла в хранилище."
 ai_summary: "\\Bitrix\\Main\\UI\\Uploader\\Uploader создают с параметрами и обработчиками, затем вызывают checkPost(). CFileUploader устарел. Служебная страница /bitrix/tools/upload.php требует авторизации и подписи FileInputReceiver::sign(). Файл сохраняют в onFileIsUploaded через CFile::SaveFile() и удаляют временный через deleteFile()."
 tags: [bitrix, uploader, php, files, security]
 ---
@@ -12,6 +12,16 @@ tags: [bitrix, uploader, php, files, security]
 Класс `\Bitrix\Main\UI\Uploader\Uploader` нужен, когда готовое поле не подходит: файл сохраняют не через `CFile::SaveFile()`, а своим кодом, либо к загрузке привязана дополнительная логика. Объект создают с параметрами и обработчиками, а затем вызывают метод `checkPost()` — он разбирает запрос браузера и выполняет ту операцию, которую браузер запросил.
 
 Класс `CFileUploader` устарел: он продолжает работать как наследник `Uploader` и вызывает `checkPost()` прямо из конструктора. В новом коде используют `Uploader`.
+
+## Границы
+
+- Покрывает: `\Bitrix\Main\UI\Uploader\Uploader`, параметры `controlId`, `allowUpload`, `uploadMaxFilesize`, `copies`, `storage`, `events`, метод `checkPost()`, страницу `/bitrix/tools/upload.php`.
+- Не покрывает: готовый компонент поля, хранилище и фрагменты.
+- Смежное — `@docs/ui/data/uploader.md`; события — `@docs/ui/data/uploader-events-copies.md`.
+
+## Как выбрать
+
+- Готовое поле закрывает сценарий — брать компонент; нужна своя логика сохранения — `Uploader` с явным `checkPost()`.
 
 ## Параметры
 
@@ -106,6 +116,18 @@ $params = ['allowUpload' => 'I'];
 ```
 **Почему плохо:** служебная страница собирает объект из подписанных параметров и без подписи запрос отклоняет.
 **Как надо:** подписывать параметры через `FileInputReceiver::sign()` и передавать подпись в запросе.
+
+## Исключения и legacy
+
+- `CFileUploader` устарел: вызывает `checkPost()` из конструктора. В новом коде используют `\Bitrix\Main\UI\Uploader\Uploader`.
+
+## Чек-лист
+
+- [ ] `checkPost()` вызывается явно, а не из конструктора устаревшего класса?
+- [ ] После сохранения вызывается `deleteFile($hash)`?
+- [ ] Параметры служебной страницы подписаны через `FileInputReceiver::sign()`?
+- [ ] Обработка ошибки сохранения возвращает `false` и текст в `$error`?
+- [ ] Все режимы, кроме просмотра, проходят проверку идентификатора сессии?
 
 ## Связанные разделы
 

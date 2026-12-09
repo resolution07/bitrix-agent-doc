@@ -19,6 +19,17 @@ HandlerSocket напрямую обращается к данным, не тре
 HandlerSocket ускоряет только SELECT-запросы. Для записи данных используйте
 обычное SQL-подключение.
 
+## Границы
+
+- Покрывает: HandlerSocket, соединение `HsphpReadConnection`, ключ `handlersocket.read` и `handlersocket_threads`.
+- Не покрывает: базовую конфигурацию соединений и оптимизацию запросов.
+- Смежное — `@docs/database/configuration/connection-settings.md`, `@docs/performance/query-optimization/reduce-queries.md`.
+
+## Как выбрать
+
+- Преобладают SELECT-запросы — подключить HandlerSocket для чтения.
+- Нужны INSERT, UPDATE или DELETE — обычное SQL-подключение.
+
 ## Параметры
 
 - `handlersocket.read` — имя соединения, используемого для чтения.
@@ -94,6 +105,14 @@ HandlerSocket в конфигурационный файл MySQL.
 **Почему плохо:** слишком маленький `handlersocket_threads` не дает выигрыша в
 производительности и создает очередь запросов.
 **Как надо:** задавать `handlersocket_threads` в диапазоне от 8 до 32.
+
+## Чек-лист
+
+- [ ] HandlerSocket включен только для чтения, а запись идет через `MysqliConnection`?
+- [ ] `host` и `port` указывают на запущенный сервер HandlerSocket?
+- [ ] `handlersocket_threads` задан в диапазоне от 8 до 32?
+- [ ] Плагин установлен или используется MariaDB?
+- [ ] Соединение `handlersocket` описано в `connections`?
 
 ## Связанные разделы
 

@@ -30,6 +30,17 @@ tags: [bitrix, catalog, products, create, price]
 **Шаг 4. Цена.** Добавляют через `\Bitrix\Catalog\Model\Price::add()`
 с `PRODUCT_ID`, `CATALOG_GROUP_ID`, `PRICE` и `CURRENCY`.
 
+## Границы
+
+- Покрывает: четыре шага — `CIBlock::Add()`, `CCatalog::Add()`, `CIBlockElement::Add()` с `Model\Product::add()`, `Model\Price::add()`.
+- Не покрывает: создание услуги и каталога с торговыми предложениями.
+- Услуга — `@docs/modules/catalog/products/service.md`; предложения — `@docs/modules/catalog/products/offers.md`.
+
+## Как выбрать
+
+- Товар без вариантов — один инфоблок и `PRODUCT_IBLOCK_ID = 0`.
+- Товар с вариантами — второй инфоблок предложений.
+
 ## Параметры
 
 - `CIBlock::Add()`: `IBLOCK_TYPE_ID`, `NAME`, `CODE`, `API_CODE`, `LID`.
@@ -123,6 +134,14 @@ $result = \Bitrix\Catalog\Model\Price::add([
 **Почему плохо:** `CATALOG_GROUP_ID` должен указывать на существующий тип,
 иначе цена не попадет в расчет.
 **Как надо:** получать `GroupTable::getBasePriceType()` заранее.
+
+## Чек-лист
+
+- [ ] Инфоблок зарегистрирован как каталог через `CCatalog::Add()` до создания товаров?
+- [ ] Для простого каталога `PRODUCT_IBLOCK_ID` и `SKU_PROPERTY_ID` равны `0`?
+- [ ] После создания элемента вызывается `Model\Product::add()` с `TYPE_PRODUCT`?
+- [ ] Цена добавлена с существующим `CATALOG_GROUP_ID`?
+- [ ] `API_CODE` инфоблока уникален в рамках типа?
 
 ## Связанные разделы
 

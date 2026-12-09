@@ -21,6 +21,17 @@ php bitrix.php make:eventhandler --handler-module=my.module --event-module=main 
 
 Система создаст файл `/local/modules/my.module/lib/Internals/Integration/Main/EventHandler/OnUserConsentProviderListEventHandler.php`.
 
+## Границы
+
+- Покрывает: регистрацию источника через `OnUserConsentProviderList` с ключами `CODE`, `NAME`, `DATA`, `ITEMS` и сохранение согласия методом `Consent::addByContext()`.
+- Не покрывает: создание соглашения и вывод его в форме компонента.
+- Смежное — `@docs/advanced/user-consent/agreements.md`; вывод в компоненте — `@docs/advanced/user-consent/component-integration.md`.
+
+## Как выбрать
+
+- Согласие получают в регистрации, заказе или подписке — используйте стандартный источник.
+- Согласие получают в виджете или встраиваемой форме — регистрируйте свой источник в `OnUserConsentProviderList`.
+
 ## Параметры
 
 Каждый источник описывается четырьмя ключами:
@@ -124,6 +135,14 @@ Consent::addByContext(5, 'unknown/source');
 ```
 **Почему плохо:** система проверит `originatorId` и не найдет разрешенный источник, поэтому согласие не сохранится.
 **Как надо:** сначала зарегистрировать источник с нужным `CODE`, затем использовать его в `addByContext`.
+
+## Чек-лист
+
+- [ ] Источник зарегистрирован обработчиком события `OnUserConsentProviderList`?
+- [ ] `CODE` источника уникален и совпадает с `$originatorId` в `addByContext()`?
+- [ ] В `addByContext()` переданы `$agreementId`, `$originatorId`, `$originId` и `ITEMS`?
+- [ ] Функция `DATA` возвращает `NAME` и `URL`?
+- [ ] Функция `ITEMS` возвращает текст по каждому переданному `VALUE`?
 
 ## Связанные разделы
 

@@ -16,6 +16,17 @@ tags: [bitrix, d7, database, schema, create-table, index]
 `createTable()` создает таблицу, если ее еще нет, через
 `CREATE TABLE IF NOT EXISTS`. Структуру существующей таблицы метод не меняет.
 
+## Границы
+
+- Покрывает: `createTable()`, `createIndex()`, `createPrimaryIndex()`, `dropTable()`, `dropColumn()`, `renameTable()`, `truncateTable()`, `isTableExists()` и `getTableFields()`.
+- Не покрывает: INSERT-запросы и миграции модулей.
+- Смежное — `@docs/database/query-execution/insert-queries.md`, `@docs/orm/orm-concepts/entity-class-and-map.md`.
+
+## Как выбрать
+
+- Нужно создать таблицу, только если ее нет — `createTable()`.
+- Нужно изменить существующую таблицу — `dropColumn()`, `renameTable()`, `createIndex()`.
+
 ## Параметры
 
 - `$tableName` — имя таблицы.
@@ -79,6 +90,14 @@ $fields = $db->getTableFields('my_table');
 `DEFAULT` колонки, а поля без `nullable => true` создаются как `NOT NULL`.
 **Как надо:** явно передавать ключи в аргументах метода и задавать значения
 таких столбцов при прямой вставке через SQL.
+
+## Чек-лист
+
+- [ ] Перед `dropTable()` вызван `isTableExists()`?
+- [ ] Первичный ключ и автоинкремент переданы аргументами `$primary` и `$autoincrement`?
+- [ ] Значение по умолчанию задается при вставке, а не через `default_value` поля?
+- [ ] Поля, которые могут быть пустыми, помечены `nullable => true`?
+- [ ] Для уникального индекса передан `Connection::INDEX_UNIQUE`?
 
 ## Связанные разделы
 

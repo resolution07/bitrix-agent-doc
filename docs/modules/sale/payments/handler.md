@@ -19,6 +19,12 @@ tags: [bitrix, sale, payments, handler, servicehandler, custom]
 
 Класс автоматизированного обработчика наследуется от `Bitrix\Sale\PaySystem\ServiceHandler`.
 
+## Границы
+
+- Покрывает: папку `/local/php_interface/include/sale_payment/<код>/`, класс `ServiceHandler`, `initiatePay()`, `getPaymentIdFromRequest()`, `processRequest()` и `sendResponse()`.
+- Не покрывает: `.description.php`, шаблон оплаты и обработку уведомлений на странице.
+- Смежное — `@docs/modules/sale/payments/description-and-template.md` и `@docs/modules/sale/payments/process-request.md`.
+
 ## Параметры
 
 | Метод | Роль |
@@ -191,6 +197,14 @@ class LocalCardHandler extends ServiceHandler
 ### ❌ Вычисление подписи в шаблоне
 **Почему плохо:** шаблон не должен выполнять платежные операции и обращаться к API.
 **Как надо:** держать проверки и подписи в обработчике.
+
+## Чек-лист
+
+- [ ] Класс наследуется от `Bitrix\Sale\PaySystem\ServiceHandler`?
+- [ ] `processRequest()` проверяет подпись, статус, сумму и валюту?
+- [ ] Повторное уведомление не создает вторую операцию (`isPaid()`)?
+- [ ] `getIndicativeFields()` возвращает признаки, отличающие запрос?
+- [ ] `sendResponse()` отдает ожидаемый сервисом ответ?
 
 ## Связанные разделы
 

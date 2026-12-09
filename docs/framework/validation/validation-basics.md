@@ -21,6 +21,17 @@ tags: [bitrix, d7, validation, attributes, validationservice]
 
 Система `Bitrix\Main\Validation` не проверяет данные, которые передают в методы `add()` и `update()` ORM-класса: у полей ORM свой механизм валидаторов. Валидатор из `Bitrix\Main\Validation` можно вызвать внутри callable-валидатора поля ORM.
 
+## Границы
+
+- Покрывает: систему валидации на атрибутах, `ValidationService` по ключу `main.validation.service`, `ValidationResult`, nullable-свойства.
+- Не покрывает: готовые правила и валидацию в контроллерах.
+- Смежное — `@docs/framework/validation/validation-rules.md`; `@docs/framework/validation/validation-in-controllers.md`.
+
+## Как выбрать
+
+- Правила на свойствах DTO — `Bitrix\Main\Validation`; правила полей ORM — валидаторы ORM или callable-валидатор.
+- Правило про одно значение — валидатор свойства; правило про связи свойств — атрибут класса.
+
 ## Параметры
 
 - `#[PositiveNumber]`, `#[Email]`, `#[Phone]` — правила свойств.
@@ -62,6 +73,13 @@ final class User
 ### ❌ Ожидание проверки ORM-полей системой валидации
 **Почему плохо:** `add()` и `update()` не вызывают `Bitrix\Main\Validation`, поэтому правила молча не применяются.
 **Как надо:** использовать валидаторы ORM-полей или вызывать валидатор внутри callable-валидатора поля.
+
+## Чек-лист
+
+- [ ] Правила описаны атрибутами, а не ручными проверками в конструкторе?
+- [ ] Объект проверяется через `ValidationService` по ключу `main.validation.service`?
+- [ ] Для полей ORM используется механизм валидаторов ORM, а не `Bitrix\Main\Validation`?
+- [ ] Результат проверяется через `isSuccess()` или `getErrors()`?
 
 ## Связанные разделы
 

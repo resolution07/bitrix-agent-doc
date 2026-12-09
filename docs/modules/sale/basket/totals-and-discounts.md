@@ -15,6 +15,18 @@ tags: [bitrix, sale, basket, totals, discounts, refresh, orderable]
 
 Перед созданием заказа пересчитайте корзину: код обновит цену, доступность, остаток, НДС и другие данные, которые могли измениться после добавления товара.
 
+## Границы
+
+- Покрывает: `getWeight()`, `getBasePrice()`, `getPrice()`, `refresh()`, `RefreshFactory`, `getOrderableItems()` и предварительные скидки.
+- Не покрывает: расчет скидок заказа и резервирование.
+- Скидки заказа — `@docs/modules/sale/architecture/discounts-and-reservation.md`; пересчет — `@docs/modules/sale/orders/update/recalc-save.md`.
+
+## Как выбрать
+
+- Итоги для самостоятельной корзины — `buildFromBasket()` и `applyDiscount()`.
+- Позиции для нового заказа — `getOrderableItems()`, а не вся корзина.
+- Сохраненный заказ — `doFinalAction(true)`, а не `buildFromBasket()`.
+
 ## Параметры
 
 - `getWeight()` — общий вес позиций корзины.
@@ -94,6 +106,18 @@ $orderableBasket = $basket->getOrderableItems();
 ### ❌ Расчет скидок через `buildFromBasket()` для корзины заказа
 **Почему плохо:** сохраненный заказ пересчитывается другой веткой расчета, и результат расходится с заказом.
 **Как надо:** для заказа вызывать `doFinalAction(true)`.
+
+## Исключения и legacy
+
+- `refreshData()` устарел: он передает выполнение в `refresh()` и не использует список полей. Вызывать `refresh()` с `RefreshFactory`.
+
+## Чек-лист
+
+- [ ] Перед показом итогов корзина пересчитана через `refresh()`?
+- [ ] В заказ передается `getOrderableItems()`, а не вся корзина?
+- [ ] Скидки заказа считаются через `doFinalAction(true)`?
+- [ ] `refreshData()` не вызывается?
+- [ ] `RefreshFactory` учитывает настройку `basket_refresh_gap`?
 
 ## Связанные разделы
 

@@ -18,6 +18,18 @@ tags: [bitrix, sale, payments, initiatepay, recurring, internal]
 
 Обработчик может заполнить `ServiceResult` HTML-формой или блоком оплаты (`setTemplate()`), ссылкой на оплату (`setPaymentUrl()`), QR-кодом (`setQr()`), данными для полей оплаты (`setPsData()`) и ошибками. Если `getPsData()` содержит данные, `PaySystem\Service::initiatePay()` запишет их в оплату через `setFields()` и сохранит заказ.
 
+## Границы
+
+- Покрывает: `initiatePay()`, режимы `STRING` и `STREAM`, данные `ServiceResult`, рекуррентные платежи `IRecurring`, `setPaid()` и оплату внутренним счетом.
+- Не покрывает: возвраты и деление суммы заказа между несколькими оплатами.
+- Смежное — `@docs/modules/sale/payments/refunds.md` и `@docs/modules/sale/payments/split-and-defer.md`.
+
+## Как выбрать
+
+- Нужен HTML-шаблон строкой — режим `BaseServiceHandler::STRING`.
+- Нужен немедленный вывод формы в поток — `BaseServiceHandler::STREAM`.
+- Нужно повторное списание по токену — `repeatRecurrent()` после `isRecurring()`.
+
 ## Параметры
 
 ```php
@@ -101,6 +113,14 @@ if ($payment->isPaid())
 ### ❌ Использование `setPaid('N')` для возврата денег
 **Почему плохо:** снятие признака оплаты не возвращает средства во внешней системе.
 **Как надо:** оформлять возврат через `setReturn()` или `Service::refund()`.
+
+## Чек-лист
+
+- [ ] Режим `STRING` или `STREAM` выбран по сценарию вывода?
+- [ ] Повторная оплата запускается только после `isRecurring()`?
+- [ ] Статус оплаты не устанавливается вручную в шаблоне?
+- [ ] Возврат оформляется через `setReturn()` или `Service::refund()`?
+- [ ] Данные из `getPsData()` записываются сервисом, а не кодом?
 
 ## Связанные разделы
 

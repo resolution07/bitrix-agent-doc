@@ -32,6 +32,19 @@ tags: [bitrix, humanresources, users, roles, permissions, departments]
 
 Методы возвращают `array<int>` или пустой массив. Связи с узлами, где пользователь руководитель или заместитель, возвращает `getNodeMembersWhereUserIsHeadOrDeputy()`.
 
+## Границы
+
+- Покрывает: проверки `isHeadOf*`, `isDeputyOf*`, `isHeadOrDeputyOf*` и методы `getDepartmentIdsWhereUserIsHead()`, `getTeamIdsWhereUserIsDeputy()` и аналогичные.
+- Не покрывает: проверку права доступа к действию и построение цепочек команд.
+- Цепочки команд — `@docs/modules/humanresources/users/team-chains.md`; стандартные роли — `@docs/modules/humanresources/members/roles.md`.
+
+## Как выбрать
+
+- Нужна роль в подразделениях — методы `isHeadOfDepartment()`, `isDeputyOfDepartment()`.
+- Нужна роль в командах — методы `isHeadOfTeam()`, `isDeputyOfTeam()`.
+- Нужны идентификаторы управляемых узлов — `getDepartmentIdsWhereUserIsHead()` и аналоги.
+- Нужны связи с ролями — `getNodeMembersWhereUserIsHeadOrDeputy()`.
+
 ## Параметры
 
 - `userId` — идентификатор пользователя.
@@ -93,6 +106,13 @@ if ($departmentUserService->isHeadOfDepartment($userId))
 ### ❌ Ожидание обеих иерархий от одной проверки
 **Почему плохо:** `isHeadOfDepartment()` не учитывает командные роли.
 **Как надо:** выполнять проверки для подразделений и команд отдельно.
+
+## Чек-лист
+
+- [ ] Выполнена ли отдельная проверка для подразделений и команд, если нужны обе иерархии?
+- [ ] Проверяется ли право доступа отдельно от проверки роли?
+- [ ] Выбраны ли методы `*OfDepartment` или `*OfTeam` по нужной иерархии?
+- [ ] Используются ли `getNodeMembersWhereUserIsHeadOrDeputy()` там, где нужны полные связи, а не только идентификаторы?
 
 ## Связанные разделы
 

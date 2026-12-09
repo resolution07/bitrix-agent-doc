@@ -17,6 +17,17 @@ tags: [bitrix, ui, dialogs, checkbox-list, javascript, events]
 
 Ссылка «по умолчанию» отмечает флажки по `defaultValue`, очищает поиск и возвращает переключатель, вызывая перед сбросом `onDefault`. Метод `event.preventDefault()` отменяет стандартный сброс.
 
+## Границы
+
+- Покрывает: события `onApply`, `onCancel`, `onDefault` и их данные, параметры `params`, методы `show()`, `hide()`, `selectOption()`, `apply()`, `saveColumns()`, `subscribe()`.
+- Не покрывает: структуру вариантов и категорий, подключение окна.
+- Смежное — `@docs/ui/dialogs/checkbox-list.md`; варианты — `@docs/ui/dialogs/checkbox-list-options.md`.
+
+## Как выбрать
+
+- Окно должно остаться открытым после применения — `params.closeAfterApply: false` и `hide()` после сохранения.
+- Нужно изменить выбор из кода — `selectOption()` и `apply()`; нужен перехват сброса — `onDefault` с `preventDefault()`.
+
 ## Параметры
 
 `params`: `useSearch` (`true`), `useSectioning` (`true`), `closeAfterApply` (`true`), `destroyPopupAfterClose` (`true`), `showBackToDefaultSettings` (`true`), `isEditableOptionsTitle` (`false`).
@@ -83,6 +94,14 @@ events: { onApply: (event) => saveTitles(event.getData().data.titles) }
 ```
 **Почему плохо:** без `params.isEditableOptionsTitle: true` иконки карандаша нет, и `data.titles` останется исходным.
 **Как надо:** включать параметр, если подписи должны редактироваться.
+
+## Чек-лист
+
+- [ ] `onCancel` не используется для откатов: крестик и `Esc` его не вызывают?
+- [ ] `closeAfterApply` передан внутри `params`, а не на верхнем уровне?
+- [ ] Для редактирования подписей включен `params.isEditableOptionsTitle`?
+- [ ] Обработчик `onApply` сохраняет `event.getData().fields`?
+- [ ] Сброс по умолчанию отменяется через `event.preventDefault()` в `onDefault`?
 
 ## Связанные разделы
 

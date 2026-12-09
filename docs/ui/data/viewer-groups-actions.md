@@ -11,6 +11,17 @@ tags: [bitrix, ui, viewer, php, javascript, actions]
 
 Файлы одной записи объединяют в группу. Просмотрщик покажет стрелки для перехода между файлами, а если хотя бы у одного файла группы задан адрес миниатюры — еще и ленту миниатюр внизу окна.
 
+## Границы
+
+- Покрывает: `setGroupBy()`, `getGroupBy()`, `unsetGroupBy()`, `setOptionsByGroup()` с `cycleMode`, атрибуты `data-viewer-preview`, `data-unified-link`, `data-viewer-separate-item`, `addAction()` и `clearActions()`.
+- Не покрывает: общий JavaScript API просмотрщика, точку отдачи файла.
+- Смежное — `@docs/ui/data/viewer.md`; API — `@docs/ui/data/viewer-js.md`.
+
+## Как выбрать
+
+- Нужна лента миниатюр — `data-viewer-preview`; нужна постоянная ссылка — `data-unified-link`.
+- Листание по кругу не нужно — `setOptionsByGroup()` с `cycleMode: false`.
+
 ## Параметры
 
 - `setGroupBy($id)` — задает идентификатор группы и экранирует значение;
@@ -104,6 +115,14 @@ $attributes->addAction(['type' => 'delete', 'action' => 'BX.Catalog.Viewer.Actio
 ```
 **Почему плохо:** просмотрщик загружает расширение с обработчиком только по ключу `extension`; без него функция может быть не определена.
 **Как надо:** указывать `extension` с расширением, где объявлен обработчик.
+
+## Чек-лист
+
+- [ ] Идентификатор группы уникален на странице?
+- [ ] У действия с `action` указан `extension` с обработчиком?
+- [ ] `data-viewer-separate-item` получает непустое значение?
+- [ ] `cycleMode: false` задан, если листание по кругу не нужно?
+- [ ] Действие `download` не добавляется в меню вручную?
 
 ## Связанные разделы
 

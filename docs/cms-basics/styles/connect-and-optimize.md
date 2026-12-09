@@ -38,6 +38,18 @@ if (document.readyState === 'loading') {
 
 Прямые `<link rel="stylesheet">` и `<script src="...">` в шаблоне не используют: они конфликтуют с оптимизацией и порядком подключения ресурсов ядра.
 
+## Границы
+
+- Покрывает: `Asset::getInstance()->addCss()` и `addJs()`, вывод через `ShowHead()`, инициализацию по `DOMContentLoaded`, объединение CSS в `/bitrix/cache/css/`, gzip-сжатие.
+- Не покрывает: выбор места хранения CSS, стили шаблонов компонентов и JS-расширений.
+- Смежное — `@docs/cms-basics/styles/css-placement.md`, `@docs/cms-basics/styles/component-and-extension.md`.
+
+## Как выбрать
+
+- Файл нужен на одной странице — `addCss()` в коде этой страницы.
+- Файл должен попасть в набор шаблона — второй аргумент `true` у `addCss()`.
+- Нужны JS и его CSS из модуля — `\Bitrix\Main\UI\Extension::load($name)`.
+
 ## Параметры
 
 - `Asset::getInstance()->addCss($path)` — точечное подключение файла.
@@ -71,6 +83,18 @@ if (document.readyState === 'loading') {
 ### ❌ Правка style.css не того шаблона компонента
 **Почему плохо:** стиль не применится, если компонент подключен с другим шаблоном, а правила лежат в `.default`.
 **Как надо:** проверить второй параметр `IncludeComponent()` и менять `style.css` именно этого шаблона.
+
+## Исключения и legacy
+
+- `SetAdditionalCSS()` — старый способ: он передает файл в `addCss()`, но в новом коде вызывают `Asset::getInstance()->addCss()` напрямую.
+
+## Чек-лист
+
+- [ ] CSS и JS подключены через `Asset`, а не тегами `<link>` и `<script src>`?
+- [ ] Файлы выводятся через `$APPLICATION->ShowHead()` в `header.php`?
+- [ ] Инициализация скрипта из `<head>` обернута в `DOMContentLoaded`?
+- [ ] Отдельный вызов `ShowCSS()` в шаблоне отсутствует?
+- [ ] При невидимых изменениях CSS отключено объединение и очищен кеш?
 
 ## Связанные разделы
 

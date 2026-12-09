@@ -18,6 +18,19 @@ ORM автоматически использует SqlHelper для станд�
 SqlHelper напрямую, если нужно выполнить сложный SQL-запрос или оптимизировать
 производительность запросов.
 
+## Границы
+
+- Покрывает: получение `SqlHelper` через `getConnection()->getSqlHelper()`, методы `quote()`, `forSql()`, `convertToDb()`, `convertToDbString()`, `convertToDbInteger()`, `convertToDbFloat()`.
+- Не покрывает: построение запросов через плейсхолдеры `SqlExpression` и методы дат.
+- Смежное — `@docs/database/sql-helper-and-expression/sqlexpression-placeholders.md` — плейсхолдеры; `@docs/database/sql-helper-and-expression/sqlhelper-dates-and-functions.md` — даты.
+
+## Как выбрать
+
+- Если экранируется имя таблицы или столбца — `quote()`, если значение — `forSql()`.
+- Если в запросе несколько значений — `SqlExpression` с плейсхолдерами вместо ручного `forSql()`.
+- Если данные типизированы полем ORM — `convertToDb()` с объектом поля.
+- Если нужно привести значение к числу — `convertToDbInteger()` или `convertToDbFloat()`.
+
 ## Параметры
 
 - `quote()` — экранирует названия столбцов и таблиц.
@@ -91,6 +104,14 @@ $helper->convertToDbFloat(123.456789, 1); // '123.5'
 **Почему плохо:** `forSql()` предназначен для значений, а не для имен таблиц и
 столбцов; обратные кавычки и точки в имени останутся неэкранированными.
 **Как надо:** экранировать идентификаторы через `quote()`.
+
+## Чек-лист
+
+- [ ] Имена таблиц и столбцов экранированы `quote()`, а не `forSql()`?
+- [ ] Пользовательские значения экранированы `forSql()` или переданы через `SqlExpression`?
+- [ ] Для числовых полей используется `convertToDbInteger()` или `convertToDbFloat()`?
+- [ ] Объект `SqlHelper` получен через `getConnection()->getSqlHelper()`?
+- [ ] Даты переданы объектами `Date`/`DateTime` в `convertToDbDate()`?
 
 ## Связанные разделы
 

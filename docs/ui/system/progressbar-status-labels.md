@@ -11,6 +11,18 @@ tags: [bitrix, ui, progress, progressbar, status, javascript]
 
 Статус — число рядом с полосой. Его тип задает значение `ProgressBar.Status`. Подписи `textBefore` и `textAfter` класс размещает перед полосой и после нее, а подпись после полосы может работать как ссылка через `clickAfterCallback`.
 
+## Границы
+
+- Покрывает: `ProgressBar.Status` со значениями `NONE`, `PERCENT`, `COUNTER`, подписи `textBefore` и `textAfter`, `clickAfterCallback` и правило задания до `renderTo()`.
+- Не покрывает: методы полосы, параметры кольца и его статусы.
+- Смежное — `@docs/ui/system/progressbar.md`; методы — `@docs/ui/system/progressbar-methods.md`.
+
+## Как выбрать
+
+- Если нужен процент выполнения — `ProgressBar.Status.PERCENT`.
+- Если нужен счетчик вида `12 / 40` — `ProgressBar.Status.COUNTER`.
+- Если статус не нужен — `ProgressBar.Status.NONE`.
+
 ## Параметры
 
 | Значение | Описание |
@@ -71,6 +83,14 @@ bar.setTextBefore('Обработка');
 ```
 **Почему плохо:** узел подписи создается при сборке контейнера; метод создаст новый узел, но не поместит его в индикатор — текст не появится.
 **Как надо:** передавать `textBefore` (и `textAfter`) в конструктор, даже пустым, и менять текст сеттером.
+
+## Чек-лист
+
+- [ ] Задан ли `statusType` в конструкторе или до `renderTo()`?
+- [ ] Переданы ли `textBefore` и `textAfter` в конструкторе, даже пустыми?
+- [ ] Не вызывается ли `setStatusType()` у размещенной полосы?
+- [ ] Задан ли `clickAfterCallback`, если подпись работает как ссылка?
+- [ ] Обработан ли случай `maxValue = 0` в `getStatusPercent()`?
 
 ## Связанные разделы
 

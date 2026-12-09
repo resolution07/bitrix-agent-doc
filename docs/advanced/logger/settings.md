@@ -25,6 +25,17 @@ tags: [bitrix, logger, settings, httpclient, configuration, psr3]
 
 Если в настройках используется замыкание `constructor`, его размещают в файле `.settings_extra.php`. Этот файл не перезаписывается при сохранении настроек через административную панель или API.
 
+## Границы
+
+- Покрывает: секцию `loggers` в `.settings.php` — `constructor`, `level`, `formatter`, идентификаторы `main.HttpClient`, `main.GeoIpManager`, `main.Default`, `.settings_extra.php` и `exception_handling`.
+- Не покрывает: классы логгеров и уровни важности, форматирование сообщений.
+- Смежное — `@docs/advanced/logger/integration.md`, `@docs/advanced/logger/formatters.md`, `@docs/advanced/http-client/transport-and-events.md`.
+
+## Как выбрать
+
+- Нужны PSR-3 логи приложения — секция `loggers`.
+- Нужны фатальные ошибки и необработанные исключения — секция `exception_handling`.
+
 ## Параметры
 
 Классы с поддержкой фабрики логгеров:
@@ -99,6 +110,14 @@ return [
 ### ❌ Замыкание `constructor` прямо в `.settings.php`
 **Почему плохо:** при сохранении настроек через админку или API файл перезаписывается, и замыкание теряется.
 **Как надо:** размещать замыкание в `.settings_extra.php`, который не перезаписывается.
+
+## Чек-лист
+
+- [ ] Замыкание `constructor` лежит в `.settings_extra.php`, а не в `.settings.php`?
+- [ ] Для фатальных ошибок настроена секция `exception_handling`?
+- [ ] Уровень логгера задан через `level` и константы `LogLevel::*`?
+- [ ] Идентификатор логгера соответствует классу: `main.HttpClient`, `main.GeoIpManager` или `main.Default`?
+- [ ] Форматтер подключен по идентификатору из секции `services`?
 
 ## Связанные разделы
 

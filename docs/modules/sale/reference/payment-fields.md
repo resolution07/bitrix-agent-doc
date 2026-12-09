@@ -13,6 +13,12 @@ tags: [bitrix, sale, paymenttable, payableitem, database, fields, reference]
 
 `Bitrix\Sale\Internals\PayableItemTable` связывает оплату с оплачиваемой позицией корзины или отгрузкой.
 
+## Границы
+
+- Покрывает: поля `PaymentTable`, статусы сервиса, признаки возврата и поля `PayableItemTable`.
+- Не покрывает: поля заказа и отгрузок.
+- Смежное — `@docs/modules/sale/payments/overview.md` и `@docs/modules/sale/payments/refunds.md`.
+
 ## Параметры
 
 Поля `PaymentTable`:
@@ -95,6 +101,14 @@ $payments = \Bitrix\Sale\Internals\PaymentTable::getList([
 ### ❌ Связывание оплаты с позицией без учета количества
 **Почему плохо:** количество в привязке не должно превышать количество позиции в корзине; иначе распределение оплаты некорректно.
 **Как надо:** проверять количество и использовать `PayableItemCollection` через объектную модель.
+
+## Чек-лист
+
+- [ ] `PAID` и `SUM` не меняются через `PaymentTable::update()`?
+- [ ] Изменения выполняются через `Payment::setField()` или `setPaid()`?
+- [ ] Привязка `PayableItemTable` создается через объектную модель?
+- [ ] Количество в привязке не превышает количество позиции?
+- [ ] `IS_RETURN` отражает реальное состояние возврата?
 
 ## Связанные разделы
 

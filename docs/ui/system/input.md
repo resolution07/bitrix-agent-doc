@@ -15,6 +15,18 @@ tags: [bitrix, ui, input, javascript, forms]
 
 В Bitrix Framework за системное поле ввода отвечает расширение `ui.system.input`. Оно экспортирует классы `Input` и `PasswordInput`, объекты `InputSize` и `InputDesign`, а также Vue-компоненты.
 
+## Границы
+
+- Покрывает: `Input` и `PasswordInput` из `ui.system.input` — `value`, `label`, `placeholder`, `error`, `required`, `InputSize`, `InputDesign`, `rowsQuantity`.
+- Не покрывает: очистку, режим селектора, чипы и пароль, методы изменения поля.
+- Смежное — `@docs/ui/system/input-actions.md`; методы — `@docs/ui/system/input-methods.md`.
+
+## Как выбрать
+
+- Если нужна одна строка ввода — `rowsQuantity` по умолчанию.
+- Если нужен многострочный ввод — `rowsQuantity` больше 1 и подходящий `resize`.
+- Если нужен выбор из списка — режим `clickable` вместе с `dropdown`.
+
 ## Параметры
 
 Значение и текст:
@@ -92,6 +104,14 @@ new Input({ value: id, design: InputDesign.Disabled });
 ```
 **Почему плохо:** оформление отключает вид и атрибут `disabled`, но значение все равно нужно проверять на сервере.
 **Как надо:** не доверять значению из отключенного поля и валидировать его при обработке формы.
+
+## Чек-лист
+
+- [ ] Не рассчитывает ли код на валидацию по `required`?
+- [ ] Задается ли `error` текстом ошибки, а не только оформлением?
+- [ ] Проверяется ли значение отключенного поля на сервере?
+- [ ] Выбран ли размер из `InputSize` и оформление из `InputDesign`?
+- [ ] Задается ли `resize` вместе с `rowsQuantity` больше 1?
 
 ## Связанные разделы
 

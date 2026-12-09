@@ -13,6 +13,19 @@ tags: [bitrix, components, conventions, b-prolog-included, localization, paramet
 
 Приоритет источников: `AGENTS.md` → `SKILL.md` → `docs/`.
 
+## Границы
+
+- Покрывает: единые правила компонента — `B_PROLOG_INCLUDED`, локализацию, полный `.parameters.php`, наследование, `template.php`, кеширование и JS.
+- Не покрывает: отдельные механики `class.php`, языковых файлов и наследования.
+- Смежное — `@docs/framework/components/class-php.md` — `class.php`; `@docs/framework/components/component-language-files.md` — языковые файлы.
+
+## Как выбрать
+
+- Если данные нужно подготовить или отфильтровать — `result_modifier.php`.
+- Если данные только выводятся — `template.php`.
+- Если нужна клиентская логика — `script.js`, а не инлайн-скрипт в PHP.
+- Если конфигурация зависит от данных после кеша — `component_epilog.php`.
+
 ## 1. Состав и размещение
 
 Пользовательский компонент размещают в `/local/components/<пространство_имен>/<имя_компонента>/`.
@@ -347,26 +360,18 @@ Bitrix сам подключает `script.js` из папки шаблона. �
 
 Подробно — в статье `@docs/framework/components/component-javascript.md`.
 
+## Исключения и legacy
+
+- `component.php` без класса — только для системных и устаревших компонентов; новый компонент делают на `class.php`.
+
 ## Чек-лист
 
-- [ ] Компонент расположен в `/local/components/<namespace>/<name>/`.
-- [ ] Новый компонент использует `class.php`.
-- [ ] `class.php`, `.parameters.php`, `.description.php`, `template.php`, `result_modifier.php`, `component_epilog.php` и `section.php` начинаются с `B_PROLOG_INCLUDED`.
-- [ ] В `lang/**/*.php` нет проверки `B_PROLOG_INCLUDED`.
-- [ ] `Loc::loadMessages(__FILE__)` есть только в `class.php`.
-- [ ] В `.parameters.php` и `template.php` нет `Loc::loadMessages()`.
-- [ ] `.parameters.php` содержит полный список параметров, включая `CACHE_TIME` и `CACHE_GROUPS`.
-- [ ] Дочерний `.parameters.php` не подключает `parameters_helper.php`.
-- [ ] Родительский класс подключается только в `class.php` через `CBitrixComponent::includeComponentClass()`.
-- [ ] В `class.php` нет `require_once` с относительным путем к классу родителя.
-- [ ] В `template.php` данные выводятся напрямую из `$arResult`, без переменных-переименований.
-- [ ] В `template.php` нет изменения `$arResult`, запросов и бизнес-логики.
-- [ ] В файлах шаблона (`template.php`, `section.php`, `result_modifier.php`, `component_epilog.php`) нет статических функций и замыканий (`static function`, `static fn`, `function`, `fn`), включая callback-и и сортировку.
-- [ ] Сырые динамические данные экранированы `htmlspecialcharsbx()` прямо в шаблоне.
-- [ ] В `result_modifier.php` и `class.php` нет экранированных копий данных только ради вывода.
-- [ ] Уже подготовленные компонентом значения не экранированы повторно.
-- [ ] JS-код лежит в `script.js`, а не в `template.php` или `component_epilog.php`.
-- [ ] Инициализация JS выполняется через `BX.ready()` и `Json::encode()` в `template.php`, кроме документированного исключения.
+- [ ] Все исполняемые файлы компонента начинаются с проверки `B_PROLOG_INCLUDED`?
+- [ ] В `lang/**/*.php` нет проверки `B_PROLOG_INCLUDED`?
+- [ ] `Loc::loadMessages(__FILE__)` вызывается только в `class.php`?
+- [ ] `.parameters.php` содержит полный список, включая `CACHE_TIME` и `CACHE_GROUPS`?
+- [ ] В `template.php` данные выводятся напрямую из `$arResult` без переменных-переименований?
+- [ ] JS-код лежит в `script.js`, а инициализация идет через `BX.ready()` и `Json::encode()`?
 
 ## Связанные разделы
 

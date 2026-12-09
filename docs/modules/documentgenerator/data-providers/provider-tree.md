@@ -43,6 +43,12 @@ SOURCE: OrderDataProvider
 значения и опций. Кеш действует до конца PHP-скрипта, поэтому после изменения
 исходного объекта не читайте его через уже созданный провайдер.
 
+## Границы
+
+- Покрывает: разрешение путей `SOURCE.CLIENT.NAME` через `getDataProvider()`, `getDataProviderValue()`, `getProviderPlaceholders()` и виды полей.
+- Не покрывает: описание полей и реализацию собственного провайдера.
+- Смежное — `@docs/modules/documentgenerator/data-providers/describing-fields.md`; `@docs/modules/documentgenerator/data-providers/custom-provider.md`.
+
 ## Параметры
 
 - `DataProviderManager::getInstance()` — экземпляр менеджера.
@@ -79,6 +85,14 @@ $clientName = $manager->getDataProviderValue($provider, 'CLIENT.NAME');
 ### ❌ Проверка результата только на `false`
 **Почему плохо:** `false` не отличает ошибку пути от допустимого значения поля.
 **Как надо:** учитывать тип поля и отдельно проверять описание в `getFields()`.
+
+## Чек-лист
+
+- [ ] Чтение начинается с корневого провайдера `SOURCE`?
+- [ ] Путь разрешается через `getDataProviderValue()`, а не вручную?
+- [ ] Результат `false` отличается от допустимого значения поля?
+- [ ] Измененный объект не читается через кешированный провайдер?
+- [ ] Для набора используется `ArrayDataProvider`?
 
 ## Связанные разделы
 

@@ -1,6 +1,6 @@
 ---
 title: "Кнопки в PHP: Bitrix\\UI\\Buttons"
-description: "PHP-классы кнопок Bitrix\UI\Buttons: рендер HTML, параметры air, counterStyle, target, JsCode и JsHandler, ButtonManager и Split-варианты."
+description: "PHP-классы кнопок Bitrix\\UI\\Buttons: рендер HTML, параметры air, counterStyle, target, JsCode и JsHandler, ButtonManager и Split-варианты."
 ai_summary: "PHP-классы Bitrix\\UI\\Buttons формируют HTML кнопки и инициализацию через ButtonManager.createFromNode(). Button по умолчанию создает кнопку с Color::SUCCESS. Дополнительные параметры: air, counterStyle, target, click, className, classList, styles. Обработчики задают через JsCode или JsHandler. Split-варианты лежат в Bitrix\\UI\\Buttons\\Split."
 tags: [bitrix, ui, buttons, php, javascript]
 ---
@@ -12,6 +12,18 @@ tags: [bitrix, ui, buttons, php, javascript]
 PHP-классы `Bitrix\UI\Buttons` нужны, когда кнопку формирует серверный код. Метод `render()` возвращает HTML и по умолчанию добавляет JavaScript-инициализацию через `ButtonManager.createFromNode()`.
 
 Класс `Bitrix\UI\Buttons\Button` по умолчанию создает кнопку с цветом `Color::SUCCESS`. Передайте `color`, если нужен другой вариант оформления. Основные параметры совпадают с параметрами JavaScript-кнопки, PHP-классы дополнительно принимают настройки серверной разметки.
+
+## Границы
+
+- Покрывает: PHP-классы `Bitrix\UI\Buttons`, `render()`, параметры `air`, `counterStyle`, `target`, `JsCode`, `JsHandler`, `ButtonManager` и Split-варианты.
+- Не покрывает: JavaScript-класс `Button`, Vue-компонент кнопки, места кнопок в панели инструментов.
+- Смежное — `@docs/ui/controls/buttons-overview.md`, `@docs/ui/controls/buttons-split.md`.
+
+## Как выбрать
+
+- Нужен готовый JavaScript-код — `JsCode`; объявленная функция — `JsHandler`.
+- Нужна разделенная кнопка — `Bitrix\UI\Buttons\Split\Button`.
+- Нужен JS-объект уже отрисованной кнопки — `ButtonManager.createFromNode()` или `createByUniqId()`.
 
 ## Параметры
 
@@ -131,6 +143,14 @@ $button = new Button(['text' => 'Сохранить', 'onclick' => 'save();']);
 ```
 **Почему плохо:** для серверного кода предусмотрены `JsCode` и `JsHandler`, которые контролируют вставку JavaScript и экранирование.
 **Как надо:** передавать `new JsCode("save();")` или `new JsHandler('save')`.
+
+## Чек-лист
+
+- [ ] `Extension::load('ui.buttons')` вызван до `render()`?
+- [ ] Обработчик передан объектом `JsCode` или `JsHandler`, а не строкой?
+- [ ] Наличие `AIR_SITE_TEMPLATE` проверено перед `air => true`?
+- [ ] У кнопки задан уникальный идентификатор через `setUniqId()`?
+- [ ] Для разделенной кнопки использовано пространство имен `Split`?
 
 ## Связанные разделы
 

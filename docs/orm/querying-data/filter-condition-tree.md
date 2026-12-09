@@ -23,6 +23,12 @@ tags: [bitrix, d7, orm, filter, conditiontree, join, expression]
 `Query::filter()` с предустановленным условием по колонкам. Везде, где
 указывается имя поля, можно указать цепочку переходов.
 
+## Границы
+
+- Покрывает: `ConditionTree`, `Query::filter()` с `logic('or')` и `negative()`, `ExpressionField`, `Query::expr()` и условия `Join::on`.
+- Не покрывает: базовые методы `where*`, фильтр в формате массива и описание связей сущностей.
+- Смежное — `@docs/orm/querying-data/filter-where.md`, `@docs/orm/entity-relations.md`.
+
 ## Пример
 
 ```php
@@ -120,6 +126,14 @@ new Reference('GROUP', GroupTable::class,
 ->whereColumn('this.AUTHOR.UserGroup:USER.GROUP.OWNER.ID', 'ref.ID')
 ;
 ```
+
+## Чек-лист
+
+- [ ] Вложенный фильтр создан через `Query::filter()`, а не массивом со смешанной логикой?
+- [ ] Для группы OR логика задана явно через `logic('or')`?
+- [ ] `ExpressionField` в фильтре зарегистрирован как runtime-поле?
+- [ ] SQL-функции в `Query::expr()` переносимы между MySQL и PostgreSQL?
+- [ ] Условия в `Join::on` ссылаются на алиасы `this.` и `ref.`?
 
 ## Связанные разделы
 

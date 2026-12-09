@@ -26,6 +26,18 @@ tags: [bitrix, pull, javascript, lifecycle, mobile, onpullevent]
 
 В `mobile.pull.client` метод `BX.PULL.subscribe` может вернуть `undefined` вместо функции отписки. В этом случае после `subscribe(new ReportCommands(...))` нельзя вызвать `unsubscribe()`. Передавайте объект с `moduleId` и `callback`: в такой форме метод возвращает функцию отписки.
 
+## Границы
+
+- Покрывает: снятие подписок через `destroy`, повторные команды, выбор зависимости по среде, ограничение `mobile.pull.client` и старый `onPullEvent`.
+- Не покрывает: формы подписки `BX.PULL.subscribe` и серверное продление наблюдения.
+- Формы подписки — `@docs/modules/pull/javascript-client/subscribe.md`; продление наблюдения — `@docs/modules/pull/watch/renew-and-stop.md`.
+
+## Как выбрать
+
+- Обычная браузерная страница — `pull.client`.
+- Веб-страница мобильного приложения — `mobile.pull.client`.
+- JaNative component или Offline WebComponent — `pull/client/events`.
+
 ## Параметры
 
 - `destroy()` — снятие подписок, таймеров и запроса.
@@ -69,6 +81,19 @@ function render()
 ### ❌ Вызов `unsubscribe()` у результата подписки в `mobile.pull.client`
 **Почему плохо:** метод может вернуть `undefined`, и вызов завершится ошибкой.
 **Как надо:** использовать форму подписки с объектом `{moduleId, callback}`.
+
+## Исключения и legacy
+
+- `BX.addCustomEvent('onPullEvent', ...)` оставляют в существующем коде при поэтапной миграции; снимают через `BX.removeCustomEvent`, новый код использует `BX.PULL.subscribe`.
+
+## Чек-лист
+
+- [ ] `destroy` вызывается при закрытии каждого экземпляра интерфейса?
+- [ ] Повторная команда не меняет результат дважды?
+- [ ] Подписка создается один раз на экземпляр, а не при перерисовке?
+- [ ] Для мобильной страницы используется `mobile.pull.client`, а не `pull.client`?
+- [ ] Старый `onPullEvent` снят через `BX.removeCustomEvent` с той же ссылкой?
+- [ ] Формирование отчета не запускается из обработчика готовности?
 
 ## Связанные разделы
 

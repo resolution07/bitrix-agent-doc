@@ -28,6 +28,18 @@ tags: [bitrix, documentgenerator, arraydataprovider, hashdataprovider, nested, i
 дочернего провайдера. Класс реализует `Iterator` и `Countable`, предоставляет
 поле `NUMBER` с количеством элементов и `INDEX` с номером текущего элемента.
 
+## Границы
+
+- Покрывает: `PROVIDER`, `OPTIONS`, `ArrayDataProvider`, `HashDataProvider` и методы `getItemByIndex()`, `replaceItem()`, `addItem()`, `deleteItemByIndex()`.
+- Не покрывает: описание полей и повторяемые блоки шаблона.
+- Смежное — `@docs/modules/documentgenerator/data-providers/provider-tree.md`; `@docs/modules/documentgenerator/templates/repeat-blocks.md`.
+
+## Как выбрать
+
+- Один связанный объект — `PROVIDER` и исходное значение в `VALUE`.
+- Один объект как ассоциативный массив — `HashDataProvider`.
+- Повторяемый набор — `ArrayDataProvider` с `ITEM_PROVIDER`.
+
 ## Параметры
 
 - `PROVIDER` — класс вложенного провайдера.
@@ -86,6 +98,14 @@ public function getItems(): array
 ### ❌ Передача массива в провайдер, не наследующий `ArrayDataProvider` или `HashDataProvider`
 **Почему плохо:** менеджер не создает дочерний провайдер и возвращает массив вместо объекта.
 **Как надо:** выбрать один элемент или использовать подходящий класс.
+
+## Чек-лист
+
+- [ ] Для одного объекта задан `PROVIDER`, а значение возвращено в `VALUE`?
+- [ ] Для повторяемого набора используется `ArrayDataProvider` с `ITEM_PROVIDER`?
+- [ ] Для ассоциативного массива выбран `HashDataProvider`?
+- [ ] Данные элементов получены одним запросом, а не в цикле по строке?
+- [ ] Индекс при замене проверен, чтобы не получить `OutOfRangeException`?
 
 ## Связанные разделы
 

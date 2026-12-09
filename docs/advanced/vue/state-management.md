@@ -15,6 +15,17 @@ tags: [bitrix, vue, pinia, vuex, state-management]
 
 Для работы с Pinia подключите расширение `ui.vue3.pinia`. Создайте экземпляр хранилища через `createPinia`, затем определите хранилище через `defineStore`, задав уникальное имя и описав состояние, геттеры и действия.
 
+## Границы
+
+- Покрывает: централизованное состояние в BitrixVue — Pinia (`createPinia`, `defineStore`, `mapState`, `mapActions`) и Vuex (`createStore`, модули, `namespaced`).
+- Не покрывает: событийную модель и роутинг SPA.
+- Смежное — `@docs/advanced/vue/create-app-and-controller.md`; роутинг — `@docs/advanced/vue/routing.md`.
+
+## Как выбрать
+
+- Новое приложение на Vue 3 — используйте Pinia через `ui.vue3.pinia`.
+- В проекте уже есть хранилище Vuex — оставайтесь на `ui.vue3.vuex` с `createStore()`.
+
 ## Параметры
 
 Pinia:
@@ -133,6 +144,14 @@ const moduleA = { state: {}, mutations: {} };
 ```
 **Почему плохо:** действия и мутации модуля смешиваются с глобальными, возникают конфликты имен.
 **Как надо:** указывать `namespaced: true` и вызывать действия с именем модуля: `moduleA/someAction`.
+
+## Чек-лист
+
+- [ ] Имя хранилища Pinia уникально и содержит префикс модуля?
+- [ ] Хранилище Pinia подключено через `app.use($pinia)`?
+- [ ] Модули Vuex объявлены с `namespaced: true`?
+- [ ] Действия модулей Vuex вызываются с именем модуля (`moduleA/someAction`)?
+- [ ] Состояние читается через `mapState` или `this.$store.state`, а не дублируется?
 
 ## Связанные разделы
 

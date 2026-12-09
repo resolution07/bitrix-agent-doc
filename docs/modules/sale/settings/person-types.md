@@ -13,6 +13,12 @@ tags: [bitrix, sale, persontype, settings, site, orm]
 
 Создайте тип плательщика через `\Bitrix\Sale\Internals\PersonTypeTable::add()`. Перед созданием проверьте, нет ли типа плательщика с таким кодом. После создания привяжите тип к сайту через `\Bitrix\Sale\Internals\PersonTypeSiteTable`.
 
+## Границы
+
+- Покрывает: `PersonTypeTable::add()`, `PersonTypeSiteTable`, `PersonType::load()`, поля `CODE`, `ACTIVE` и `ENTITY_REGISTRY_TYPE`.
+- Не покрывает: свойства заказа и назначение типа плательщика в заказе.
+- Смежное — `@docs/modules/sale/settings/order-properties-setup.md`, `@docs/modules/sale/orders/create/build-order.md`.
+
 ## Параметры
 
 Поля типа плательщика:
@@ -109,6 +115,13 @@ if (!$personTypes)
 ### ❌ Проверка существования только по `NAME`
 **Почему плохо:** названия редактируются и повторяются, поэтому дубли не находятся.
 **Как надо:** искать по `CODE` вместе с `ENTITY_REGISTRY_TYPE`.
+
+## Чек-лист
+
+- [ ] Тип плательщика привязан к сайту через `PersonTypeSiteTable`?
+- [ ] Поиск существующего типа идет по `CODE` и `ENTITY_REGISTRY_TYPE`?
+- [ ] Указан ли `ENTITY_REGISTRY_TYPE = REGISTRY_TYPE_ORDER`?
+- [ ] Возвращает ли `PersonType::load($siteId)` созданный тип?
 
 ## Связанные разделы
 

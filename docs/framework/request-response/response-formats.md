@@ -21,6 +21,19 @@ tags: [bitrix, d7, response, json, files, converter]
 
 `Converter` конвертирует строки и массивы, используя битовые маски: `TO_SNAKE`, `TO_SNAKE_DIGIT`, `TO_CAMEL`, `TO_UPPER`, `TO_LOWER`, `LC_FIRST`, `UC_FIRST`, `KEYS`, `VALUES`, `RECURSIVE`. Предустановленный формат `Converter::OUTPUT_JSON_FORMAT` использует `TO_CAMEL`, `KEYS` и `RECURSIVE`.
 
+## Границы
+
+- Покрывает: `AjaxJson`, `Json`, `Component`, `BFile`, `ResizedImage`, `Zip/Archive`, `Redirect`, `Converter` с битовыми масками.
+- Не покрывает: рендеринг HTML из контроллера и общую настройку `HttpResponse`.
+- Смежное — `@docs/framework/controllers/responses.md`, `@docs/framework/request-response/response.md`.
+
+## Как выбрать
+
+- Нужен ответ без полей `status` и `errors` — `Json`.
+- Нужен HTML компонента по AJAX — `Component` с `html` и `assets`.
+- Нужны ключи в camelCase — `Converter(Converter::OUTPUT_JSON_FORMAT)`.
+- Нужен архив без нагрузки на PHP — `Zip/Archive`, для NGINX с mod_zip.
+
 ## Параметры
 
 - `AjaxJson` — `status`, `data`, `errors`.
@@ -65,6 +78,14 @@ $result = $converter->process([
 ### ❌ `Redirect` без проверки адреса
 **Почему плохо:** открытый редирект позволяет увести пользователя на внешний сайт через параметр URL.
 **Как надо:** передавать только внутренние пути и проверять значение до создания `Redirect`.
+
+## Чек-лист
+
+- [ ] JSON не собирается строкой вручную?
+- [ ] `Redirect` получает только проверенный внутренний путь?
+- [ ] Для файлов из `b_file` используется `BFile`?
+- [ ] `Converter` применяется с нужной битовой маской?
+- [ ] Ответ контроллера сохраняет структуру `status`, `data`, `errors`?
 
 ## Связанные разделы
 

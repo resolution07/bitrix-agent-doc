@@ -15,6 +15,19 @@ tags: [bitrix, ui, menu, design, javascript]
 
 Секции помогают разделить пункты по группам: у секции должен быть `code`, а у пункта — такой же `sectionCode`. Пункты без `sectionCode` выводятся до секций, а секция без пунктов не выводится.
 
+## Границы
+
+- Покрывает: `MenuItemDesign`, `MenuSectionDesign`, `MenuRichHeaderDesign` и связь секций с пунктами через `code` и `sectionCode`.
+- Не покрывает: создание меню, вложенные меню, методы меню и Vue-компонент.
+- Смежное — `@docs/ui/system/menu.md`; вложенные меню — `@docs/ui/system/menu-extras.md`.
+
+## Как выбрать
+
+- Если действие опасное — `MenuItemDesign.Alert`.
+- Если действие рекомендуемое — `MenuItemDesign.Accent2`.
+- Если пункт относится к сценарию BitrixGPT — `MenuItemDesign.Copilot`.
+- Если пункт недоступен — `MenuItemDesign.Disabled` без `onClick`.
+
 ## Параметры
 
 Значения `MenuItemDesign`:
@@ -161,6 +174,14 @@ design: 'alert'
 ```
 **Почему плохо:** компонент принимает только константы `MenuItemDesign`.
 **Как надо:** передавать `MenuItemDesign.Alert`.
+
+## Чек-лист
+
+- [ ] Передаются ли значения `MenuItemDesign`, а не строки?
+- [ ] Совпадает ли `sectionCode` пункта с `code` объявленной секции?
+- [ ] Убран ли `onClick` у пункта с `MenuItemDesign.Disabled`?
+- [ ] Задан ли `code` у каждой секции?
+- [ ] Проверено ли, что пункты без `sectionCode` выводятся до секций?
 
 ## Связанные разделы
 

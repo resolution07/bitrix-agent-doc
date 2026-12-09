@@ -24,6 +24,17 @@ vendor.module → vendor_module
 
 Подробный жизненный цикл — в статье `@docs/modules/architecture/module-install-lifecycle.md`.
 
+## Границы
+
+- Покрывает: `/install/index.php` модуля — класс `vendor_module`, `DoInstall`, `DoUninstall`, методы `Install*` и `UnInstall*`, двухшаговое удаление с `savedata`.
+- Не покрывает: общие соглашения модуля и полный жизненный цикл установки.
+- Жизненный цикл — `@docs/modules/architecture/module-install-lifecycle.md`; соглашения модуля — `@docs/modules/architecture/module-conventions.md`.
+
+## Как выбрать
+
+- Модуль создает ORM-таблицы — делать двухшаговое удаление с `unstep1.php` и `savedata`.
+- Сущностей нет — допустим одношаговый `unstep.php`.
+
 ## Порядок установки
 
 ```text
@@ -330,6 +341,14 @@ class vendor_module extends CModule
 **Почему плохо:** установку можно запустить неадминистратору.
 
 **Как надо:** проверять `$USER->IsAdmin()` и `check_bitrix_sessid()` в начале.
+
+## Чек-лист
+
+- [ ] `check_bitrix_sessid()` и `$USER->IsAdmin()` проверяются в начале?
+- [ ] `ModuleManager::registerModule()` вызывается до `InstallDB()`?
+- [ ] Таблица создается только после `isTableExists()`?
+- [ ] При регистрации агента передан `$this->MODULE_ID`?
+- [ ] `savedata=Y` сохраняет таблицы, а события и файлы удаляются всегда?
 
 ## Связанные разделы
 

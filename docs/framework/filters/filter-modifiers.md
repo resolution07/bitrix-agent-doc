@@ -19,6 +19,18 @@ tags: [bitrix, controllers, filters, modifiers, events]
 
 Фильтр может подменить результат через метод `onAfterAction`. Если вернуть объект `HttpResponse`, он отдается как есть, иначе результат будет обернут в стандартный JSON. Обработчики событий вызываются в методе `Bitrix\Main\Engine\Controller::run`.
 
+## Границы
+
+- Покрывает: модификаторы `+prefilters` и `-prefilters`, атрибуты `EnablePrefilters` и `DisablePrefilters`, постфильтры, подмену результата в `onAfterAction`.
+- Не покрывает: набор фильтров по умолчанию и поведение конкретных фильтров доступа.
+- Смежное — `@docs/framework/filters/filters-overview.md`, `@docs/framework/filters/security-filters.md`.
+
+## Как выбрать
+
+- Нужно добавить проверку к набору по умолчанию — `+prefilters` с объектом фильтра.
+- Нужно убрать фильтр из набора — `-prefilters` с именем класса.
+- Нужна подмена готового ответа — `onAfterAction` с параметром `result`.
+
 ## Параметры
 
 - `+prefilters` — добавить фильтры к набору по умолчанию, передается объект.
@@ -75,6 +87,14 @@ public function onAfterAction(Event $event)
 ### ❌ Подмена ответа в `onBeforeAction`
 **Почему плохо:** префильтр предназначен для проверки и отмены, а подмена результата там конфликтует с формированием ответа.
 **Как надо:** подменять результат в `onAfterAction` через параметр `result`.
+
+## Чек-лист
+
+- [ ] В `+prefilters` передан объект, а в `-prefilters` — имя класса?
+- [ ] Подмена результата выполняется в `onAfterAction`, а не в `onBeforeAction`?
+- [ ] Возвращенный из `onAfterAction` объект `HttpResponse` отдается как есть?
+- [ ] После вычитания `Authentication` проверка прав добавлена отдельно?
+- [ ] Для постфильтров использованы парные модификаторы `+postfilters` и `-postfilters`?
 
 ## Связанные разделы
 

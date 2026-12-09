@@ -16,6 +16,17 @@ tags: [bitrix, components, javascript, script-js, bx-namespace, json, component-
 
 Bitrix автоматически подключает `script.js` из папки шаблона компонента через `AddHeadScript()`. Вручную подключать этот файл через `<script src>` не нужно.
 
+## Границы
+
+- Покрывает: `script.js` шаблона, `BX.namespace()`, класс `BX.Project.*`, инициализацию через `BX.ready()` и `Json::encode()`.
+- Не покрывает: серверную логику компонента и языковые файлы.
+- Смежное — `@docs/framework/components/component-conventions.md` — правила компонента; `@docs/framework/components/component-structure.md` — структура папки.
+
+## Как выбрать
+
+- Если конфигурация кладется в кешируемый `$arResult` — bootstrap в `template.php`.
+- Если конфигурация пересчитывается после кеша — bootstrap в `component_epilog.php`.
+
 ## 1. Файл script.js
 
 `script.js` лежит в папке шаблона:
@@ -201,18 +212,12 @@ BX.Vendor.Example = function (root, config) {
 
 ## Чек-лист
 
-- [ ] JS-код лежит в `script.js` шаблона компонента.
-- [ ] `script.js` обернут в IIFE и использует `'use strict'`.
-- [ ] Namespace зарегистрирован через `BX.namespace()`.
-- [ ] Класс или объект находится в `BX.Project.*`.
-- [ ] При загрузке `script.js` нет побочных эффектов.
-- [ ] Инициализация выполняется в `template.php` через `BX.ready()`.
-- [ ] Конфигурация передается через `Json::encode()`.
-- [ ] В конфигурации только сериализуемые данные.
-- [ ] `component_epilog.php` используется только как исключение.
-- [ ] В `component_epilog.php` нет JS-логики, только bootstrap.
-- [ ] Есть защита от повторной инициализации.
-- [ ] Для нескольких экземпляров используется root-контейнер, а не `document`.
+- [ ] JS-код лежит в `script.js` и обернут в IIFE с `'use strict'`?
+- [ ] Namespace зарегистрирован через `BX.namespace()`, класс лежит в `BX.Project.*`?
+- [ ] При загрузке `script.js` нет побочных эффектов и работы с DOM?
+- [ ] Конфигурация передается через `Json::encode()`, без ручной конкатенации?
+- [ ] Есть защита от повторной инициализации через `data-*`-флаг?
+- [ ] Для нескольких экземпляров поиск идет внутри root-контейнера, а не по `document`?
 
 ## Связанные разделы
 

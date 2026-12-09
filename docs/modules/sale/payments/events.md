@@ -13,6 +13,18 @@ tags: [bitrix, sale, payments, events, logging, initiatepay]
 
 Обработчики не заменяют проверку возвращаемого `Result` и не должны повторять финансовые операции. Выбирайте событие по моменту: до изменения статуса оплаты, после обработки запроса или вокруг запуска платежного сценария. Если реакция нужна только для конкретной системы, сравнивайте `pay_system_id`, а не полагайтесь на порядок вызова.
 
+## Границы
+
+- Покрывает: события `onSalePsBeforeInitiatePay`, `OnSalePsServiceProcessRequestBeforePaid`, `OnSaleAfterPsServiceProcessRequest`, `onSalePsInitiatePaySuccess` и `onSalePsInitiatePayError`.
+- Не покрывает: устройство обработчика и обработку входящего запроса сервиса.
+- Смежное — `@docs/modules/sale/payments/process-request.md` и `@docs/modules/sale/payments/pay-flow.md`.
+
+## Как выбрать
+
+- Нужно остановить запуск оплаты — `onSalePsBeforeInitiatePay` с результатом `EventResult`.
+- Нужно действие до смены статуса оплаты — `OnSalePsServiceProcessRequestBeforePaid`.
+- Нужна реакция после успешного `initiatePay()` — `onSalePsInitiatePaySuccess`.
+
 ## Параметры
 
 | Событие | Когда использовать |
@@ -60,6 +72,14 @@ tags: [bitrix, sale, payments, events, logging, initiatepay]
 ### ❌ Остановка оплаты через исключение
 **Почему плохо:** исключение прерывает сценарий в непредсказуемом месте.
 **Как надо:** возвращать ошибку через `EventResult` в `onSalePsBeforeInitiatePay`.
+
+## Чек-лист
+
+- [ ] Обработчик не дублирует финансовую операцию?
+- [ ] Событие выбрано по моменту, а не по порядку вызова?
+- [ ] Для конкретной системы сравнивается `pay_system_id`?
+- [ ] В журнал пишутся только идентификаторы, без карт и токенов?
+- [ ] Остановка оплаты сделана через `EventResult`, а не исключение?
 
 ## Связанные разделы
 

@@ -13,6 +13,18 @@ tags: [bitrix, sale, reservation, shipment, tryreserve, reservequantity]
 
 Метод `tryReserve()` передает позиции отгрузки провайдеру товара, проверяет доступное количество и меняет зарезервированное количество позиций отгрузки.
 
+## Границы
+
+- Покрывает: `Shipment::isReserved()`, `tryReserve()`, `ReserveQuantityCollection::create()`, `setStoreId()` и `setQuantity()`.
+- Не покрывает: списание товара и снятие резерва.
+- Смежное — `@docs/modules/sale/reservation/deduct.md`, `@docs/modules/sale/reservation/available-and-cleanup.md`.
+
+## Как выбрать
+
+- Нужно зарезервировать всю отгрузку — `Shipment::tryReserve()`.
+- Нужна отдельная строка резерва по складу — `ReserveQuantityCollection::create()` с `setStoreId()` и `setQuantity()`.
+- Настроено автоматическое резервирование — система резервирует по условию `getProductReservationCondition()`.
+
 ## Параметры
 
 - `BasketItem::getReserveQuantityCollection()` — коллекция строк резерва позиции корзины.
@@ -101,6 +113,13 @@ if (!$saveResult->isSuccess())
 ### ❌ Игнорирование предупреждений `tryReserve()`
 **Почему плохо:** при предупреждении отгрузка может получить пометку `MARKED = 'Y'`, причина сохраняется в `REASON_MARKED` заказа.
 **Как надо:** логировать текст предупреждения и показывать причину менеджеру.
+
+## Чек-лист
+
+- [ ] Проверяется ли `$quantityToReserve <= $basketItem->getQuantity()` до `setQuantity()`?
+- [ ] Склад задается до изменения количества?
+- [ ] После изменений вызывается `Order::save()`?
+- [ ] Обрабатываются ли предупреждения `tryReserve()` и пометка `MARKED`?
 
 ## Связанные разделы
 

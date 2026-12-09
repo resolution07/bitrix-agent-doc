@@ -15,6 +15,18 @@ tags: [bitrix, ui, alert, javascript, system]
 
 Чтобы создать алерт, создайте экземпляр `Alert`, передайте текст или DOM-узел в `content`, получите DOM-узел через `render()` и добавьте его на страницу.
 
+## Границы
+
+- Покрывает: `Alert` и `AlertDesign` — `content`, `design`, `leftImage`, `hasCloseButton`, `events.closeButtonClick` и значения `tinted`, `tintedSuccess`, `tintedWarning`, `tintedAlert`.
+- Не покрывает: методы `render()` и `destroy()`, закрытие алерта и Vue-версию.
+- Смежное — `@docs/ui/system/alert-control.md`; короткие уведомления — `@docs/ui/notifications/notification-manager.md`.
+
+## Как выбрать
+
+- Если сообщение информационное — `AlertDesign.tinted`.
+- Если действие выполнено успешно — `AlertDesign.tintedSuccess`.
+- Если это предупреждение — `AlertDesign.tintedWarning`, если ошибка — `AlertDesign.tintedAlert`.
+
 ## Параметры
 
 - `design` — вариант оформления. По умолчанию `AlertDesign.tinted`.
@@ -84,6 +96,14 @@ new Alert({ content: `<b>${message}</b>` });
 ```
 **Почему плохо:** строка вставляется как содержимое блока без учета источника, поэтому данные пользователя могут добавить разметку.
 **Как надо:** передавать DOM-узел с текстом через `textContent`.
+
+## Чек-лист
+
+- [ ] Передается ли `design` константой из `AlertDesign`, а не строкой?
+- [ ] Передается ли пользовательский текст DOM-узлом с `textContent`, а не HTML-строкой?
+- [ ] Вызывается ли `render()` один раз на экземпляр?
+- [ ] Загружено ли расширение `ui.system.alert` через `Extension::load()`?
+- [ ] Задан ли `leftImage`, только если изображение действительно нужно?
 
 ## Связанные разделы
 

@@ -11,6 +11,17 @@ tags: [bitrix, ui, buttons, counter, javascript]
 
 Кнопка может показывать числовой счетчик. У обычной кнопки для этого есть параметр `counter`, у Air-кнопки — объекты `leftCounter` и `rightCounter`. Кнопка строит счетчик на классе `Counter` из `ui.cnt`, а `ButtonCounterStyle` и `ButtonCounterColor` — те же наборы значений под другими именами.
 
+## Границы
+
+- Покрывает: параметр `counter`, объекты `leftCounter` и `rightCounter`, значения `ButtonCounterColor` и `ButtonCounterStyle` у кнопки.
+- Не покрывает: самостоятельный счетчик `Counter` из `ui.cnt` и его PHP-класс, счетчики панели инструментов.
+- Смежное — `@docs/ui/system/counter.md`, `@docs/ui/controls/buttons-methods.md`.
+
+## Как выбрать
+
+- Обычная кнопка — параметр `counter`; Air-кнопка — `leftCounter` или `rightCounter`.
+- Нужно убрать счетчик — передайте `0`, `'0'`, пустую строку, `null` или `false`.
+
 ## Параметры
 
 - `counter` — счетчик для кнопки без Air Design. Значения `0`, `'0'`, пустая строка, `null` и `false` удаляют счетчик. По умолчанию `null`.
@@ -84,6 +95,14 @@ const button = new Button({ text: 'Отправить', tag: ButtonTag.SUBMIT, c
 ```
 **Почему плохо:** кнопки с тегами `INPUT` и `SUBMIT` не поддерживают счетчик, он не отобразится.
 **Как надо:** использовать `button` или ссылку.
+
+## Чек-лист
+
+- [ ] У Air-кнопки счетчик задан через `leftCounter` или `rightCounter`?
+- [ ] Кнопки с тегами `INPUT` и `SUBMIT` не получили счетчик?
+- [ ] Значения `value` и `maxValue` заданы осмысленно?
+- [ ] Стиль и цвет взяты из `ButtonCounterStyle` и `ButtonCounterColor`?
+- [ ] Для удаления счетчика передано одно из пустых значений?
 
 ## Связанные разделы
 

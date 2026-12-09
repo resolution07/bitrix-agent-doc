@@ -15,6 +15,17 @@ tags: [bitrix, user-consent, components, ajax, forms]
 
 Запрос согласия отображается с помощью компонента `bitrix:main.userconsent.request`. Компонент показывает флажок и окно с текстом соглашения. Один экземпляр компонента показывает одно соглашение; для нескольких соглашений используйте компонент несколько раз.
 
+## Границы
+
+- Покрывает: параметр `USER_CONSENT`, компонент `bitrix:main.userconsent.request`, `AUTO_SAVE`, `SUBMIT_EVENT_NAME`, `REPLACE` и AJAX-сценарии получения согласия.
+- Не покрывает: создание самого соглашения и регистрацию источников через API.
+- Смежное — `@docs/advanced/user-consent/agreements.md`; API и источники — `@docs/advanced/user-consent/api-and-providers.md`.
+
+## Как выбрать
+
+- Форма отправляется обычным submit — задайте `AUTO_SAVE => 'Y'`.
+- Форма отправляется через AJAX — задайте `AUTO_SAVE => 'N'`, `SUBMIT_EVENT_NAME` и обработайте `BX.UserConsent.events.save`.
+
 ## Параметры
 
 - `ID` — идентификатор соглашения.
@@ -135,6 +146,14 @@ if (checkbox.checked) { sendData(); }
 ```
 **Почему плохо:** JavaScript-проверку легко обойти, и персональные данные уйдут без сохраненного согласия.
 **Как надо:** сохранять согласие через `AUTO_SAVE = 'Y'` или `Consent::addByContext()` на сервере и проверять запись перед обработкой данных.
+
+## Чек-лист
+
+- [ ] Параметр `USER_CONSENT` объявлен в `.parameters.php`?
+- [ ] Для каждого соглашения подключен отдельный экземпляр `bitrix:main.userconsent.request`?
+- [ ] `AUTO_SAVE` соответствует способу отправки формы?
+- [ ] При `AUTO_SAVE = 'N'` согласие сохраняется на сервере через `Consent::addByContext()`?
+- [ ] Согласие проверяется на сервере, а не только в JavaScript?
 
 ## Связанные разделы
 

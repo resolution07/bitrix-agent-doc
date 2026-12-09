@@ -32,6 +32,17 @@ tags: [bitrix, modules, admin, groupaction, inline-edit]
 необходимости подставляют все `ID`, затем выполняют операцию для каждого
 элемента.
 
+## Границы
+
+- Покрывает: inline-редактирование через `EditAction`, `ConvertFilesToEditFields`, `GetEditFields` и групповые операции через `GroupAction`, `GetAction`, `IsGroupActionToAll`.
+- Не покрывает: режимы грида и построение административного списка.
+- Режимы грида — `@docs/modules/architecture/admin-lists.md`; админ-скрипты — `@docs/modules/architecture/admin-scripts.md`.
+
+## Как выбрать
+
+- Пользователь отметил «Для всех» — получать все `ID` выборкой с текущим фильтром, а не из `GroupAction()`.
+- Нужно сохранить файлы из формы — вызывать `ConvertFilesToEditFields()` до `GetEditFields()`.
+
 ## Параметры
 
 - `EditAction()` — было ли inline-редактирование.
@@ -103,6 +114,13 @@ if ($itemIds)
 **Почему плохо:** загруженные файлы не попадут в массив изменяемых полей
 и потеряются.
 **Как надо:** вызывать метод до `GetEditFields()`.
+
+## Чек-лист
+
+- [ ] Сохранение выполняется внутри `if ($lAdmin->EditAction())`?
+- [ ] `ConvertFilesToEditFields()` вызван до `GetEditFields()`?
+- [ ] При `IsGroupActionToAll()` идентификаторы получены выборкой?
+- [ ] Пустой `ID` из `GroupAction()` не используется как реальная запись?
 
 ## Связанные разделы
 

@@ -17,6 +17,18 @@ tags: [bitrix, get-started, pages, index-php, header, section, seo]
 
 Если страница не должна использовать шаблон сайта, подключите служебные файлы `prolog_before.php` и `epilog_after.php`.
 
+## Границы
+
+- Покрывает: физическую страницу — PHP-файл с `header.php`, `SetTitle()`, контентом и `footer.php`, метаданные в `.section.php`, служебные `prolog_before.php` и `epilog_after.php`.
+- Не покрывает: создание страницы мастером в интерфейсе.
+- Создание страницы мастером — `@docs/get-started/pages/create-via-interface.md`; шаблоны сайтов — `@docs/cms-basics/site-templates/overview-and-structure.md`.
+
+## Как выбрать
+
+- Страница использует шаблон сайта — подключать `/bitrix/header.php` и `/bitrix/footer.php`.
+- Шаблон не нужен — подключать `prolog_before.php` и `epilog_after.php`.
+- Метаданные общие для раздела — `.section.php`; отличия — `SetPageProperty()` на странице.
+
 ## Параметры
 
 - `require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/header.php')` — подключает шапку и шаблон сайта.
@@ -77,6 +89,17 @@ $arDirProperties = [
 ### ❌ Метаданные прямо в `index.php` через `$APPLICATION->SetPageProperty()`
 **Почему плохо:** свойства не наследуются на дочерние разделы, и каждую страницу приходится настраивать отдельно.
 **Как надо:** задавать общие метаданные раздела в `.section.php` и переопределять только отличия.
+
+## Исключения и legacy
+
+- Физическая страница — допустимый способ, но новый код пишут через контроллеры и роутинг. Физические страницы оставляют для кастомных страниц и разработки.
+
+## Чек-лист
+
+- [ ] `header.php` подключен до вывода контента?
+- [ ] `footer.php` подключен последним?
+- [ ] Общие метаданные раздела заданы в `.section.php`, а не только в `index.php`?
+- [ ] `header.php` шаблона не правится в `/bitrix/`?
 
 ## Связанные разделы
 

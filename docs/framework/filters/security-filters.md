@@ -19,6 +19,19 @@ tags: [bitrix, controllers, filters, authentication, csrf, http-method, scope]
 
 Указать другой URL для перенаправления гостя нельзя. Для этого создают собственный префильтр с проверкой в `onBeforeAction()` и вызовом `LocalRedirect()`.
 
+## Границы
+
+- Покрывает: `HttpMethod`, `Authentication` с редиректом на `/auth/?backurl=`, `Csrf` с токеном `sessid`, `Scope` с областями AJAX и REST.
+- Не покрывает: `CloseSession`, `Cors`, `ContentType` и общий набор фильтров контроллера.
+- Смежное — `@docs/framework/filters/filters-overview.md`, `@docs/framework/filters/filter-modifiers.md`.
+
+## Как выбрать
+
+- Действие вызывается через `BX.ajax.runAction()` — добавьте `HttpMethod::METHOD_POST`.
+- Гость должен получить редирект — `Authentication` с `$enableRedirect = true`.
+- Нужен свой URL редиректа — собственный префильтр с `LocalRedirect()`.
+- Действие доступно только в AJAX — `Scope::AJAX`.
+
 ## Параметры
 
 - `HttpMethod::$allowedMethods` — по умолчанию `[METHOD_GET]`.
@@ -64,6 +77,14 @@ public function indexAction()
 ### ❌ Отключение `Csrf` для изменяющего действия
 **Почему плохо:** сторонний сайт может отправить запрос от имени пользователя.
 **Как надо:** оставлять `Csrf` включенным и ограничивать действие методом `POST`.
+
+## Чек-лист
+
+- [ ] Для AJAX-действия `HttpMethod` разрешает `POST`?
+- [ ] `Csrf` не отключен у действия, меняющего данные?
+- [ ] `new HttpMethod()` без аргументов не используется для POST-действия?
+- [ ] `Authentication` с редиректом не применяется к AJAX-запросам?
+- [ ] `Scope` перечисляет только нужные области?
 
 ## Связанные разделы
 

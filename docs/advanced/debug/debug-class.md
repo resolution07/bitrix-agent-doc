@@ -17,6 +17,12 @@ tags: [bitrix, debug, logging, d7, profiling]
 - `dump($var, $varName = "", $return = false)` — выводит структурированное представление переменной на экран или возвращает строкой.
 - `dumpToFile($var, $varName = "", $fileName = "")` — пишет в файл детальное представление в формате `var_dump()`.
 
+## Границы
+
+- Покрывает: `Bitrix\Main\Diag\Debug` — `writeToFile()`, `dump()`, `dumpToFile()`, `startTimeLabel()`, `endTimeLabel()`, `getTimeLabels()`, путь `__bx_log.log`.
+- Не покрывает: штатное логирование через `Logger` и форматтеры, визуальную панель отладки.
+- Смежное — `@docs/advanced/debug/sql-tracker.md`, `@docs/advanced/logger/overview-and-loggers.md`.
+
 ## Параметры
 
 - `$var` — переменная для вывода или записи (обязательный).
@@ -98,6 +104,13 @@ Debug::writeToFile($data, 'debug', 'local/logs/debug.log');
 ```
 **Почему плохо:** метод добавляет путь к `$_SERVER['DOCUMENT_ROOT']`, но не создает папки. Если папки нет, лог не запишется.
 **Как надо:** заранее создать папку и выдать PHP права на запись в нее.
+
+## Чек-лист
+
+- [ ] Лог пишется вне корня сайта путем с `../`, а не в `__bx_log.log`?
+- [ ] Папка для лога создана заранее и доступна PHP на запись?
+- [ ] `dump()` не остается в коде, который отдает ответ пользователю?
+- [ ] Замеры закрыты парой `startTimeLabel()`/`endTimeLabel()` с одинаковой меткой?
 
 ## Связанные разделы
 

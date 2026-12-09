@@ -13,6 +13,18 @@ tags: [bitrix, ui, entity-selector, dialog, entity-options, javascript]
 
 Параметр `options` получает PHP-провайдер в конструкторе. Через него передаются настройки загрузки, поиска и отображения, которые провайдер читает методами `getOption()`.
 
+## Границы
+
+- Покрывает: `EntityOptions` — `id`, `options`, `itemOptions`, `tagOptions`, `badgeOptions`, `filters`, `searchFields`, `dynamicLoad`, `dynamicSearch`, `substituteEntityId`.
+- Не покрывает: JS-класс `Entity`, регистрацию провайдера и фильтры `BaseFilter`.
+- Смежное — `@docs/ui/entity-selector/dialog-entities.md`: загрузка элементов типа.
+- Смежное — `@docs/ui/entity-selector/dialog-search.md`: клиентский и серверный поиск.
+
+## Как выбрать
+
+- Если достаточно клиентского поиска по `title` и `subtitle` — оставляйте `dynamicSearch: false`.
+- Если нужен серверный поиск — `dynamicSearch: true` и `doSearch()` в провайдере.
+
 ## Параметры
 
 | Параметр | Тип | Описание |
@@ -79,6 +91,14 @@ dynamicSearchMatchMode: 'all'
 ```
 **Почему плохо:** режим `all` расширяет совпадения и может вернуть лишние элементы в поиске.
 **Как надо:** оставлять `exact`, если сценарий не требует поиска по всем словам.
+
+## Чек-лист
+
+- [ ] `id` совпадает с `entityId` провайдера, зарегистрированного в модуле?
+- [ ] `filters[].id` указывает на зарегистрированный класс фильтра?
+- [ ] `options` содержит параметры, которые провайдер читает через `getOption()`?
+- [ ] `dynamicSearchMatchMode` меняется на `all` только при необходимости?
+- [ ] Дополнительные поля поиска добавлены через `searchFields`, а не правкой ядра?
 
 ## Связанные разделы
 

@@ -20,6 +20,18 @@ tags: [bitrix, images, gd, imagick, d7, configuration]
 
 Движок `Bitrix\Main\File\Image\Imagick` использует расширение Imagick на основе библиотеки ImageMagick. Он потребляет меньше памяти, поддерживает анимированные GIF и сложные операции. Формат WebP поддерживается всегда.
 
+## Границы
+
+- Покрывает: движки `Bitrix\Main\File\Image\Gd` и `Imagick`, выбор через сервис `main.imageEngine`, параметры Imagick `allowAnimatedImages`, `maxSize`, `substImage`, `jpegLoadSize`.
+- Не покрывает: загрузку и методы обработки, сохранение и освобождение памяти.
+- Смежное — `@docs/advanced/images/load-and-process.md`, `@docs/advanced/images/save-and-cleanup.md`.
+
+## Как выбрать
+
+- Базовые операции без настройки — GD2, движок по умолчанию.
+- Большие изображения, анимированные GIF или сложные фильтры — Imagick.
+- Нужен WebP независимо от сборки PHP — Imagick.
+
 ## Параметры
 
 Чтобы явно указать GD2, добавьте настройку в `/bitrix/.settings.php`:
@@ -80,6 +92,13 @@ Enable imagick extension
 ```
 
 Если настройки отсутствуют, система автоматически использует движок `Bitrix\Main\File\Image\Gd`.
+
+## Чек-лист
+
+- [ ] Движок задан сервисом `main.imageEngine`, а не выбран вручную в коде?
+- [ ] Для Imagick заданы `maxSize` и `substImage`?
+- [ ] `allowAnimatedImages` включен, если обрабатываются анимированные GIF?
+- [ ] Расширение Imagick установлено и доступно в PHP?
 
 ## Связанные разделы
 

@@ -25,6 +25,18 @@ tags: [bitrix, d7, orm, arrayfield, sqlexpression, security]
 идентификаторы: `?#` — имя поля, `?i` — целое число. Список плейсхолдеров — в
 статье «SqlExpression и SqlHelper».
 
+## Границы
+
+- Покрывает: `ArrayField` с `configureSerializationJson`, `addSaveDataModifier()`, `addFetchDataModifier()` и `SqlExpression` с плейсхолдерами.
+- Не покрывает: полный список плейсхолдеров `SqlHelper`, риски SQL-инъекций.
+- Смежное — `@docs/database/sql-helper-and-expression/sqlhelper-escaping.md`, `@docs/security/sql-injection.md`.
+
+## Как выбрать
+
+- Если массив хранится как JSON — `configureSerializationJson()`.
+- Если нужен собственный формат — пара модификаторов сохранения и чтения.
+- Если значение зависит от текущего в базе — `SqlExpression`.
+
 ## Пример
 
 ```php
@@ -80,6 +92,13 @@ BookTable::update($id, [
 приведет его к нужному типу и не экранирует. Это может привести к SQL-инъекции:
 часть значения будет воспринята базой как SQL-команда.
 **Как надо:** передавать переменные только через плейсхолдеры `SqlExpression`.
+
+## Чек-лист
+
+- [ ] Переменные передаются в `SqlExpression` только через плейсхолдеры?
+- [ ] Для массива выбран `ArrayField` с нужной сериализацией?
+- [ ] Модификаторы чтения и сохранения заданы парой?
+- [ ] В SQL-строку не конкатенируются значения через `.`?
 
 ## Связанные разделы
 

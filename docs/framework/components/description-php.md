@@ -26,6 +26,12 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
 
 `Loc::loadMessages()` в `.description.php` не нужен: ядро загружает `lang/<lang>/.description.php` автоматически перед подключением файла.
 
+## Границы
+
+- Покрывает: `.description.php`, массив `$arComponentDescription`, ключи `NAME`, `DESCRIPTION`, `ICON`, `PATH`, `AREA_BUTTONS`, `CACHE_PATH`, `COMPLEX`.
+- Не покрывает: входные параметры компонента и структуру папки.
+- Смежное — `@docs/framework/components/parameters-php.md` — параметры; `@docs/framework/components/component-structure.md` — структура.
+
 ## Параметры
 
 Файл содержит массив `$arComponentDescription`, который описывает основные характеристики компонента. Ключи массива:
@@ -107,6 +113,14 @@ $arComponentDescription = [
 **Почему плохо:** ядро уже загрузило `lang/<lang>/.description.php`.
 
 **Как надо:** использовать `Loc::getMessage()` напрямую.
+
+## Чек-лист
+
+- [ ] Файл начинается с проверки `B_PROLOG_INCLUDED`?
+- [ ] Ключ `PATH` заполнен с `ID` и `CHILD`, чтобы компонент попал в дерево?
+- [ ] Для ветки первого уровня не используются зарезервированные имена (`content`, `service` и другие)?
+- [ ] `NAME` и `DESCRIPTION` выводятся через `Loc::getMessage()`?
+- [ ] `Loc::loadMessages()` в файле не вызывается?
 
 ## Связанные разделы
 

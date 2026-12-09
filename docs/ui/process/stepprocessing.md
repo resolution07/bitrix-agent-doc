@@ -19,6 +19,18 @@ tags: [bitrix, ui, stepprocessing, javascript, php, ajax]
 
 В Bitrix Framework за пошаговое выполнение отвечает расширение `ui.stepprocessing`. Оно экспортирует `ProcessManager` (реестр процессов страницы), `Process` (один процесс), `Dialog` (окно), `ProcessState`, `ProcessResultStatus`, `ProcessCallback`, `ProcessEvent` и `DialogEvent`.
 
+## Границы
+
+- Покрывает: расширение `ui.stepprocessing`, `ProcessManager`, `Process`, `Dialog`, диалог длительной операции, `PROCESS_TOKEN` и подключение расширения.
+- Не покрывает: параметры процесса, очередь шагов, состояния и обработчики.
+- Смежное — `@docs/ui/process/stepprocessing-options.md`; `@docs/ui/process/stepprocessing-queue.md`.
+
+## Как выбрать
+
+- Операция идет, пока открыт диалог, — берите `ui.stepprocessing`.
+- Операция должна доработать без пользователя — используйте итератор.
+- Процессом владеет свой класс — создавайте `new Process(options)`.
+
 ## Параметры
 
 ```php
@@ -91,6 +103,14 @@ button.addEventListener('click', () => ProcessManager.create(options));
 ### ❌ Расчет на выполнение в фоне
 **Почему плохо:** операция идет, пока открыт диалог, и прерывается при закрытии страницы.
 **Как надо:** для фоновой операции использовать итератор.
+
+## Чек-лист
+
+- [ ] Процесс создан один раз при загрузке страницы?
+- [ ] Задана конечная точка: `controller` или `component`?
+- [ ] По кнопке вызывается `ProcessManager.get(id).showDialog()`?
+- [ ] Для фоновой операции выбран итератор, а не диалог?
+- [ ] `PROCESS_TOKEN` проверяется на сервере в каждом запросе?
 
 ## Связанные разделы
 

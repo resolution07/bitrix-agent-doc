@@ -24,6 +24,19 @@ tags: [bitrix, events, system-events, orm, compatibility]
 
 В продукте есть события в старом формате, например `OnBeforeUserAdd`. У них нет объекта `Bitrix\Main\Event`, и в обработчик передается произвольный набор аргументов. Для регистрации используйте `registerEventHandlerCompatible`. Если вы видите функции `GetModuleEvents`, `AddEventHandler`, `ExecuteModuleEvent`, `ExecuteModuleEventEx` — код работает со старыми событиями.
 
+## Границы
+
+- Покрывает: системные события `OnPageStart`, `OnBeforeIBlockElementAdd`, `OnAfterUserAdd`, события ORM и режим совместимости старых событий.
+- Не покрывает: регистрацию обработчиков и создание собственных событий.
+- Смежное — `@docs/framework/events/event-handlers.md`, `@docs/orm/entity-operations/events-and-handlers.md`.
+
+## Как выбрать
+
+- Нужен код в начале запроса — `OnPageStart`.
+- Нужно изменить поля или запретить добавление элемента — `OnBeforeIBlockElementAdd`.
+- Нужна реакция после успешной записи ORM — `OnAfterAdd`, `OnAfterUpdate` или `OnAfterDelete`.
+- Событие старого формата — `registerEventHandlerCompatible()` с аргументами по фактической сигнатуре.
+
 ## Параметры
 
 - `OnPageStart` — начало запроса, без аргументов.
@@ -54,6 +67,19 @@ EventManager::getInstance()->addEventHandler(
 ### ❌ Использование `GetModuleEvents` в новом коде
 **Почему плохо:** это устаревший API без объектов и типизации, он усложняет поддержку и тестирование.
 **Как надо:** работать через `EventManager` и `Bitrix\Main\Event`.
+
+## Исключения и legacy
+
+- `GetModuleEvents`, `AddEventHandler`, `ExecuteModuleEvent`, `ExecuteModuleEventEx` — старый API событий без объектов и типизации; в новом коде используйте `EventManager` и `Bitrix\Main\Event`.
+- События вида `OnBeforeUserAdd` не передают объект `Event`: их обрабатывают через `registerEventHandlerCompatible()` с произвольным набором аргументов.
+
+## Чек-лист
+
+- [ ] Событие выбрано по операции и моменту срабатывания?
+- [ ] В обработчике старого события нет типизированного параметра `Event`?
+- [ ] Для событий ORM используется `Bitrix\Main\ORM\EventManager`?
+- [ ] В новом коде нет `GetModuleEvents` и `AddEventHandler`?
+- [ ] `false` возвращается только из события «до»?
 
 ## Связанные разделы
 

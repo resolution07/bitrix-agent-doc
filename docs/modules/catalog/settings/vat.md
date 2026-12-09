@@ -32,6 +32,17 @@ tags: [bitrix, catalog, vat, settings, taxes]
 Классические методы `CCatalogVat::Add()`, `Update()` и `Delete()` устарели,
 их не используют в новом коде.
 
+## Границы
+
+- Покрывает: создание ставки `Model\Vat::add()`, назначение `VAT_ID` и `VAT_INCLUDED` через `Model\Product::update()`, список `VatTable::getList()`, чтение НДС товара.
+- Не покрывает: единицы измерения и расчет итоговой цены со скидками.
+- Поля НДС — `@docs/modules/catalog/architecture/vat-measures.md`; итоговая цена — `@docs/modules/catalog/prices/optimal-price.md`.
+
+## Как выбрать
+
+- НДС уже включен в цену — `VAT_INCLUDED = 'Y'`.
+- НДС добавляется к цене при расчете — `VAT_INCLUDED = 'N'`.
+
 ## Параметры
 
 - `Model\Vat::add()`: `ACTIVE`, `NAME`, `RATE`, `SORT`.
@@ -84,6 +95,18 @@ if (!$result->isSuccess())
 ### ❌ НДС в цене без указания `VAT_INCLUDED`
 **Почему плохо:** система добавит налог повторно, и итоговая сумма вырастет.
 **Как надо:** явно задавать `VAT_INCLUDED = 'Y'`, если цена уже с НДС.
+
+## Исключения и legacy
+
+- `CCatalogVat::Add()`, `Update()` и `Delete()` устарели; новый код пишут через `\Bitrix\Catalog\Model\Vat`.
+
+## Чек-лист
+
+- [ ] Ставка создана через `Model\Vat::add()`, а не `CCatalogVat::Add()`?
+- [ ] Товару назначены `VAT_ID` и `VAT_INCLUDED` через `Model\Product::update()`?
+- [ ] `VAT_INCLUDED` задан явно, если цена уже с НДС?
+- [ ] Ставка не хранится в свойстве инфоблока?
+- [ ] `VAT_ID` ссылается на существующую запись `VatTable`?
 
 ## Связанные разделы
 

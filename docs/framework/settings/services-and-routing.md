@@ -19,6 +19,17 @@ tags: [bitrix, settings, services, routing, session, crypto, localization]
 
 **Язык по умолчанию.** Секция `default_language` задает язык, который система использует, если перевод для текущего языка недоступен. Это гарантирует, что интерфейс никогда не будет пустым. Получить значение с проверкой можно методом `Bitrix\Main\Localization\Loc::getDefaultLang()`: если язык недоступен, вернется значение из `default_language`, а если секция не настроена — английский `en`.
 
+## Границы
+
+- Покрывает: секции `services`, `routing`, `session`, `crypto`, `default_language` и параметр `readonly`.
+- Не покрывает: подробную регистрацию сервисов и настройку хранилищ сессий.
+- Смежное — `@docs/framework/service-locator/registration.md`; `@docs/framework/sessions/session-storage.md`.
+
+## Как выбрать
+
+- Секция меняется редко — `readonly => true`; нужны изменения через API — `readonly => false`.
+- Сервис нужен по коду — ключ-строка; нужна подмена реализации — ключ по интерфейсу.
+
 ## Параметры
 
 - `services.value.<code>.className` / `constructorParams` / `constructor`.
@@ -63,6 +74,14 @@ tags: [bitrix, settings, services, routing, session, crypto, localization]
 ### ❌ Секция `session` без `readonly`
 **Почему плохо:** настройки хранения сессии можно изменить через API во время выполнения, что приводит к непредсказуемому поведению.
 **Как надо:** защищать критичные секции параметром `readonly => true`.
+
+## Чек-лист
+
+- [ ] `crypto_key` уникален для установки и имеет 32 символа `a-z0-9`?
+- [ ] Критичные секции защищены `readonly => true`?
+- [ ] В `routing.value.config` перечислены все нужные файлы маршрутов?
+- [ ] `default_language` задан, если интерфейс не должен быть пустым?
+- [ ] Тип хранилища сессии задан в `session.handlers.general.type`?
 
 ## Связанные разделы
 

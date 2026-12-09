@@ -23,6 +23,12 @@ tags: [bitrix, pull, background, api, revision, start]
 
 `started: true` подтверждает только сохранение задания; выполнение подтвердят состояния `ready` или `failed`.
 
+## Границы
+
+- Покрывает: обработчик `operation.php` — GET-чтение, `action=observe`, `action=start`, проверку `revision`, `canStart` и `check_bitrix_sessid()`.
+- Не покрывает: клиентскую логику ожидания и сохранение результата фоновым обработчиком.
+- Клиентское ожидание — `@docs/modules/pull/background-operation/client-timeout.md`; сохранение результата — `@docs/modules/pull/background-operation/worker.md`.
+
 ## Параметры
 
 - `action` — `observe` или `start`.
@@ -155,6 +161,14 @@ if ($state['revision'] === $expectedRevision) { saveQueued($state); }
 ### ❌ Передача `action` без CSRF-токена
 **Почему плохо:** запрос можно подделать от имени авторизованного пользователя.
 **Как надо:** проверять `check_bitrix_sessid()` для всех изменяющих действий.
+
+## Чек-лист
+
+- [ ] `check_bitrix_sessid()` вызывается для всех POST-действий?
+- [ ] Сравнение `revision` и запись выполняются внутри одного вызова `state()` под блокировкой?
+- [ ] `canStart` проверяется на сервере в каждом запросе `start`?
+- [ ] При конфликте версии ответ содержит `started: false` при HTTP `200`?
+- [ ] Код ошибки ограничен `400`, `403`, `404`, `405`, `503`, иначе `500`?
 
 ## Связанные разделы
 

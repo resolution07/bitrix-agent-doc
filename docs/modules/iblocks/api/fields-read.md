@@ -31,6 +31,18 @@ tags: [bitrix, iblock, elements, query, getlist]
 ее значения получают через `getAll()`. Файл возвращает `PropertyValue`
 с методами `getValue()` и `getDescription()`.
 
+## Границы
+
+- Покрывает: выборку элементов через `query()` и `getList()`, чтение базовых полей, одиночных и множественных свойств, файлов, фильтр по `SOURCE.VALUE`.
+- Не покрывает: создание и изменение элементов, данные highload-блоков.
+- Создание — `@docs/modules/iblocks/api/elements-create.md`; highload — `@docs/modules/iblocks/api/highload.md`; оптимизация — `@docs/modules/iblocks/performance/selection.md`.
+
+## Как выбрать
+
+- Нужна цепочка условий — `query()`; нужен массив параметров — `getList()`.
+- Одна запись — `fetchObject()` с `setLimit(1)`; список — `fetchCollection()`.
+- Нужна фильтрация по варианту списка — `where('SOURCE.VALUE', $id)`.
+
 ## Параметры
 
 - `setSelect()` / `select` — поля и свойства в результате.
@@ -95,6 +107,13 @@ $elements =
 **Почему плохо:** метод рассчитан на одну запись; при нескольких строках
 поведение зависит от реализации и легко получить не первую запись.
 **Как надо:** указывать `setLimit(1)` или использовать `fetchCollection()`.
+
+## Чек-лист
+
+- [ ] Перечислены ли свойства и связи в `setSelect()` заранее, без `get()` в цикле?
+- [ ] Указан ли `setLimit(1)` при использовании `fetchObject()`?
+- [ ] Фильтруется ли списочное свойство по `SOURCE.VALUE`, а не по `SOURCE`?
+- [ ] Различаются ли параметры ORM-`getList()` и `CIBlockElement::GetList()` в одном вызове?
 
 ## Связанные разделы
 

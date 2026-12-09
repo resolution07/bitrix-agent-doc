@@ -15,6 +15,13 @@ tags: [bitrix, ui, entity-selector, providers, im-chat, chats]
 
 Каждый элемент содержит в `customData` ключ `imChat` с данными чата. Используйте этот ключ в обработчике выбора, если сценарию нужен идентификатор или параметры чата из модуля `im`.
 
+## Границы
+
+- Покрывает: `ChatProvider` — `entityId` `im-chat`, `searchableChatTypes` (`C`, `L`, `O`), `fillDialog`, `fillDialogWithDefaultValues`, `customData.imChat`.
+- Не покрывает: чат-ботов `im-bot`, последние чаты `im-recent` и провайдер `user`.
+- Смежное — `@docs/ui/entity-selector/standard-providers.md`: обзор провайдеров.
+- Смежное — `@docs/ui/entity-selector/standard-providers-im-recent.md`: последние чаты.
+
 ## Параметры
 
 | Параметр | Тип | Что делает |
@@ -70,6 +77,13 @@ const chatId = item.getId();
 ```
 **Почему плохо:** идентификатор элемента не содержит данных чата; сценарию нужны поля из `customData`.
 **Как надо:** читать `customData.imChat`.
+
+## Чек-лист
+
+- [ ] `searchableChatTypes` передан явно, а не оставлен пустым?
+- [ ] В списке только типы чатов, нужные сценарию?
+- [ ] Данные чата читаются из `customData.imChat`, а не из `id`?
+- [ ] Учтено различие поиска для интранет- и экстранет-пользователей?
 
 ## Связанные разделы
 

@@ -13,6 +13,13 @@ tags: [bitrix, ui, entity-selector, providers, php, dialog]
 
 `ItemCollection` хранит элементы диалога на сервере. Коллекцию возвращает `Dialog::getItemCollection()`.
 
+## Границы
+
+- Покрывает: серверный `Dialog` — `addItem()`, `addItems()`, `addTab()`, `setHeader()`, `setFooter()`, `load()`, `doSearch()`, `addError()` и `ItemCollection`.
+- Не покрывает: классы `Item`, `Tab`, `Entity`, код провайдера и клиентские методы `Dialog`.
+- Смежное — `@docs/ui/entity-selector/data-providers-provider.md`: методы провайдера.
+- Смежное — `@docs/ui/entity-selector/data-providers-php-item.md`: PHP-классы `Item`, `Tab`, `Entity`.
+
 ## Параметры
 
 **Dialog**
@@ -91,6 +98,14 @@ $dialog->getItemCollection()->add($item);
 ```
 **Почему плохо:** элемент не пройдет общую обработку диалога и может не попасть в сериализацию.
 **Как надо:** добавлять элементы методами `Dialog::addItem()` и `addItems()`.
+
+## Чек-лист
+
+- [ ] Элементы добавляются через `Dialog::addItem()`, а не напрямую в `ItemCollection`?
+- [ ] Для элементов с `tabs` вкладка создана через `addTab()`?
+- [ ] Ошибки типов объектов передаются через `addError()`, а не теряются?
+- [ ] Заголовок и футер задаются методами `Dialog`, а не разметкой в провайдере?
+- [ ] Провайдер заполняет диалог только в методах, которые вызывает сервер?
 
 ## Связанные разделы
 

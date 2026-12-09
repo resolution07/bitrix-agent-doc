@@ -30,6 +30,17 @@ ORM-класс. `ID` — числовой ключ сущности: у типа
 на разных сайтах. Один инфоблок может принадлежать нескольким сайтам — для
 каждой связи создают отдельную запись.
 
+## Границы
+
+- Покрывает: таблицы `TypeTable`, `IblockTable`, `IblockSiteTable` — идентификаторы, тип, шаблоны URL, RSS, индексация, права, `VERSION`.
+- Не покрывает: поля элементов и разделов.
+- Создание типов — `@docs/modules/iblocks/api/iblock-types.md`; создание инфоблоков — `@docs/modules/iblocks/api/iblock-create.md`; поле `VERSION` — `@docs/modules/iblocks/storage-versions.md`.
+
+## Как выбрать
+
+- Нужна категория инфоблоков — `TypeTable` и `CIBlockType::Add()`.
+- Нужен инфоблок с сайтом и правами — `CIBlock::Add()` с `LID` и `GROUP_ID`.
+
 ## Параметры
 
 - `TypeTable`: `ID`, `SECTIONS`, `IN_RSS`, `SORT`, `EDIT_FILE_BEFORE`,
@@ -60,6 +71,13 @@ $iblocks = \Bitrix\Iblock\IblockTable::getList([
 **Почему плохо:** `IblockTable::add()` добавляет базовую запись, но не привязывает
 инфоблок к сайту и не назначает права — инфоблок не отобразится на сайте.
 **Как надо:** использовать `CIBlock::Add()` с `LID` и `GROUP_ID`.
+
+## Чек-лист
+
+- [ ] Создается ли тип через `CIBlockType::Add()`, а не `TypeTable::add()`?
+- [ ] Связывается ли инфоблок с сайтом через `IblockSiteTable` или `LID`?
+- [ ] Заданы ли `INDEX_ELEMENT`, `INDEX_SECTION` и `RIGHTS_MODE` при необходимости?
+- [ ] Читается ли `VERSION` перед выбором способа работы со свойствами?
 
 ## Связанные разделы
 

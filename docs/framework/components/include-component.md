@@ -11,6 +11,18 @@ tags: [bitrix, components, includecomponent, api]
 
 Подключение компонента выполняется через метод `$APPLICATION->IncludeComponent()`. Метод принимает полное имя компонента с пространством имен, имя шаблона, массив параметров и дополнительные настройки вызова.
 
+## Границы
+
+- Покрывает: `$APPLICATION->IncludeComponent()`, аргументы `$componentName`, `$componentTemplate`, `$arParams`, `$parentComponent`, `$arFunctionParams`, `$returnResult` и ключи `HIDE_ICONS`, `ACTIVE_COMPONENT`.
+- Не покрывает: внутреннюю структуру компонента и наследование.
+- Смежное — `@docs/framework/components/component-structure.md` — структура; `@docs/framework/components/component-inheritance.md` — наследование.
+
+## Как выбрать
+
+- Если нужен `$arResult` в вызывающем коде — `$returnResult = true`.
+- Если нужен шаблон по умолчанию — пустая строка в `$componentTemplate`, иначе — имя шаблона.
+- Если компонент в режиме правки не должен показывать кнопки — `HIDE_ICONS => 'Y'`.
+
 ## Пример
 
 ```php
@@ -61,6 +73,14 @@ $APPLICATION->IncludeComponent(
     ]
 );?>
 ```
+
+## Чек-лист
+
+- [ ] Имя компонента передано полностью с пространством имен?
+- [ ] Шаблон задан именем или пустой строкой для шаблона по умолчанию?
+- [ ] `$returnResult = true` используется только там, где нужен `$arResult`?
+- [ ] Все параметры переданы в `$arParams`, а не установлены глобально?
+- [ ] Родительский компонент передается в `$parentComponent` только для вложенного вызова?
 
 ## Связанные разделы
 

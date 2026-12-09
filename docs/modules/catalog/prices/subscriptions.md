@@ -34,6 +34,17 @@ tags: [bitrix, catalog, subscribe, notifications, stock]
 флагом `NEED_SENDING = 'Y'`. Вручную очередь запускает
 `SubscribeTable::runAgentToSendNotice($productId)`.
 
+## Границы
+
+- Покрывает: `SubscribeManager::addSubscribe()`, проверку активной подписки по `DATE_TO`, `deactivateSubscription()`, `deleteManySubscriptions()`, `unSubscribe()`, `runAgentToSendNotice()`.
+- Не покрывает: поля таблицы подписок и историю просмотров товаров.
+- Поля подписок — `@docs/modules/catalog/architecture/subscriptions.md`; смена доступности — `@docs/modules/catalog/prices/availability-stock.md`.
+
+## Как выбрать
+
+- Подписку оформляет гость — передают только `USER_CONTACT` и `CONTACT_TYPE`.
+- Подписку оформляет авторизованный пользователь — дополнительно передают `USER_ID`.
+
 ## Параметры
 
 - `USER_CONTACT`, `CONTACT_TYPE`, `USER_ID` — контакт и пользователь.
@@ -89,6 +100,14 @@ if (!\Bitrix\Catalog\SubscribeTable::runAgentToSendNotice($productId))
 ### ❌ Прямая установка `NEED_SENDING` в базе
 **Почему плохо:** агент отправки не будет добавлен, письма не уйдут.
 **Как надо:** `runAgentToSendNotice($productId)`.
+
+## Чек-лист
+
+- [ ] `addSubscribe()` получает `USER_CONTACT`, `ITEM_ID`, `SITE_ID` и `CONTACT_TYPE`?
+- [ ] Для гостя `USER_ID` не передается?
+- [ ] Активность подписки проверяется по `DATE_TO`?
+- [ ] Уведомления ставятся в очередь через `runAgentToSendNotice()`?
+- [ ] `NEED_SENDING` не выставляется прямой записью в базу?
 
 ## Связанные разделы
 

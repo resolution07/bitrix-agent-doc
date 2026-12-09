@@ -13,6 +13,19 @@ tags: [bitrix, ui, entity-selector, providers, department, intranet]
 
 Провайдер автоматически добавляет вкладку «Отделы» с деревом подразделений. Режим `selectMode` определяет, что можно выбрать: сотрудников, отделы целиком или оба варианта.
 
+## Границы
+
+- Покрывает: `DepartmentProvider` — `selectMode`, `allowFlatDepartments`, `allowOnlyUserDepartments`, `depthLevel`, `userOptions` и вкладку «Отделы».
+- Не покрывает: провайдер `user`, составные элементы `meta-user` и общий список провайдеров.
+- Смежное — `@docs/ui/entity-selector/standard-providers.md`: обзор провайдеров.
+- Смежное — `@docs/ui/entity-selector/standard-providers-user.md`: параметры `userOptions`.
+
+## Как выбрать
+
+- Если можно выбрать только сотрудников — `selectMode: 'usersOnly'`.
+- Если можно выбрать только отделы — `selectMode: 'departmentsOnly'`.
+- Если нужны и сотрудники, и отделы — `selectMode: 'usersAndDepartments'`.
+
 ## Параметры
 
 | Параметр | Тип | Что делает |
@@ -76,6 +89,13 @@ options: { selectMode: 'usersOnly' }
 ```
 **Почему плохо:** `allowSelectRootDepartment` по умолчанию `true` только для `departmentsOnly`; в других режимах компанию целиком выбрать нельзя.
 **Как надо:** явно включать параметр, если корневой отдел должен быть доступен.
+
+## Чек-лист
+
+- [ ] `selectMode` соответствует тому, что должен выбрать пользователь?
+- [ ] `fillRecentTab` включен только вместе с `selectMode: 'departmentsOnly'`?
+- [ ] `allowFlatDepartments` включен, если нужен выбор сотрудников отдела без подразделений?
+- [ ] Модули `intranet`, `socialnetwork` и `iblock` установлены?
 
 ## Связанные разделы
 

@@ -13,6 +13,18 @@ tags: [bitrix, ui, entity-selector, options, caption, badges, javascript]
 
 Параметры подписи можно передать в `ItemOptions.captionOptions` или в параметры DOM-узла элемента. Параметры группы бейджей передавайте в `ItemOptions.badgesOptions`, если нужно настроить расположение всех бейджей элемента.
 
+## Границы
+
+- Покрывает: `CaptionOptions`, `BadgesOptions`, `ItemBadgeOptions` — `fitContent`, `maxWidth`, `justifyContent`, `title`, цвета и `border`.
+- Не покрывает: классы `ItemBadge` и `TextNode`, общие `AvatarOptions` и поля элемента.
+- Смежное — `@docs/ui/entity-selector/options.md`: `TextNodeOptions` и `AvatarOptions`.
+- Смежное — `@docs/ui/entity-selector/dialog-item-options.md`: `captionOptions` и `badges`.
+
+## Как выбрать
+
+- Если стиль нужен одному элементу — задавайте его в `ItemOptions`.
+- Если стиль нужен всем элементам типа — задавайте общие `badgeOptions` на уровне типа объекта.
+
 ## Параметры
 
 **CaptionOptions**
@@ -100,6 +112,13 @@ badges: [
 ```
 **Почему плохо:** случайные цвета делают список визуально шумным и мешают выделить действительно важное.
 **Как надо:** задавать общие `badgeOptions` на уровне типа объекта.
+
+## Чек-лист
+
+- [ ] Бейдж несет понятный текст, а не только цвет или символ?
+- [ ] `maxWidth` подписи и бейджей учитывает компактный и мобильный режим?
+- [ ] Стили бейджей заданы единообразно, а не случайными цветами?
+- [ ] HTML в `title` бейджа используется только для доверенной разметки?
 
 ## Связанные разделы
 

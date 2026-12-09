@@ -23,6 +23,12 @@ tags: [bitrix, d7, orm, relations, manytomany, addto]
 `removeAll`, а не напрямую через объект коллекции, чтобы изменения были корректно
 зафиксированы.
 
+## Границы
+
+- Покрывает: `addToBooks()`, `addToAuthors()`, `save()` и выборку связи N:M через `select` с `AUTHORS` и `getAuthors()`.
+- Не покрывает: устройство промежуточной сущности и связь N:M с дополнительными полями.
+- Смежное — `@docs/orm/entity-relations/many-to-many-mediator.md` — устройство посредника; `@docs/orm/objects/object-relations.md` — универсальные `addTo`, `removeFrom`, `removeAll`.
+
 ## Параметры
 
 - `addToBooks($book)` — добавляет книгу в коллекцию книг автора.
@@ -119,6 +125,13 @@ foreach ($book->getAuthors() as $author) { /* пусто */ }
 **Почему плохо:** без `'AUTHORS'` в `select` отношение не загружено, коллекция
 авторов пуста.
 **Как надо:** добавлять связь в `select` или дозагружать её через `fill()`.
+
+## Чек-лист
+
+- [ ] Связь добавлена через `addToBooks()` или `addToAuthors()`, а не через объект коллекции?
+- [ ] После изменения связи вызывается `save()` у измененного объекта?
+- [ ] В `select` указано отношение `AUTHORS`, если код читает `getAuthors()`?
+- [ ] Изменение связи выполняется методами `addTo`, `removeFrom` и `removeAll`?
 
 ## Связанные разделы
 

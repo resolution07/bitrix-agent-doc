@@ -17,6 +17,18 @@ tags: [bitrix, sms, messageservice, smsmanager, providers]
 
 Перед использованием методов подключите модуль: `\Bitrix\Main\Loader::includeModule('messageservice');`.
 
+## Границы
+
+- Покрывает: модуль `messageservice`, `SmsManager`, провайдеров `Sms\`, `createMessage()`, `send()`, `sendDirectly()`, `getMessageStatus()`, событие `OnMessageSuccessfullySent`.
+- Не покрывает: класс `\Bitrix\Main\Sms\Event` и шаблоны СМС-событий.
+- Смежное — `@docs/cms-basics/sms/event-class.md`, `@docs/cms-basics/sms/overview.md`.
+
+## Как выбрать
+
+- Нужна расширенная настройка и привязка к модулю — `createMessage()` с `MESSAGE_HEADERS`.
+- Нужна простая отправка через провайдера — `sendMessage($fields)`.
+- Нужна отправка без очереди — `sendDirectly()`, не вместе с `send()`.
+
 ## Пример
 
 Отправка с расширенной настройкой:
@@ -68,6 +80,14 @@ $result = $message->send();
 ### ❌ Обращение к getMessageStatus() без обработки ошибок ядра
 **Почему плохо:** при несуществующем ID сообщения или провайдере без поддержки статусов метод выбрасывает PHP-ошибку из-за обращения к отсутствующему классу, и ветка `else` не выполняется.
 **Как надо:** проверять поддержку статусов и существование сообщения до вызова, а вызов оборачивать в обработку исключений.
+
+## Чек-лист
+
+- [ ] Модуль подключен через `Loader::includeModule('messageservice')`?
+- [ ] Для одного сообщения вызван только один метод: `send()` или `sendDirectly()`?
+- [ ] `OnMessageSuccessfullySent` не трактуется как подтверждение доставки?
+- [ ] Статус проверяется через `getMessageStatus()` у провайдера с поддержкой статусов?
+- [ ] Вызов `getMessageStatus()` обернут в обработку исключений?
 
 ## Связанные разделы
 

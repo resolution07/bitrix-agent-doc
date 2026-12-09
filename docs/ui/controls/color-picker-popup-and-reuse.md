@@ -17,6 +17,17 @@ tags: [bitrix, ui, color-picker, popup, javascript]
 
 Параметр `defaultColor` показывает ссылку «По умолчанию»: клик применяет заданный цвет через `onColorSelected`. Без параметра ссылка не рисуется.
 
+## Границы
+
+- Покрывает: нижнюю панель, параметры `colorPreview`, `allowCustomColor`, `defaultColor`, `popupOptions`, методы `getPopupWindow()` и `open(options)`.
+- Не покрывает: формат кодов цвета, палитру, создание экземпляра диалога.
+- Смежное — `@docs/ui/controls/color-picker.md`, `@docs/ui/controls/color-picker-palette.md`.
+
+## Как выбрать
+
+- Один диалог для многих полей — переиспользуйте экземпляр через `open(options)`.
+- Панель должна быть скрыта — отключите `colorPreview` и `allowCustomColor` и не задавайте `defaultColor`.
+
 ## Параметры
 
 - `popupOptions` (`PopupOptions`) — настройки окна `main.popup`; диалог объединяет их со своими значениями.
@@ -96,6 +107,14 @@ picker.open({ bindElement: field });
 ```
 **Почему плохо:** пропущенный параметр сохраняет предыдущее значение, и в новом поле подсветится чужой цвет.
 **Как надо:** сбрасывать значения явным `null`: `selectedColor: null`, `defaultColor: null`.
+
+## Чек-лист
+
+- [ ] `popupOptions` заданы в конструкторе, а не через `setOptions()`?
+- [ ] При переиспользовании пропущенные параметры сброшены явным `null`?
+- [ ] Для скрытия панели отключены и `colorPreview`, и `allowCustomColor`?
+- [ ] События окна переданы в ключе `events`?
+- [ ] Ширина и другие настройки окна не меняются у готового экземпляра?
 
 ## Связанные разделы
 

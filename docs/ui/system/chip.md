@@ -15,6 +15,17 @@ tags: [bitrix, ui, chip, javascript, system]
 
 В Bitrix Framework за системный чип отвечает расширение `ui.system.chip`. Для Vue используйте отдельное расширение `ui.system.chip.vue`.
 
+## Границы
+
+- Покрывает: `Chip` — `text`, `size` из `ChipSize`, `icon`, `image`, `withClear`, `dropdown`, `lock`, `trimmable`, обработчики `onClick` и `onClear`.
+- Не покрывает: варианты `ChipDesign`, методы изменения чипа, чипы внутри поля ввода.
+- Смежное — `@docs/ui/system/chip-design.md`; методы — `@docs/ui/system/chip-methods.md`.
+
+## Как выбрать
+
+- Если интерфейс на обычном JavaScript — расширение `ui.system.chip`.
+- Если интерфейс на Vue — отдельное расширение `ui.system.chip.vue`.
+
 ## Параметры
 
 Содержимое и внешний вид:
@@ -79,6 +90,14 @@ new Chip({ text: 'Архив', lock: true, onClick: () => deleteItem() });
 ```
 **Почему плохо:** `lock` и оформление `Disabled` не блокируют обработчики, поэтому клик выполнит действие.
 **Как надо:** не передавать `onClick` или проверять доступность внутри обработчика.
+
+## Чек-лист
+
+- [ ] Передается ли что-то одно: `icon` или `image`?
+- [ ] Не рассчитывает ли код на `lock` и `ChipDesign.Disabled` как на блокировку действия?
+- [ ] Задается ли содержимое параметрами конструктора, а не пересозданием чипа?
+- [ ] Подключено ли расширение `ui.system.chip` или `ui.system.chip.vue`?
+- [ ] Задан ли `size` из `ChipSize`, если нужен размер не `Lg`?
 
 ## Связанные разделы
 

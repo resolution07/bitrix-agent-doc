@@ -13,6 +13,12 @@ PostgreSQL на macOS можно установить через Homebrew для
 тестового контура перед миграцией проекта с MySQL на PostgreSQL. Перед
 установкой проверьте, что Homebrew установлен и доступен в текущем терминале.
 
+## Границы
+
+- Покрывает: установку PostgreSQL на macOS через Homebrew, создание пользователя и базы, `pgcrypto` и `pg_hba.conf`.
+- Не покрывает: подготовку к миграции и подключение `PgsqlConnection`.
+- Смежное — `@docs/database/postgresql/migration.md`, `@docs/database/configuration/connection-settings.md`.
+
 ## Параметры
 
 - `postgresql@16` — версия PostgreSQL; Homebrew создаст кластер с кодировкой
@@ -83,6 +89,14 @@ $ brew services restart postgresql@16
 
 **Почему плохо:** изменения не применяются, и ошибка аутентификации сохраняется.
 **Как надо:** перезапустить сервис через `brew services restart`.
+
+## Чек-лист
+
+- [ ] Пользователю выдано право `CREATE` на схему `public`?
+- [ ] Расширение `pgcrypto` установлено?
+- [ ] Кластер создан с кодировкой UTF-8?
+- [ ] Для ошибки `Ident authentication` в `pg_hba.conf` выбран метод `password`?
+- [ ] После правки `pg_hba.conf` сервис перезапущен?
 
 ## Связанные разделы
 

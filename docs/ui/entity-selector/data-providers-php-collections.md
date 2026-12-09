@@ -15,6 +15,18 @@ tags: [bitrix, ui, entity-selector, providers, recent-items, php]
 
 `RecentItem` представляет один элемент вкладки «Последние». Обычно объект создается внутри `Dialog::addRecentItem()` или `Dialog::addRecentItems()`.
 
+## Границы
+
+- Покрывает: `RecentCollection` и `RecentItem` — `add()`, `get()`, `getByItem()`, `clear()`, поля `loaded`, `available`, `lastUseDate` и сериализацию.
+- Не покрывает: клиентскую вкладку `recents`, лимиты недавних и методы серверного `Dialog`.
+- Смежное — `@docs/ui/entity-selector/dialog-recent-items.md`: история выбора в JavaScript.
+- Смежное — `@docs/ui/entity-selector/data-providers-php-dialog.md`: методы серверного `Dialog`.
+
+## Как выбрать
+
+- Если нужна история текущего сценария — используйте `Dialog::getRecentItems()`.
+- Если нужна история других контекстов — используйте `Dialog::getGlobalRecentItems()`.
+
 ## Параметры
 
 **RecentCollection**
@@ -93,6 +105,13 @@ $dialog->cleanRecentItems();
 ```
 **Почему плохо:** `clear()` удаляет всю историю контекста, а не конкретную запись.
 **Как надо:** удалять отдельные элементы через провайдер или не добавлять недоступные.
+
+## Чек-лист
+
+- [ ] Элементы добавляются через `Dialog::addRecentItem()`, а не вручную собранными парами?
+- [ ] Флаг `available` выставляется по результату проверки доступа?
+- [ ] Коллекция не очищается целиком там, где нужно удалить один элемент?
+- [ ] `loaded` и `available` выставлены так, что элемент попадает в сериализацию?
 
 ## Связанные разделы
 

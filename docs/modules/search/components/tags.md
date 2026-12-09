@@ -13,6 +13,18 @@ tags: [bitrix, search, components, tags, tag-cloud]
 
 `bitrix:search.tags.input` предлагает теги по введенному фрагменту. Поместите его внутрь GET-формы, которая ведет на страницу `bitrix:search.page`. `bitrix:search.tags.cloud` группирует теги и строит ссылки на страницу поиска; размер и цвет в стандартном шаблоне отражают частоту и дату изменения документов.
 
+## Границы
+
+- Покрывает: `bitrix:search.tags.input` и `search.tags.cloud`, параметры `NAME`, `URL_SEARCH`, `SORT`, `PAGE_ELEMENTS`, `PERIOD`.
+- Не покрывает: передачу тегов при индексации и кеш компонентов.
+- Смежное — `@docs/modules/search/quality/tags.md`, `@docs/modules/search/components/cache-and-permissions.md`.
+
+## Как выбрать
+
+- Нужен ввод тега в форме — `bitrix:search.tags.input`.
+- Нужен список популярных тегов — `bitrix:search.tags.cloud`.
+- Нужны только недавние теги — параметр `PERIOD` в облаке.
+
 ## Параметры
 
 `bitrix:search.tags.input`:
@@ -91,6 +103,13 @@ $APPLICATION->IncludeComponent(
 ### ❌ Прямой вызов облака без `PAGE_ELEMENTS`
 **Почему плохо:** без параметра компонент использует резервное значение `1000` и строит слишком большой список.
 **Как надо:** задавать ограничение числа тегов явно.
+
+## Чек-лист
+
+- [ ] Документы индексируются с полем `TAGS`?
+- [ ] У `tags.input` поле называется `tags`?
+- [ ] У облака `PAGE_ELEMENTS` задан явно?
+- [ ] `URL_SEARCH` указывает на страницу поиска?
 
 ## Связанные разделы
 

@@ -13,6 +13,18 @@ tags: [bitrix, security, xss, javascript, jsescape, json, main-core]
 не защищает строковый литерал, а JavaScript-экранирование не защищает разметку.
 Если значение выводится и в HTML, и в скрипт, применяют оба преобразования.
 
+## Границы
+
+- Покрывает: `CUtil::JSEscape`, `BX.Text.encode`, `Text` из `main.core`, `Json::encode`, двойное экранирование.
+- Не покрывает: экранирование HTML и вывод данных в шаблоне компонента.
+- Смежное — `@docs/security/xss.md`; вывод в шаблоне — `@docs/security/xss-component-output.md`.
+
+## Как выбрать
+
+- Значение в строке JavaScript — `CUtil::JSEscape()` в кавычках.
+- Значение в обработчике события — `JSEscape()` и затем `htmlspecialcharsbx()`.
+- Данные в JSON внутри `<script>` — `Json::encode()`.
+
 ## Параметры
 
 - `CUtil::JSEscape` — экранирует спецсимволы JavaScript `'`, `"`, `\`, `\n`, `\r`.
@@ -116,6 +128,13 @@ var foo = <?= json_encode($foo) ?>;
 
 **Как надо:** использовать `Bitrix\Main\Web\Json::encode()`, который экранирует
 спецсимволы и добавляет Unicode-экранирование.
+
+## Чек-лист
+
+- [ ] Результат `CUtil::JSEscape()` заключен в кавычки?
+- [ ] В обработчиках событий применено двойное экранирование?
+- [ ] JSON выводится через `Bitrix\Main\Web\Json::encode()`?
+- [ ] В `<script>` не используется `json_encode()` без флагов?
 
 ## Связанные разделы
 

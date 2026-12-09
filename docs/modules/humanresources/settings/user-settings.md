@@ -17,6 +17,17 @@ tags: [bitrix, humanresources, settings, users, exclusions, reports]
 
 `getTeamReportExceptionsSettingsForNodes($teamIds)` сервиса узлов возвращает массив, где каждой команде соответствует список исключенных пользователей. Если у команды нет исключений, ее ключ отсутствует, поэтому список получают через `?? []`.
 
+## Границы
+
+- Покрывает: `getBusinessProcAuthoritySettings()` и `getReportsAuthoritySettings()` сервиса пользователя с исключениями `BusinessProcExcludeNodes` и `ReportsExcludeNodes`.
+- Не покрывает: настройки полномочий узла и полный список связей пользователя.
+- Смежное — `@docs/modules/humanresources/settings/overview.md`: настройки полномочий узлов; `@docs/modules/humanresources/members/find-links.md`: все связи пользователя.
+
+## Как выбрать
+
+- Нужны подразделения для бизнес-процессов — `getBusinessProcAuthoritySettings()`.
+- Нужны подразделения для отчетов — `getReportsAuthoritySettings()`.
+
 ## Параметры
 
 - `$userId` — идентификатор пользователя.
@@ -73,6 +84,14 @@ foreach ($excludedUserIds as $userId) { /* ... */ }
 ### ❌ Использование подразделений пользователя без учета исключений
 **Почему плохо:** руководители исключенных подразделений смогут участвовать в процессе или получить отчет, хотя настройка это запрещает.
 **Как надо:** использовать `UserSettingsService`, а не полный список связей пользователя.
+
+## Чек-лист
+
+- [ ] Исключения `BusinessProcExcludeNodes` учтены при согласовании?
+- [ ] Исключения `ReportsExcludeNodes` учтены при отчетах?
+- [ ] Отсутствующий ключ команды читается через `?? []`?
+- [ ] Используется `UserSettingsService`, а не полный список связей?
+- [ ] Глобально активные узлы `DEPARTMENT` учитываются при поиске?
 
 ## Связанные разделы
 

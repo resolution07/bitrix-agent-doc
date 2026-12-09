@@ -27,6 +27,18 @@ tags: [bitrix, humanresources, roles, members, nodememberrole]
 - `NodeMemberRole::TeamDeputyHead` — заместитель руководителя команды, `MEMBER_TEAM_DEPUTY_HEAD`;
 - `NodeMemberRole::TeamEmployee` — участник команды, `MEMBER_TEAM_EMPLOYEE`.
 
+## Границы
+
+- Покрывает: `findAllByRoleIdAndNodeId()`, перечисление `NodeMemberRole`, поиск по `roleXmlIds` в `Node\UserService`.
+- Не покрывает: состав связей участников и фильтр ролей в билдере.
+- Смежное — `@docs/modules/humanresources/builders/member-filter.md`: `RoleFilter`; `@docs/modules/humanresources/users/roles-and-nodes.md`: проверка ролей пользователя.
+
+## Как выбрать
+
+- Нужны участники узла с известной ролью — `findAllByRoleIdAndNodeId()` с числовым `roleId`.
+- Нужны узлы пользователя по стандартным ролям — `findAllByUserIdAndRoleXmlIds()` с `roleXmlIds`.
+- Нужна одна связь — `findByUserIdAndRoleXmlIds()`.
+
 ## Параметры
 
 - `roleId` — числовой идентификатор роли из `$member->roles`.
@@ -97,6 +109,14 @@ $members = $memberService->findAllByRoleIdAndNodeId(
 ### ❌ Игнорирование пустой коллекции как корректного результата
 **Почему плохо:** пустая коллекция не различает отсутствие роли и ошибку, поэтому сценарий может выбрать неверную ветку.
 **Как надо:** проверять входные `roleId` и `nodeId` и обрабатывать пустой результат отдельно.
+
+## Чек-лист
+
+- [ ] В `roleId` передано число из `$member->roles`, а не строка `MEMBER_HEAD`?
+- [ ] Входные `roleId` и `nodeId` проверены на `0`?
+- [ ] Пустая коллекция обрабатывается отдельно от ошибки?
+- [ ] Для стандартных ролей используются методы с `roleXmlIds`?
+- [ ] `limit` и `offset` заданы при большой выборке?
 
 ## Связанные разделы
 

@@ -13,6 +13,19 @@ tags: [bitrix, sale, reservation, unreserve, available, cleanup]
 
 Метод `BasketReservationService::getAvailableCountForBasketItem($basketId, $storeId)` возвращает доступное к списанию количество для позиции корзины и склада с учетом истории резервов. Для нескольких позиций заказа используйте `getAvailableCountForOrder($orderId)`.
 
+## Границы
+
+- Покрывает: `Shipment::tryUnreserve()`, `ReserveQuantity::delete()`, `BasketReservationService`, `AvailableQuantityCalculator` и `ReservedProductCleaner::execute()`.
+- Не покрывает: создание резерва и списание товара при отгрузке.
+- Смежное — `@docs/modules/sale/reservation/reserve.md`, `@docs/modules/sale/reservation/deduct.md`.
+
+## Как выбрать
+
+- Нужно снять резерв по всей отгрузке — `Shipment::tryUnreserve()`.
+- Нужно снять резерв по одной строке — `ReserveQuantity::delete()`.
+- Нужна пакетная очистка просроченных резервов — `ReservedProductCleaner::execute($state)`.
+- Нужно доступное количество по позиции и складу — `getAvailableCountForBasketItem()`; по заказу — `getAvailableCountForOrder()`.
+
 ## Параметры
 
 - `Shipment::tryUnreserve()` — снять резерв по позициям отгрузки.
@@ -111,6 +124,14 @@ $cleaner->execute($state);
 ### ❌ Игнорирование `MARKED` и `REASON_MARKED` после очистки
 **Почему плохо:** причина проблемы с резервом остается незамеченной, заказ помечен без разбора.
 **Как надо:** добавлять текст в лог интеграции и передавать менеджеру.
+
+## Чек-лист
+
+- [ ] Проверяется ли `isShipped()` перед снятием резерва?
+- [ ] При складском учете используется `BasketReservationService`, а не `ProductTable`?
+- [ ] Передается ли склад в запрос доступного количества?
+- [ ] Обрабатываются ли `MARKED` и `REASON_MARKED` после очистки резервов?
+- [ ] Сохраняется ли заказ через `Order::save()` после удаления строк резерва?
 
 ## Связанные разделы
 

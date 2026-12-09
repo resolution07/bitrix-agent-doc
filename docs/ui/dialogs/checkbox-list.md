@@ -15,6 +15,16 @@ tags: [bitrix, ui, dialogs, checkbox-list, javascript]
 
 Окно создает класс `CheckboxList` из расширения `ui.dialogs.checkbox-list`. Расширение показывает варианты, ведет поиск и сообщает, какие флажки отмечены. Сохраняет выбор разработчик — в обработчике события `onApply`. Вне модульного JavaScript класс доступен как `BX.UI.CheckboxList`.
 
+## Границы
+
+- Покрывает: расширение `ui.dialogs.checkbox-list`, класс `CheckboxList`, обязательные `categories` и `options`, `events.onApply`, `show()`, `destroyPopupAfterClose`.
+- Не покрывает: структуру вариантов и разделов, события и методы окна.
+- Смежное — `@docs/ui/dialogs/checkbox-list-options.md`; события — `@docs/ui/dialogs/checkbox-list-events.md`.
+
+## Как выбрать
+
+- Окно открывается повторно — `params.destroyPopupAfterClose: false` или новый экземпляр; однократно — значения по умолчанию.
+
 ## Параметры
 
 Обязательные параметры конструктора:
@@ -101,6 +111,14 @@ dialog.show();
 ```
 **Почему плохо:** кнопки оформлены стилями `ui.buttons`, но это расширение не входит в зависимости, поэтому кнопки останутся без оформления.
 **Как надо:** загружать оба расширения: `['ui.dialogs.checkbox-list', 'ui.buttons']`.
+
+## Чек-лист
+
+- [ ] `categories` и `options` переданы массивами?
+- [ ] Загружены оба расширения: `ui.dialogs.checkbox-list` и `ui.buttons`?
+- [ ] Для повторного открытия задан `params.destroyPopupAfterClose: false`?
+- [ ] Обработчик `onApply` сохраняет выбор пользователя?
+- [ ] Без категорий используется `params.useSectioning: false`?
 
 ## Связанные разделы
 

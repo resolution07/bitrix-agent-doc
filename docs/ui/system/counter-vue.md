@@ -24,6 +24,17 @@ import { Counter } from 'ui.vue3.components.counter';
 import { CounterSize, CounterStyle } from 'ui.cnt';
 ```
 
+## Границы
+
+- Покрывает: Vue-компонент `Counter` с именем `BCounter` из `ui.vue3.components.counter` — свойства `value`, `maxValue`, `style`, `size`, `border`, `percent`.
+- Не покрывает: класс `Counter` из `ui.cnt`, его методы и серверный класс счетчика.
+- Смежное — `@docs/ui/system/counter.md`; работа с Vue 3 — `@docs/advanced/vue/bitrixvue-overview.md`.
+
+## Как выбрать
+
+- Если достаточно `value`, `maxValue`, `style`, `size`, `border`, `percent` — Vue-компонент.
+- Если нужны `color`, `isDouble` или `hideIfZero` — класс `Counter` из `ui.cnt`.
+
 ## Параметры
 
 | Свойство | Тип | Описание |
@@ -93,6 +104,14 @@ export const TaskProgress = {
 ```
 **Почему плохо:** у Vue-компонента нет свойств `color`, `isDouble` и `hideIfZero`, они не окажут эффекта.
 **Как надо:** использовать класс `Counter` из `ui.cnt`, если нужны эти параметры.
+
+## Чек-лист
+
+- [ ] Не задается ли `percent` динамически после отрисовки?
+- [ ] Не передаются ли Vue-компоненту `color`, `isDouble` и `hideIfZero`?
+- [ ] Загружено ли расширение `ui.vue3.components.counter`?
+- [ ] Возвращены ли `CounterSize` и `CounterStyle` из `setup()` для шаблона?
+- [ ] Учтено ли, что компонент всегда включает Air Design?
 
 ## Связанные разделы
 

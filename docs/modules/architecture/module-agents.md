@@ -22,6 +22,17 @@ tags: [bitrix, modules, agents, lib, servicelocator, cagent, install]
     └── index.php
 ```
 
+## Границы
+
+- Покрывает: агент модуля в `lib/Agent/` — namespace `Vendor\Module\Agent`, `public static function run(): string`, `ServiceLocator`, `Config`, регистрацию и удаление через `CAgent`.
+- Не покрывает: общие сведения об агентах и установку модуля.
+- Общие сведения об агентах — `@docs/framework/background-jobs/agent-functions.md`; установка — `@docs/modules/architecture/module-install-lifecycle.md`.
+
+## Как выбрать
+
+- Задача периодическая — возвращать `__METHOD__ . '();'`; одноразовая — пустую строку `''`.
+- Агенту нужны зависимости — получать их через `ServiceLocator`, а не создавать через `new`.
+
 ## Класс агента
 
 ```php
@@ -174,6 +185,10 @@ lib/Agent/NotifyAgent.php
 **Почему плохо:** `ModuleManager::unRegisterModule()` не удалит агент.
 
 **Как надо:** передавать `$this->MODULE_ID`.
+
+## Исключения и legacy
+
+- Агент-функция в `include.php` или `init.php` — устаревший подход: функция не автозагружается. Новый агент оформляют классом в `lib/Agent/`.
 
 ## Чек-лист
 

@@ -16,6 +16,12 @@ tags: [bitrix, sale, payments, paysystem, paymentcollection, d7]
 
 Оплата всегда принадлежит заказу. Не сохраняйте `Payment` или `PaymentCollection` отдельно: после изменений вызывайте `Order::save()`.
 
+## Границы
+
+- Покрывает: объекты `Payment`, `PaymentCollection`, `PaySystem\Manager`, `PaySystem\Service`, `PaySystem\ServiceHandler`, `PaySystem\ServiceResult` и базовый сценарий оплаты.
+- Не покрывает: создание оплаты и настройку собственного обработчика.
+- Смежное — `@docs/modules/sale/payments/create.md` и `@docs/modules/sale/payments/pay-flow.md`.
+
 ## Параметры
 
 | Объект оплаты | Роль |
@@ -61,6 +67,18 @@ foreach ($paymentCollection as $payment)
 ### ❌ Сохранение `Payment` или `PaymentCollection` отдельно
 **Почему плохо:** не сохраняются связанные изменения заказа, события и история.
 **Как надо:** изменять оплату и вызывать `Order::save()`.
+
+## Исключения и legacy
+
+- `CSalePaySystem` и `CSalePaySystemAction` — классический API для старых проектов; новый код пишется через `PaySystem\Manager` и наследников обработчика.
+
+## Чек-лист
+
+- [ ] Оплата создается через `PaymentCollection`, а не напрямую?
+- [ ] После изменения оплаты вызывается `Order::save()`?
+- [ ] `Payment` не сохраняется отдельно от заказа?
+- [ ] Новый код не строит обработчик на `CSalePaySystem`?
+- [ ] Проверено, что модуль `sale` подключен?
 
 ## Связанные разделы
 

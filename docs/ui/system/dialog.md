@@ -17,6 +17,18 @@ tags: [bitrix, ui, dialog, javascript, system]
 
 Чтобы открыть диалог, создайте экземпляр `Dialog`, передайте DOM-узел в `content` и вызовите `show()`.
 
+## Границы
+
+- Покрывает: `Dialog` из `ui.system.dialog` — `content`, `title`, `subtitle`, `width`, `hasOverlay`, `leftButtons`/`centerButtons`/`rightButtons` и `Dialog.show()`.
+- Не покрывает: методы управления открытым диалогом, события, базовое всплывающее окно.
+- Смежное — `@docs/ui/system/dialog-control.md`; кнопки — `@docs/ui/controls/buttons-overview.md`.
+
+## Как выбрать
+
+- Если диалогом нужно управлять после открытия — экземпляр `new Dialog(...)` и `show()`.
+- Если достаточно показать окно — статический `Dialog.show(options)`.
+- Если нужны кнопки в нижней панели — `rightButtons` с объектами, у которых есть `render()`.
+
 ## Параметры
 
 - `content` — DOM-узел с содержимым диалога. Обязательный параметр.
@@ -132,6 +144,14 @@ content.append(myFooterWithButtons);
 ```
 **Почему плохо:** теряются отступы, порядок кнопок и поведение нижней панели дизайн-системы.
 **Как надо:** передавать кнопки в `leftButtons`, `centerButtons` или `rightButtons`.
+
+## Чек-лист
+
+- [ ] Передается ли DOM-узел в `content`, а не строка?
+- [ ] Передаются ли кнопки в `leftButtons`, `centerButtons` или `rightButtons`, а не в `content`?
+- [ ] Задается ли `title` или `subtitle`, если шапка нужна?
+- [ ] Включен ли `hasOverlay`, если диалог должен выделяться на странице?
+- [ ] Используется ли `ui.system.dialog`, а не самодельная разметка модального окна?
 
 ## Связанные разделы
 

@@ -17,6 +17,19 @@ tags: [bitrix, userfields, cusertypeentity, usertypemanager, orm]
 
 Значения полей обновляют через `CUserTypeManager::Update($entityId, $itemId, $fields)`.
 
+## Границы
+
+- Покрывает: `UserFieldTable`, `CUserTypeEntity::Add/Update/Delete`, `CUserFieldEnum::SetEnumValues`, `CUserTypeManager::Update` и `getUfId()`.
+- Не покрывает: настройки поля в интерфейсе и вывод значений в формах.
+- Смежное — `@docs/cms-basics/userfields/create-and-settings.md`, `@docs/orm/orm-concepts/entity-class-and-map.md`.
+
+## Как выбрать
+
+- Нужно прочитать описания полей — `\Bitrix\Main\UserFieldTable`.
+- Нужно создать, изменить или удалить поле — `CUserTypeEntity`.
+- Нужны значения поля — `CUserTypeManager::Update()` и геттеры/сеттеры ORM.
+- Нужна выборка по UF-полю в ORM — добавить в класс таблицы `getUfId()`.
+
 ## Пример
 
 ```php
@@ -115,6 +128,14 @@ $rows = MyTable::query()
 ### ❌ Ключи вариантов списка не с префиксом n
 **Почему плохо:** `SetEnumValues()` ожидает ключи вида `n0`, `n1`. Другие ключи приводят к ошибке сохранения вариантов.
 **Как надо:** нумеровать ключи как `n0`, `n1`, `n2`.
+
+## Чек-лист
+
+- [ ] Код поля начинается с `UF_`?
+- [ ] Ключи вариантов списка имеют вид `n0`, `n1`?
+- [ ] `USER_TYPE_ID`, `ENTITY_ID`, `FIELD_NAME` и `MULTIPLE` не меняются у существующего поля?
+- [ ] Перед `Delete()` проверено, что поле нигде не используется?
+- [ ] Для ORM-выборки в класс таблицы добавлен `getUfId()`?
 
 ## Связанные разделы
 

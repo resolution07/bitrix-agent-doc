@@ -15,6 +15,12 @@ tags: [bitrix, debug, sql, sqltracker, database, performance]
 
 После вызова `startTracker()` и до вызова `stopTracker()` все SQL-запросы сохраняются. Каждый запрос представлен объектом `Bitrix\Main\Diag\SqlTrackerQuery`.
 
+## Границы
+
+- Покрывает: `Bitrix\Main\Diag\SqlTracker` — `startTracker()`, `getTracker()`, `stopTracker()`, `getQueries()`, `SqlTrackerQuery::getSql()` и `getTime()`.
+- Не покрывает: визуальную панель отладки, выполнение выборок и настройку соединения.
+- Смежное — `@docs/advanced/debug/debug-panel.md`, `@docs/database/sql-tracker.md`, `@docs/database/query-execution/select-queries.md`.
+
 ## Параметры
 
 - `$connection->startTracker()` — включает отслеживание запросов.
@@ -91,6 +97,13 @@ $connection->startTracker(); // без условия и остановки
 ```
 **Почему плохо:** трекер хранит все запросы в памяти, что увеличивает потребление ресурсов на рабочем сайте.
 **Как надо:** включать трекинг только на время диагностики, обязательно вызывать `stopTracker()` и не оставлять его в постоянном коде.
+
+## Чек-лист
+
+- [ ] Трекинг включается только на время диагностики и останавливается `stopTracker()`?
+- [ ] В постоянном коде нет вызовов `startTracker()` без условия?
+- [ ] Запросы проверены на N+1 и лишние выборки в цикле?
+- [ ] Время запросов сравнено до и после оптимизации?
 
 ## Связанные разделы
 

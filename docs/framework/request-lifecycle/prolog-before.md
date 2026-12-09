@@ -30,6 +30,18 @@ tags: [bitrix, request-lifecycle, prolog, init.php, session]
 
 Файл `after_connect.php` в этой последовательности не подключается. В начале загрузки пролога `/bitrix/modules/main/start.php` определяет константу `B_PROLOG_INCLUDED`.
 
+## Границы
+
+- Покрывает: `/bitrix/modules/main/include/prolog_before.php` — подключение ядра, соединение D7, сайт и язык, `init.php`, сессию, `$USER`, события `OnPageStart`, `OnBeforeProlog`, `OnProlog`.
+- Не покрывает: эпилог и завершение запроса, параметры секции `connections`.
+- Смежное — `@docs/framework/request-lifecycle/prolog-after.md`, `@docs/framework/events/system-events.md`.
+
+## Как выбрать
+
+- Нужна ранняя инициализация проекта — `init.php`, только регистрация обработчиков.
+- Нужны параметры подключения — секция `connections` в `.settings.php`.
+- Нужен код после установления соединения — `after_connect_d7.php`.
+
 ## Параметры
 
 - `connections` — параметры подключения к БД в `.settings.php`.
@@ -62,6 +74,19 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
 ### ❌ Запуск сессии вручную в `init.php`
 **Почему плохо:** на этом этапе `$_SESSION` еще недоступна, ручной старт конфликтует с прологом.
 **Как надо:** дождаться открытия сессии ядром.
+
+## Исключения и legacy
+
+- Объект `$DB` класса `CDatabase` создается для совместимости со старым API; соединение обеспечивает ядро D7.
+- `dbconn.php` оставляют только для констант совместимости: параметры подключения переносят в секцию `connections`.
+
+## Чек-лист
+
+- [ ] Параметры БД заданы в секции `connections`, а не в `dbconn.php`?
+- [ ] В `init.php` осталась только небольшая регистрация обработчиков?
+- [ ] Сессия не запускается вручную в `init.php`?
+- [ ] Файлы проекта защищены проверкой `B_PROLOG_INCLUDED`?
+- [ ] Код после соединения лежит в `after_connect_d7.php`, а не в `after_connect.php`?
 
 ## Связанные разделы
 

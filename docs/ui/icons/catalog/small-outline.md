@@ -13,6 +13,12 @@ tags: [bitrix, ui, icons, small-outline, reference]
 
 Значение из объекта совпадает с CSS-классом без начального `--`: `SmallOutline.CHECK` соответствует `so-check`. Набор используют в плотных элементах: чипах, метках, строках списков и подписях.
 
+## Границы
+
+- Покрывает: таблицу малых контурных иконок `SmallOutline` — значения объекта и CSS-классы расширения `ui.icon-set.small-outline`.
+- Не покрывает: подключение библиотеки, обычный `Outline` и остальные наборы, их каталоги.
+- Смежное — `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
+
 ## Параметры
 
 Таблица содержит значение из объекта `SmallOutline` и соответствующий CSS-класс.
@@ -73,6 +79,13 @@ const icon = new Icon({
 
 document.getElementById('icon-container').append(icon.render());
 ```
+
+## Чек-лист
+
+- [ ] Значение взято из объекта `SmallOutline`, а не из строки?
+- [ ] Подключено расширение `ui.icon-set.small-outline`?
+- [ ] Набор использован в плотном элементе: чипе, метке или строке списка?
+- [ ] CSS-класс указан без префикса `--`?
 
 ## Связанные разделы
 

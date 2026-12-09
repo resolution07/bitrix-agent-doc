@@ -32,6 +32,12 @@ interface ClientInterface
 - `\Bitrix\Main\Web\Http\RequestException` — ошибка при обработке запроса.
 - `\Bitrix\Main\Web\Http\NetworkException` — сетевая ошибка, например таймаут или недоступность хоста.
 
+## Границы
+
+- Покрывает: PSR-18 `sendRequest()`, объекты PSR-7 `Uri`, `Request`, `Response`, `Stream`, `MultipartStream`, исключения клиента и ручную обработку редиректов.
+- Не покрывает: упрощенные методы `get()`, `post()`, `download()`, асинхронные запросы.
+- Смежное — `@docs/advanced/http-client/async-requests.md`, `@docs/advanced/http-client/legacy-mode.md`.
+
 ## Параметры
 
 - `Method::GET`, `Method::POST` — HTTP-метод запроса.
@@ -176,6 +182,14 @@ catch (ClientException $e)
 ```
 
 В режиме PSR-18 клиент не переходит по новому адресу. Он возвращает исходный ответ с кодом и заголовком `Location`. Клиент автоматически преобразует кириллические домены в Punycode.
+
+## Чек-лист
+
+- [ ] Запрос собран объектами PSR-7 и отправлен через `sendRequest()`?
+- [ ] Исключения `ClientException`, `RequestException`, `NetworkException` обрабатываются?
+- [ ] Редиректы обрабатываются вручную по заголовку `Location`?
+- [ ] Файл закрывается после формирования `MultipartStream`?
+- [ ] `Content-Type` с boundary берется из `$body->getBoundary()`?
 
 ## Связанные разделы
 

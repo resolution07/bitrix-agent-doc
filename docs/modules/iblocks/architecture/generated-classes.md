@@ -29,6 +29,17 @@ tags: [bitrix, iblock, orm, generated-classes, inheritance]
 или при вызове `IblockTable::compileEntity()`; для него автоматически задается
 фильтр по `IBLOCK_ID`.
 
+## Границы
+
+- Покрывает: тройку классов `Element{ApiCode}Table`, `EO_Element{ApiCode}`, коллекцию, цепочку наследования и выбор `ElementV1Table`/`ElementV2Table`.
+- Не покрывает: карту полей класса и версии хранения свойств.
+- Карты классов — `@docs/modules/iblocks/architecture/class-maps.md`; версии хранения — `@docs/modules/iblocks/storage-versions.md`; создание элементов — `@docs/modules/iblocks/api/elements-create.md`.
+
+## Как выбрать
+
+- Нужны свои методы — наследовать `Element{ApiCode}Table` в своем пространстве имен.
+- Нужно вычисляемое поле — `runtime` в конкретном запросе.
+
 ## Параметры
 
 - `Element{ApiCode}Table` — таблица элементов инфоблока.
@@ -83,6 +94,13 @@ class MyClothesTable extends \Bitrix\Iblock\Elements\ElementClothesTable
 поэтому новые поля в карту элемента не попадут.
 **Как надо:** добавлять вычисляемое поле как `runtime`-поле в конкретном
 запросе.
+
+## Чек-лист
+
+- [ ] Не правится ли файл сгенерированного класса вручную?
+- [ ] Расширяется ли класс в своем пространстве имен, а не перекомпиляцией?
+- [ ] Не переопределяется ли `getMap()` в наследнике?
+- [ ] Используется ли `runtime`-поле для вычисляемых значений?
 
 ## Связанные разделы
 

@@ -17,6 +17,12 @@ tags: [bitrix, sale, order, create, persontype, properties, basket]
 
 Передать корзину через `setBasket()` можно только новому заказу. Если заказ сохранен, получите корзину через `getBasket()` и измените существующий объект.
 
+## Границы
+
+- Покрывает: `Order::create()`, `setPersonTypeId()`, `setBasket()`, `PropertyValueCollection`, `getItemByOrderPropertyCode()`, `PropertyValue::setValue()`.
+- Не покрывает: подготовку корзины, отгрузку и оплату, полный сценарий сохранения.
+- Подготовка корзины — `@docs/modules/sale/orders/create/prepare-basket.md`; свойства — `@docs/modules/sale/architecture/order-properties.md`.
+
 ## Параметры
 
 - `$siteId` — сайт заказа.
@@ -88,6 +94,14 @@ foreach ($propertyValues as $propertyCode => $propertyValue)
 ### ❌ Передача названия города вместо кода местоположения
 **Почему плохо:** ограничения доставки и налоги используют внутренний код, и расчет не сможет определить местоположение.
 **Как надо:** получить код из справочника местоположений.
+
+## Чек-лист
+
+- [ ] `Order::create()` вызывается с сайтом, пользователем и валютой проекта?
+- [ ] `setPersonTypeId()` выполняется до `getPropertyCollection()`?
+- [ ] `setBasket()` вызывается только для нового несохраненного заказа?
+- [ ] Для местоположения передается внутренний код, а не название города?
+- [ ] Результаты `setPersonTypeId()`, `setBasket()` и `setValue()` проверяются?
 
 ## Связанные разделы
 

@@ -15,6 +15,18 @@ tags: [bitrix, sale, basket, catalog, product, offer]
 
 Если нужно явно управлять созданием строки, используйте `Basket::createItem()`.
 
+## Границы
+
+- Покрывает: `Catalog\Product\Basket::addProductToBasket()`, `Basket::createItem()`, объединение позиций, передачу ID предложения.
+- Не покрывает: загрузку корзины и изменение количества или цены.
+- Загрузка — `@docs/modules/sale/basket/load-and-create.md`; изменение — `@docs/modules/sale/basket/edit-items.md`.
+
+## Как выбрать
+
+- Кнопка добавления товара — `addProductToBasket()`, он заполняет товарные данные.
+- Нужно явно управлять строкой — `Basket::createItem()` с `PRODUCT_PROVIDER_CLASS`.
+- У товара есть предложения — передавать ID предложения, а не родительской карточки.
+
 ## Параметры
 
 - `$basket` — текущая корзина посетителя.
@@ -123,6 +135,14 @@ $basketResult = \Bitrix\Catalog\Product\Basket::addProductToBasket(
 ### ❌ Ручная установка `PRICE` и `CURRENCY` для товара каталога
 **Почему плохо:** значения будут перезаписаны провайдером или разойдутся с расчетом скидок и НДС.
 **Как надо:** оставлять расчет провайдеру.
+
+## Чек-лист
+
+- [ ] `PRODUCT_ID` указывает на конкретное предложение, если оно есть?
+- [ ] `PRODUCT_PROVIDER_CLASS` задан при `createItem()`?
+- [ ] `PRICE` и `CURRENCY` не задаются вручную для товара каталога?
+- [ ] После `addProductToBasket()` не вызывается лишний `refresh()`?
+- [ ] Результат `save()` проверяется на `isSuccess()`?
 
 ## Связанные разделы
 

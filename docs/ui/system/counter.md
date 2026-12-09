@@ -27,6 +27,19 @@ import { Counter, CounterColor, CounterSize, CounterStyle } from 'ui.cnt';
 
 После загрузки расширения те же имена доступны глобально: `BX.UI.Counter`, `BX.UI.CounterColor`, `BX.UI.CounterSize` и `BX.UI.CounterStyle`. Наборы значений доступны и как свойства класса: `Counter.Color`, `Counter.Size` и `Counter.Style`.
 
+## Границы
+
+- Покрывает: расширение `ui.counter` и класс `Counter` из `ui.cnt` — `value`, `maxValue`, `color`, `size`, `useAirDesign`, `isDouble`, `node`, `renderTo()`.
+- Не покрывает: методы изменения, серверный класс, Vue-компонент счетчика.
+- Смежное — `@docs/ui/system/counter-methods.md`; счетчик внутри кнопки — `@docs/ui/controls/buttons-counters.md`.
+
+## Как выбрать
+
+- Если счетчик создается в модульном JavaScript — `Counter` из `ui.cnt`.
+- Если счетчик нужен во Vue — `ui.vue3.components.counter`.
+- Если готовый HTML формируется на сервере — `Bitrix\UI\Counter\Counter`.
+- Если счетчик нужен у кнопки — параметры самой кнопки.
+
 ## Параметры
 
 - `value` — число счетчика. Неотрицательное; отрицательное конструктор выводит как есть, к нулю его приводят только `update()` и `setValue()`. По умолчанию `0`.
@@ -77,6 +90,14 @@ const counter = new Counter({ value: 0, hideIfZero: true });
 ```
 **Почему плохо:** `hideIfZero` работает только с `useAirDesign: true`, поэтому нулевой счетчик останется видимым.
 **Как надо:** включать `useAirDesign: true` вместе с `hideIfZero`.
+
+## Чек-лист
+
+- [ ] Не передается ли отрицательное значение в конструктор?
+- [ ] Включен ли `useAirDesign`, если используется `hideIfZero`?
+- [ ] Передается ли в `value` и `maxValue` только число?
+- [ ] Размещается ли счетчик через `renderTo()` с проверкой результата на `null`?
+- [ ] Подключено ли расширение `ui.counter` или `ui.cnt`?
 
 ## Связанные разделы
 

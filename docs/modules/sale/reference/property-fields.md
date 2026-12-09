@@ -11,6 +11,12 @@ tags: [bitrix, sale, orderprops, properties, database, fields, reference]
 
 Класс `Bitrix\Sale\Internals\OrderPropsTable` хранит настройки свойств заказа и отгрузки. Значения этих свойств для конкретного заказа хранятся отдельно, в `OrderPropsValueTable`. Обязательные поля отмечены `*`.
 
+## Границы
+
+- Покрывает: поля `OrderPropsTable` и `OrderPropsValueTable`, флаги роли, `ENTITY_TYPE` заказа и отгрузки.
+- Не покрывает: поля заказа и профилей покупателя.
+- Смежное — `@docs/modules/sale/architecture/order-properties.md` и `@docs/modules/sale/settings/order-properties-setup.md`.
+
 ## Параметры
 
 Поля `OrderPropsTable`:
@@ -84,6 +90,14 @@ $values = \Bitrix\Sale\Internals\OrderPropsValueTable::getList([
 ### ❌ Выборка свойств отгрузки без фильтра `ENTITY_TYPE`
 **Почему плохо:** в одной таблице лежат свойства заказа и отгрузки, результат смешивается.
 **Как надо:** явно фильтровать по `ORDER` или `SHIPMENT`.
+
+## Чек-лист
+
+- [ ] Значения не пишутся через `OrderPropsValueTable::update()`?
+- [ ] Выборка фильтруется по `ENTITY_TYPE`?
+- [ ] Изменение идет через `PropertyValueCollection`?
+- [ ] `SETTINGS` читается как массив из ORM?
+- [ ] Флаги роли `IS_EMAIL` и `IS_PHONE` учтены?
 
 ## Связанные разделы
 

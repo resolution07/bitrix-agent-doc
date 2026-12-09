@@ -18,6 +18,18 @@ tags: [bitrix, modules, settings, config, options, servicelocator, default-optio
 | `default_option.php` | Значения по умолчанию для `Option` |
 | `options.php` | Пользовательские настройки, права и валидация |
 
+## Границы
+
+- Покрывает: четыре места настроек — `.settings.php` с сервисами, `lib/Config.php`, `default_option.php` и `options.php` с правами и валидацией.
+- Не покрывает: устройство `Option` и подключение модуля.
+- Параметры и `Option` — `@docs/modules/architecture/options.md`; подключение модуля — `@docs/modules/architecture/connect.md`.
+
+## Как выбрать
+
+- Настройка не меняется из админки — `.settings.php` с `readonly => true`.
+- Настройка меняется администратором — `Option`, `default_option.php` и `options.php`.
+- Зависимости сервиса — через `ServiceLocator::getInstance()->get()` в `constructor`.
+
 ## .settings.php
 
 Файл возвращает массив. В нем описывают:

@@ -32,6 +32,18 @@ tags: [bitrix, documentgenerator, events, substitution, driver, provider]
 и оставляет штатный класс, если ключ неизвестен, значение не является строкой
 или класс несовместим.
 
+## Границы
+
+- Покрывает: `onDataProviderManagerFillSubstitutionProviders`, `onDriverCollectClasses`, карту замен, требования к наследникам и опцию `noSubstitution`.
+- Не покрывает: регистрацию новых классов через реестры и события жизненного цикла.
+- Смежное — `@docs/modules/documentgenerator/events/extension-events.md`; `@docs/modules/documentgenerator/data-providers/custom-provider.md`.
+
+## Как выбрать
+
+- Нужно расширить один провайдер — подмена через `onDataProviderManagerFillSubstitutionProviders`.
+- Нужно изменить поведение всего модуля — `onDriverCollectClasses`.
+- Нужен исходный класс без подмены — опция `noSubstitution`.
+
 ## Параметры
 
 - `onDataProviderManagerFillSubstitutionProviders` — карта замен провайдеров.
@@ -92,6 +104,14 @@ final class DocumentGeneratorExtensionHandlers
 ### ❌ Подмена класса драйвера ради одного сценария
 **Почему плохо:** меняется поведение всего модуля, включая другие интеграции, права и удаление.
 **Как надо:** использовать собственный провайдер или обработчик конкретного события.
+
+## Чек-лист
+
+- [ ] Подмена зарегистрирована до первого `Driver::getInstance()`?
+- [ ] Класс замены наследует исходный класс?
+- [ ] Для одного сценария использован `noSubstitution`, а не глобальная подмена?
+- [ ] Ключ карты драйвера входит в поддерживаемый список?
+- [ ] Подмена провайдера не применяется ко всему модулю без необходимости?
 
 ## Связанные разделы
 

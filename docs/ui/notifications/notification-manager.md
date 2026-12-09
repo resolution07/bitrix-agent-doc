@@ -17,6 +17,18 @@ tags: [bitrix, ui, notification, javascript, notifications]
 
 Чтобы отправить уведомление с сервера, создайте объект `Bitrix\UI\NotificationManager\Notification` и передайте его в `Bitrix\UI\NotificationManager\Notifier::notify()`.
 
+## Границы
+
+- Покрывает: расширение `ui.notification-manager`, `Notifier.notify()`, `Notifier.notifyViaBrowserProvider()`, параметры `id`, `title`, `text`, `icon`, кнопки и поле быстрого ответа.
+- Не покрывает: события уведомлений и серверную отправку через Pull.
+- Смежное — `@docs/ui/notifications/notification-manager-events.md`; `@docs/ui/notifications/notification-manager-server.md`.
+
+## Как выбрать
+
+- Сообщение должно появиться внутри страницы — вызывайте `Notifier.notifyViaBrowserProvider()`.
+- Место показа не важно — достаточно `Notifier.notify()`.
+- Нужен ввод ответа пользователя — задайте `inputPlaceholderText`.
+
 ## Параметры
 
 - `id` — обязательный идентификатор уведомления; используется в событиях. Пустая строка вызывает ошибку.
@@ -71,6 +83,14 @@ Notifier.notify({ id: 'save-error', button1Text: 'Повторить' });
 ```
 **Почему плохо:** менеджер сам выбирает окружение, поэтому кнопка может оказаться в системном уведомлении браузера, где сценарий страницы недоступен.
 **Как надо:** использовать `Notifier.notifyViaBrowserProvider()`, если кнопки и поле ответа должны быть частью страницы.
+
+## Чек-лист
+
+- [ ] У уведомления задан непустой `id`?
+- [ ] Для кнопок и поля ответа внутри страницы выбран `notifyViaBrowserProvider()`?
+- [ ] `inputPlaceholderText` и `button1Text` не переданы одновременно?
+- [ ] Расширение загружено через `Extension::load('ui.notification-manager')`?
+- [ ] `id` стабилен, чтобы связать события `action`, `click`, `close`?
 
 ## Связанные разделы
 

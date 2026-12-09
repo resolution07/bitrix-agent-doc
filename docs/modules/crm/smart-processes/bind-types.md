@@ -17,6 +17,18 @@ tags: [bitrix, crm, smart-process, relations, bindtypes]
 
 Интерфейс CRM после сохранения типа отдельно записывает связи с другими типами. В PHP-коде тоже связывайте типы отдельным вызовом после создания. Метод `unbindTypes($identifier)` удаляет связь между типами. Удаление связи типов запрещает новые привязки, но не удаляет созданные ранее; поле `PARENT_ID_*` у потомков пропадает. Предопределенные связи CRM, например «контакт — сделка», удалить нельзя.
 
+## Границы
+
+- Покрывает: `bindTypes()`, `unbindTypes()`, `areTypesBound()`, `RelationIdentifier`, `Relation\Settings` и поле `PARENT_ID_*` у потомков.
+- Не покрывает: привязку отдельного элемента к родителю и общие виды связей CRM.
+- Смежное — `@docs/modules/crm/relations/smart-process-parent.md`; `@docs/modules/crm/relations/relation-types.md`.
+
+## Как выбрать
+
+- Нужна привязка элементов к контактам и компаниям — включите `IS_CLIENT_ENABLED`, отдельная связь типов не нужна.
+- Нужна связь двух собственных типов — вызовите `bindTypes()` после проверки `areTypesBound()`.
+- Связь больше не нужна — `unbindTypes()`, только если связь не предопределена.
+
 ## Параметры
 
 - `new RelationIdentifier($parentEntityTypeId, $childEntityTypeId)` — пара типов;
@@ -63,6 +75,14 @@ if (!$relationManager->areTypesBound($identifier))
 ### ❌ Удаление предопределенной связи CRM
 **Почему плохо:** такие связи, как «контакт — сделка», удалить нельзя, и `unbindTypes()` вернет ошибку.
 **Как надо:** проверять `isPredefined()` и не менять предопределенные связи.
+
+## Чек-лист
+
+- [ ] Перед `bindTypes()` вызывается `areTypesBound()`, и повторный запуск не падает?
+- [ ] Первый аргумент `RelationIdentifier` — родительский тип, второй — дочерний?
+- [ ] Для контактов и компаний включен `IS_CLIENT_ENABLED`, а не отдельная связь?
+- [ ] Перед `unbindTypes()` проверяется `isPredefined()`?
+- [ ] Ошибка `bindTypes()` проверяется через `isSuccess()` и `getErrorMessages()`?
 
 ## Связанные разделы
 

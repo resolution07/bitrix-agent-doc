@@ -11,6 +11,16 @@ tags: [bitrix, ui, select, javascript, events, keyboard]
 
 Класс `Select` наследует `EventEmitter` из `main.core.events` и вызывает одно событие в пространстве имен `BX.UI.Select`. Открытием списка из кода управляют три метода, а внешний вид окна настраивает `popupParams`.
 
+## Границы
+
+- Покрывает: событие `update`, `getTarget()`, `unsubscribe()`, методы `showMenu()`, `hideMenu()`, `isMenuShown()`, клавиши и `popupParams`.
+- Не покрывает: создание списка и его параметры, поиск и работу со значением.
+- Смежное — `@docs/ui/controls/select.md`, `@docs/ui/controls/select-search.md`.
+
+## Как выбрать
+
+- Нужен запрос по выбору — сравнивайте новое значение с предыдущим, иначе запрос повторится.
+
 ## Параметры
 
 | Событие | Данные | Когда срабатывает |
@@ -110,6 +120,14 @@ new Select({ options, popupParams: { className: 'my-popup' } });
 ```
 **Почему плохо:** значение `className` заменяет класс `select-menu-popup`, и меню теряет стандартное оформление.
 **Как надо:** передавать `className`, только если готовы задать оформление меню полностью.
+
+## Чек-лист
+
+- [ ] В обработчике `update` значение сравнивается с предыдущим?
+- [ ] Ширина списка задается через `containerClassname`, а не `popupParams`?
+- [ ] `className` в `popupParams` не ломает класс `select-menu-popup`?
+- [ ] Для отписки передана та же функция, что и в `subscribe()`?
+- [ ] Открытие и закрытие управляются `showMenu()`, `hideMenu()`, `isMenuShown()`?
 
 ## Связанные разделы
 

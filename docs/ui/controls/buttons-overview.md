@@ -21,6 +21,18 @@ tags: [bitrix, ui, buttons, javascript, php, vue]
 
 Кнопки `ui.buttons` можно передавать в системный диалог, окно сообщения и всплывающее окно или меню `main.popup`.
 
+## Границы
+
+- Покрывает: `ui.buttons`, создание `Button` и `SplitButton`, методы `render()` и `renderTo()`, выбор между JavaScript, Vue и PHP.
+- Не покрывает: полный список параметров, методы управления, PHP-классы `Bitrix\UI\Buttons`.
+- Смежное — `@docs/ui/controls/buttons-parameters.md`, `@docs/ui/controls/buttons-php.md`.
+
+## Как выбрать
+
+- Кнопку создает код в браузере — `Button` или `SplitButton` из `ui.buttons`.
+- Кнопка в Vue-приложении — `ui.vue3.components.button`.
+- HTML формирует сервер — PHP-классы `Bitrix\UI\Buttons`.
+
 ## Параметры
 
 - `text` — текст кнопки.
@@ -96,6 +108,14 @@ button.renderTo(container);
 ```
 **Почему плохо:** если элемента на странице нет, `getElementById` вернет `null` и вставка завершится ошибкой.
 **Как надо:** проверять контейнер перед отрисовкой: `if (container) { button.renderTo(container); }`.
+
+## Чек-лист
+
+- [ ] Контейнер проверен перед вызовом `renderTo()`?
+- [ ] Для Vue-приложения выбран `ui.vue3.components.button`, а не `Button` из `ui.buttons`?
+- [ ] Расширение `ui.buttons` подключено до создания кнопки?
+- [ ] Кнопка создана классом, а не ручной разметкой через `document.createElement()`?
+- [ ] Для серверного рендера используется `Bitrix\UI\Buttons`, а не ручной HTML?
 
 ## Связанные разделы
 

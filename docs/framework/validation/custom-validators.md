@@ -19,6 +19,17 @@ tags: [bitrix, validation, custom-validators, attributes, interfaces]
 
 Если атрибут наследуется от `AbstractClassValidationAttribute` или `AbstractPropertyValidationAttribute`, задайте сообщение об ошибке через свойство `$errorMessage`. Абстрактный класс заменяет стандартные ошибки валидаторов одной ошибкой с указанным текстом.
 
+## Границы
+
+- Покрывает: `ValidatorInterface`, `PropertyValidationAttributeInterface`, `ClassValidationAttributeInterface`, `AbstractPropertyValidationAttribute`, `$errorMessage`.
+- Не покрывает: готовые правила и текст сообщений об ошибках.
+- Смежное — `@docs/framework/validation/validation-rules.md`; `@docs/framework/validation/messages.md`.
+
+## Как выбрать
+
+- Проверка одного значения — `ValidatorInterface`; проверка свойства — атрибут свойства; связей в объекте — атрибут класса.
+- Несколько валидаторов на свойство — `AbstractPropertyValidationAttribute::getValidators()`; один — прямой атрибут.
+
 ## Параметры
 
 - `ValidatorInterface::validate(mixed $value): ValidationResult` — валидатор.
@@ -94,6 +105,13 @@ final class Range extends AbstractPropertyValidationAttribute
 ### ❌ Новый атрибут для каждого текста ошибки
 **Почему плохо:** классы дублируются, а правила расходятся между собой.
 **Как надо:** использовать параметр `errorMessage` или `LocalizableMessage` в одном атрибуте.
+
+## Чек-лист
+
+- [ ] Валидатор проверяет только переданное значение и не знает о свойстве или контроллере?
+- [ ] В `ValidationError` передан `failedValidator`?
+- [ ] Несколько валидаторов объединены через `getValidators()`?
+- [ ] Текст ошибки задан через `errorMessage`, а не отдельным атрибутом на каждый случай?
 
 ## Связанные разделы
 

@@ -15,6 +15,17 @@ tags: [bitrix, ui, chip, javascript, vue]
 
 Vue-компонент доступен в расширении `ui.system.chip.vue`. Он принимает те же параметры, что и JS-компонент, кроме `dropdownActive`. Обработчики передаются через события `click` и `clear`.
 
+## Границы
+
+- Покрывает: методы `Chip` — `setText`, `setDesign`, `setSize`, `setIcon`, `setWithClear`, `setDropdown`, геттеры, состояния и `Chip.getByNode()`.
+- Не покрывает: параметры конструктора, значения `ChipDesign`, поле ввода с чипами.
+- Смежное — `@docs/ui/system/chip.md`; чипы в поле — `@docs/ui/system/input.md`.
+
+## Как выбрать
+
+- Если нужен поворот стрелки по состоянию — JS-компонент с `setDropdownActive()`.
+- Если интерфейс на Vue — компонент из `ui.system.chip.vue`, где `dropdownActive` нет.
+
 ## Параметры
 
 - `render()` — корневой DOM-узел; повторный вызов возвращает тот же узел.
@@ -127,6 +138,14 @@ Chip.getByNode(event.target.firstChild);
 ```
 **Почему плохо:** метод принимает DOM-узел элемента и возвращает `null` для текстовых узлов.
 **Как надо:** передавать `event.target` после проверки `instanceof HTMLElement`.
+
+## Чек-лист
+
+- [ ] Меняется ли текст через `chip.setText()`, а не пересозданием чипа?
+- [ ] Передается ли в `Chip.getByNode()` DOM-элемент после проверки `instanceof HTMLElement`?
+- [ ] Вызываются ли сеттеры после `render()`, когда узел уже создан?
+- [ ] Не ожидается ли во Vue поворот стрелки через `dropdownActive`?
+- [ ] Обрабатывается ли `null` от `getWrapper()` до отрисовки чипа?
 
 ## Связанные разделы
 

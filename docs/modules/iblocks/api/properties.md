@@ -32,6 +32,18 @@ tags: [bitrix, iblock, properties, ciblockproperty, api]
 передают в `USER_TYPE_SETTINGS`, например имя таблицы highload-блока
 для `directory`.
 
+## Границы
+
+- Покрывает: `CIBlockProperty::Add()` для строк, файлов, списков, привязок и пользовательских типов, варианты через `CIBlockPropertyEnum`.
+- Не покрывает: чтение полей свойств и версии хранения значений.
+- Поля свойств — `@docs/modules/iblocks/architecture/fields-property.md`; типы — `@docs/modules/iblocks/architecture/property-types.md`; ограничения версий — `@docs/modules/iblocks/storage-versions.md`.
+
+## Как выбрать
+
+- Инфоблок 1.0 — допустим `PropertyTable::add()`; 2.0 — только `CIBlockProperty::Add()`.
+- Список — `CIBlockProperty::Add()` с `PROPERTY_TYPE => 'L'`, затем `CIBlockPropertyEnum::Add()`.
+- Пользовательский тип — базовый `PROPERTY_TYPE` плюс `USER_TYPE` и настройки.
+
 ## Параметры
 
 - `IBLOCK_ID` — идентификатор инфоблока.
@@ -91,6 +103,18 @@ $enum->Add([
 **Почему плохо:** при импорте и обмене появляются дубли значений,
 связь с внешними системами теряется.
 **Как надо:** задавать уникальный `XML_ID` каждому варианту.
+
+## Исключения и legacy
+
+- `PropertyTable::add()`, `update()`, `delete()` допустимы только для инфоблоков 1.0; для 2.0 они не работают и заменяются `CIBlockProperty` или админкой.
+
+## Чек-лист
+
+- [ ] Заполнен ли `CODE` латиницей в верхнем регистре у каждого свойства?
+- [ ] Не используется ли `PropertyTable::add()` для инфоблока 2.0?
+- [ ] Задан ли уникальный `XML_ID` каждому варианту списка?
+- [ ] Переданы ли `USER_TYPE` и `USER_TYPE_SETTINGS` для пользовательского типа?
+- [ ] Проверяется ли результат `Add()` через `getLastError()`?
 
 ## Связанные разделы
 

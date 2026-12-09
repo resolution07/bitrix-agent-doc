@@ -13,6 +13,17 @@ tags: [bitrix, ui, a11y, interactivity-checker, focus, javascript]
 
 Методы `InteractivityChecker` ожидают DOM-элемент, возвращают `boolean` и не меняют состояние страницы. Если вы получаете элемент через `querySelector()`, сначала обработайте ситуацию, когда элемент не найден, и не передавайте `null` в метод проверки.
 
+## Границы
+
+- Покрывает: статический `InteractivityChecker` — `isDisabled()`, `isVisible()`, `hasNegativeTabIndex()`, `isFocusable()`, `isTabbable()`.
+- Не покрывает: подробности проверки фокуса и состояния, перемещение фокуса.
+- Смежное — `@docs/ui/a11y/interactivity-checker-state.md`, `@docs/ui/a11y/interactivity-checker-focus.md`.
+
+## Как выбрать
+
+- Перед `focus()` — `isFocusable()`; для обхода по `Tab` — `isTabbable()`.
+- Нужна проверка состояния — `isDisabled()`, `isVisible()` или `hasNegativeTabIndex()`.
+
 ## Параметры
 
 #|
@@ -74,6 +85,14 @@ if (InteractivityChecker.isVisible(button))
 ```
 **Почему плохо:** видимый элемент может быть `inert`, отключен или не входить в последовательность `Tab`.
 **Как надо:** для `focus()` использовать `isFocusable()`, для клавиатурного обхода — `isTabbable()`.
+
+## Чек-лист
+
+- [ ] Метод выбран по сценарию: фокус или обход по `Tab`?
+- [ ] В проверку не передается `null` из `querySelector()`?
+- [ ] `isVisible()` не заменяет проверку фокусируемости?
+- [ ] Методы не меняют атрибуты и состояние страницы?
+- [ ] Учтено, что `aria-disabled` не исключает элемент из фокуса?
 
 ## Связанные разделы
 

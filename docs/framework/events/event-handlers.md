@@ -19,6 +19,18 @@ tags: [bitrix, events, eventmanager, init.php, compatibility]
 
 Для событий классического API с аргументами по ссылке используйте метод `addEventHandlerCompatible`. Параметр с `&` сохраняет изменения в исходном массиве. Возврат `false` отменяет операцию.
 
+## Границы
+
+- Покрывает: `EventManager::registerEventHandler()`, `unRegisterEventHandler()`, `addEventHandler()`, режим совместимости и регистрацию в `init.php`.
+- Не покрывает: отправку событий и перечень системных событий.
+- Смежное — `@docs/framework/events/event-basics.md`, `@docs/orm/entity-operations/events-and-handlers.md`.
+
+## Как выбрать
+
+- Обработчик принадлежит модулю — постоянная регистрация при установке.
+- Код относится к конкретному проекту — регистрация в `init.php` при каждом запросе.
+- Событие старое, с аргументами по ссылке — `addEventHandlerCompatible()` или `registerEventHandlerCompatible()`.
+
 ## Параметры
 
 - `registerEventHandler(fromModuleId, eventType, toModuleId, toClass, toMethod)` — постоянная регистрация.
@@ -70,6 +82,19 @@ tags: [bitrix, events, eventmanager, init.php, compatibility]
 ### ❌ Отсутствие `unRegisterEventHandler()` при удалении модуля
 **Почему плохо:** в базе остаются записи об обработчиках несуществующего класса, и система пишет ошибки при каждом событии.
 **Как надо:** удалять регистрацию в деинсталляторе модуля.
+
+## Исключения и legacy
+
+- `addEventHandlerCompatible()` и `registerEventHandlerCompatible()` — путь для старых событий с аргументами по ссылке; в новом коде используйте `registerEventHandler()`.
+- Регистрация через `addEventHandler()` в `init.php` допустима только для кода проекта, но не как постоянная регистрация модуля.
+
+## Чек-лист
+
+- [ ] Обработчик модуля зарегистрирован через `registerEventHandler()`, а не `addEventHandler()` в `init.php`?
+- [ ] В деинсталляторе вызывается `unRegisterEventHandler()`?
+- [ ] В `/local/php_interface/init.php` есть проверка `B_PROLOG_INCLUDED`?
+- [ ] Для старого события используется `*Compatible`-метод?
+- [ ] Регистрация выполняется один раз, а не на каждом запросе?
 
 ## Связанные разделы
 

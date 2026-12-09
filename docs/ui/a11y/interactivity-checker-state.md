@@ -11,6 +11,18 @@ tags: [bitrix, ui, a11y, interactivity-checker, disabled, visibility, tabindex]
 
 Три метода `InteractivityChecker` проверяют отдельные состояния DOM-элемента. Они не заменяют друг друга: каждый отвечает только за свое условие и не меняет атрибуты или стили страницы.
 
+## Границы
+
+- Покрывает: `isDisabled()`, `isVisible()`, `hasNegativeTabIndex()` и их ограничения.
+- Не покрывает: `isFocusable()`, `isTabbable()`, изоляцию через `inert`.
+- Смежное — `@docs/ui/a11y/interactivity-checker.md`, `@docs/ui/a11y/interactivity-checker-focus.md`.
+
+## Как выбрать
+
+- Нужно заблокировать действие — `isDisabled()`, учитывая `aria-disabled`.
+- Нужно проверить показ элемента — `isVisible()`.
+- Нужно понять назначение `tabindex` — `hasNegativeTabIndex()`, не удаляя атрибут.
+
 ## Параметры
 
 - `isDisabled(element)` — возвращает `true`, если у элемента есть атрибут `disabled` или `aria-disabled="true"`.
@@ -106,6 +118,14 @@ element.setAttribute('tabindex', '-1');
 ```
 **Почему плохо:** ARIA-состояние не убирает элемент из последовательности `Tab`; скринридер должен сообщить о недоступности, но фокус на элементе допустим.
 **Как надо:** блокировать действие по `isDisabled()`, а не пытаться исключить элемент из фокуса.
+
+## Чек-лист
+
+- [ ] `aria-disabled="true"` трактуется как запрет действия, а не фокуса?
+- [ ] `isVisible()` не используется как замена `isFocusable()`?
+- [ ] `tabindex="-1"` не удаляется у контейнеров без проверки роли?
+- [ ] Учтено, что `hasNegativeTabIndex()` не определяет видимость?
+- [ ] Методы вызываются с существующим элементом, а не с `null`?
 
 ## Связанные разделы
 

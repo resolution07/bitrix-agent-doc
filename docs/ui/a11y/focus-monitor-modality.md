@@ -13,6 +13,17 @@ tags: [bitrix, ui, a11y, focus, input-modality, javascript]
 
 Если код компонента должен учитывать детали последнего действия, получите трекер через `getModalityTracker()`. Трекер — общий экземпляр `InputModalityTracker`, который использует `FocusMonitor`.
 
+## Границы
+
+- Покрывает: `getLastInputModality()` со значениями `keyboard`, `pointer`, `unknown` и `getModalityTracker()` у `FocusMonitor`.
+- Не покрывает: полный API `InputModalityTracker`, общий механизм восстановления фокуса.
+- Смежное — `@docs/ui/a11y/input-modality-tracker.md`, `@docs/ui/a11y/focus-zone.md`.
+
+## Как выбрать
+
+- Действие нужно только пользователю клавиатуры — проверять `getLastInputModality()` перед восстановлением фокуса.
+- Нужны последняя клавиша, направление `Shift+Tab` или тип указателя — брать трекер через `getModalityTracker()`.
+
 ## Параметры
 
 | Значение `getLastInputModality()` | Когда возвращается |
@@ -91,6 +102,14 @@ tracker.attach(document);
 ```
 **Почему плохо:** данные о последнем способе ввода расходятся с теми, что использует восстановление фокуса и `FocusZone`.
 **Как надо:** получать трекер через `FocusMonitor.Instance.getModalityTracker()`.
+
+## Чек-лист
+
+- [ ] Способ ввода проверяется до изменения интерфейса?
+- [ ] Восстановление фокуса выполняется только при `'keyboard'`?
+- [ ] Трекер получен через `getModalityTracker()`, а не создан вручную?
+- [ ] Обычный ввод текста не трактуется как клавиатурная навигация?
+- [ ] Тип указателя проверяется через `getLastPointerType()`, а не как общий признак?
 
 ## Связанные разделы
 

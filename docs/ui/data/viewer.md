@@ -21,6 +21,16 @@ tags: [bitrix, ui, viewer, php, javascript, files]
 
 При загрузке расширение подписывается на клик по документу и ищет атрибут `data-viewer` у элемента и семи его родителей. Просмотрщик всегда открывается в верхнем окне: из iframe расширение догружает себя в верхнее окно и передает управление ему.
 
+## Границы
+
+- Покрывает: расширение `ui.viewer`, `\Bitrix\Main\UI\Viewer\ItemAttributes` (`buildByFileId`, `tryBuildByFileId`, `buildByFileData`, `buildAsUnknownType`), атрибуты `data-viewer*`, `setTitle()`.
+- Не покрывает: точку отдачи файла, группы и действия, форматы.
+- Смежное — `@docs/ui/data/viewer-endpoint.md`; группы — `@docs/ui/data/viewer-groups-actions.md`.
+
+## Как выбрать
+
+- Файл мог быть удален — `tryBuildByFileId()`; файл точно существует — `buildByFileId()`.
+
 ## Параметры
 
 | Метод `ItemAttributes` | Описание |
@@ -81,6 +91,14 @@ ItemAttributes::buildByFileId($fileId, $url);
 ```
 **Почему плохо:** при отсутствии файла метод выбрасывает `ArgumentException`, и разметка не выведется.
 **Как надо:** использовать `tryBuildByFileId()`, если файл мог быть удален.
+
+## Чек-лист
+
+- [ ] Для файла, который мог быть удален, используется метод с приставкой `try`?
+- [ ] Размеченный элемент не вложен в ссылку с `target="_blank"`?
+- [ ] `data-src` ведет на подготовленную точку отдачи?
+- [ ] Заголовок задается `setTitle()`, без предварительного `htmlspecialcharsbx()`?
+- [ ] Расширение подключено через `Extension::load('ui.viewer')`?
 
 ## Связанные разделы
 

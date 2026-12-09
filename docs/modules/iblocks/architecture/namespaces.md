@@ -21,6 +21,17 @@ tags: [bitrix, iblock, orm, namespaces, d7]
 полям, служебных проверок и задач, где не нужны значения свойств. Для работы
 со свойствами конкретного инфоблока компилируют отдельную сущность.
 
+## Границы
+
+- Покрывает: ORM-классы `Bitrix\Iblock` — `TypeTable`, `IblockTable`, `SectionTable`, `ElementTable`, `PropertyTable`, `IblockSiteTable`, `SectionElementTable`.
+- Не покрывает: генерируемые классы конкретного инфоблока и их карты.
+- Генерируемые классы — `@docs/modules/iblocks/architecture/generated-classes.md`; поля инфоблоков — `@docs/modules/iblocks/architecture/fields-iblock.md`; работа с элементами — `@docs/modules/iblocks/api/elements-create.md`.
+
+## Как выбрать
+
+- Базовые поля и служебные проверки — `ElementTable` или `SectionTable`.
+- Свойства конкретного инфоблока — скомпилированная сущность `Element{ApiCode}Table`.
+
 ## Параметры
 
 - `Bitrix\Iblock\TypeTable` — типы инфоблоков.
@@ -65,6 +76,13 @@ $rows = \Bitrix\Iblock\ElementTable::getList([
 слоям, у них разные форматы параметров и результатов.
 **Как надо:** в одном сценарии придерживаться одного слоя и явно указывать
 полное имя класса.
+
+## Чек-лист
+
+- [ ] Используется ли `ElementTable`, если нужны только базовые поля?
+- [ ] Компилируется ли сущность для выборки по свойствам инфоблока?
+- [ ] Не смешаны ли классы `CIBlock*` и `Bitrix\Iblock\*` в одном сценарии?
+- [ ] Указано ли полное имя класса или импорт через `use`?
 
 ## Связанные разделы
 

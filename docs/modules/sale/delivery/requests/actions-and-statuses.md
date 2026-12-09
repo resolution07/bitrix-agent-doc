@@ -13,6 +13,12 @@ tags: [bitrix, sale, delivery, requests, actions, statuses, events]
 
 Ошибки могут быть общими для заявки или относиться к конкретной отгрузке. Общие ошибки возвращает `Requests\Result`, ошибки отгрузок — вложенные `ShipmentResult`. Если `ShipmentResult` содержит ошибку, менеджер сохраняет ее текст в `ShipmentTable::ERROR_DESCRIPTION`.
 
+## Границы
+
+- Покрывает: `getDeliveryRequestActions()`, `executeDeliveryRequestAction()`, `updateDeliveryRequest()`, `deleteDeliveryRequest()`, статусы и события заявки.
+- Не покрывает: создание заявки и ее состав.
+- Смежное — `@docs/modules/sale/delivery/requests/manage.md`: состав и чтение заявки; `@docs/modules/sale/delivery/requests/overview.md`: устройство заявки.
+
 ## Параметры
 
 - `getDeliveryRequestActions($requestId)` — коды и названия действий.
@@ -98,6 +104,14 @@ $result = \Bitrix\Sale\Delivery\Requests\Manager::updateDeliveryRequest(
 ### ❌ Ожидание, что `sendMessage()` сохранит сообщение
 **Почему плохо:** метод только отправляет событие; без обработчика сообщение нигде не остается.
 **Как надо:** добавить обработчик `OnDeliveryRequestMessageReceived` и записать сообщение самому.
+
+## Чек-лист
+
+- [ ] Код действия получен через `getDeliveryRequestActions()` или `getDeliveryRequestShipmentActions()`?
+- [ ] Ошибки отгрузок читаются из `ShipmentResult` и `ERROR_DESCRIPTION`?
+- [ ] Статус обновляется через `updateDeliveryRequest()`, а не прямой записью в таблицу?
+- [ ] Для замены `EXTERNAL_PROPERTIES` передан третий параметр `true`?
+- [ ] Для сохранения сообщения добавлен обработчик `OnDeliveryRequestMessageReceived`?
 
 ## Связанные разделы
 

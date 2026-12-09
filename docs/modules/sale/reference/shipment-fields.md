@@ -13,6 +13,12 @@ tags: [bitrix, sale, shipmenttable, delivery, database, fields, reference]
 
 `Bitrix\Sale\Internals\ShipmentItemTable` связывает отгрузку с позициями корзины и хранит количество товара в конкретной отгрузке.
 
+## Границы
+
+- Покрывает: поля `ShipmentTable`, службу и стоимость доставки, статусы, трекинг, списание и `ShipmentItemTable`.
+- Не покрывает: поля заказа и оплат.
+- Смежное — `@docs/modules/sale/delivery/overview.md` и `@docs/modules/sale/delivery/shipment-state.md`.
+
 ## Параметры
 
 Поля `ShipmentTable`:
@@ -109,6 +115,14 @@ $shipments = \Bitrix\Sale\Internals\ShipmentTable::getList([
 ### ❌ Включение системной отгрузки в отчет по доставкам покупателю
 **Почему плохо:** системная отгрузка содержит нераспределенные позиции и не представляет выбранную доставку.
 **Как надо:** фильтровать по `SYSTEM = 'N'`.
+
+## Чек-лист
+
+- [ ] `DEDUCTED` меняется через объект `Shipment`, а не через ORM?
+- [ ] Системная отгрузка (`SYSTEM = 'Y'`) исключена из отчета по доставкам?
+- [ ] `ShipmentItemTable` связан с `BasketTable` по `BASKET_ID`?
+- [ ] Стоимость доставки и скидка берутся из `ShipmentTable`?
+- [ ] Трекинг хранится на уровне отгрузки, а не заказа?
 
 ## Связанные разделы
 

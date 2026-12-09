@@ -23,6 +23,20 @@ tags: [bitrix, humanresources, builders, hierarchy, depthlevel, direction]
 
 Если `idFilter` отсутствует, а `depthLevel` содержит целое число, класс может начать обход от корневого узла выбранной структуры. Для предсказуемого результата явно передавайте `structureId`, `direction` и нужный `idFilter`.
 
+## Границы
+
+- Покрывает: обход иерархии в `NodeDataBuilder` через `idFilter`, `direction` и `depthLevel`.
+- Не покрывает: обход через `NodeService` и сортировку полученной ветви.
+- Смежное — `@docs/modules/humanresources/nodes/hierarchy.md`: обход через сервис; `@docs/modules/humanresources/builders/sort-and-cache.md`: сортировка ветви.
+
+## Как выбрать
+
+- Нужны родители — `Direction::ROOT`.
+- Нужны потомки — `Direction::CHILD`.
+- Нужен ближайший уровень — `DepthLevel::FIRST` или число `1`.
+- Нужна вся ветвь — `DepthLevel::FULL`.
+- Нужны уровни без исходного узла — `DepthLevel::WITHOUT_PARENT`.
+
 ## Параметры
 
 - `idFilter` — исходные узлы, например `IdFilter::fromId($parentId)`.
@@ -87,6 +101,14 @@ $ancestors = (new NodeDataBuilder())
 ### ❌ Несуществующий идентификатор при поиске родителей
 **Почему плохо:** билдер получает каждый исходный узел для вычисления глубины; отсутствующий узел искажает результат.
 **Как надо:** проверять существование узла до обхода.
+
+## Чек-лист
+
+- [ ] `idFilter` задан явно, обход не начинается от корня?
+- [ ] `structureId` передан?
+- [ ] `depthLevel` минимально достаточен для задачи?
+- [ ] Исходные узлы существуют в структуре?
+- [ ] `direction` соответствует нужному направлению обхода?
 
 ## Связанные разделы
 

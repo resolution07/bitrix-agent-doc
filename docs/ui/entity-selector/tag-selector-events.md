@@ -13,6 +13,18 @@ tags: [bitrix, ui, entity-selector, tag-selector, events, javascript]
 
 События `onBeforeTagAdd` и `onBeforeTagRemove` можно отменять через `event.preventDefault()`. Остальные события используйте для реакции на действие, а не для отмены. В данных `tag` и `item` передаются объекты `TagItem`, `event` — DOM-событие исходного действия.
 
+## Границы
+
+- Покрывает: события `TagSelector` — `onBeforeTagAdd`, `onTagAdd`, `onBeforeTagRemove`, `onTagRemove`, `TagItem:onClick`, `onInput`, `onEnter`, `onAddButtonClick`.
+- Не покрывает: методы `TagSelector`, класс `TagItem` и события `Dialog`.
+- Смежное — `@docs/ui/entity-selector/tag-selector.md`: создание селектора.
+- Смежное — `@docs/ui/entity-selector/tag-selector-methods.md`: методы `TagSelector`.
+
+## Как выбрать
+
+- Если нужно запретить действие до его выполнения — `onBeforeTagAdd` или `onBeforeTagRemove`.
+- Если нужно отреагировать после действия — `onTagAdd`, `onTagRemove` или `onAfter...`.
+
 ## Параметры
 
 | Событие | Данные события | Когда происходит |
@@ -83,6 +95,13 @@ selector.getDialog().show();
 ```
 **Почему плохо:** без связанного диалога `getDialog()` вернет `null`, и вызов `show()` приведет к ошибке.
 **Как надо:** проверять результат или использовать `?.show()`.
+
+## Чек-лист
+
+- [ ] Отмена добавления или удаления выполняется в событии `onBefore...`?
+- [ ] Пустая или пробельная строка не создает тег в `onEnter`?
+- [ ] `getDialog()` проверяется на `null` перед `show()`?
+- [ ] Данные читаются через `event.getData()`?
 
 ## Связанные разделы
 

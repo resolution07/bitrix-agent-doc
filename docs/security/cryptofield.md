@@ -34,6 +34,17 @@ tags: [bitrix, security, orm, cryptofield, encryption, crypto]
 Используйте уникальный случайный ключ длиной около 32 символов из латинских букв и
 цифр: `\Bitrix\Main\Security\Random::getString(32)`.
 
+## Границы
+
+- Покрывает: `CryptoField`, `cryptoAvailable()`, `cryptoEnabled()`, `enableCrypto()`, тип `crypto` в `getMap()`, ключ `crypto_key`.
+- Не покрывает: миграцию существующих данных, автогенерацию секретов через `SecretField`.
+- Смежное — `@docs/security/crypto-field-migration.md`; `SecretField` — `@docs/security/secret-field.md`.
+
+## Как выбрать
+
+- Новая колонка или данные точно зашифрованы — тип `crypto` напрямую.
+- В колонке смешаны зашифрованные и обычные строки — `cryptoEnabled()` для переключения типа.
+
 ## Параметры
 
 - `CryptoField::cryptoAvailable()` — проверяет наличие ключа в `.settings.php` и
@@ -128,6 +139,13 @@ if (\Bitrix\Main\ORM\Fields\CryptoField::cryptoAvailable())
 расшифровка завершится ошибкой.
 
 **Как надо:** заранее увеличить размер колонки по формуле для выбранного режима.
+
+## Чек-лист
+
+- [ ] `crypto_key` задан в `/bitrix/.settings.php` до записи данных?
+- [ ] Тип поля выбирается через `cryptoEnabled()` для существующей колонки?
+- [ ] Размер колонки увеличен под шифротекст?
+- [ ] Ключ не менялся после записи данных?
 
 ## Связанные разделы
 

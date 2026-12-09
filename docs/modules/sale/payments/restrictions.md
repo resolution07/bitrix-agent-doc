@@ -25,6 +25,17 @@ tags: [bitrix, sale, payments, restrictions, paysystem, mode]
 
 При выборе системы `PaySystem\Manager::getListWithRestrictions()` вызывает `Restrictions\Manager::checkService()` для каждой активной системы.
 
+## Границы
+
+- Покрывает: `Services\PaySystem\Restrictions\Manager`, встроенные ограничения, `getSeverity()`, режимы проверки и признак `RESTRICTED`.
+- Не покрывает: собственные ограничения и подбор компании или кассы для оплаты.
+- Смежное — `@docs/modules/sale/payments/custom-restriction.md` и `@docs/modules/sale/payments/create.md`.
+
+## Как выбрать
+
+- Показ систем покупателю — `MODE_CLIENT`, в результате только прошедшие проверку.
+- Административный выбор — `MODE_MANAGER`, мягкие ограничения дают `RESTRICTED`.
+
 ## Параметры
 
 Строгость ограничения определяет метод `getSeverity($mode)` его класса:
@@ -65,6 +76,13 @@ foreach ($paySystemList as $paySystem)
 ### ❌ Показ систем с признаком `RESTRICTED` покупателю
 **Почему плохо:** мягкое ограничение означает, что система не подходит для текущей оплаты, и покупатель получит ошибку.
 **Как надо:** в клиентском режиме показывать только прошедшие проверку системы.
+
+## Чек-лист
+
+- [ ] Ограничения проверяются через `getListWithRestrictions()` или `checkService()`?
+- [ ] Режим `MODE_CLIENT` или `MODE_MANAGER` соответствует сценарию?
+- [ ] Системы с `RESTRICTED` не показываются покупателю?
+- [ ] Учтена строгость ограничений для выбранного режима?
 
 ## Связанные разделы
 

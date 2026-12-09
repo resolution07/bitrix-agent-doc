@@ -19,6 +19,17 @@ tags: [bitrix, d7, orm, getlist, fetch, database]
 `somepartner.mybookscatalog`. Перед обращением к классу подключите модуль
 вызовом `Loader::includeModule('somepartner.mybookscatalog')`.
 
+## Границы
+
+- Покрывает: `getList` с параметрами `select`, `filter`, `group`, `order`, `limit`, `offset`, `runtime`, `count_total` и чтение через `fetch()`/`fetchAll()`.
+- Не покрывает: короткие методы `getById`/`getRow`, построитель `Query` и кеширование выборки.
+- Смежное — `@docs/orm/querying-data/short-methods.md`, `@docs/orm/querying-data/select-and-filter.md`.
+
+## Как выбрать
+
+- Если строк много и нужна построчная обработка — `fetch()` в цикле.
+- Если набор небольшой и нужен готовый массив — `fetchAll()`.
+
 ## Параметры
 
 - `select` — поля для выборки.
@@ -102,6 +113,18 @@ $rows = $result->fetchAll();
 поля `fetch_data_modification`, но этот способ оставлен только для
 совместимости.
 **Как надо:** использовать `addFetchDataModifier()`.
+
+## Исключения и legacy
+
+- Параметр `fetch_data_modification` оставлен только для совместимости; в новом коде используйте `addFetchDataModifier()`.
+
+## Чек-лист
+
+- [ ] Параметры `getList` переданы одним массивом, а поля `select` перечислены явно?
+- [ ] Для изменения формата поля используется `addFetchDataModifier()`, а не `fetch_data_modification`?
+- [ ] Модуль сущности подключен через `Loader::includeModule()`?
+- [ ] Результат `getList` читается через `fetch()` или `fetchAll()`?
+- [ ] `count_total` включен только там, где вызывается `getCount()`?
 
 ## Связанные разделы
 

@@ -15,6 +15,18 @@ tags: [bitrix, search, indexing, permissions, sites]
 
 Права поискового документа общие для всех его сайтов. Если права нужно изменить для объектов определенного сайта, выберите их средствами источника и вызовите `ChangePermission()` для каждого `ITEM_ID`.
 
+## Границы
+
+- Покрывает: `CSearch::ChangePermission()` и `CSearch::ChangeSite()` — параметры области, замену кодов доступа и привязок к сайтам.
+- Не покрывает: полную повторную индексацию документа и модель кодов доступа.
+- Повторная индексация — `@docs/modules/search/indexing/update-document.md`; коды доступа — `@docs/modules/search/architecture/access-permissions.md`.
+
+## Как выбрать
+
+- Если изменились только права — `ChangePermission()`.
+- Если изменились только сайты и адреса — `ChangeSite()`.
+- Если используется OpenSearch или `CSearchTitle` — `CSearch::Index()` с полным документом и `$bOverWrite = true`.
+
 ## Параметры
 
 `ChangePermission()`:
@@ -69,6 +81,14 @@ tags: [bitrix, search, indexing, permissions, sites]
 ### ❌ `ChangeSite()` при OpenSearch или при поиске по заголовкам
 **Почему плохо:** для OpenSearch метод не переносит документ между индексами сайтов, а таблицу `b_search_content_title` он не перестраивает.
 **Как надо:** для OpenSearch и `CSearchTitle` передать полный документ в `CSearch::Index()` с `$bOverWrite = true`, не отключая `INDEX_TITLE`.
+
+## Чек-лист
+
+- [ ] В `ChangePermission()` передан `$ITEM_ID` для одного объекта?
+- [ ] `$SITE_ID` не передаётся в `ChangePermission()`?
+- [ ] Пустой массив прав используется осознанно для удаления всех кодов?
+- [ ] `ChangeSite()` получает ассоциативный массив `сайт => URL`?
+- [ ] Результат подтверждён поиском от пользователя с кодом и без него?
 
 ## Связанные разделы
 

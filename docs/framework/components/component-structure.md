@@ -25,6 +25,18 @@ tags: [bitrix, components, structure, namespace, local, b-prolog-included]
 - Системные компоненты находятся в `/bitrix/components/bitrix/`. Эта папка обновляется системой, изменять ее нельзя.
 - Пользовательские компоненты следует хранить в `/local/components/`.
 
+## Границы
+
+- Покрывает: состав папки компонента (`lang/`, `templates/`, `.description.php`, `.parameters.php`, `class.php`, `component.php`), размещение в `/local/components/` и именование.
+- Не покрывает: правила проектирования и наполнение `class.php`.
+- Смежное — `@docs/framework/components/component-conventions.md` — правила; `@docs/framework/components/class-php.md` — `class.php`.
+
+## Как выбрать
+
+- Если компонент свой — размещать в `/local/components/<namespace>/<name>/`.
+- Если компонент системный — не изменять, а копировать в `/local/components/`.
+- Если компонент с классом — `class.php`, без класса — `component.php`.
+
 ## Защита файлов
 
 В начале каждого исполняемого PHP-файла компонента ставят проверку:
@@ -76,6 +88,14 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
 **Почему плохо:** ручной путь обходит карту классов компонентов и может привести к повторному объявлению класса.
 
 **Как надо:** `CBitrixComponent::includeComponentClass('vendor:main.list')` в `class.php`.
+
+## Чек-лист
+
+- [ ] Компонент лежит в `/local/components/` под своим пространством имен?
+- [ ] Полное имя компонента имеет вид `пространство_имен:имя_компонента`?
+- [ ] Все исполняемые PHP-файлы начинаются с проверки `B_PROLOG_INCLUDED`?
+- [ ] В `lang/**/*.php` нет проверки `B_PROLOG_INCLUDED`?
+- [ ] Системные компоненты в `/bitrix/components/bitrix/` не изменены?
 
 ## Связанные разделы
 

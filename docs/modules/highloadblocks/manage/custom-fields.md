@@ -32,6 +32,12 @@ tags: [bitrix, highloadblock, userfields, cusertypeentity, fields, multiple]
 все нужные виды подписей для всех языков, иначе сохраненные значения будут
 заменены.
 
+## Границы
+
+- Покрывает: `CUserTypeEntity::Add()` для полей `UF_*`, `ENTITY_ID` из `compileEntityId()`, `MULTIPLE`, `MANDATORY`, `Update()` и `Delete()`.
+- Не покрывает: создание блока и обновление ORM-карты после изменения полей.
+- Создание блока — `@docs/modules/highloadblocks/manage/create-block.md`; обновление карты — `@docs/modules/highloadblocks/architecture/structure-changes.md`.
+
 ## Параметры
 
 - `compileEntityId($highloadBlockId)` — `HLBLOCK_<ID>`.
@@ -93,6 +99,14 @@ if (!$userField)
 ### ❌ Создание поля с окончанием `_REF`
 **Почему плохо:** окончание зарезервировано для ORM-ссылки, модуль отклонит имя.
 **Как надо:** выбирать код без `_REF`.
+
+## Чек-лист
+
+- [ ] `ENTITY_ID` получен через `compileEntityId()` и имеет вид `HLBLOCK_<ID>`?
+- [ ] Код поля не оканчивается на `_REF`?
+- [ ] Перед `Add()` поле ищется по `ENTITY_ID` и `FIELD_NAME`?
+- [ ] `Update()` не используется для смены `FIELD_NAME`, `USER_TYPE_ID` и `MULTIPLE`?
+- [ ] При обновлении подписей переданы значения для всех нужных языков?
 
 ## Связанные разделы
 

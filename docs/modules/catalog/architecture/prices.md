@@ -32,6 +32,12 @@ tags: [bitrix, catalog, prices, price-types, grouptable]
 и изменении цены API пересчитывает его по `PRICE`, `CURRENCY` и текущему курсу
 валюты, если значение не передано явно.
 
+## Границы
+
+- Покрывает: поля `PriceTable` (`PRODUCT_ID`, `CATALOG_GROUP_ID`, `PRICE`, `CURRENCY`, `QUANTITY_FROM`, `QUANTITY_TO`, `PRICE_SCALE`) и поля `GroupTable`, базовый тип цены.
+- Не покрывает: права на типы цен и порядок создания типа цены.
+- Выбор цены — `@docs/modules/catalog/architecture/price-selection.md`; создание типов — `@docs/modules/catalog/settings/price-types.md`.
+
 ## Параметры
 
 - `PRODUCT_ID`, `CATALOG_GROUP_ID`, `PRICE`, `CURRENCY` — основные поля цены.
@@ -77,6 +83,14 @@ $prices = \Bitrix\Catalog\PriceTable::getList([
 **Почему плохо:** покупатель выбирает предложение, и цена родителя
 не участвует в расчете.
 **Как надо:** хранить цену у конкретного предложения (`PRODUCT_ID = $offerId`).
+
+## Чек-лист
+
+- [ ] Цена записана с существующим `CATALOG_GROUP_ID`?
+- [ ] `PRICE_SCALE` не передается как исходная цена?
+- [ ] Базовый тип цены один, у остальных `BASE = 'N'`?
+- [ ] Цена предложения хранится с `PRODUCT_ID` предложения?
+- [ ] `PRICE` и `CURRENCY` переданы явно?
 
 ## Связанные разделы
 

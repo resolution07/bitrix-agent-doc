@@ -13,6 +13,17 @@ tags: [bitrix, sale, order, read, fields, collections]
 
 Не вызывайте `Order::load()` в цикле, если нужно только прочитать поля для списка, отчета или экспорта: каждый объект заказа может загрузить связанные данные и увеличить расход памяти и количество запросов. Для списка используйте `Order::getList()`.
 
+## Границы
+
+- Покрывает: `getId()`, `getPrice()`, `getCurrency()`, `getUserId()`, `getField()`, `getBasket()`, `getPropertyCollection()`, `getPaymentCollection()`, `getShipmentCollection()`, обход коллекций.
+- Не покрывает: изменение заказа, устройство свойств заказа.
+- Порядок изменения — `@docs/modules/sale/orders/update/overview.md`; свойства — `@docs/modules/sale/architecture/order-properties.md`.
+
+## Как выбрать
+
+- Один заказ — `Order::load()`; список для отчета или экспорта — `Order::getList()`.
+- Код свойства уникален — `getItemByOrderPropertyCode()`; возможны дубли — `getItemByOrderPropertyId()`.
+
 ## Параметры
 
 | Данные | Метод объекта `$order` |
@@ -98,6 +109,14 @@ foreach ($order->getShipmentCollection() as $shipment)
 ### ❌ Поиск свойства только по коду при неуникальных кодах
 **Почему плохо:** будет возвращено первое совпадение, и значение может относиться к другому полю.
 **Как надо:** использовать `getItemByOrderPropertyId()` с идентификатором настройки.
+
+## Чек-лист
+
+- [ ] Частые значения читаются методами `getId()`, `getPrice()`, `getCurrency()`?
+- [ ] Остальные поля читаются через `getField()`?
+- [ ] Системная отгрузка пропускается при обходе коллекции?
+- [ ] Для неуникальных кодов свойств используется `getItemByOrderPropertyId()`?
+- [ ] Для списка используется `Order::getList()`, а не `Order::load()` в цикле?
 
 ## Связанные разделы
 

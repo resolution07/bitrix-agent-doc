@@ -19,6 +19,17 @@ tags: [bitrix, settings, configuration, local, readonly, dbconn]
 
 Начиная с версии главного модуля 24.100.0 конфигурационные файлы можно хранить в папке `/local/`: `.settings.php` и `.settings_extra.php` — в корне `/local/`, `dbconn.php` — в `/local/php_interface/`. Если существует `/local/.settings.php`, система использует его вместо `/bitrix/.settings.php` целиком: настройки не объединяются. При переносе сохраните полную конфигурацию, включая обязательную секцию `connections`. Чтобы дополнить основной файл отдельными настройками, используйте `.settings_extra.php`.
 
+## Границы
+
+- Покрывает: `/bitrix/.settings.php`, `.settings_extra.php`, `dbconn.php`, файлы в `/local/`, параметр `readonly`.
+- Не покрывает: содержимое отдельных секций настроек.
+- Смежное — `@docs/framework/settings/db-and-errors.md`; `@docs/framework/service-locator/registration.md`.
+
+## Как выбрать
+
+- Дополнить основной файл — `.settings_extra.php`; заменить целиком — `/local/.settings.php` с полной конфигурацией.
+- Настройки D7 — `.settings.php`; константы старого ядра — `dbconn.php`.
+
 ## Параметры
 
 - `/bitrix/.settings.php` — основной файл настроек D7.
@@ -54,6 +65,17 @@ tags: [bitrix, settings, configuration, local, readonly, dbconn]
 ### ❌ Правка `.settings.php` без резервной копии
 **Почему плохо:** синтаксическая ошибка в массиве делает сайт недоступным, и откатить изменения нечем.
 **Как надо:** сохранять копию файла перед любыми изменениями.
+
+## Исключения и legacy
+
+- `/bitrix/php_interface/dbconn.php` — константы старого ядра; файл сохраняют для совместимости, даже если код работает только с D7.
+
+## Чек-лист
+
+- [ ] Перед правкой `.settings.php` создана резервная копия?
+- [ ] При переносе в `/local/` сохранена секция `connections`?
+- [ ] Дополнения внесены в `.settings_extra.php`, а не в копию основного файла?
+- [ ] Критичные секции защищены `readonly => true`?
 
 ## Связанные разделы
 

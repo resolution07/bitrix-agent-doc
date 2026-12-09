@@ -13,6 +13,17 @@ tags: [bitrix, ui, popup, menu, javascript]
 
 `MenuManager` хранит меню по идентификатору и показывает только одно текущее меню через `show()`. Метод `MenuManager.create(options)` требует `id`: если меню с таким `id` уже создано, вернется существующий экземпляр.
 
+## Границы
+
+- Покрывает: методы `Menu` (`show`, `close`, `destroy`, `addMenuItem`, `removeMenuItem`, `getMenuItem`), методы `MenuItem` и менеджер `MenuManager`.
+- Не покрывает: создание меню и параметры пунктов.
+- Смежное — `@docs/ui/main/popup-menu.md`; `@docs/ui/main/popup-manage.md`.
+
+## Как выбрать
+
+- Нужно одно текущее меню на странице — используйте `MenuManager`.
+- Меню живет в конкретном обработчике — создавайте `new Menu()`.
+
 ## Параметры
 
 Методы `Menu`:
@@ -98,6 +109,18 @@ BX.PopupMenu.show('menu', button, items);
 ```
 **Почему плохо:** `BX.PopupMenu` — алиас `MenuManager` для совместимости, он не дает типов и новых возможностей.
 **Как надо:** импортировать `MenuManager` или `Menu` из `main.popup`.
+
+## Исключения и legacy
+
+- `BX.PopupMenu` — алиас `MenuManager` для совместимости: в новом коде импортируйте `Menu` или `MenuManager` из `main.popup`.
+
+## Чек-лист
+
+- [ ] `addMenuItem()` вызывается с уникальным `id`?
+- [ ] Существующий пункт меняется через `getMenuItem()`, а не повторным добавлением?
+- [ ] `showSubMenu()` вызывается после `menu.show()`?
+- [ ] В новом коде не используется `BX.PopupMenu`?
+- [ ] `destroyEmptyPopup` задан при удалении последнего пункта?
 
 ## Связанные разделы
 

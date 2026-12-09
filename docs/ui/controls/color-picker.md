@@ -15,6 +15,12 @@ tags: [bitrix, ui, color-picker, javascript, main.popup]
 
 В Bitrix Framework за выбор цвета отвечает расширение `color_picker` модуля main. Оно объявляет класс `BX.ColorPicker` и показывает палитру во всплывающем окне расширения `main.popup`. Расширение загружает зависимости само: `main.popup`, дизайн-токены `ui.design-tokens` и собственные стили.
 
+## Границы
+
+- Покрывает: расширение `color_picker`, класс `BX.ColorPicker`, параметры конструктора, методы `open()`, `close()` и `setOptions()`.
+- Не покрывает: палитру и форматы кода цвета, нижнюю панель, параметры `PopupOptions`.
+- Смежное — `@docs/ui/controls/color-picker-palette.md`, `@docs/ui/controls/color-picker-popup-and-reuse.md`.
+
 ## Параметры
 
 - `bindElement` (`Element`) — элемент, рядом с которым открывается окно. По умолчанию привязки нет.
@@ -69,6 +75,14 @@ picker.destroy();
 ```
 **Почему плохо:** метода `destroy()` у класса нет, вызов завершится ошибкой.
 **Как надо:** очистить ссылку на экземпляр `BX.ColorPicker`, когда диалог больше не нужен.
+
+## Чек-лист
+
+- [ ] Класс используется глобально как `BX.ColorPicker`, без ES-импорта?
+- [ ] Расширение загружено через `Extension::load('color_picker')` или `rel`?
+- [ ] Метод `destroy()` не вызывается?
+- [ ] Код цвета сохраняется в обработчике `onColorSelected`?
+- [ ] Элемент привязки передан в `bindElement` или `open()`?
 
 ## Связанные разделы
 

@@ -13,6 +13,18 @@ tags: [bitrix, ui, progress, progressround, air-design, javascript]
 
 Градиент класс подбирает по цвету из набора `ProgressRound.Color`: `SUCCESS`, `WARNING` и `DANGER` дают свой градиент, `PRIMARY` и `DEFAULT` — основной. Расширение подключает токены Air Design самостоятельно, отдельно загружать их не нужно. Метод `isAirDesign()` сообщает, включено ли оформление.
 
+## Границы
+
+- Покрывает: `useAirDesign` для `ProgressRound`, градиент, толщину линии, `rotation`, `isAirDesign()` и методы `update`, `setColor`, `finish`, `destroy`.
+- Не покрывает: параметры кольца без Air Design, выбор между полосой и кольцом.
+- Смежное — `@docs/ui/system/progressround.md`; типографика — `@docs/ui/system/typography.md`.
+
+## Как выбрать
+
+- Если нужны градиент и скругленные концы — `useAirDesign: true`.
+- Если нужен свой цвет линии — обычный режим с `colorBar` и `colorTrack`.
+- Если нужен индикатор без известного объема — `rotation: true` до `finish()`.
+
 ## Параметры
 
 | Метод | Описание |
@@ -102,6 +114,14 @@ round.update(5);
 ```
 **Почему плохо:** `destroy()` удаляет узел и очищает свойства объекта — после вызова объект использовать нельзя.
 **Как надо:** создавать новый экземпляр `ProgressRound`.
+
+## Чек-лист
+
+- [ ] Не передаются ли `colorBar` и `colorTrack` при `useAirDesign: true`?
+- [ ] Включается ли `rotation` до вызова `finish()`?
+- [ ] Создается ли новый экземпляр после `destroy()`?
+- [ ] Учтено ли, что в Air Design толщина линии по умолчанию 8 px?
+- [ ] Используется ли `isAirDesign()` там, где код зависит от режима?
 
 ## Связанные разделы
 

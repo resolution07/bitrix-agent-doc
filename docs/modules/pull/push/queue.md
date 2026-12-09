@@ -25,6 +25,18 @@ tags: [bitrix, pull, push, queue, cpuchmanager, cancellation]
 
 Для отмены используйте `DeleteFromQueueByTag` для группы и `DeleteFromQueueBySubTag` для отдельной метки. `SUB_TAG` не является вторым условием к `TAG`: метод ищет записи только по пользователю и значению `SUB_TAG`. Задавайте метки с префиксом приложения и идентификатором объекта.
 
+## Границы
+
+- Покрывает: буфер `Push::add`, режимы `CPushManager`, `AddQueue`, `SEND_DEFERRED` и отмену через `DeleteFromQueueByTag`, `DeleteFromQueueBySubTag`.
+- Не покрывает: диагностику режимов и работу агента `SendAgent` в обслуживании.
+- Диагностика — `@docs/modules/pull/push/troubleshooting.md`; агент — `@docs/modules/pull/maintenance/load-and-agents.md`.
+
+## Как выбрать
+
+- Уведомление должно уйти сразу — `send_immediately = 'Y'` или `SEND_IMMEDIATELY`.
+- Нужна отложенная отправка — прямой `CPushManager::AddQueue` с `SEND_DEFERRED`.
+- Нужно отменить группу — `DeleteFromQueueByTag`; одно уведомление — `DeleteFromQueueBySubTag`.
+
 ## Параметры
 
 - `AddQueue([...])` — прямая постановка в очередь с полями в верхнем регистре.
@@ -90,6 +102,15 @@ CPushManager::DeleteFromQueueByTag($userId, $tag, $appId);
 ### ❌ Проверка числа удаленных записей по результату
 **Почему плохо:** `true` возвращается, даже если совпадающих записей уже нет.
 **Как надо:** подтверждать удаление через отладчик или отсутствие уведомления на устройстве.
+
+## Чек-лист
+
+- [ ] После `Push::add` запрос не завершается и `footer.php` подключен?
+- [ ] `send_deferred` не передается внутри массива `push`?
+- [ ] Режим задан через `AddQueue`, если нужен `SEND_DEFERRED`?
+- [ ] Отмена выполняется после попадания записи в очередь?
+- [ ] Метки `tag` и `sub_tag` имеют префикс приложения и ID объекта?
+- [ ] Удаление подтверждено отсутствием уведомления, а не `true`?
 
 ## Связанные разделы
 

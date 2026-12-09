@@ -33,6 +33,18 @@ $sectionNewsClass = \Bitrix\Iblock\Model\Section::compileEntityByIblock('News');
 Чтобы получить родительский раздел, в выборку добавляют связь `PARENT_SECTION`.
 Без нее метод `getParentSection()` вернет `null`.
 
+## Границы
+
+- Покрывает: скомпилированный класс `Section{ID}Table`, создание, вложенность, выборку с `PARENT_SECTION`, обновление и удаление разделов.
+- Не покрывает: поля разделов и удаление элементов.
+- Поля разделов — `@docs/modules/iblocks/architecture/fields-section.md`; ручные операции ORM — `@docs/modules/iblocks/architecture/compatibility.md`; привязка элементов — `@docs/modules/iblocks/api/elements-create.md`.
+
+## Как выбрать
+
+- Нужны `UF_*` или свойства раздела — скомпилированный `Section{ID}Table`.
+- Раздел с дочерними разделами или элементами — `CIBlockSection::Delete()`.
+- Нужен родитель в выборке — связь `PARENT_SECTION` в `setSelect()`.
+
 ## Параметры
 
 - `Section::compileEntityByIblock('News')` — компиляция класса разделов.
@@ -88,6 +100,17 @@ $exhibitionSection = $sectionNewsClass::query()
 **Почему плохо:** статический метод обновляет только `NAME`, `CODE`, `ACTIVE`,
 поэтому пользовательские поля не изменятся.
 **Как надо:** получать объект через `query()->fetchObject()` и вызывать `save()`.
+
+## Исключения и legacy
+
+- `$section->delete()` не используйте для раздела с содержимым: дочерние разделы и элементы теряют привязку, записи остаются в поиске; нужен `CIBlockSection::Delete()`.
+
+## Чек-лист
+
+- [ ] Скомпилирована ли сущность через `Model\Section::compileEntityByIblock()`?
+- [ ] Добавлена ли связь `PARENT_SECTION`, если нужен родительский раздел?
+- [ ] Используется ли `CIBlockSection::Delete()` для раздела с содержимым?
+- [ ] Получен ли объект через `query()->fetchObject()` перед изменением `UF_*`?
 
 ## Связанные разделы
 
