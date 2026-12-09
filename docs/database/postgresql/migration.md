@@ -18,8 +18,7 @@ PostgreSQL поддерживается в лицензии Битрикс24 «�
 ## Границы
 
 - Покрывает: лицензию «Энтерпрайз для Постгрес», требования к окружению, UTF-8, резервную копию и порядок миграции.
-- Не покрывает: пошаговый мастер и ручную миграцию из консоли.
-- Смежное — `@docs/database/postgresql/migration-wizard.md`, `@docs/database/postgresql/migration-cli.md`.
+- Не покрывает: пошаговый мастер и ручную миграцию из консоли. Смежное: `@docs/database/postgresql/migration-wizard.md`, `@docs/database/postgresql/migration-cli.md`.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ tags: [bitrix, ui, stepprocessing, javascript, fields, dialog]
 ## Границы
 
 - Покрывает: `optionsFields`, типы `checkbox`, `select`, `radio`, `text`, `file`, поля `name`, `type`, `title`, `value`, `obligatory`, `list`, `multiple` и `sessionStorage`.
-- Не покрывает: параметры процесса и подписи диалога.
-- Смежное — `@docs/ui/process/stepprocessing.md`; `@docs/ui/process/stepprocessing-options.md`.
+- Не покрывает: параметры процесса и подписи диалога. Смежное: `@docs/ui/process/stepprocessing.md`; `@docs/ui/process/stepprocessing-options.md`.
 
 ## Как выбрать
 

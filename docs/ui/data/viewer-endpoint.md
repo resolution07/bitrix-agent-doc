@@ -14,8 +14,7 @@ tags: [bitrix, ui, viewer, php, security, file]
 ## Границы
 
 - Покрывает: заголовки `BX-Viewer*`, `ibxPreview`, `ibxShowImage`, `PreviewManager`, `CFile::viewByUser()`, `BFile::createByFileId()`, проверку прав.
-- Не покрывает: разметку ссылки, форматы и конвертацию.
-- Смежное — `@docs/ui/data/viewer.md`; форматы — `@docs/ui/data/viewer-formats.md`.
+- Не покрывает: разметку ссылки, форматы и конвертацию. Смежное: `@docs/ui/data/viewer.md`; форматы — `@docs/ui/data/viewer-formats.md`.
 
 ## Как выбрать
 

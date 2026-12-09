@@ -19,7 +19,7 @@ Bitrix Framework состоит из модулей. Каждый модуль �
 
 - Покрывает: назначение модуля, собственные и партнерские модули, правила идентификатора, namespace и размещение в `/local/modules/`.
 - Не покрывает: структуру файлов модуля и устройство установщика.
-- Структура файлов — `@docs/get-started/modules/structure.md`; установщик — `@docs/get-started/modules/installer.md`.
+- Структура файлов — `@docs/modules/architecture/files.md`; установщик — `@docs/get-started/modules/installer.md`.
 
 ## Как выбрать
 
@@ -99,6 +99,6 @@ mytest
 ## Связанные разделы
 
 - @docs/modules/architecture/module-conventions.md — общие правила модуля.
-- @docs/get-started/modules/structure.md — файлы и конфигурация модуля.
+- @docs/modules/architecture/files.md — файлы и конфигурация модуля.
 - @docs/get-started/modules/installer.md — установщик модуля.
 - @docs/get-started/directory-structure/local-folder.md — папка `/local/`.

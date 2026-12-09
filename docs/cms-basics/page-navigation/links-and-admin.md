@@ -21,8 +21,7 @@ tags: [bitrix, pagination, addparams, adminpagenavigation, controller]
 ## Границы
 
 - Покрывает: `addParams()`, `clearParams()`, ЧПУ и GET-формат ссылок, `AdminPageNavigation`, объект навигации в аргументах контроллера.
-- Не покрывает: вывод компонента `main.pagenavigation`, расчет границ выборки классом `PageNavigation`.
-- Смежное — `@docs/cms-basics/page-navigation/class-pagenavigation.md`, `@docs/cms-basics/page-navigation/display-and-large-tables.md`.
+- Не покрывает: вывод компонента `main.pagenavigation`, расчет границ выборки классом `PageNavigation`. Смежное: `@docs/cms-basics/page-navigation/class-pagenavigation.md`, `@docs/cms-basics/page-navigation/display-and-large-tables.md`.
 
 ## Как выбрать
 

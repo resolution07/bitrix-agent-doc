@@ -24,8 +24,7 @@ tags: [bitrix, security, access-control, iblock, permissions]
 ## Границы
 
 - Покрывает: права на инфоблоки, разделы и элементы, простой и расширенный режимы, наследование по иерархии.
-- Не покрывает: права на файлы и страницы, права внутри логики модулей.
-- Смежное — `@docs/security/access-control-code-checks.md`; права на файлы — `@docs/security/access-control-files.md`.
+- Не покрывает: права на файлы и страницы, права внутри логики модулей. Смежное: `@docs/security/access-control-code-checks.md`; права на файлы — `@docs/security/access-control-files.md`.
 
 ## Как выбрать
 

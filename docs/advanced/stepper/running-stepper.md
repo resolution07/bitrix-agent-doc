@@ -19,8 +19,7 @@ tags: [bitrix, stepper, agents, progress, d7]
 ## Границы
 
 - Покрывает: запуск итератора как отложенного агента, `bind()`, `bindClass()`, `$delay`, `$withArguments`, `getOuterParams()` и вывод прогресса через `getHtml()`.
-- Не покрывает: устройство класса-итератора и сохранение состояния между запусками.
-- Смежное — `@docs/advanced/stepper/what-is-stepper.md`; массив `$option` — `@docs/advanced/stepper/stepper-state.md`.
+- Не покрывает: устройство класса-итератора и сохранение состояния между запусками. Смежное: `@docs/advanced/stepper/what-is-stepper.md`; массив `$option` — `@docs/advanced/stepper/stepper-state.md`.
 
 ## Как выбрать
 

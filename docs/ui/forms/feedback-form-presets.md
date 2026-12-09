@@ -16,8 +16,7 @@ tags: [bitrix, ui, feedback-form, presets, crm, php]
 ## Границы
 
 - Покрывает: параметр `presets` метода `Form.open()` и `PRESETS` компонента, системные ключи `c_id`, `c_name`, `c_email`, `hosturl`, `b24_plan`.
-- Не покрывает: набор форм и выбор по региону, параметры компонента и открытие формы.
-- Смежное — `@docs/ui/forms/feedback-form.md`, `@docs/ui/forms/feedback-form-forms.md`.
+- Не покрывает: набор форм и выбор по региону, параметры компонента и открытие формы. Смежное: `@docs/ui/forms/feedback-form.md`, `@docs/ui/forms/feedback-form-forms.md`.
 
 ## Как выбрать
 

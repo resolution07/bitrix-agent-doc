@@ -20,8 +20,7 @@ tags: [bitrix, userfields, custom-type, basetype, render-component]
 ## Границы
 
 - Покрывает: класс наследника `BaseType`, константы `USER_TYPE_ID` и `RENDER_COMPONENT`, событие `OnUserTypeBuildList`, режимы `main.*`.
-- Не покрывает: создание поля с новым типом и замену отрисовки существующего поля.
-- Смежное — `@docs/cms-basics/userfields/api.md`, `@docs/cms-basics/userfields/override-rendering.md`.
+- Не покрывает: создание поля с новым типом и замену отрисовки существующего поля. Смежное: `@docs/cms-basics/userfields/api.md`, `@docs/cms-basics/userfields/override-rendering.md`.
 
 ## Как выбрать
 

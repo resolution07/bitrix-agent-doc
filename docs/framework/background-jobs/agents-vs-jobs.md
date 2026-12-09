@@ -20,8 +20,7 @@ tags: [bitrix, agents, background-jobs, cron, performance]
 ## Границы
 
 - Покрывает: сравнение агентов и фоновых задач по моменту запуска, времени выполнения, приоритетам и назначению.
-- Не покрывает: API `addBackgroundJob()`, параметры `CAgent::AddAgent()` и очередь сообщений.
-- Смежное — `@docs/framework/background-jobs/background-tasks.md` — `addBackgroundJob`; `@docs/framework/background-jobs/agents.md` — устройство агентов.
+- Не покрывает: API `addBackgroundJob()`, параметры `CAgent::AddAgent()` и очередь сообщений. Смежное: `@docs/framework/background-jobs/background-tasks.md` — `addBackgroundJob`; `@docs/framework/background-jobs/agents.md` — устройство агентов.
 
 ## Как выбрать
 

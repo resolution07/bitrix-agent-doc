@@ -18,8 +18,7 @@ tags: [bitrix, humanresources, nodes, search, xmlid, members]
 ## Границы
 
 - Покрывает: `findAllByName()`, `findAllByXmlId()`, `findAllByMemberEntityId()` и их параметры `strict`, `parentIds`, `depthLevel`, `nodeTypes`.
-- Не покрывает: выборку по идентификаторам и кодам доступа, общие фильтры сервиса.
-- Смежное — `@docs/modules/humanresources/nodes/configure-query.md`: фильтры структуры и активности; `@docs/modules/humanresources/members/service.md`: роли участников.
+- Не покрывает: выборку по идентификаторам и кодам доступа, общие фильтры сервиса. Смежное: `@docs/modules/humanresources/nodes/configure-query.md`: фильтры структуры и активности; `@docs/modules/humanresources/members/service.md`: роли участников.
 
 ## Как выбрать
 

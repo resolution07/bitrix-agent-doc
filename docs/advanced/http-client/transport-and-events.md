@@ -30,8 +30,7 @@ CONNECT www.1c-bitrix.ru:443 HTTP/1.1
 ## Границы
 
 - Покрывает: прокси (`proxyHost`, `proxyPort`, `proxyUser`, `proxyPassword`, CONNECT для HTTPS), cURL (`useCurl`, `curlLogFile`), событие `OnHttpClientBuildRequest`, PSR-3 логи в секции `loggers`.
-- Не покрывает: общие параметры клиента и таймауты, методы legacy и PSR-18.
-- Смежное — `@docs/advanced/http-client/configuration.md`, `@docs/advanced/logger/overview-and-loggers.md`.
+- Не покрывает: общие параметры клиента и таймауты, методы legacy и PSR-18. Смежное: `@docs/advanced/http-client/configuration.md`, `@docs/advanced/logger/overview-and-loggers.md`.
 
 ## Как выбрать
 

@@ -14,8 +14,7 @@ tags: [bitrix, ui, buttons, javascript, localization]
 ## Границы
 
 - Покрывает: готовые классы `AddButton`, `SaveButton`, `CreateButton`, `CancelButton`, `ApplyButton`, `SendButton`, `CloseButton`, `SettingsButton` и Split-варианты.
-- Не покрывает: базовый класс `Button`, значения `ButtonColor`, ручное создание разделенной кнопки.
-- Смежное — `@docs/ui/controls/buttons-colors.md`, `@docs/ui/controls/buttons-split.md`.
+- Не покрывает: базовый класс `Button`, значения `ButtonColor`, ручное создание разделенной кнопки. Смежное: `@docs/ui/controls/buttons-colors.md`, `@docs/ui/controls/buttons-split.md`.
 
 ## Как выбрать
 

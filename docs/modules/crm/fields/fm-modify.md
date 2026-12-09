@@ -20,8 +20,7 @@ tags: [bitrix, crm, fields, fm, email, phone]
 ## Границы
 
 - Покрывает: `Collection::add()`, `getById()`, `removeById()`, `setFm()`, проверку дублей и ограничения операции.
-- Не покрывает: структуру коллекции и чтение значений, поиск дублей по индексу.
-- Смежное — `@docs/modules/crm/fields/fm-collection.md`: структура поля `FM`; `@docs/modules/crm/items/update-fields.md`: сохранение изменений.
+- Не покрывает: структуру коллекции и чтение значений, поиск дублей по индексу. Смежное: `@docs/modules/crm/fields/fm-collection.md`: структура поля `FM`; `@docs/modules/crm/items/update-fields.md`: сохранение изменений.
 
 ## Как выбрать
 

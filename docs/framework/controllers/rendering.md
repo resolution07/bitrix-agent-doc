@@ -22,8 +22,7 @@ tags: [bitrix, controllers, rendering, views, components, extensions]
 ## Границы
 
 - Покрывает: `renderView()`, `renderComponent()`, `renderComponentAjax()`, `renderExtension()`, версию `25.700.0` и отключение шаблона сайта.
-- Не покрывает: JSON, файлы и изображения в ответе, сборку и подключение JS-расширений.
-- Смежное — `@docs/framework/extensions/extension-usage.md`, `@docs/framework/controllers/responses.md`.
+- Не покрывает: JSON, файлы и изображения в ответе, сборку и подключение JS-расширений. Смежное: `@docs/framework/extensions/extension-usage.md`, `@docs/framework/controllers/responses.md`.
 
 ## Как выбрать
 

@@ -26,8 +26,7 @@ Bitrix Framework позволяет запускать несколько сай
 ## Границы
 
 - Покрывает: режимы многосайтовости, лицензионные ограничения, определение сайта по доменному имени и папке сайта.
-- Не покрывает: пошаговую настройку режимов и сквозную авторизацию между доменами.
-- Смежное — `@docs/advanced/multisite/setup-same-domain.md`; режим разных доменов — `@docs/advanced/multisite/setup-different-domains.md`.
+- Не покрывает: пошаговую настройку режимов и сквозную авторизацию между доменами. Смежное: `@docs/advanced/multisite/setup-same-domain.md`; режим разных доменов — `@docs/advanced/multisite/setup-different-domains.md`.
 
 ## Как выбрать
 

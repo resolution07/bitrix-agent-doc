@@ -16,8 +16,7 @@ tags: [bitrix, ui, icons, reference, css]
 ## Границы
 
 - Покрывает: наборы `Actions`, `Main`, `Social`, `ContactCenter`, `CRM`, `Editor`, `Animated`, `Outline`, `Solid`, `Disk`, `DiskCompact`, `SmallOutline` и их CSS-расширения.
-- Не покрывает: подключение библиотеки, параметры класса `Icon`, каталоги имен иконок.
-- Смежное — `@docs/ui/icons/connection.md`, `@docs/ui/icons/js-icon.md`.
+- Не покрывает: подключение библиотеки, параметры класса `Icon`, каталоги имен иконок. Смежное: `@docs/ui/icons/connection.md`, `@docs/ui/icons/js-icon.md`.
 
 ## Как выбрать
 

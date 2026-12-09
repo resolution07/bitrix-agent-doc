@@ -33,8 +33,7 @@ tags: [bitrix, humanresources, nodes, nodeservice, reference]
 ## Границы
 
 - Покрывает: методы `NodeService`, свойства объекта `Node`, методы `NodeCollection` и проверку типа результата.
-- Не покрывает: параметры фильтров и обработку исключений сервиса.
-- Смежное — `@docs/modules/humanresources/nodes/configure-query.md`: параметры выборки; `@docs/modules/humanresources/nodes/errors.md`: проверка результата и исключения.
+- Не покрывает: параметры фильтров и обработку исключений сервиса. Смежное: `@docs/modules/humanresources/nodes/configure-query.md`: параметры выборки; `@docs/modules/humanresources/nodes/errors.md`: проверка результата и исключения.
 
 ## Как выбрать
 

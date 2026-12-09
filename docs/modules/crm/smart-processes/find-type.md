@@ -20,8 +20,7 @@ CRM не проверяет уникальность кода, поэтому п
 ## Границы
 
 - Покрывает: хранение `entityTypeId` в `Option`, поиск по `CODE` в `getTypesCollection()`, фильтр `isPossibleDynamicTypeId()` и проверку `getTypeByEntityTypeId()`.
-- Не покрывает: создание, настройку и удаление типа.
-- Смежное — `@docs/modules/crm/smart-processes/type-vs-item.md`; `@docs/modules/crm/smart-processes/delete-type.md`.
+- Не покрывает: создание, настройку и удаление типа. Смежное: `@docs/modules/crm/smart-processes/type-vs-item.md`; `@docs/modules/crm/smart-processes/delete-type.md`.
 
 ## Как выбрать
 

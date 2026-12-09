@@ -18,9 +18,7 @@ tags: [bitrix, ui, entity-selector, providers, im-recent, chats]
 ## Границы
 
 - Покрывает: `RecentChatProvider` — `entityId` `im-recent`, параметр `limit`, элементы с `entityId` `user`, `im-chat`, `im-bot`, фильтр `im.userDataFilter`.
-- Не покрывает: поиск по чатам и провайдеры `im-chat`, `im-bot`, `user`.
-- Смежное — `@docs/ui/entity-selector/standard-providers-im-chat.md`: провайдер `im-chat`.
-- Смежное — `@docs/ui/entity-selector/standard-providers-user.md`: провайдер `user`.
+- Не покрывает: поиск по чатам и провайдеры `im-chat`, `im-bot`, `user`. Смежное: `@docs/ui/entity-selector/standard-providers-im-chat.md`: провайдер `im-chat`; `@docs/ui/entity-selector/standard-providers-user.md`: провайдер `user`.
 
 ## Как выбрать
 

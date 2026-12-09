@@ -25,8 +25,7 @@ tags: [bitrix, crm, relations, client, contacts, company]
 ## Границы
 
 - Покрывает: `getCompanyId()`, `getContactIds()`, `getContactBindings()`, `getPrimaryEntityID()` и чтение родителя.
-- Не покрывает: изменение контактов элемента и виды связей.
-- Смежное — `@docs/modules/crm/relations/manage-contacts.md`: изменение контактов; `@docs/modules/crm/relations/relation-types.md`: виды связей.
+- Не покрывает: изменение контактов элемента и виды связей. Смежное: `@docs/modules/crm/relations/manage-contacts.md`: изменение контактов; `@docs/modules/crm/relations/relation-types.md`: виды связей.
 
 ## Параметры
 

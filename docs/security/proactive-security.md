@@ -42,8 +42,7 @@ tags: [bitrix, security, proactive-security, levels, vulnerabilities]
 ## Границы
 
 - Покрывает: типы уязвимостей веб-приложений, состав модуля и три уровня безопасности — стандартный, высокий, повышенный.
-- Не покрывает: настройку отдельных механизмов и требований уровней.
-- Смежное — `@docs/security/proactive-security-settings.md`; стандартный уровень — `@docs/security/proactive-security-standard-level.md`.
+- Не покрывает: настройку отдельных механизмов и требований уровней. Смежное: `@docs/security/proactive-security-settings.md`; стандартный уровень — `@docs/security/proactive-security-standard-level.md`.
 
 ## Как выбрать
 

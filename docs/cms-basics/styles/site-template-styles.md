@@ -22,8 +22,7 @@ tags: [bitrix, styles, template-styles, styles-css, visual-editor]
 ## Границы
 
 - Покрывает: разделение `template_styles.css` и `styles.css`, файл `.styles.php`, стили визуального редактора, параметр `EDITOR_STYLES`, правку стилей в админке.
-- Не покрывает: стили шаблонов компонентов и JS-расширений, подключение CSS через `Asset`.
-- Смежное — `@docs/cms-basics/styles/css-placement.md`, `@docs/cms-basics/styles/connect-and-optimize.md`.
+- Не покрывает: стили шаблонов компонентов и JS-расширений, подключение CSS через `Asset`. Смежное: `@docs/cms-basics/styles/css-placement.md`, `@docs/cms-basics/styles/connect-and-optimize.md`.
 
 ## Как выбрать
 

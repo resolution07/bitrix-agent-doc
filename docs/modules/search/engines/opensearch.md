@@ -18,8 +18,7 @@ tags: [bitrix, search, engines, opensearch, security]
 ## Границы
 
 - Покрывает: движок `opensearch`, параметры `opensearch_connection`, `opensearch_user`, `opensearch_password`, `opensearch_index`, анализаторы сайтов и права учетной записи.
-- Не покрывает: сравнение движков и порядок переключения.
-- Смежное — `@docs/modules/search/engines/comparison.md`, `@docs/modules/search/engines/switch-and-diagnostics.md`.
+- Не покрывает: сравнение движков и порядок переключения. Смежное: `@docs/modules/search/engines/comparison.md`, `@docs/modules/search/engines/switch-and-diagnostics.md`.
 
 ## Параметры
 

@@ -33,8 +33,7 @@ tags: [bitrix, highloadblock, files, cfile, update, upload]
 ## Границы
 
 - Покрывает: файловые пользовательские поля — `CFile::MakeFileArray()`, `old_id`, `del`, `UPLOAD_ERR_NO_FILE`, замену набора файлов.
-- Не покрывает: создание файлового поля, общие операции добавления и изменения записей.
-- Смежное — `@docs/modules/highloadblocks/records/write.md`: добавление и изменение; `@docs/modules/highloadblocks/manage/custom-fields.md`: создание поля.
+- Не покрывает: создание файлового поля, общие операции добавления и изменения записей. Смежное: `@docs/modules/highloadblocks/records/write.md`: добавление и изменение; `@docs/modules/highloadblocks/manage/custom-fields.md`: создание поля.
 
 ## Параметры
 

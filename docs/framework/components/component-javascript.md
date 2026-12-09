@@ -19,8 +19,7 @@ Bitrix автоматически подключает `script.js` из папк
 ## Границы
 
 - Покрывает: `script.js` шаблона, `BX.namespace()`, класс `BX.Project.*`, инициализацию через `BX.ready()` и `Json::encode()`.
-- Не покрывает: серверную логику компонента и языковые файлы.
-- Смежное — `@docs/framework/components/component-conventions.md` — правила компонента; `@docs/framework/components/component-structure.md` — структура папки.
+- Не покрывает: серверную логику компонента и языковые файлы. Смежное: `@docs/framework/components/component-conventions.md` — правила компонента; `@docs/framework/components/component-structure.md` — структура папки.
 
 ## Как выбрать
 

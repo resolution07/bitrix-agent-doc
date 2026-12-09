@@ -18,8 +18,7 @@ tags: [bitrix, ui, dialogs, messagebox, javascript, events]
 ## Границы
 
 - Покрывает: обработчики `onOk`, `onCancel`, `onYes`, `onNo`, их аргументы и результат, методы `show()`, `close()`, `setTitle()`, `setMessage()`, `set*Caption()`.
-- Не покрывает: наборы кнопок `MessageBoxButtons`, создание окна и его параметры.
-- Смежное — `@docs/ui/dialogs/messagebox.md`; кнопки — `@docs/ui/controls/buttons-overview.md`.
+- Не покрывает: наборы кнопок `MessageBoxButtons`, создание окна и его параметры. Смежное: `@docs/ui/dialogs/messagebox.md`; кнопки — `@docs/ui/controls/buttons-overview.md`.
 
 ## Как выбрать
 

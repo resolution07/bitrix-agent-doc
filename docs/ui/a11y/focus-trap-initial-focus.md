@@ -18,8 +18,7 @@ tags: [bitrix, ui, a11y, focus, focus-trap, initial-focus, javascript]
 ## Границы
 
 - Покрывает: `initialFocus`, `forceInitialFocus`, `startBoundary`, `endBoundary`, методы `applyInitialFocus()` и `focus*()` ловушки.
-- Не покрывает: `restoreFocus`, изоляцию через `inert`, жизненный цикл ловушки.
-- Смежное — `@docs/ui/a11y/focus-trap.md`, `@docs/ui/a11y/focus-trap-options.md`.
+- Не покрывает: `restoreFocus`, изоляцию через `inert`, жизненный цикл ловушки. Смежное: `@docs/ui/a11y/focus-trap.md`, `@docs/ui/a11y/focus-trap-options.md`.
 
 ## Как выбрать
 

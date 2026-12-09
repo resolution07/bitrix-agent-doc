@@ -22,8 +22,7 @@ tags: [bitrix, sale, properties, catalog, basket, profile]
 ## Границы
 
 - Покрывает: различие свойств заказа, товара и профиля покупателя, `BasketItem::getPropertyCollection()` и API профилей.
-- Не покрывает: устройство свойств заказа и заполнение нового заказа.
-- Смежное — `@docs/modules/sale/accounts/overview.md` и `@docs/modules/sale/properties/overview.md`.
+- Не покрывает: устройство свойств заказа и заполнение нового заказа. Смежное: `@docs/modules/sale/accounts/overview.md` и `@docs/modules/sale/properties/overview.md`.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ Legacy-режим использует готовые методы: `get()`, `po
 ## Границы
 
 - Покрывает: legacy-методы `HttpClient` — `get()`, `post()`, `download()`, `query()`, `getStatus()`, `getHeaders()`, `getError()`, `setHeader()`, cookies, `shouldFetchBody()`.
-- Не покрывает: параметры клиента в `.settings.php`, запросы PSR-18.
-- Смежное — `@docs/advanced/http-client/configuration.md`, `@docs/advanced/http-client/psr18-mode.md`.
+- Не покрывает: параметры клиента в `.settings.php`, запросы PSR-18. Смежное: `@docs/advanced/http-client/configuration.md`, `@docs/advanced/http-client/psr18-mode.md`.
 
 ## Как выбрать
 

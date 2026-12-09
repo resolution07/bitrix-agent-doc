@@ -19,8 +19,7 @@ cookie в межсайтовых или внутрисайтовых запро�
 ## Границы
 
 - Покрывает: атрибут `SameSite` — значения `None`, `Strict`, `Lax`, установку через `setcookie` и `Bitrix\Main\Web\Cookie`.
-- Не покрывает: CSRF-токены и префильтры AJAX-действий контроллера.
-- Смежное — `@docs/security/csrf.md`; шифрованные cookie — `@docs/security/secure-cookies.md`.
+- Не покрывает: CSRF-токены и префильтры AJAX-действий контроллера. Смежное: `@docs/security/csrf.md`; шифрованные cookie — `@docs/security/secure-cookies.md`.
 
 ## Как выбрать
 

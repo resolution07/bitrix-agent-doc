@@ -22,8 +22,7 @@ tags: [bitrix, messenger, configuration, settings, brokers, queues]
 ## Границы
 
 - Покрывает: секцию `messenger` в `.settings.php` — `run_mode`, `brokers` с `table` и `module`, `queues` с `handler`, `broker`, `limit`, `total_processing_limit`, `retry_strategy`.
-- Не покрывает: запуск воркера и алгоритм повторной обработки.
-- Смежное — `@docs/framework/messenger/messenger-overview.md`, `@docs/framework/messenger/retry-and-limits.md`.
+- Не покрывает: запуск воркера и алгоритм повторной обработки. Смежное: `@docs/framework/messenger/messenger-overview.md`, `@docs/framework/messenger/retry-and-limits.md`.
 
 ## Как выбрать
 

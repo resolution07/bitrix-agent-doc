@@ -28,8 +28,7 @@ tags: [bitrix, security, csrf, controllers, actionfilter, ajax]
 ## Границы
 
 - Покрывает: префильтры `Authentication`, `HttpMethod`, `Csrf` в `configureActions()`, область `SCOPE_AJAX`, `BX.ajax.runAction()`.
-- Не покрывает: CSRF-токены в обычных формах и атрибут cookie `SameSite`.
-- Смежное — `@docs/security/csrf.md`; проверка прав — `@docs/security/access-control-code-checks.md`.
+- Не покрывает: CSRF-токены в обычных формах и атрибут cookie `SameSite`. Смежное: `@docs/security/csrf.md`; проверка прав — `@docs/security/access-control-code-checks.md`.
 
 ## Как выбрать
 

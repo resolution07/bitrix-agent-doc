@@ -16,8 +16,7 @@ tags: [bitrix, ui, sidepanel, parameters, javascript]
 ## Границы
 
 - Покрывает: параметры `open(url, options)` — `width`, `startPosition`, `animationDuration`, `overlayOpacity`, `requestMethod`, `requestParams`, `cacheable`, `title`, `allowChangeHistory`, `printable`.
-- Не покрывает: открытие панели, события и управление стеком.
-- Смежное — `@docs/ui/main/sidepanel-open.md`; `@docs/ui/main/sidepanel-events-and-anchors.md`.
+- Не покрывает: открытие панели, события и управление стеком. Смежное: `@docs/ui/main/sidepanel-open.md`; `@docs/ui/main/sidepanel-events-and-anchors.md`.
 
 ## Как выбрать
 

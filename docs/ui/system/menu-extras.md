@@ -18,8 +18,7 @@ tags: [bitrix, ui, menu, javascript, submenu]
 ## Границы
 
 - Покрывает: параметры пункта — `subtitle`, `badgeText`, `isSelected`, `isLocked`, `counter`, `extraIcon`, `subMenu`, `uiButtonOptions`.
-- Не покрывает: создание меню, значения оформления, методы меню.
-- Смежное — `@docs/ui/system/menu.md`; кнопки — `@docs/ui/controls/buttons-overview.md`.
+- Не покрывает: создание меню, значения оформления, методы меню. Смежное: `@docs/ui/system/menu.md`; кнопки — `@docs/ui/controls/buttons-overview.md`.
 
 ## Как выбрать
 

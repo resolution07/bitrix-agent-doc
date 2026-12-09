@@ -22,8 +22,7 @@ tags: [bitrix, humanresources, builders, sorting, cache, select]
 ## Границы
 
 - Покрывает: `NodeSort`, `NodeMemberSort`, условия `First` и `Last`, `setSelect()`, `setCacheTtl()`.
-- Не покрывает: общие методы билдера и ограничение выборки фильтрами.
-- Смежное — `@docs/modules/humanresources/builders/overview.md`: общие методы; `@docs/modules/humanresources/performance/optimization.md`: кеш и пагинация.
+- Не покрывает: общие методы билдера и ограничение выборки фильтрами. Смежное: `@docs/modules/humanresources/builders/overview.md`: общие методы; `@docs/modules/humanresources/performance/optimization.md`: кеш и пагинация.
 
 ## Как выбрать
 

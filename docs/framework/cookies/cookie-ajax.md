@@ -22,8 +22,7 @@ tags: [bitrix, cookies, ajax, controllers, csrf, crypto]
 ## Границы
 
 - Покрывает: установку cookie из AJAX-действия через `addCookie()`, `DisablePrefilters` для гостей, `CryptoCookie` и ключ `crypto_key`.
-- Не покрывает: базовые операции с cookie и полный набор параметров cookie.
-- Смежное — `@docs/framework/cookies/cookie-basics.md`, `@docs/security/csrf-controller-actions.md`.
+- Не покрывает: базовые операции с cookie и полный набор параметров cookie. Смежное: `@docs/framework/cookies/cookie-basics.md`, `@docs/security/csrf-controller-actions.md`.
 
 ## Как выбрать
 

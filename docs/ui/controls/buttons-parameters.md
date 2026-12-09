@@ -14,8 +14,7 @@ tags: [bitrix, ui, buttons, javascript, parameters]
 ## Границы
 
 - Покрывает: параметры конструктора `Button` — `text`, `id`, `onclick`, `events`, `menu`, `props`, `dataset`, `tag`, `link`, `size`, `color`, `icon`, `state`.
-- Не покрывает: методы изменения кнопки, стили Air Design, наборы значений `ButtonColor` и `ButtonSize`.
-- Смежное — `@docs/ui/controls/buttons-methods.md`, `@docs/ui/controls/buttons-colors.md`.
+- Не покрывает: методы изменения кнопки, стили Air Design, наборы значений `ButtonColor` и `ButtonSize`. Смежное: `@docs/ui/controls/buttons-methods.md`, `@docs/ui/controls/buttons-colors.md`.
 
 ## Как выбрать
 

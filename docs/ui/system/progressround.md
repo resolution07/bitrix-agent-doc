@@ -14,8 +14,7 @@ tags: [bitrix, ui, progress, progressround, javascript]
 ## Границы
 
 - Покрывает: `ProgressRound` — `value`, `maxValue`, `width`, `lineSize`, `color`, `statusType` и значения `ProgressRound.Status`.
-- Не покрывает: Air Design, вращение и методы кольца, горизонтальную полосу.
-- Смежное — `@docs/ui/system/progressround-air.md`; полоса — `@docs/ui/system/progressbar.md`.
+- Не покрывает: Air Design, вращение и методы кольца, горизонтальную полосу. Смежное: `@docs/ui/system/progressround-air.md`; полоса — `@docs/ui/system/progressbar.md`.
 
 ## Как выбрать
 

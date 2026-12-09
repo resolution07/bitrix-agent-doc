@@ -20,8 +20,7 @@ tags: [bitrix, d7, autoloading, loader, modules]
 ## Границы
 
 - Покрывает: `Loader::includeModule()`, `requireModule()`, `setRequireThrowException()`, поиск модуля в `/local/modules/` и `/bitrix/modules/`, роль `include.php`.
-- Не покрывает: соглашение о классах модуля и явную регистрацию классов.
-- Смежное — `@docs/framework/autoloading/module-classes.md` — классы в `lib/`; `@docs/framework/autoloading/custom-autoloading.md` — регистрация классов.
+- Не покрывает: соглашение о классах модуля и явную регистрацию классов. Смежное: `@docs/framework/autoloading/module-classes.md` — классы в `lib/`; `@docs/framework/autoloading/custom-autoloading.md` — регистрация классов.
 
 ## Как выбрать
 

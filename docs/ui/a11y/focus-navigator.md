@@ -16,8 +16,7 @@ tags: [bitrix, ui, a11y, focus, focus-navigator, javascript]
 ## Границы
 
 - Покрывает: `getFirst()`, `getLast()`, `getNext()`, `getPrevious()` — поиск элементов без перемещения фокуса.
-- Не покрывает: перемещение и возврат фокуса, параметры обхода, клавиатурную навигацию зоны.
-- Смежное — `@docs/ui/a11y/focus-navigator-move.md`, `@docs/ui/a11y/focus-zone.md`.
+- Не покрывает: перемещение и возврат фокуса, параметры обхода, клавиатурную навигацию зоны. Смежное: `@docs/ui/a11y/focus-navigator-move.md`, `@docs/ui/a11y/focus-zone.md`.
 
 ## Как выбрать
 

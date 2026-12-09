@@ -20,8 +20,7 @@ tags: [bitrix, crm, relations, relationmanager, binditems]
 ## Границы
 
 - Покрывает: `bindItems()`, `areItemsBound()`, `unbindItems()` и коды ошибок связывания и отвязки.
-- Не покрывает: родителя смарт-процесса и идентификаторы элементов.
-- Смежное — `@docs/modules/crm/relations/smart-process-parent.md`: родитель смарт-процесса; `@docs/modules/crm/relations/identifiers.md`: идентификаторы.
+- Не покрывает: родителя смарт-процесса и идентификаторы элементов. Смежное: `@docs/modules/crm/relations/smart-process-parent.md`: родитель смарт-процесса; `@docs/modules/crm/relations/identifiers.md`: идентификаторы.
 
 ## Как выбрать
 

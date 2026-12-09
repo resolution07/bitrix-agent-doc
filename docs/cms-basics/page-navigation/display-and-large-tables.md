@@ -28,8 +28,7 @@ $APPLICATION->IncludeComponent('bitrix:main.pagenavigation', '.default', [
 ## Границы
 
 - Покрывает: `main.pagenavigation` и шаблоны `.default`, `admin`, `grid`, `modern`, `main.ui.grid`, параметры `SEF_MODE`, `SHOW_ALWAYS`, `SHOW_COUNT`, навигацию без COUNT.
-- Не покрывает: настройку объекта `PageNavigation`, сборку URL через `addParams()`.
-- Смежное — `@docs/cms-basics/page-navigation/overview.md`, `@docs/cms-basics/page-navigation/class-pagenavigation.md`.
+- Не покрывает: настройку объекта `PageNavigation`, сборку URL через `addParams()`. Смежное: `@docs/cms-basics/page-navigation/overview.md`, `@docs/cms-basics/page-navigation/class-pagenavigation.md`.
 
 ## Как выбрать
 

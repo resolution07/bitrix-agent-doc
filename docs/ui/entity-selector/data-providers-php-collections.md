@@ -18,9 +18,7 @@ tags: [bitrix, ui, entity-selector, providers, recent-items, php]
 ## Границы
 
 - Покрывает: `RecentCollection` и `RecentItem` — `add()`, `get()`, `getByItem()`, `clear()`, поля `loaded`, `available`, `lastUseDate` и сериализацию.
-- Не покрывает: клиентскую вкладку `recents`, лимиты недавних и методы серверного `Dialog`.
-- Смежное — `@docs/ui/entity-selector/dialog-recent-items.md`: история выбора в JavaScript.
-- Смежное — `@docs/ui/entity-selector/data-providers-php-dialog.md`: методы серверного `Dialog`.
+- Не покрывает: клиентскую вкладку `recents`, лимиты недавних и методы серверного `Dialog`. Смежное: `@docs/ui/entity-selector/dialog-recent-items.md`: история выбора в JavaScript; `@docs/ui/entity-selector/data-providers-php-dialog.md`: методы серверного `Dialog`.
 
 ## Как выбрать
 

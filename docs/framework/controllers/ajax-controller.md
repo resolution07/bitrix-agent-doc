@@ -22,8 +22,7 @@ AJAX-действия без собственной настройки филь�
 ## Границы
 
 - Покрывает: секцию `controllers` в `.settings.php`, `defaultNamespace`, идентификатор `vendor:module.ControllerName.actionName`, вызов `BX.ajax.runAction()`.
-- Не покрывает: HTTP-маршруты и рендеринг HTML-ответов, состав и настройку фильтров доступа.
-- Смежное — `@docs/framework/controllers/controller-basics.md`, `@docs/framework/filters/security-filters.md`.
+- Не покрывает: HTTP-маршруты и рендеринг HTML-ответов, состав и настройку фильтров доступа. Смежное: `@docs/framework/controllers/controller-basics.md`, `@docs/framework/filters/security-filters.md`.
 
 ## Как выбрать
 

@@ -24,8 +24,7 @@ tags: [bitrix, d7, response, json, files, converter]
 ## Границы
 
 - Покрывает: `AjaxJson`, `Json`, `Component`, `BFile`, `ResizedImage`, `Zip/Archive`, `Redirect`, `Converter` с битовыми масками.
-- Не покрывает: рендеринг HTML из контроллера и общую настройку `HttpResponse`.
-- Смежное — `@docs/framework/controllers/responses.md`, `@docs/framework/request-response/response.md`.
+- Не покрывает: рендеринг HTML из контроллера и общую настройку `HttpResponse`. Смежное: `@docs/framework/controllers/responses.md`, `@docs/framework/request-response/response.md`.
 
 ## Как выбрать
 

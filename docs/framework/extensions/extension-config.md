@@ -20,8 +20,7 @@ tags: [bitrix, extensions, bundle-config, config-php, javascript]
 ## Границы
 
 - Покрывает: параметры `bundle.config.js` — `input`, `output`, `namespace`, `concat`, `treeshake`, `cssImages` — и параметры `config.php`: `js`, `css`, `rel`, `lang`, `skip_core`, `oninit`, `settings`.
-- Не покрывает: структуру директорий расширения и подключение расширения на странице.
-- Смежное — `@docs/framework/extensions/extension-structure.md`, `@docs/framework/extensions/extension-usage.md`.
+- Не покрывает: структуру директорий расширения и подключение расширения на странице. Смежное: `@docs/framework/extensions/extension-structure.md`, `@docs/framework/extensions/extension-usage.md`.
 
 ## Как выбрать
 

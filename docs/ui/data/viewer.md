@@ -24,8 +24,7 @@ tags: [bitrix, ui, viewer, php, javascript, files]
 ## Границы
 
 - Покрывает: расширение `ui.viewer`, `\Bitrix\Main\UI\Viewer\ItemAttributes` (`buildByFileId`, `tryBuildByFileId`, `buildByFileData`, `buildAsUnknownType`), атрибуты `data-viewer*`, `setTitle()`.
-- Не покрывает: точку отдачи файла, группы и действия, форматы.
-- Смежное — `@docs/ui/data/viewer-endpoint.md`; группы — `@docs/ui/data/viewer-groups-actions.md`.
+- Не покрывает: точку отдачи файла, группы и действия, форматы. Смежное: `@docs/ui/data/viewer-endpoint.md`; группы — `@docs/ui/data/viewer-groups-actions.md`.
 
 ## Как выбрать
 

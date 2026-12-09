@@ -14,8 +14,7 @@ tags: [bitrix, ui, toolbar, php, filter, html]
 ## Границы
 
 - Покрывает: `addFilter()`, `setFilter()`, `getFilter()`, методы своего HTML, звезду избранного, копирование ссылки, фокус-режим и `disable()`.
-- Не покрывает: заголовок панели, кнопки и их места, компонент и JavaScript API.
-- Смежное — `@docs/ui/controls/toolbar.md`, `@docs/ui/controls/toolbar-buttons.md`.
+- Не покрывает: заголовок панели, кнопки и их места, компонент и JavaScript API. Смежное: `@docs/ui/controls/toolbar.md`, `@docs/ui/controls/toolbar-buttons.md`.
 
 ## Как выбрать
 

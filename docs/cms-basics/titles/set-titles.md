@@ -22,8 +22,7 @@ tags: [bitrix, titles, settitle, setpageproperty, gettitle]
 ## Границы
 
 - Покрывает: установку заголовка через публичный и административный интерфейс, `SetTitle()`, `SetPageProperty('title', ...)`, получение через `GetTitle()`.
-- Не покрывает: вывод заголовков в шаблоне и приоритет, назначение свойств страницы.
-- Смежное — `@docs/cms-basics/titles/output-and-priority.md`, `@docs/cms-basics/properties/set-and-get.md`.
+- Не покрывает: вывод заголовков в шаблоне и приоритет, назначение свойств страницы. Смежное: `@docs/cms-basics/titles/output-and-priority.md`, `@docs/cms-basics/properties/set-and-get.md`.
 
 ## Как выбрать
 

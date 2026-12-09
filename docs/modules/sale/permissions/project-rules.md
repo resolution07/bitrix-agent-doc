@@ -19,8 +19,7 @@ tags: [bitrix, sale, permissions, business-rules, background, security]
 ## Границы
 
 - Покрывает: порядок проверок перед изменением заказа, бизнес-правила проекта и условия доверенного системного процесса.
-- Не покрывает: уровни доступа модуля и матрицу прав статусов.
-- Смежное — `@docs/modules/sale/permissions/overview.md` и `@docs/modules/sale/performance/batch-processing.md`.
+- Не покрывает: уровни доступа модуля и матрицу прав статусов. Смежное: `@docs/modules/sale/permissions/overview.md` и `@docs/modules/sale/performance/batch-processing.md`.
 
 ## Параметры
 

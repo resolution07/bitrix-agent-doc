@@ -16,8 +16,7 @@ tags: [bitrix, sale, permissions, access, statuses, security]
 ## Границы
 
 - Покрывает: уровни доступа `D`, `P`, `U`, `W`, доступ к сайту, операции и переходы статусов, отсутствие автоматической проверки в объектном API.
-- Не покрывает: проверку конкретного заказа и матрицу прав статусов.
-- Смежное — `@docs/modules/sale/permissions/order-checks.md` и `@docs/modules/sale/permissions/status-matrix.md`.
+- Не покрывает: проверку конкретного заказа и матрицу прав статусов. Смежное: `@docs/modules/sale/permissions/order-checks.md` и `@docs/modules/sale/permissions/status-matrix.md`.
 
 ## Параметры
 

@@ -20,8 +20,7 @@ tags: [bitrix, debug, logging, d7, profiling]
 ## Границы
 
 - Покрывает: `Bitrix\Main\Diag\Debug` — `writeToFile()`, `dump()`, `dumpToFile()`, `startTimeLabel()`, `endTimeLabel()`, `getTimeLabels()`, путь `__bx_log.log`.
-- Не покрывает: штатное логирование через `Logger` и форматтеры, визуальную панель отладки.
-- Смежное — `@docs/advanced/debug/sql-tracker.md`, `@docs/advanced/logger/overview-and-loggers.md`.
+- Не покрывает: штатное логирование через `Logger` и форматтеры, визуальную панель отладки. Смежное: `@docs/database/sql-tracker.md`, `@docs/advanced/logger/overview-and-loggers.md`.
 
 ## Параметры
 
@@ -114,5 +113,5 @@ Debug::writeToFile($data, 'debug', 'local/logs/debug.log');
 
 ## Связанные разделы
 
-- @docs/advanced/debug/sql-tracker.md — отслеживание SQL-запросов.
+- @docs/database/sql-tracker.md — отслеживание SQL-запросов.
 - @docs/advanced/logger/overview-and-loggers.md — штатное логирование через `Logger`.

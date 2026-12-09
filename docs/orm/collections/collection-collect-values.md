@@ -21,8 +21,7 @@ tags: [bitrix, d7, orm, collection, collectvalues, values]
 ## Границы
 
 - Покрывает: `collectValues()` с режимами `Values::ACTUAL`, `CURRENT`, `ALL`, маску `FieldTypeMask` и рекурсивный обход связей.
-- Не покрывает: методы `get*List()` и `get*Collection()`, состояния одного объекта.
-- Смежное — `@docs/orm/objects/object-states.md`, `@docs/orm/objects/object-collect-values.md`.
+- Не покрывает: методы `get*List()` и `get*Collection()`, состояния одного объекта. Смежное: `@docs/orm/objects/object-states.md`, `@docs/orm/objects/object-collect-values.md`.
 
 ## Как выбрать
 

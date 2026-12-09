@@ -18,8 +18,7 @@ tags: [bitrix, ui, progress, javascript, ui-progressbar]
 ## Границы
 
 - Покрывает: выбор между `ui.progressbar` и `ui.progressround`, подключение, глобальные имена, `value` и `maxValue`, отсутствие ARIA и серверного API.
-- Не покрывает: параметры и методы полосы, параметры и методы кольца, Air Design.
-- Смежное — `@docs/ui/system/progressbar.md`; кольцо — `@docs/ui/system/progressround.md`.
+- Не покрывает: параметры и методы полосы, параметры и методы кольца, Air Design. Смежное: `@docs/ui/system/progressbar.md`; кольцо — `@docs/ui/system/progressround.md`.
 
 ## Как выбрать
 

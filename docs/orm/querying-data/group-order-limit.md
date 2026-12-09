@@ -25,8 +25,7 @@ tags: [bitrix, d7, orm, getlist, pagination, sorting]
 ## Границы
 
 - Покрывает: параметры `group`, `order`, `limit`, `offset` и `count_total` с `getCount()` в `getList`.
-- Не покрывает: состав полей `select`, фильтры и вычисляемые поля `runtime`.
-- Смежное — `@docs/orm/querying-data/getlist-basics.md`, `@docs/orm/querying-data/runtime-expressions.md`.
+- Не покрывает: состав полей `select`, фильтры и вычисляемые поля `runtime`. Смежное: `@docs/orm/querying-data/getlist-basics.md`, `@docs/orm/querying-data/runtime-expressions.md`.
 
 ## Как выбрать
 

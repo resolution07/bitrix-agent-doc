@@ -16,8 +16,7 @@ tags: [bitrix, encoding, utf8, culture, configuration]
 ## Границы
 
 - Покрывает: уровни кодировки — PHP-окружение, `utf_mode`, `Culture`, константы `BX_UTF`, `SITE_CHARSET`, `LANG_CHARSET`, соединение с БД; порядок загрузки ядра и `getCharset()`.
-- Не покрывает: чек-лист настройки UTF-8, конвертацию старого проекта.
-- Смежное — `@docs/advanced/encoding/utf8-setup.md`, `@docs/advanced/encoding/convert-project.md`.
+- Не покрывает: чек-лист настройки UTF-8, конвертацию старого проекта. Смежное: `@docs/advanced/encoding/utf8-setup.md`, `@docs/advanced/encoding/convert-project.md`.
 
 ## Параметры
 

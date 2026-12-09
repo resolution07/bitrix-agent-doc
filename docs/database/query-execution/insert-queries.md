@@ -16,8 +16,7 @@ tags: [bitrix, d7, database, insert, add, addmulti]
 ## Границы
 
 - Покрывает: `add()`, `addMulti()`, преобразование значений и проверку существования столбцов.
-- Не покрывает: SELECT-запросы и DDL-операции со схемой.
-- Смежное — `@docs/database/query-execution/select-queries.md`, `@docs/database/query-execution/table-operations.md`.
+- Не покрывает: SELECT-запросы и DDL-операции со схемой. Смежное: `@docs/database/query-execution/select-queries.md`, `@docs/database/query-execution/table-operations.md`.
 
 ## Как выбрать
 

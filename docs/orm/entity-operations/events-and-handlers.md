@@ -43,8 +43,7 @@ SQL-запросом и после успешной операции. Испол
 ## Границы
 
 - Покрывает: события `OnBeforeAdd`, `OnAdd`, `OnAfterAdd`, `OnBeforeUpdate`, `OnBeforeDelete` и три способа регистрации через `EventManager`.
-- Не покрывает: `modifyFields`, `unsetFields` и `addError` в обработчиках.
-- Смежное — `@docs/orm/entity-operations/events-modify-and-errors.md`, `@docs/orm/entity-operations/crud-add.md`.
+- Не покрывает: `modifyFields`, `unsetFields` и `addError` в обработчиках. Смежное: `@docs/orm/entity-operations/events-modify-and-errors.md`, `@docs/orm/entity-operations/crud-add.md`.
 
 ## Как выбрать
 

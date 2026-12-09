@@ -34,8 +34,7 @@ tags: [bitrix, d7, orm, object, methods, magic]
 ## Границы
 
 - Покрывает: именованные методы `getTitle`, `setTitle`, `remindActualTitle`, `resetTitle`, универсальные `get` и `set` и магический `__call`.
-- Не покрывает: чтение `runtime`-полей и дозагрузку через `fill()`.
-- Смежное — `@docs/orm/objects/read-object-values.md` — чтение значений; `@docs/orm/objects/fill-object.md` — метод `fill()`.
+- Не покрывает: чтение `runtime`-полей и дозагрузку через `fill()`. Смежное: `@docs/orm/objects/read-object-values.md` — чтение значений; `@docs/orm/objects/fill-object.md` — метод `fill()`.
 
 ## Как выбрать
 

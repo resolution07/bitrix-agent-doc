@@ -26,8 +26,7 @@ tags: [bitrix, crm, overview, sales, api]
 ## Границы
 
 - Покрывает: назначение модуля `crm`, путь продажи от обращения до заказа, задачи PHP API и ограничения облачной версии.
-- Не покрывает: перечень объектов CRM и выбор между PHP API и REST.
-- Смежное — `@docs/modules/crm/overview/crm-objects.md`: объекты CRM; `@docs/modules/crm/overview/choose-api.md`: выбор API.
+- Не покрывает: перечень объектов CRM и выбор между PHP API и REST. Смежное: `@docs/modules/crm/overview/crm-objects.md`: объекты CRM; `@docs/modules/crm/overview/choose-api.md`: выбор API.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ tags: [bitrix, crm, items, update, operation]
 ## Границы
 
 - Покрывает: `getItem()`, `set()`, `canUpdateItem()`, `getUpdateOperation()->launch()` и повтор после ошибки.
-- Не покрывает: состав наблюдателей и подготовку значений полей.
-- Смежное — `@docs/modules/crm/items/observers.md`: наблюдатели; `@docs/modules/crm/fields/prepare-values.md`: значения полей.
+- Не покрывает: состав наблюдателей и подготовку значений полей. Смежное: `@docs/modules/crm/items/observers.md`: наблюдатели; `@docs/modules/crm/fields/prepare-values.md`: значения полей.
 
 ## Как выбрать
 

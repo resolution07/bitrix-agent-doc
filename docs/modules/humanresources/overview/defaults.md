@@ -39,8 +39,7 @@ tags: [bitrix, humanresources, defaults, nodes, reference]
 ## Границы
 
 - Покрывает: значения по умолчанию для `nodeTypes`, активности, `depthLevel` и `structureId` в методах сервисов и билдеров.
-- Не покрывает: параметры выборки отдельных методов и диагностику пустых результатов.
-- Смежное — `@docs/modules/humanresources/nodes/configure-query.md`: параметры выборки; `@docs/modules/humanresources/performance/optimization.md`: ограничение объема.
+- Не покрывает: параметры выборки отдельных методов и диагностику пустых результатов. Смежное: `@docs/modules/humanresources/nodes/configure-query.md`: параметры выборки; `@docs/modules/humanresources/performance/optimization.md`: ограничение объема.
 
 ## Параметры
 

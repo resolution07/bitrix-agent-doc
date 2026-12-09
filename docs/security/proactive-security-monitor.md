@@ -21,8 +21,7 @@ tags: [bitrix, security, proactive-security, monitor, updates, firewall]
 ## Границы
 
 - Покрывает: Монитор проактивной защиты с версии 24.0.0, статус безопасности, историю защиты и график отраженных атак.
-- Не покрывает: установку обновлений продукта и настройки модуля.
-- Смежное — `@docs/security/proactive-security.md`; сканер — `@docs/security/security-scanner.md`.
+- Не покрывает: установку обновлений продукта и настройки модуля. Смежное: `@docs/security/proactive-security.md`; сканер — `@docs/security/security-scanner.md`.
 
 ## Параметры
 

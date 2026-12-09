@@ -20,8 +20,7 @@ tags: [bitrix, documentgenerator, document, example, getfile, template]
 ## Границы
 
 - Покрывает: полный сценарий: `Template::loadById()`, `setSourceType()`, `Document::createByTemplate()`, `hasAccess()`, `setValues()`, `getFile(false)`.
-- Не покрывает: детали создания и обновления документа, производные форматы.
-- Смежное — `@docs/modules/documentgenerator/documents/create-and-save.md`; `@docs/modules/documentgenerator/files/pdf-jpg.md`.
+- Не покрывает: детали создания и обновления документа, производные форматы. Смежное: `@docs/modules/documentgenerator/documents/create-and-save.md`; `@docs/modules/documentgenerator/files/pdf-jpg.md`.
 
 ## Как выбрать
 

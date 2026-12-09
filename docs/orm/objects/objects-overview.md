@@ -32,8 +32,7 @@ tags: [bitrix, d7, orm, object, fetchobject]
 ## Границы
 
 - Покрывает: класс объекта и экземпляр записи, `fetchObject()`, чтение и запись через `getTitle()` и `setTitle()`.
-- Не покрывает: класс `EO_Book` и выборку набора строк через `getList()`.
-- Смежное — `@docs/orm/objects/object-class.md` — класс `EO_Book`; `@docs/orm/querying-data/getlist-basics.md` — `fetch()` и `fetchAll()`.
+- Не покрывает: класс `EO_Book` и выборку набора строк через `getList()`. Смежное: `@docs/orm/objects/object-class.md` — класс `EO_Book`; `@docs/orm/querying-data/getlist-basics.md` — `fetch()` и `fetchAll()`.
 
 ## Как выбрать
 

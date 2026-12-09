@@ -16,8 +16,7 @@ tags: [bitrix, ui, chip, design, reference]
 ## Границы
 
 - Покрывает: `ChipDesign` — контурные, светлые, плотные, инвертированные и теневые варианты, а также `ShadowDisabled` и `Disabled`.
-- Не покрывает: создание чипа, размеры `ChipSize`, методы изменения оформления.
-- Смежное — `@docs/ui/system/chip.md`; методы — `@docs/ui/system/chip-methods.md`.
+- Не покрывает: создание чипа, размеры `ChipSize`, методы изменения оформления. Смежное: `@docs/ui/system/chip.md`; методы — `@docs/ui/system/chip-methods.md`.
 
 ## Как выбрать
 

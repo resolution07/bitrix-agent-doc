@@ -18,8 +18,7 @@ tags: [bitrix, ui, stepprocessing, php, component, ajax]
 ## Границы
 
 - Покрывает: конечную точку `component`, режимы `componentMode` `class` и `ajax`, метод `callAction(name)` и отдачу готового файла через `DOWNLOAD_LINK`.
-- Не покрывает: параметры процесса и очередь шагов.
-- Смежное — `@docs/ui/process/stepprocessing.md`; `@docs/ui/process/stepprocessing-queue.md`.
+- Не покрывает: параметры процесса и очередь шагов. Смежное: `@docs/ui/process/stepprocessing.md`; `@docs/ui/process/stepprocessing-queue.md`.
 
 ## Как выбрать
 

@@ -18,11 +18,12 @@ SQL-запросов:
 
 Трекинг автоматически останавливается при завершении скрипта.
 
+Используйте трекер, когда нужно найти медленные запросы, лишние обращения в цикле (N+1) или убедиться, что ORM не выполняет неожиданных выборок. Каждый запрос представлен объектом `Bitrix\Main\Diag\SqlTrackerQuery`.
+
 ## Границы
 
-- Покрывает: `SqlTracker` — `startTracker`, `getQueries`, `getCounter`, `getTime`, `setDepthBackTrace`, `startFileLog` и `stopFileLog`.
-- Не покрывает: поиск медленных запросов в мониторе производительности и настройку репликации.
-- Смежное — `@docs/database/query-execution/select-queries.md`, `@docs/performance/query-optimization/indexes.md`.
+- Покрывает: `SqlTracker` — `startTracker`, `getTracker`, `stopTracker`, `getQueries`, `getCounter`, `getTime`, `setDepthBackTrace`, `startFileLog`, `stopFileLog` и `SqlTrackerQuery`.
+- Не покрывает: поиск медленных запросов в мониторе производительности, визуальную панель отладки и настройку репликации. Смежное: `@docs/advanced/debug/debug-panel.md` — визуальная статистика; `@docs/database/query-execution/select-queries.md` — выполнение запросов и `binds`.
 
 ## Как выбрать
 
@@ -40,6 +41,9 @@ $tracker = \Bitrix\Main\Application::getConnection()->startTracker(true);
 
 - `true` — начинает новый трекинг и прерывает предыдущий.
 - `false` — продолжает текущий трекинг.
+- `$connection->getTracker()` — возвращает объект трекера с собранными данными.
+- `$connection->stopTracker()` — останавливает отслеживание.
+- `SqlTrackerQuery::getSql()` и `getTime()` — текст запроса и время выполнения.
 
 Дополнительные методы:
 
@@ -99,6 +103,27 @@ usort($queries, fn($a, $b) => $b->getTime() <=> $a->getTime());
 $slowestQueries = array_slice($queries, 0, 3); // Получаем три самых медленных запроса
 ```
 
+**Пример.** Проверить, не порождает ли ORM лишние запросы в цикле (N+1).
+
+```php
+$connection = \Bitrix\Main\Application::getConnection();
+
+$connection->startTracker();
+
+$items = \Bitrix\Iblock\ElementTable::getList([
+    'filter' => ['=IBLOCK_ID' => 5],
+    'limit' => 5,
+])->fetchAll();
+
+$tracker = $connection->getTracker();
+$connection->stopTracker();
+
+foreach ($tracker->getQueries() as $query)
+{
+    echo $query->getSql() . ' — ' . round($query->getTime(), 5) . ' сек.';
+}
+```
+
 Записать лог трекера в файл можно с помощью методов `startFileLog` и
 `stopFileLog`:
 
@@ -123,11 +148,26 @@ $connection->query("SELECT * FROM b_module_to_module");
 $tracker->stopFileLog();
 ```
 
+## Антипаттерны
+
+### ❌ Трекинг на каждом запросе в production
+```php
+// ПЛОХО
+$connection->startTracker(); // без условия и остановки
+```
+**Почему плохо:** трекер хранит все запросы в памяти, что увеличивает потребление ресурсов на рабочем сайте.
+**Как надо:** включать трекинг только на время диагностики, обязательно вызывать `stopTracker()` и не оставлять его в постоянном коде.
+
+### ❌ Поиск медленных запросов без сортировки
+**Почему плохо:** `getQueries()` возвращает запросы в порядке выполнения, и самый дорогой теряется среди сотни быстрых.
+**Как надо:** сортировать по `getTime()` и смотреть первые несколько запросов.
+
 ## Чек-лист
 
 - [ ] Трекинг запускается через `Application::getConnection()->startTracker()`?
 - [ ] Глубина стека задана через `setDepthBackTrace()`, если нужен контекст вызова?
 - [ ] Для поиска медленных запросов `getQueries()` сортируется по `getTime()`?
+- [ ] Проверено, что ORM не выполняет запросы в цикле (N+1)?
 - [ ] Запись в файл закрывается вызовом `stopFileLog()`?
 - [ ] Трекинг не остается включенным в продуктивном коде?
 

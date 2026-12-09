@@ -20,8 +20,7 @@ tags: [bitrix, crm, integration, contract, options]
 ## Границы
 
 - Покрывает: формат порции с `sequence`, отчет обмена, пользователя обмена, хранение настроек через `Option`.
-- Не покрывает: распределение владения полями и поиск записей по внешним ключам.
-- Смежное — `@docs/modules/crm/integration/exchange-boundaries.md`: границы обмена; `@docs/modules/crm/permissions/operation-user.md`: контекст пользователя операции.
+- Не покрывает: распределение владения полями и поиск записей по внешним ключам. Смежное: `@docs/modules/crm/integration/exchange-boundaries.md`: границы обмена; `@docs/modules/crm/permissions/operation-user.md`: контекст пользователя операции.
 
 ## Как выбрать
 

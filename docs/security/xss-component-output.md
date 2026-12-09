@@ -25,8 +25,7 @@ tags: [bitrix, security, xss, components, arresult, getnext]
 ## Границы
 
 - Покрывает: поля `NAME` и `~NAME` в `$arResult`, аргументы `CDBResult::GetNext()` и `CIBlockResult::GetNext()`, экранирование URL.
-- Не покрывает: общее экранирование HTML и JavaScript.
-- Смежное — `@docs/security/xss.md`; экранирование JS — `@docs/security/xss-javascript.md`.
+- Не покрывает: общее экранирование HTML и JavaScript. Смежное: `@docs/security/xss.md`; экранирование JS — `@docs/security/xss-javascript.md`.
 
 ## Как выбрать
 

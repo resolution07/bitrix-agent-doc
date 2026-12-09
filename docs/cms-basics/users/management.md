@@ -42,8 +42,7 @@ tags: [bitrix, users, user-form, groups, security, userfields]
 ## Границы
 
 - Покрывает: вкладки формы пользователя — Пользователь, Группы, Безопасность, личные данные, профили модулей и Доп. поля.
-- Не покрывает: операции с пользователями через API и регистрацию на сайте.
-- Смежное — `@docs/cms-basics/users/api.md`, `@docs/cms-basics/userfields/overview.md`.
+- Не покрывает: операции с пользователями через API и регистрацию на сайте. Смежное: `@docs/cms-basics/users/api.md`, `@docs/cms-basics/userfields/overview.md`.
 
 ## Пример
 

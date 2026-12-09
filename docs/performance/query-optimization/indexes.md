@@ -16,8 +16,7 @@ tags: [bitrix, performance, database, indexes, sql-monitor, optimization]
 ## Границы
 
 - Покрывает: поиск медленных запросов монитором производительности, анализ индексов, создание составного индекса и проверку эффекта.
-- Не покрывает: переписывание запросов, кеширование и пагинацию.
-- Смежное — `@docs/performance/query-optimization/filters-and-pagination.md`, `@docs/database/sql-tracker.md`.
+- Не покрывает: переписывание запросов, кеширование и пагинацию. Смежное: `@docs/performance/query-optimization/filters-and-pagination.md`, `@docs/database/sql-tracker.md`.
 
 ## Как выбрать
 

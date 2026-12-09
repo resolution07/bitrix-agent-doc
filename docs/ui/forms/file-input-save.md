@@ -20,8 +20,7 @@ tags: [bitrix, ui, file-input, php, security]
 ## Границы
 
 - Покрывает: обработку отправленной формы `FileInput` — поля значения, суффиксы `_del` и `_descr`, `CTempFile::GetAbsoluteRoot()`, `CFile::SaveFile()` и `CFile::Delete()`.
-- Не покрывает: вывод поля и настройку источников файлов.
-- Смежное — `@docs/ui/forms/file-input.md`, `@docs/ui/forms/file-input-sources.md`.
+- Не покрывает: вывод поля и настройку источников файлов. Смежное: `@docs/ui/forms/file-input.md`, `@docs/ui/forms/file-input-sources.md`.
 
 ## Как выбрать
 

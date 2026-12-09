@@ -18,8 +18,7 @@ tags: [bitrix, crm, product-rows, price, discount, tax]
 ## Границы
 
 - Покрывает: `PRICE`, `DISCOUNT_TYPE_ID`, `DISCOUNT_RATE`, `DISCOUNT_SUM`, `TAX_RATE`, `TAX_INCLUDED`, производные цены и `IS_MANUAL_OPPORTUNITY`.
-- Не покрывает: добавление и замену строк, проверку результата сохранения.
-- Смежное — `@docs/modules/crm/product-rows/product-rows-modify.md`: изменение строк; `@docs/modules/crm/product-rows/product-rows-save-check.md`: сохранение.
+- Не покрывает: добавление и замену строк, проверку результата сохранения. Смежное: `@docs/modules/crm/product-rows/product-rows-modify.md`: изменение строк; `@docs/modules/crm/product-rows/product-rows-save-check.md`: сохранение.
 
 ## Как выбрать
 

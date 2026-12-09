@@ -16,8 +16,7 @@ tags: [bitrix, crm, items, getitems, select]
 ## Границы
 
 - Покрывает: `getItem()`, `getItems()`, параметры `filter`, `order`, `limit`, `offset`, `select` и `getItemDetailUrl()`.
-- Не покрывает: отбор по правам и порционную обработку больших списков.
-- Смежное — `@docs/modules/crm/items/read-with-permissions.md`: чтение с правами; `@docs/modules/crm/items/process-in-batches.md`: порции.
+- Не покрывает: отбор по правам и порционную обработку больших списков. Смежное: `@docs/modules/crm/items/read-with-permissions.md`: чтение с правами; `@docs/modules/crm/items/process-in-batches.md`: порции.
 
 ## Как выбрать
 

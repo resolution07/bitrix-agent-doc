@@ -18,9 +18,7 @@ tags: [bitrix, ui, entity-selector, dialog, items, javascript]
 ## Границы
 
 - Покрывает: создание `Dialog`, локальные `items`, пару `entityId` и `id`, `addItem()`, `getSelectedItems()` и базовые параметры окна.
-- Не покрывает: серверные провайдеры, вкладки и полный список `DialogOptions`.
-- Смежное — `@docs/ui/entity-selector/dialog-tabs.md`: вкладки и заглушки.
-- Смежное — `@docs/ui/entity-selector/dialog-item-options.md`: параметры элемента.
+- Не покрывает: серверные провайдеры, вкладки и полный список `DialogOptions`. Смежное: `@docs/ui/entity-selector/dialog-tabs.md`: вкладки и заглушки; `@docs/ui/entity-selector/dialog-item-options.md`: параметры элемента.
 
 ## Как выбрать
 

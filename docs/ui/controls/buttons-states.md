@@ -14,8 +14,7 @@ tags: [bitrix, ui, buttons, state, javascript]
 ## Границы
 
 - Покрывает: `ButtonState`, `SplitButtonState`, методы `setState()`, `setDisabled()`, `setWaiting()`, `setClocking()` и их проверки.
-- Не покрывает: счетчики, меню кнопки, полный список сеттеров оформления.
-- Смежное — `@docs/ui/controls/buttons-methods.md`, `@docs/ui/controls/buttons-split.md`.
+- Не покрывает: счетчики, меню кнопки, полный список сеттеров оформления. Смежное: `@docs/ui/controls/buttons-methods.md`, `@docs/ui/controls/buttons-split.md`.
 
 ## Как выбрать
 

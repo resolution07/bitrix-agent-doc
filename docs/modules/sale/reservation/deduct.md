@@ -18,8 +18,7 @@ tags: [bitrix, sale, reservation, deduct, shipment, store]
 ## Границы
 
 - Покрывает: списание через `Shipment::setField('DEDUCTED', 'Y')`, проверки `isEmpty()` и `isReserved()`, `setStoreId()` и обновление остатков.
-- Не покрывает: создание резерва и его снятие.
-- Смежное — `@docs/modules/sale/reservation/reserve.md`, `@docs/modules/sale/reservation/available-and-cleanup.md`.
+- Не покрывает: создание резерва и его снятие. Смежное: `@docs/modules/sale/reservation/reserve.md`, `@docs/modules/sale/reservation/available-and-cleanup.md`.
 
 ## Как выбрать
 

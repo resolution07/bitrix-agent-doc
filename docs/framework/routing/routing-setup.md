@@ -22,8 +22,7 @@ tags: [bitrix, routing, htaccess, nginx, settings, routes]
 ## Границы
 
 - Покрывает: включение роутинга через `.htaccess` или nginx, секцию `routing` в `.settings.php` и `.settings_extra.php`, каталоги `/local/routes/` и `/bitrix/routes/`.
-- Не покрывает: синтаксис объявления маршрутов и обработчики маршрутов.
-- Смежное — `@docs/framework/routing/route-handlers.md`; `@docs/framework/settings/services-and-routing.md`.
+- Не покрывает: синтаксис объявления маршрутов и обработчики маршрутов. Смежное: `@docs/framework/routing/route-handlers.md`; `@docs/framework/settings/services-and-routing.md`.
 
 ## Как выбрать
 

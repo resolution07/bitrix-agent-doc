@@ -18,9 +18,7 @@ tags: [bitrix, ui, entity-selector, providers, php, javascript]
 ## Границы
 
 - Покрывает: регистрацию провайдера в `ui.entity-selector` — `entities[].entityId`, `provider.moduleId`, `provider.className`, `extensions` и `settings.entities`.
-- Не покрывает: код провайдера, фильтры и стандартные провайдеры.
-- Смежное — `@docs/ui/entity-selector/data-providers-provider.md`: создание провайдера.
-- Смежное — `@docs/ui/entity-selector/data-providers-filters.md`: фильтры типа объекта.
+- Не покрывает: код провайдера, фильтры и стандартные провайдеры. Смежное: `@docs/ui/entity-selector/data-providers-provider.md`: создание провайдера; `@docs/ui/entity-selector/data-providers-filters.md`: фильтры типа объекта.
 
 ## Как выбрать
 

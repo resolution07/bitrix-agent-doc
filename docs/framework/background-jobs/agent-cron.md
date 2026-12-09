@@ -26,8 +26,7 @@ tags: [bitrix, agents, cron, options, performance]
 ## Границы
 
 - Покрывает: запуск агентов на хитах и через cron, настройки `agents_use_crontab`, `check_agents`, константу `BX_CRONTAB` и скрипт `cron_events.php`.
-- Не покрывает: типы агентов и регистрацию через `CAgent::AddAgent()`.
-- Смежное — `@docs/framework/background-jobs/agents.md` — типы агентов; `@docs/performance/caching/managed-caching.md` — сброс кеша.
+- Не покрывает: типы агентов и регистрацию через `CAgent::AddAgent()`. Смежное: `@docs/framework/background-jobs/agents.md` — типы агентов; `@docs/performance/caching/managed-caching.md` — сброс кеша.
 
 ## Как выбрать
 

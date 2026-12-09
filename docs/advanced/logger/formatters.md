@@ -23,8 +23,7 @@ interface LogFormatterInterface
 ## Границы
 
 - Покрывает: `\Bitrix\Main\Diag\LogFormatter`, `LogFormatterInterface`, плейсхолдеры `{date}`, `{host}`, `{exception}`, `{trace}`, `{delimiter}`, `JsonLinesFormatter` с версии 25.300.0.
-- Не покрывает: встроенные логгеры и уровни, настройку секции `loggers`.
-- Смежное — `@docs/advanced/logger/overview-and-loggers.md`, `@docs/advanced/logger/settings.md`.
+- Не покрывает: встроенные логгеры и уровни, настройку секции `loggers`. Смежное: `@docs/advanced/logger/overview-and-loggers.md`, `@docs/advanced/logger/settings.md`.
 
 ## Как выбрать
 

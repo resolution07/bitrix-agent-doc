@@ -14,8 +14,7 @@ Bitrix Framework часто ассоциируется с 1С-Битрикс: У
 ## Границы
 
 - Покрывает: контроллеры `\Bitrix\Main\Engine\Controller` и скрипты компонентов, роутинг `/local/routes/*.php`, секцию `routing`, `/bitrix/routing_index.php`, middleware `\Bitrix\Main\Engine\ActionFilter`.
-- Не покрывает: фоновые задачи, очереди и события; работу с данными и почтой.
-- Смежное — `@docs/about/comparison/background-jobs.md`, `@docs/get-started/controllers/ajax-actions.md`.
+- Не покрывает: фоновые задачи, очереди и события; работу с данными и почтой. Смежное: `@docs/about/comparison/background-jobs.md`, `@docs/get-started/controllers/ajax-actions.md`.
 
 ## Как выбрать
 

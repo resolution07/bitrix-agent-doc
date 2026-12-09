@@ -30,8 +30,7 @@ import { Counter, CounterColor, CounterSize, CounterStyle } from 'ui.cnt';
 ## Границы
 
 - Покрывает: расширение `ui.counter` и класс `Counter` из `ui.cnt` — `value`, `maxValue`, `color`, `size`, `useAirDesign`, `isDouble`, `node`, `renderTo()`.
-- Не покрывает: методы изменения, серверный класс, Vue-компонент счетчика.
-- Смежное — `@docs/ui/system/counter-methods.md`; счетчик внутри кнопки — `@docs/ui/controls/buttons-counters.md`.
+- Не покрывает: методы изменения, серверный класс, Vue-компонент счетчика. Смежное: `@docs/ui/system/counter-methods.md`; счетчик внутри кнопки — `@docs/ui/controls/buttons-counters.md`.
 
 ## Как выбрать
 

@@ -20,8 +20,7 @@ tags: [bitrix, crm, integration, import, retry, report]
 ## Границы
 
 - Покрывает: `runImport()`, сортировку по `sequence`, статусы `ok`, `review`, `retry`, сохранение номера изменения.
-- Не покрывает: импорт контакта и сделки, агент и сверку расхождений.
-- Смежное — `@docs/modules/crm/integration/import-contact-deal.md`: импорт записей; `@docs/modules/crm/items/process-in-batches.md`: возобновление обхода.
+- Не покрывает: импорт контакта и сделки, агент и сверку расхождений. Смежное: `@docs/modules/crm/integration/import-contact-deal.md`: импорт записей; `@docs/modules/crm/items/process-in-batches.md`: возобновление обхода.
 
 ## Как выбрать
 

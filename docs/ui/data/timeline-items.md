@@ -14,8 +14,7 @@ tags: [bitrix, ui, timeline, javascript, items, scope]
 ## Границы
 
 - Покрывает: коды `action` и классы `History`, `StageChange`, `FieldsChange`, `Comment`, поля `data` (`stageFrom`, `stageTo`, `fields`, `scope`), свой класс записи.
-- Не покрывает: методы управления записями, события ленты.
-- Смежное — `@docs/ui/data/timeline.md`; управление — `@docs/ui/data/timeline-manage.md`.
+- Не покрывает: методы управления записями, события ленты. Смежное: `@docs/ui/data/timeline.md`; управление — `@docs/ui/data/timeline-manage.md`.
 
 ## Как выбрать
 

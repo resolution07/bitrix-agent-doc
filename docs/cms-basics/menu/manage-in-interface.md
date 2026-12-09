@@ -20,8 +20,7 @@ tags: [bitrix, menu, menu-editing, admin, params]
 ## Границы
 
 - Покрывает: создание меню через *Добавить > Добавить меню*, два способа открыть меню для правки, упрощенный и расширенный режимы, условия показа, массив `$PARAMS`.
-- Не покрывает: файлы меню и массив `$aMenuLinks`, код шаблона меню.
-- Смежное — `@docs/cms-basics/menu/files-and-inheritance.md`, `@docs/cms-basics/menu/templates.md`.
+- Не покрывает: файлы меню и массив `$aMenuLinks`, код шаблона меню. Смежное: `@docs/cms-basics/menu/files-and-inheritance.md`, `@docs/cms-basics/menu/templates.md`.
 
 ## Как выбрать
 

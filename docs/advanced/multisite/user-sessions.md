@@ -23,8 +23,7 @@ tags: [bitrix, multisite, cookies, authorization, phpsessid]
 ## Границы
 
 - Покрывает: `UserMultiSiteTransfer`, `CMain::ShowSpreadCookieHTML()`, настройки распространения cookie и авторизации, конфликт `PHPSESSID` на поддоменах.
-- Не покрывает: настройку доменов и виртуальных хостов, выбор режима многосайтовости.
-- Смежное — `@docs/advanced/multisite/setup-different-domains.md`; архитектура — `@docs/advanced/multisite/overview-and-architecture.md`.
+- Не покрывает: настройку доменов и виртуальных хостов, выбор режима многосайтовости. Смежное: `@docs/advanced/multisite/setup-different-domains.md`; архитектура — `@docs/advanced/multisite/overview-and-architecture.md`.
 
 ## Как выбрать
 

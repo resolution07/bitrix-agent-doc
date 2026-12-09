@@ -20,8 +20,7 @@ tags: [bitrix, sessions, performance, readonly, virtual, separated]
 ## Границы
 
 - Покрывает: константы `BX_SECURITY_SESSION_READONLY` и `BX_SECURITY_SESSION_VIRTUAL`, разделенный режим `mode=separated` с `lifetime` и `kernel=encrypted_cookies`.
-- Не покрывает: выбор хранилища сессий и работу с объектом сессии.
-- Смежное — `@docs/framework/sessions/session-storage.md`; `@docs/performance/separated-session.md`.
+- Не покрывает: выбор хранилища сессий и работу с объектом сессии. Смежное: `@docs/framework/sessions/session-storage.md`; `@docs/performance/separated-session.md`.
 
 ## Как выбрать
 

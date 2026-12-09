@@ -33,8 +33,7 @@ tags: [bitrix, highloadblock, records, getlist, getrow, fetchcollection]
 ## Границы
 
 - Покрывает: `getById()`, `getRow()`, `getList()`, `fetch()`, `fetchAll()`, `fetchObject()`, `fetchCollection()` динамического класса.
-- Не покрывает: пагинацию и пакетную обработку, добавление и изменение записей.
-- Смежное — `@docs/modules/highloadblocks/records/pagination.md`: страницы и пакеты; `@docs/modules/highloadblocks/records/write.md`: изменение записей.
+- Не покрывает: пагинацию и пакетную обработку, добавление и изменение записей. Смежное: `@docs/modules/highloadblocks/records/pagination.md`: страницы и пакеты; `@docs/modules/highloadblocks/records/write.md`: изменение записей.
 
 ## Как выбрать
 

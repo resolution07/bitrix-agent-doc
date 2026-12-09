@@ -20,8 +20,7 @@ tags: [bitrix, controllers, errors, json, exception-handling]
 ## Границы
 
 - Покрывает: `addError()`, `addErrors()`, объект `Bitrix\Main\Error`, JSON со `status`, `data`, `errors`, режим `debug` в секции `exception_handling`.
-- Не покрывает: класс `Result` и коллекцию ошибок, остальные форматы ответов контроллера.
-- Смежное — `@docs/framework/results-and-errors/result-class.md`, `@docs/framework/controllers/responses.md`.
+- Не покрывает: класс `Result` и коллекцию ошибок, остальные форматы ответов контроллера. Смежное: `@docs/framework/results-and-errors/result-class.md`, `@docs/framework/controllers/responses.md`.
 
 ## Как выбрать
 

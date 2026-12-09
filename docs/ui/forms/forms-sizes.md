@@ -14,8 +14,7 @@ tags: [bitrix, ui, forms, css, size, layout]
 ## Границы
 
 - Покрывает: классы высоты `ui-ctl-lg`, `ui-ctl-md`, `ui-ctl-sm`, `ui-ctl-xs`, ширины `ui-ctl-w100`–`ui-ctl-w10`, `wa`, `wd`, раскладку и отступы.
-- Не покрывает: цвета и состояния поля, сборку поля и готовую сетку формы.
-- Смежное — `@docs/ui/forms/forms-layout.md`, `@docs/ui/forms/forms-appearance.md`.
+- Не покрывает: цвета и состояния поля, сборку поля и готовую сетку формы. Смежное: `@docs/ui/forms/forms-layout.md`, `@docs/ui/forms/forms-appearance.md`.
 
 ## Как выбрать
 

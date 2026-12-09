@@ -25,8 +25,7 @@ tags: [bitrix, includes, main-include, component, area-file-show]
 ## Границы
 
 - Покрывает: назначение включаемых областей, компонент `bitrix:main.include` и параметры `AREA_FILE_SHOW`, `PATH`, `AREA_FILE_SUFFIX`, `AREA_FILE_RECURSIVE`, `EDIT_TEMPLATE`.
-- Не покрывает: размещение файлов областей, их создание и скрытие.
-- Смежное — `@docs/cms-basics/includes/placement-and-editing.md`; подключение компонента — `@docs/framework/components/include-component.md`.
+- Не покрывает: размещение файлов областей, их создание и скрытие. Смежное: `@docs/cms-basics/includes/placement-and-editing.md`; подключение компонента — `@docs/framework/components/include-component.md`.
 
 ## Как выбрать
 

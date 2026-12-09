@@ -18,8 +18,7 @@ tags: [bitrix, admin-panel, api, buttons, component-toolbar]
 ## Границы
 
 - Покрывает: `ShowPanel()`, `AddPanelButton()`, `AddPanelButtonMenu()`, `AddIncludeAreaIcons()`, `GetPopupLink()`, `GetEditAreaId()`, `SetEditArea()`, `AddEditAction()`, `AddDeleteAction()`, `CIBlock::GetPanelButtons()`.
-- Не покрывает: включение панели в интерфейсе и режим правки в публичной части.
-- Смежное — `@docs/cms-basics/admin-panel/overview.md`; режим правки — `@docs/cms-basics/admin-panel/edit-mode.md`.
+- Не покрывает: включение панели в интерфейсе и режим правки в публичной части. Смежное: `@docs/cms-basics/admin-panel/overview.md`; режим правки — `@docs/cms-basics/admin-panel/edit-mode.md`.
 
 ## Параметры
 

@@ -22,8 +22,7 @@ tags: [bitrix, menu, menu-types, static-menu, dynamic-menu]
 ## Границы
 
 - Покрывает: статическое, динамическое и смешанное меню, типы `top`, `left`, `bottom` и создание собственного типа меню.
-- Не покрывает: файлы меню и наследование, параметры компонента `bitrix:menu`.
-- Смежное — `@docs/cms-basics/menu/files-and-inheritance.md`, `@docs/cms-basics/menu/manage-in-interface.md`.
+- Не покрывает: файлы меню и наследование, параметры компонента `bitrix:menu`. Смежное: `@docs/cms-basics/menu/files-and-inheritance.md`, `@docs/cms-basics/menu/manage-in-interface.md`.
 
 ## Как выбрать
 

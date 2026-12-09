@@ -16,8 +16,7 @@ PHP-класс `Bitrix\UI\Counter\Counter` формирует HTML счетчи�
 ## Границы
 
 - Покрывает: `Bitrix\UI\Counter\Counter` — параметры конструктора, `render()`, `updateCounterNodeValue()`, `initFromCounterNode()`.
-- Не покрывает: JavaScript-класс `Counter`, его методы и Vue-компонент счетчика.
-- Смежное — `@docs/ui/system/counter.md`; Vue-компонент — `@docs/ui/system/counter-vue.md`.
+- Не покрывает: JavaScript-класс `Counter`, его методы и Vue-компонент счетчика. Смежное: `@docs/ui/system/counter.md`; Vue-компонент — `@docs/ui/system/counter-vue.md`.
 
 ## Как выбрать
 

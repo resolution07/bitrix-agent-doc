@@ -29,8 +29,7 @@ tags: [bitrix, d7, orm, object, set, reset, unset]
 ## Границы
 
 - Покрывает: `set()`, `reset()`, `unset()` и правила для `primary` и `ExpressionField`.
-- Не покрывает: чтение значений и сохранение объекта.
-- Смежное — `@docs/orm/objects/read-object-values.md` — чтение значений; `@docs/orm/objects/save-object.md` — сохранение объекта.
+- Не покрывает: чтение значений и сохранение объекта. Смежное: `@docs/orm/objects/read-object-values.md` — чтение значений; `@docs/orm/objects/save-object.md` — сохранение объекта.
 
 ## Как выбрать
 

@@ -22,8 +22,7 @@ tags: [bitrix, sale, payments, refund, irefund, is_return]
 ## Границы
 
 - Покрывает: `Payment::setReturn()` со значениями `RETURN_PS`, `RETURN_INNER` и `RETURN_NONE`, `Service::refund()` и `isRefundable()`.
-- Не покрывает: запуск оплаты и интерфейсы обработчика целиком.
-- Смежное — `@docs/modules/sale/payments/pay-flow.md` и `@docs/modules/sale/payments/handler.md`.
+- Не покрывает: запуск оплаты и интерфейсы обработчика целиком. Смежное: `@docs/modules/sale/payments/pay-flow.md` и `@docs/modules/sale/payments/handler.md`.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, crm, lead, conversion, contact, link]
 ## Границы
 
 - Покрывает: схемы `RETURNING_CUSTOMER` и `SUPPLEMENT`, передачу контакта в `CONTACT`, `MODE => 'LINK'` и `ENABLE_MERGE`.
-- Не покрывает: обычную конвертацию по схеме `GENERAL` и смену стадии лида.
-- Смежное — `@docs/modules/crm/items/convert-lead.md`: обычная конвертация; `@docs/modules/crm/relations/manage-contacts.md`: контакты элемента.
+- Не покрывает: обычную конвертацию по схеме `GENERAL` и смену стадии лида. Смежное: `@docs/modules/crm/items/convert-lead.md`: обычная конвертация; `@docs/modules/crm/relations/manage-contacts.md`: контакты элемента.
 
 ## Как выбрать
 

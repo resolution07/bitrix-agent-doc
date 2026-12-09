@@ -16,8 +16,7 @@ tags: [bitrix, ui, a11y, focus, focus-trap, restore-focus, javascript]
 ## Границы
 
 - Покрывает: параметр `restoreFocus`, методы `setRestoreFocus()` и `setLastFocusedElement()`.
-- Не покрывает: начальный фокус, изоляцию `inert`, общий механизм `FocusMonitor`.
-- Смежное — `@docs/ui/a11y/focus-trap.md`, `@docs/ui/a11y/focus-monitor-restore.md`.
+- Не покрывает: начальный фокус, изоляцию `inert`, общий механизм `FocusMonitor`. Смежное: `@docs/ui/a11y/focus-trap.md`, `@docs/ui/a11y/focus-monitor-restore.md`.
 
 ## Как выбрать
 

@@ -20,8 +20,7 @@ tags: [bitrix, ui, file-input, php, forms]
 ## Границы
 
 - Покрывает: источники `medialib`, `fileDialog`, `cloud`, показ сохраненных файлов через `show()`, шаблон `#IND#`, настройки `description`, `delete`, `edit`, `allowSort`.
-- Не покрывает: базовый вывод поля и сохранение файлов из отправленной формы.
-- Смежное — `@docs/ui/forms/file-input.md`, `@docs/ui/forms/file-input-save.md`.
+- Не покрывает: базовый вывод поля и сохранение файлов из отправленной формы. Смежное: `@docs/ui/forms/file-input.md`, `@docs/ui/forms/file-input-save.md`.
 
 ## Как выбрать
 

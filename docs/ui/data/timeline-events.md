@@ -14,8 +14,7 @@ tags: [bitrix, ui, timeline, javascript, events]
 ## Границы
 
 - Покрывает: пространства имен `BX.UI.Timeline.*` и `UI.Timeline.Item`, события `onAfterInit`, `onAfterRender`, `onScrollToTheBottom`, `onPinClick`, `onDeleteComplete`, `error`.
-- Не покрывает: типы записей, управление записями и подгрузку.
-- Смежное — `@docs/ui/data/timeline.md`; редактор — `@docs/ui/data/timeline-comments.md`.
+- Не покрывает: типы записей, управление записями и подгрузку. Смежное: `@docs/ui/data/timeline.md`; редактор — `@docs/ui/data/timeline-comments.md`.
 
 ## Как выбрать
 

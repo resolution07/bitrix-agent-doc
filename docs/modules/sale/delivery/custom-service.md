@@ -21,8 +21,7 @@ tags: [bitrix, sale, delivery, service, handler, custom]
 ## Границы
 
 - Покрывает: наследование `Services\Base`, `$handlerCode`, `getConfigStructure()`, `calculateConcrete()`, регистрацию класса и `Manager::add()`.
-- Не покрывает: профили службы и расчет стоимости отгрузки.
-- Смежное — `@docs/modules/sale/delivery/service-config.md`: структура настроек службы; `@docs/modules/sale/delivery/profiles.md`: профили службы доставки.
+- Не покрывает: профили службы и расчет стоимости отгрузки. Смежное: `@docs/modules/sale/delivery/service-config.md`: структура настроек службы; `@docs/modules/sale/delivery/profiles.md`: профили службы доставки.
 
 ## Параметры
 

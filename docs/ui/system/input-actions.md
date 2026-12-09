@@ -18,8 +18,7 @@ tags: [bitrix, ui, input, chips, javascript, forms]
 ## Границы
 
 - Покрывает: сценарии `Input` — `withClear` и `onClear`, режим `clickable`, `chips` с `onChipClick` и `onChipClear`, `PasswordInput`, `copyable`.
-- Не покрывает: общие параметры поля, методы и Vue-компоненты, параметры чипов.
-- Смежное — `@docs/ui/system/input.md`; параметры чипов — `@docs/ui/system/chip.md`.
+- Не покрывает: общие параметры поля, методы и Vue-компоненты, параметры чипов. Смежное: `@docs/ui/system/input.md`; параметры чипов — `@docs/ui/system/chip.md`.
 
 ## Как выбрать
 

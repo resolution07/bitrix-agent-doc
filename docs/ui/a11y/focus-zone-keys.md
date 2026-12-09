@@ -18,8 +18,7 @@ tags: [bitrix, ui, a11y, focus, focus-zone, keyboard, javascript]
 ## Границы
 
 - Покрывает: константы `FocusKeys` — `ArrowHorizontal`, `ArrowVertical`, `HomeAndEnd`, `Tab`, `All` и производные наборы.
-- Не покрывает: поведение на краях и при входе фокуса, `FocusZoneOptions` целиком.
-- Смежное — `@docs/ui/a11y/focus-zone.md`, `@docs/ui/a11y/focus-zone-behavior.md`.
+- Не покрывает: поведение на краях и при входе фокуса, `FocusZoneOptions` целиком. Смежное: `@docs/ui/a11y/focus-zone.md`, `@docs/ui/a11y/focus-zone-behavior.md`.
 
 ## Как выбрать
 

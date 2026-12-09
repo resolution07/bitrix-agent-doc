@@ -16,8 +16,7 @@ tags: [bitrix, search, components, testing, checklist]
 ## Границы
 
 - Покрывает: сценарии проверки поиска — форма, известный документ, сортировка, области, ошибки, навигация, подсказки, теги, права.
-- Не покрывает: параметры компонентов и диагностику сбоев.
-- Смежное — `@docs/modules/search/components/search-page.md`, `@docs/modules/search/maintenance/troubleshooting.md`.
+- Не покрывает: параметры компонентов и диагностику сбоев. Смежное: `@docs/modules/search/components/search-page.md`, `@docs/modules/search/maintenance/troubleshooting.md`.
 
 ## Параметры
 

@@ -22,8 +22,7 @@ tags: [bitrix, crm, requisites, bankdetail, address, preset]
 ## Границы
 
 - Покрывает: `EntityRequisite::add()` и `update()`, шаблоны реквизитов, `EntityBankDetail`, запись адреса и удаление реквизита.
-- Не покрывает: чтение реквизитов и права, привязку реквизита к сделке.
-- Смежное — `@docs/modules/crm/fields/requisites.md`: чтение и права; `@docs/modules/crm/integration/match-records.md`: внешний ключ для повтора.
+- Не покрывает: чтение реквизитов и права, привязку реквизита к сделке. Смежное: `@docs/modules/crm/fields/requisites.md`: чтение и права; `@docs/modules/crm/integration/match-records.md`: внешний ключ для повтора.
 
 ## Как выбрать
 

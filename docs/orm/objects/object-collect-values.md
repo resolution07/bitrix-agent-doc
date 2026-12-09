@@ -25,8 +25,7 @@ tags: [bitrix, d7, orm, object, collectvalues, fieldtypemask]
 ## Границы
 
 - Покрывает: `collectValues()`, режимы `Values::ACTUAL`, `Values::CURRENT`, `Values::ALL` и маску `FieldTypeMask` с побитовыми операциями.
-- Не покрывает: чтение отдельных полей и `collectValues()` коллекции.
-- Смежное — `@docs/orm/objects/read-object-values.md` — чтение отдельных полей; `@docs/orm/collections/collection-collect-values.md` — `collectValues()` коллекции.
+- Не покрывает: чтение отдельных полей и `collectValues()` коллекции. Смежное: `@docs/orm/objects/read-object-values.md` — чтение отдельных полей; `@docs/orm/collections/collection-collect-values.md` — `collectValues()` коллекции.
 
 ## Как выбрать
 

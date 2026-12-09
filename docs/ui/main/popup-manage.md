@@ -16,8 +16,7 @@ tags: [bitrix, ui, popup, javascript, events]
 ## Границы
 
 - Покрывает: методы `Popup` — `show`, `close`, `toggle`, `destroy`, `setContent`, `setButtons`, `adjustPosition`, события жизненного цикла и `PopupManager`.
-- Не покрывает: создание окна и параметры его оформления.
-- Смежное — `@docs/ui/main/popup-create.md` — создание окна; `@docs/ui/main/popup-options.md` — параметры окна.
+- Не покрывает: создание окна и параметры его оформления. Смежное: `@docs/ui/main/popup-create.md` — создание окна; `@docs/ui/main/popup-options.md` — параметры окна.
 
 ## Как выбрать
 

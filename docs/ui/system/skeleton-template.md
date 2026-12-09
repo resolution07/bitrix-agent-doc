@@ -42,8 +42,7 @@ renderSkeleton('/local/js/deal-card-skeleton.html?v=1', root);
 ## Границы
 
 - Покрывает: `renderSkeleton(path, root)` — HTML-шаблон, записи `Line()` и `Circle()`, подстановку `{ключ}` из `localStorage`, кеш и изолированные стили.
-- Не покрывает: функции `Line` и `Circle` в JavaScript, Vue-компоненты, подключение расширений.
-- Смежное — `@docs/ui/system/skeleton.md`; Vue-вариант — `@docs/ui/system/skeleton-vue.md`.
+- Не покрывает: функции `Line` и `Circle` в JavaScript, Vue-компоненты, подключение расширений. Смежное: `@docs/ui/system/skeleton.md`; Vue-вариант — `@docs/ui/system/skeleton-vue.md`.
 
 ## Как выбрать
 

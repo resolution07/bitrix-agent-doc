@@ -32,8 +32,7 @@ tags: [bitrix, highloadblock, records, errors, duplicates, unique]
 ## Границы
 
 - Покрывает: результаты `add()`, `update()`, `delete()`, `isSuccess()`, `getErrorMessages()`, обработку исключений и защиту от дублей по внешнему коду.
-- Не покрывает: состав полей операций, замену множественных значений, удаление файловых полей.
-- Смежное — `@docs/modules/highloadblocks/records/write.md`: операции записи; `@docs/modules/highloadblocks/records/file-fields.md`: удаление файлов.
+- Не покрывает: состав полей операций, замену множественных значений, удаление файловых полей. Смежное: `@docs/modules/highloadblocks/records/write.md`: операции записи; `@docs/modules/highloadblocks/records/file-fields.md`: удаление файлов.
 
 ## Параметры
 

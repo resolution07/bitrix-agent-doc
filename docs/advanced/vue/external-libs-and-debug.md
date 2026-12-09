@@ -23,8 +23,7 @@ tags: [bitrix, vue, extensions, debugging, devtools]
 ## Границы
 
 - Покрывает: сборку внешней библиотеки как Bitrix JS Extension (ESM-версия, зависимости от модулей Bitrix, `@source`, `Modify list`) и отладку через `VUEJS_DEBUG`, `VUEJS_LOCALIZATION_DEBUG`, Vue Devtools.
-- Не покрывает: подключение BitrixVue и настройку роутинга.
-- Смежное — `@docs/advanced/vue/bitrixvue-overview.md`; VueRouter как расширение — `@docs/advanced/vue/routing.md`.
+- Не покрывает: подключение BitrixVue и настройку роутинга. Смежное: `@docs/advanced/vue/bitrixvue-overview.md`; VueRouter как расширение — `@docs/advanced/vue/routing.md`.
 
 ## Параметры
 

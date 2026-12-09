@@ -30,8 +30,7 @@ tags: [bitrix, d7, orm, annotations, phpdoc, ide]
 ## Границы
 
 - Покрывает: виртуальные методы ORM через `__call`, файл `/bitrix/modules/main/meta/orm.php` и группы аннотаций.
-- Не покрывает: сгенерированные классы `EO_*`, запуск команды `orm:annotate`.
-- Смежное — `@docs/orm/annotations/generated-entity-classes.md`, `@docs/orm/annotations/orm-annotate-command.md`.
+- Не покрывает: сгенерированные классы `EO_*`, запуск команды `orm:annotate`. Смежное: `@docs/orm/annotations/generated-entity-classes.md`, `@docs/orm/annotations/orm-annotate-command.md`.
 
 ## Параметры
 

@@ -30,8 +30,7 @@ import { EntityCatalog } from 'ui.entity-catalog';
 ## Границы
 
 - Покрывает: расширение `ui.entity-catalog`, класс `EntityCatalog`, параметры `groups`, `items`, `title`, `showSearch`, `filterOptions`, `popupOptions`, `slots`, метод `show()`.
-- Не покрывает: подробности групп, элементов, окна и слотов.
-- Смежное — `@docs/ui/data/entity-catalog-groups.md`; элементы — `@docs/ui/data/entity-catalog-items.md`.
+- Не покрывает: подробности групп, элементов, окна и слотов. Смежное: `@docs/ui/data/entity-catalog-groups.md`; элементы — `@docs/ui/data/entity-catalog-items.md`.
 
 ## Параметры
 

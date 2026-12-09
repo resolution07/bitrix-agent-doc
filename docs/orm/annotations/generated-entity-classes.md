@@ -24,8 +24,7 @@ tags: [bitrix, d7, orm, annotations, entityobject, collection, typehint]
 ## Границы
 
 - Покрывает: классы `EO_User`, `EO_User_Collection`, `EO_User_Query`, `EO_User_Result`, `EO_User_Entity` и их типизацию.
-- Не покрывает: аннотации статических методов таблицы, запуск генерации.
-- Смежное — `@docs/orm/annotations/table-class-annotations.md`, `@docs/orm/annotations/orm-annotate-command.md`.
+- Не покрывает: аннотации статических методов таблицы, запуск генерации. Смежное: `@docs/orm/annotations/table-class-annotations.md`, `@docs/orm/annotations/orm-annotate-command.md`.
 
 ## Как выбрать
 

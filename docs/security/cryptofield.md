@@ -37,8 +37,7 @@ tags: [bitrix, security, orm, cryptofield, encryption, crypto]
 ## Границы
 
 - Покрывает: `CryptoField`, `cryptoAvailable()`, `cryptoEnabled()`, `enableCrypto()`, тип `crypto` в `getMap()`, ключ `crypto_key`.
-- Не покрывает: миграцию существующих данных, автогенерацию секретов через `SecretField`.
-- Смежное — `@docs/security/crypto-field-migration.md`; `SecretField` — `@docs/security/secret-field.md`.
+- Не покрывает: миграцию существующих данных, автогенерацию секретов через `SecretField`. Смежное: `@docs/security/crypto-field-migration.md`; `SecretField` — `@docs/security/secret-field.md`.
 
 ## Как выбрать
 

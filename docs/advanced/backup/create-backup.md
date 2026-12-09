@@ -19,8 +19,7 @@ tags: [bitrix, backup, encryption, archive, mysql]
 ## Границы
 
 - Покрывает: ручное создание копии, экспертные настройки состава архива (БД, ядро, публичная часть), маски исключений, шифрование `openssl_encrypt`, лимиты шага и размера.
-- Не покрывает: регулярное копирование по расписанию, восстановление и размещение хранилищ.
-- Смежное — `@docs/advanced/backup/overview-and-storage.md`, `@docs/advanced/backup/restore.md`.
+- Не покрывает: регулярное копирование по расписанию, восстановление и размещение хранилищ. Смежное: `@docs/advanced/backup/overview-and-storage.md`, `@docs/advanced/backup/restore.md`.
 
 ## Как выбрать
 

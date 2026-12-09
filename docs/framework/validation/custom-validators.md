@@ -22,8 +22,7 @@ tags: [bitrix, validation, custom-validators, attributes, interfaces]
 ## Границы
 
 - Покрывает: `ValidatorInterface`, `PropertyValidationAttributeInterface`, `ClassValidationAttributeInterface`, `AbstractPropertyValidationAttribute`, `$errorMessage`.
-- Не покрывает: готовые правила и текст сообщений об ошибках.
-- Смежное — `@docs/framework/validation/validation-rules.md`; `@docs/framework/validation/messages.md`.
+- Не покрывает: готовые правила и текст сообщений об ошибках. Смежное: `@docs/framework/validation/validation-rules.md`; `@docs/framework/validation/messages.md`.
 
 ## Как выбрать
 

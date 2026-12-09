@@ -18,8 +18,7 @@ tags: [bitrix, ui, dialogs, messagebox, javascript]
 ## Границы
 
 - Покрывает: `MessageBox`, `MessageBoxButtons`, методы `alert()`, `confirm()`, `show()`, параметры `message`, `title`, `buttons`, `modal`, `popupOptions`, `minWidth`.
-- Не покрывает: поведение обработчиков кнопок и изменение окна после открытия.
-- Смежное — `@docs/ui/dialogs/messagebox-control.md`; всплывающие окна — `@docs/ui/main/popup-options.md`.
+- Не покрывает: поведение обработчиков кнопок и изменение окна после открытия. Смежное: `@docs/ui/dialogs/messagebox-control.md`; всплывающие окна — `@docs/ui/main/popup-options.md`.
 
 ## Как выбрать
 

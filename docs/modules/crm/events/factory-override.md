@@ -20,8 +20,7 @@ tags: [bitrix, crm, events, factory, servicelocator]
 ## Границы
 
 - Покрывает: наследник `Factory\Deal` и `Factory\Dynamic`, регистрацию через `ServiceLocator`, ключи сервисов фабрик.
-- Не покрывает: добавление действия к одной операции и общий выбор точки расширения.
-- Смежное — `@docs/modules/crm/events/operation-actions.md`: действия операции; `@docs/framework/service-locator/overview.md`: сервис-локатор.
+- Не покрывает: добавление действия к одной операции и общий выбор точки расширения. Смежное: `@docs/modules/crm/events/operation-actions.md`: действия операции; `@docs/framework/service-locator/overview.md`: сервис-локатор.
 
 ## Как выбрать
 

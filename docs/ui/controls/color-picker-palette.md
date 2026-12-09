@@ -20,8 +20,7 @@ tags: [bitrix, ui, color-picker, palette, javascript]
 ## Границы
 
 - Покрывает: форматы `#rrggbb` и `#rgb`, методы `isValidColor()`, `getFullColorCode()`, `setColors()`, `getDefaultColors()` и обработчик `onColorSelected`.
-- Не покрывает: открытие диалога, нижнюю панель, `popupOptions` и переиспользование экземпляра.
-- Смежное — `@docs/ui/controls/color-picker.md`, `@docs/ui/controls/color-picker-popup-and-reuse.md`.
+- Не покрывает: открытие диалога, нижнюю панель, `popupOptions` и переиспользование экземпляра. Смежное: `@docs/ui/controls/color-picker.md`, `@docs/ui/controls/color-picker-popup-and-reuse.md`.
 
 ## Как выбрать
 

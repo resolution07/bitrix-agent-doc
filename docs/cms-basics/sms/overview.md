@@ -26,8 +26,7 @@ Bitrix Framework использует СМС, чтобы уведомлять п
 ## Границы
 
 - Покрывает: порядок отправки СМС, роль модуля Служба сообщений, типы событий и шаблоны с метками `#CODE#`, поля формы шаблона.
-- Не покрывает: классы `\Bitrix\Main\Sms\Event` и `SmsManager`, настройку провайдеров.
-- Смежное — `@docs/cms-basics/sms/event-class.md`, `@docs/cms-basics/sms/messageservice.md`.
+- Не покрывает: классы `\Bitrix\Main\Sms\Event` и `SmsManager`, настройку провайдеров. Смежное: `@docs/cms-basics/sms/event-class.md`, `@docs/cms-basics/sms/messageservice.md`.
 
 ## Параметры
 

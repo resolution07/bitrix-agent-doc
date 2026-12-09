@@ -20,8 +20,7 @@ tags: [bitrix, sale, documents, print, order, html]
 ## Границы
 
 - Покрывает: назначение печатной формы, отличие от счета, чека и документа перевозчика, загрузку через `Order::load()`, права на просмотр.
-- Не покрывает: сбор данных и HTML-шаблон.
-- Смежное — `@docs/modules/sale/documents/print-forms-data.md`: структура данных для шаблона; `@docs/modules/sale/documents/print-forms-template.md`: HTML-шаблон и меню печати.
+- Не покрывает: сбор данных и HTML-шаблон. Смежное: `@docs/modules/sale/documents/print-forms-data.md`: структура данных для шаблона; `@docs/modules/sale/documents/print-forms-template.md`: HTML-шаблон и меню печати.
 
 ## Как выбрать
 

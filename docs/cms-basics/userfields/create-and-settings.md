@@ -17,8 +17,7 @@ tags: [bitrix, userfields, field-settings, admin, mandatory]
 ## Границы
 
 - Покрывает: два способа создания поля, параметры типа, объекта, кода, множественности, фильтра, поиска и языковые подписи.
-- Не покрывает: создание поля через API и вывод поля в формах.
-- Смежное — `@docs/cms-basics/userfields/api.md`, `@docs/advanced/localization/language-files.md`.
+- Не покрывает: создание поля через API и вывод поля в формах. Смежное: `@docs/cms-basics/userfields/api.md`, `@docs/advanced/localization/language-files.md`.
 
 ## Как выбрать
 

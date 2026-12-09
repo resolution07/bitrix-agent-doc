@@ -16,8 +16,7 @@ tags: [bitrix, search, engines, comparison, choice]
 ## Границы
 
 - Покрывает: сравнение Bitrix, MySQL, PostgreSQL, Sphinx и OpenSearch по хранению индекса, критериям выбора и ограничениям.
-- Не покрывает: порядок переключения и различия API движков.
-- Смежное — `@docs/modules/search/engines/overview.md`, `@docs/modules/search/engines/switch-and-diagnostics.md`.
+- Не покрывает: порядок переключения и различия API движков. Смежное: `@docs/modules/search/engines/overview.md`, `@docs/modules/search/engines/switch-and-diagnostics.md`.
 
 ## Как выбрать
 

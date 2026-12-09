@@ -22,8 +22,7 @@ Bitrix Framework связывает JavaScript-вызов и PHP-метод по
 ## Границы
 
 - Покрывает: вызов `BX.ajax.runAction()`, шаблон `vendor:module.Controller.action`, каталог `/lib/Controller/` и `defaultNamespace`.
-- Не покрывает: фильтры контроллера и интеграцию с компонентом.
-- Смежное — `@docs/get-started/controllers/controller-class.md`; `@docs/get-started/controllers/component-integration.md`.
+- Не покрывает: фильтры контроллера и интеграцию с компонентом. Смежное: `@docs/get-started/controllers/controller-class.md`; `@docs/get-started/controllers/component-integration.md`.
 
 ## Параметры
 

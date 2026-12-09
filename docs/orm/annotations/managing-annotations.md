@@ -25,8 +25,7 @@ tags: [bitrix, d7, orm, annotations, orm-annotate, reset, cli]
 ## Границы
 
 - Покрывает: выборочное обновление аннотаций, полный сброс ключом `-c`, справку `help orm:annotate`.
-- Не покрывает: выбор модулей через `-m`, путь файла результата.
-- Смежное — `@docs/orm/annotations/module-scanning.md`, `@docs/orm/annotations/output-file-and-inside.md`.
+- Не покрывает: выбор модулей через `-m`, путь файла результата. Смежное: `@docs/orm/annotations/module-scanning.md`, `@docs/orm/annotations/output-file-and-inside.md`.
 
 ## Как выбрать
 

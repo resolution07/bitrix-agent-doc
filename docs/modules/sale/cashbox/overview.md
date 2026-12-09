@@ -18,8 +18,7 @@ tags: [bitrix, sale, cashbox, checks, fiscal, payment]
 ## Границы
 
 - Покрывает: `CheckManager`, `Check`, `Cashbox`, `Manager`, ORM-таблицы касс и чеков, связь оплаты, отгрузки и чека.
-- Не покрывает: создание и чтение чеков, собственные обработчики касс.
-- Смежное — `@docs/modules/sale/cashbox/checks-create.md`: создание чека по оплате и отгрузке; `@docs/modules/sale/cashbox/custom-handler.md`: собственный обработчик кассы.
+- Не покрывает: создание и чтение чеков, собственные обработчики касс. Смежное: `@docs/modules/sale/cashbox/checks-create.md`: создание чека по оплате и отгрузке; `@docs/modules/sale/cashbox/custom-handler.md`: собственный обработчик кассы.
 
 ## Как выбрать
 

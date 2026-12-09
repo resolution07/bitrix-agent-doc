@@ -29,8 +29,7 @@ tags: [bitrix, backup, restore, migration, restorephp]
 ## Границы
 
 - Покрывает: восстановление через административный раздел и `restore.php`, локальные и облачные копии, способы восстановления базы, модули Маркетплейс, удаление служебных скриптов.
-- Не покрывает: создание копии, многосайтовость и типовые ошибки восстановления.
-- Смежное — `@docs/advanced/backup/create-backup.md`, `@docs/advanced/backup/multisite-and-troubleshooting.md`.
+- Не покрывает: создание копии, многосайтовость и типовые ошибки восстановления. Смежное: `@docs/advanced/backup/create-backup.md`, `@docs/advanced/backup/multisite-and-troubleshooting.md`.
 
 ## Как выбрать
 

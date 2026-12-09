@@ -20,8 +20,7 @@ tags: [bitrix, ui, a11y, focus, focus-monitor, javascript]
 ## Границы
 
 - Покрывает: `FocusMonitor.Instance`, `initialize()`, `restoreFocus()`, `getRoot()`, `enableDebug()` и `disableDebug()`.
-- Не покрывает: детали способа ввода, подключение `iframe`, ловушку и зону фокуса.
-- Смежное — `@docs/ui/a11y/focus-monitor-restore.md`, `@docs/ui/a11y/focus-navigator.md`.
+- Не покрывает: детали способа ввода, подключение `iframe`, ловушку и зону фокуса. Смежное: `@docs/ui/a11y/focus-monitor-restore.md`, `@docs/ui/a11y/focus-navigator.md`.
 
 ## Параметры
 

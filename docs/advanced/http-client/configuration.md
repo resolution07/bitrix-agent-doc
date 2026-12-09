@@ -20,8 +20,7 @@ tags: [bitrix, httpclient, d7, configuration, http]
 ## Границы
 
 - Покрывает: секцию `http_client_options` в `.settings.php` — таймауты, редиректы, прокси, сжатие, cURL, `bodyLengthMax`, `debugLevel`; проверку через `Configuration::getValue()`.
-- Не покрывает: методы legacy-режима, запросы PSR-18 и асинхронные вызовы.
-- Смежное — `@docs/advanced/http-client/legacy-mode.md`, `@docs/advanced/http-client/psr18-mode.md`, `@docs/advanced/http-client/async-requests.md`.
+- Не покрывает: методы legacy-режима, запросы PSR-18 и асинхронные вызовы. Смежное: `@docs/advanced/http-client/legacy-mode.md`, `@docs/advanced/http-client/psr18-mode.md`, `@docs/advanced/http-client/async-requests.md`.
 
 ## Как выбрать
 

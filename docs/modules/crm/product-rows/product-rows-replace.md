@@ -20,8 +20,7 @@ tags: [bitrix, crm, product-rows, replace, setproductrows]
 ## Границы
 
 - Покрывает: `setProductRowsFromArrays()`, `setProductRows()`, сравнение содержимого позиций, сохранение `ID` и очистку набора.
-- Не покрывает: точечные изменения строк и расчет цен.
-- Смежное — `@docs/modules/crm/product-rows/product-rows-modify.md`: точечные изменения; `@docs/modules/crm/product-rows/product-rows-save-check.md`: сохранение.
+- Не покрывает: точечные изменения строк и расчет цен. Смежное: `@docs/modules/crm/product-rows/product-rows-modify.md`: точечные изменения; `@docs/modules/crm/product-rows/product-rows-save-check.md`: сохранение.
 
 ## Как выбрать
 

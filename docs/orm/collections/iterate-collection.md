@@ -24,8 +24,7 @@ tags: [bitrix, d7, orm, collection, foreach, walk]
 ## Границы
 
 - Покрывает: перебор коллекции через `foreach`, метод `walk(callable)` и необходимость `save()` после изменений.
-- Не покрывает: сохранение коллекции, поиск и отбор объектов в памяти.
-- Смежное — `@docs/orm/collections/collection-save.md`, `@docs/orm/collections/collection-search.md`.
+- Не покрывает: сохранение коллекции, поиск и отбор объектов в памяти. Смежное: `@docs/orm/collections/collection-save.md`, `@docs/orm/collections/collection-search.md`.
 
 ## Как выбрать
 

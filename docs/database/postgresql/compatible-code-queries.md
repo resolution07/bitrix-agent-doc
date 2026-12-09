@@ -17,8 +17,7 @@ tags: [bitrix, database, postgresql, insert, merge, delete-limit, timezone]
 ## Границы
 
 - Покрывает: `getInsertIgnore`, `prepareMerge`, `prepareMergeMultiple`, `prepareDeleteLimit`, `prepareInsert` и часовые пояса.
-- Не покрывает: замену функций MySQL и совместимость схемы.
-- Смежное — `@docs/database/postgresql/compatible-code-functions.md`, `@docs/advanced/datetime/date-class.md`.
+- Не покрывает: замену функций MySQL и совместимость схемы. Смежное: `@docs/database/postgresql/compatible-code-functions.md`, `@docs/advanced/datetime/date-class.md`.
 
 ## Как выбрать
 

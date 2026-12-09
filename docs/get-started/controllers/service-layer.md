@@ -22,8 +22,7 @@ tags: [bitrix, get-started, controllers, services, cookie, json]
 ## Границы
 
 - Покрывает: сервис `LikeService` в `/lib/Services/`, `isLiked()`, `likeUser()`, `dislikeUser()`, хранение в cookie через `Context` и `Json`.
-- Не покрывает: контроллер и его фильтры, вызов действия.
-- Смежное — `@docs/get-started/controllers/controller-class.md`; `@docs/framework/app-and-context.md`.
+- Не покрывает: контроллер и его фильтры, вызов действия. Смежное: `@docs/get-started/controllers/controller-class.md`; `@docs/framework/app-and-context.md`.
 
 ## Как выбрать
 

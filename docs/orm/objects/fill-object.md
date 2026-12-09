@@ -25,8 +25,7 @@ tags: [bitrix, d7, orm, object, fill, fieldtypemask]
 ## Границы
 
 - Покрывает: `fillTitle()`, `fill(['NAME', 'LAST_NAME'])`, `fill()` без аргументов и маски `FieldTypeMask`.
-- Не покрывает: проверку заполненности полей и дозагрузку коллекции.
-- Смежное — `@docs/orm/objects/object-field-checks.md` — проверка заполненности; `@docs/orm/collections/collection-fill.md` — `fill()` коллекции.
+- Не покрывает: проверку заполненности полей и дозагрузку коллекции. Смежное: `@docs/orm/objects/object-field-checks.md` — проверка заполненности; `@docs/orm/collections/collection-fill.md` — `fill()` коллекции.
 
 ## Как выбрать
 

@@ -23,8 +23,7 @@ ORM автоматически защищает от SQL-инъекций при
 ## Границы
 
 - Покрывает: риски `select` и `filter` в `getList`, `ReferenceField`, приватные поля, XSS и IDOR.
-- Не покрывает: SQL-инъекции в прямых запросах и `SqlExpression`.
-- Смежное — `@docs/security/sql-injection.md`; выражения — `@docs/security/sql-expression.md`.
+- Не покрывает: SQL-инъекции в прямых запросах и `SqlExpression`. Смежное: `@docs/security/sql-injection.md`; выражения — `@docs/security/sql-expression.md`.
 
 ## Параметры
 

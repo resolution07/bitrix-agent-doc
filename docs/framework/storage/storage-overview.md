@@ -27,8 +27,7 @@ Bitrix Framework предлагает два решения для управл�
 ## Границы
 
 - Покрывает: назначение временного хранения, сравнение с сессиями и кешем, PSR-16, `StorageInterface` и `PersistentStorageInterface`.
-- Не покрывает: конкретные методы хранилища и декоратор отложенной записи.
-- Смежное — `@docs/framework/storage/persistent-storage.md`; `@docs/framework/storage/deferred-storage.md`.
+- Не покрывает: конкретные методы хранилища и декоратор отложенной записи. Смежное: `@docs/framework/storage/persistent-storage.md`; `@docs/framework/storage/deferred-storage.md`.
 
 ## Как выбрать
 

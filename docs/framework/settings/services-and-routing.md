@@ -22,8 +22,7 @@ tags: [bitrix, settings, services, routing, session, crypto, localization]
 ## Границы
 
 - Покрывает: секции `services`, `routing`, `session`, `crypto`, `default_language` и параметр `readonly`.
-- Не покрывает: подробную регистрацию сервисов и настройку хранилищ сессий.
-- Смежное — `@docs/framework/service-locator/registration.md`; `@docs/framework/sessions/session-storage.md`.
+- Не покрывает: подробную регистрацию сервисов и настройку хранилищ сессий. Смежное: `@docs/framework/service-locator/registration.md`; `@docs/framework/sessions/session-storage.md`.
 
 ## Как выбрать
 

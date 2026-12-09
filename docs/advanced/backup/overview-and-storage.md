@@ -24,8 +24,7 @@ tags: [bitrix, backup, storage, cloud, disaster-recovery]
 ## Границы
 
 - Покрывает: назначение копий, формат `tar.gz`, хранение локально в `/bitrix/backup/`, в облаке 1С-Битрикс и сторонних хранилищах, объемы по лицензиям и лимит трех копий.
-- Не покрывает: создание копии и ее параметры, восстановление сайта.
-- Смежное — `@docs/advanced/backup/create-backup.md`, `@docs/advanced/backup/automatic-backup.md`, `@docs/advanced/backup/restore.md`.
+- Не покрывает: создание копии и ее параметры, восстановление сайта. Смежное: `@docs/advanced/backup/create-backup.md`, `@docs/advanced/backup/automatic-backup.md`, `@docs/advanced/backup/restore.md`.
 
 ## Как выбрать
 

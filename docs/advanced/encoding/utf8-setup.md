@@ -27,8 +27,7 @@ tags: [bitrix, encoding, utf8, php, mysql, configuration]
 ## Границы
 
 - Покрывает: чек-лист UTF-8 — `php.ini` и `mbstring`, `utf_mode`, соединение с БД и `after_connect_d7.php`, файлы проекта, почту и экспорт, `client_encoding` PostgreSQL.
-- Не покрывает: уровни кодировки и порядок загрузки ядра, мастер конвертации проекта.
-- Смежное — `@docs/advanced/encoding/utf8-levels.md`, `@docs/advanced/encoding/convert-project.md`.
+- Не покрывает: уровни кодировки и порядок загрузки ядра, мастер конвертации проекта. Смежное: `@docs/advanced/encoding/utf8-levels.md`, `@docs/advanced/encoding/convert-project.md`.
 
 ## Параметры
 

@@ -20,8 +20,7 @@ tags: [bitrix, ui, icons, html, css]
 ## Границы
 
 - Покрывает: вывод иконки элементом с классами `ui-icon-set` и `--<имя>`, переменные `--ui-icon-set__icon-size` и `--ui-icon-set__icon-color`.
-- Не покрывает: создание иконки классом `Icon`, наборы и их CSS-расширения.
-- Смежное — `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
+- Не покрывает: создание иконки классом `Icon`, наборы и их CSS-расширения. Смежное: `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
 
 ## Как выбрать
 

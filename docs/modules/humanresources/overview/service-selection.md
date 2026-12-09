@@ -20,8 +20,7 @@ tags: [bitrix, humanresources, services, builders, api]
 ## Границы
 
 - Покрывает: таблицу методов `Container`, различие сервиса и билдера и границы публичного API.
-- Не покрывает: значения по умолчанию методов и устройство составных выборок.
-- Смежное — `@docs/modules/humanresources/builders/overview.md`: составные выборки; `@docs/modules/humanresources/overview/defaults.md`: значения по умолчанию.
+- Не покрывает: значения по умолчанию методов и устройство составных выборок. Смежное: `@docs/modules/humanresources/builders/overview.md`: составные выборки; `@docs/modules/humanresources/overview/defaults.md`: значения по умолчанию.
 
 ## Как выбрать
 

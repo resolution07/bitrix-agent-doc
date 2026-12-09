@@ -68,8 +68,7 @@ echo $numerator->getNext('A') . PHP_EOL;
 ## Границы
 
 - Покрывает: хеш для независимых счетчиков (`getNext()`, `setHash()`, `load()`), интерфейс `Hashable` и динамический контекст через `DynamicConfigurable` и `setDynamicConfig()`.
-- Не покрывает: создание и сохранение нумератора, собственные генераторы.
-- Смежное — `@docs/advanced/numerator/create-and-manage.md`; устройство нумератора — `@docs/advanced/numerator/overview.md`.
+- Не покрывает: создание и сохранение нумератора, собственные генераторы. Смежное: `@docs/advanced/numerator/create-and-manage.md`; устройство нумератора — `@docs/advanced/numerator/overview.md`.
 
 ## Как выбрать
 

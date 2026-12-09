@@ -16,8 +16,7 @@ tags: [bitrix, sale, delivery, restrictions, custom, events]
 ## Границы
 
 - Покрывает: наследование `Restrictions\Base`, `check()`, `extractParams()`, `getParamsStructure()`, `save()`, регистрацию события.
-- Не покрывает: ограничения платежных систем и выбор службы для отгрузки.
-- Смежное — `@docs/modules/sale/delivery/custom-service.md`: собственная служба доставки; `@docs/modules/sale/payments/custom-restriction.md`: ограничение платежной системы.
+- Не покрывает: ограничения платежных систем и выбор службы для отгрузки. Смежное: `@docs/modules/sale/delivery/custom-service.md`: собственная служба доставки; `@docs/modules/sale/payments/custom-restriction.md`: ограничение платежной системы.
 
 ## Параметры
 

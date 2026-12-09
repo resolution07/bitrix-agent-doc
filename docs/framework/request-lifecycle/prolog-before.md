@@ -33,8 +33,7 @@ tags: [bitrix, request-lifecycle, prolog, init.php, session]
 ## Границы
 
 - Покрывает: `/bitrix/modules/main/include/prolog_before.php` — подключение ядра, соединение D7, сайт и язык, `init.php`, сессию, `$USER`, события `OnPageStart`, `OnBeforeProlog`, `OnProlog`.
-- Не покрывает: эпилог и завершение запроса, параметры секции `connections`.
-- Смежное — `@docs/framework/request-lifecycle/prolog-after.md`, `@docs/framework/events/system-events.md`.
+- Не покрывает: эпилог и завершение запроса, параметры секции `connections`. Смежное: `@docs/framework/request-lifecycle/prolog-after.md`, `@docs/framework/events/system-events.md`.
 
 ## Как выбрать
 

@@ -24,8 +24,7 @@ tags: [bitrix, extensions, bitrix-cli, build, javascript]
 ## Границы
 
 - Покрывает: установку `@bitrix/cli`, структуру `/local/js/my/message/`, `bundle.config.js`, сборку `bitrix build` и подключение через `Extension::load()`.
-- Не покрывает: полный набор параметров `config.php` и необязательные директории расширения.
-- Смежное — `@docs/framework/extensions/extension-config.md`, `@docs/framework/extensions/extension-usage.md`.
+- Не покрывает: полный набор параметров `config.php` и необязательные директории расширения. Смежное: `@docs/framework/extensions/extension-config.md`, `@docs/framework/extensions/extension-usage.md`.
 
 ## Как выбрать
 

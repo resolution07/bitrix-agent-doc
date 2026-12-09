@@ -18,8 +18,7 @@ tags: [bitrix, ui, a11y, accessibility, focus, javascript]
 ## Границы
 
 - Покрывает: состав расширения `ui.a11y`, выбор инструмента по задаче, подключение через `Extension::load()` и импорт в JavaScript.
-- Не покрывает: API отдельных классов, ARIA-разметку виджетов, настройки расширения.
-- Смежное — `@docs/ui/a11y/focus-monitor.md`, `@docs/ui/a11y/focus-trap.md`.
+- Не покрывает: API отдельных классов, ARIA-разметку виджетов, настройки расширения. Смежное: `@docs/ui/a11y/focus-monitor.md`, `@docs/ui/a11y/focus-trap.md`.
 
 ## Как выбрать
 

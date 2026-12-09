@@ -22,8 +22,7 @@ tags: [bitrix, sessions, redis, memcache, database, settings]
 ## Границы
 
 - Покрывает: секцию `session` в `.settings.php`, типы `file`, `redis`, `memcache`, `database`, кластеры и `lifetime`, `regenerateIdAfterLogin`, `ignoreSessionStartErrors`.
-- Не покрывает: режимы readonly и virtual, а также API работы с сессией.
-- Смежное — `@docs/framework/sessions/session-modes.md`; `@docs/database/configuration/redis-connections.md`.
+- Не покрывает: режимы readonly и virtual, а также API работы с сессией. Смежное: `@docs/framework/sessions/session-modes.md`; `@docs/database/configuration/redis-connections.md`.
 
 ## Как выбрать
 

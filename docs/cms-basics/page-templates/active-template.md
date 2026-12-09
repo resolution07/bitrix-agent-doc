@@ -18,8 +18,7 @@ tags: [bitrix, page-templates, active-template, wizard, getformhtml]
 ## Границы
 
 - Покрывает: активный шаблон с мастером создания, `template.php`, методы `GetDescription()`, `GetFormHtml()`, `GetContent()`, переменную `$pageTemplate`, языковые файлы.
-- Не покрывает: пассивные шаблоны и файл `.content.php`, общее размещение шаблонов страниц.
-- Смежное — `@docs/cms-basics/page-templates/passive-template.md`, `@docs/cms-basics/page-templates/overview.md`.
+- Не покрывает: пассивные шаблоны и файл `.content.php`, общее размещение шаблонов страниц. Смежное: `@docs/cms-basics/page-templates/passive-template.md`, `@docs/cms-basics/page-templates/overview.md`.
 
 ## Как выбрать
 

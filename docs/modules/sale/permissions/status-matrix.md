@@ -16,8 +16,7 @@ tags: [bitrix, sale, permissions, orderstatus, deliverystatus, statuses]
 ## Границы
 
 - Покрывает: `OrderStatus` и `DeliveryStatus`, `getAllowedUserStatuses()`, `getStatusesUserCanDoOperations()`, `canGroupDoOperations()` и имена операций.
-- Не покрывает: проверку доступа к конкретному заказу и уровни модуля.
-- Смежное — `@docs/modules/sale/permissions/overview.md` и `@docs/modules/sale/permissions/order-checks.md`.
+- Не покрывает: проверку доступа к конкретному заказу и уровни модуля. Смежное: `@docs/modules/sale/permissions/overview.md` и `@docs/modules/sale/permissions/order-checks.md`.
 
 ## Как выбрать
 

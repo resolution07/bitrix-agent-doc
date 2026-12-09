@@ -16,8 +16,7 @@ tags: [bitrix, ui, icons, disk, files, reference]
 ## Границы
 
 - Покрывает: таблицы иконок типов файлов `Disk` и `DiskCompact` — значения объектов и CSS-классы расширения `ui.icon-set.disk`.
-- Не покрывает: подключение библиотеки, остальные наборы иконок и их CSS-расширения.
-- Смежное — `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
+- Не покрывает: подключение библиотеки, остальные наборы иконок и их CSS-расширения. Смежное: `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
 
 ## Как выбрать
 

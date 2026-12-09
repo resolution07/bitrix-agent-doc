@@ -16,8 +16,7 @@ tags: [bitrix, ui, a11y, focus, focus-trap, options, javascript]
 ## Границы
 
 - Покрывает: тип `FocusTrapOptions` и значения по умолчанию всех параметров конструктора `FocusTrap`.
-- Не покрывает: подробности `initialFocus`, `restoreFocus`, `inert` и жизненный цикл ловушки.
-- Смежное — `@docs/ui/a11y/focus-trap.md`, `@docs/ui/a11y/focus-trap-isolate.md`.
+- Не покрывает: подробности `initialFocus`, `restoreFocus`, `inert` и жизненный цикл ловушки. Смежное: `@docs/ui/a11y/focus-trap.md`, `@docs/ui/a11y/focus-trap-isolate.md`.
 
 ## Как выбрать
 

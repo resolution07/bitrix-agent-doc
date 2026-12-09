@@ -28,8 +28,7 @@ import { StageFlow } from 'ui.stageflow';
 ## Границы
 
 - Покрывает: расширение `ui.stageflow`, класс `StageFlow.Chart`, параметры `backgroundColor`, `currentStage`, `isActive`, `onStageChange`, `labels` и поля стадии.
-- Не покрывает: смену стадии и запрет переходов, финальную стадию.
-- Смежное — `@docs/ui/process/stageflow-final.md`; `@docs/ui/process/stageflow-change.md`.
+- Не покрывает: смену стадии и запрет переходов, финальную стадию. Смежное: `@docs/ui/process/stageflow-final.md`; `@docs/ui/process/stageflow-change.md`.
 
 ## Как выбрать
 

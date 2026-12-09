@@ -16,8 +16,7 @@ tags: [bitrix, performance, composite, debugging, logging, cache]
 ## Границы
 
 - Покрывает: страницу «Композитный сайт > Отладка», типы событий без кеша, поля «Пользователь» и «Сообщение», альтернативные способы проверки.
-- Не покрывает: причины перезаписи кеша и значения заголовка `X-Bitrix-Composite`.
-- Смежное — `@docs/performance/composite/cache-rewrite.md`, `@docs/performance/composite/settings.md`.
+- Не покрывает: причины перезаписи кеша и значения заголовка `X-Bitrix-Composite`. Смежное: `@docs/performance/composite/cache-rewrite.md`, `@docs/performance/composite/settings.md`.
 
 ## Как выбрать
 

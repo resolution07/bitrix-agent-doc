@@ -29,8 +29,7 @@ tags: [bitrix, d7, orm, object, relations, addto, removefrom]
 ## Границы
 
 - Покрывает: `addTo`, `removeFrom`, `removeAll`, их именованные варианты и фиксацию изменений через `save()`.
-- Не покрывает: управление конкретной связью 1:N и сохранение объекта.
-- Смежное — `@docs/orm/entity-relations/one-to-many-manage.md` — управление связью 1:N; `@docs/orm/objects/save-object.md` — сохранение изменений.
+- Не покрывает: управление конкретной связью 1:N и сохранение объекта. Смежное: `@docs/orm/entity-relations/one-to-many-manage.md` — управление связью 1:N; `@docs/orm/objects/save-object.md` — сохранение изменений.
 
 ## Параметры
 

@@ -20,8 +20,7 @@ tags: [bitrix, d7, application, context, request, server]
 ## Границы
 
 - Покрывает: `Application::getInstance()`, `getContext()`, `getServer()`, `getSite()`, `getLanguage()`, `getRequest()` и чтение параметров через `$request->get()`.
-- Не покрывает: порядок подключения пролога и получение параметров в контроллерах.
-- Смежное — `@docs/framework/request-lifecycle/page-structure.md` — структура страницы; `@docs/framework/controllers/request-parameters.md` — параметры в контроллерах.
+- Не покрывает: порядок подключения пролога и получение параметров в контроллерах. Смежное: `@docs/framework/request-lifecycle/page-structure.md` — структура страницы; `@docs/framework/controllers/request-parameters.md` — параметры в контроллерах.
 
 ## Параметры
 

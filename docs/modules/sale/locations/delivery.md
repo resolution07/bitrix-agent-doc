@@ -18,8 +18,7 @@ tags: [bitrix, sale, location, delivery, report, restrictions]
 ## Границы
 
 - Покрывает: порядок заполнения местоположения до получения служб, `getRestrictedList()`, пересчет после смены региона, чтение значения для отчета.
-- Не покрывает: поиск местоположения и налоговый расчет.
-- Смежное — `@docs/modules/sale/locations/order-properties.md`: заполнение свойств местоположения; `@docs/modules/sale/locations/taxes.md`: налоговый расчет.
+- Не покрывает: поиск местоположения и налоговый расчет. Смежное: `@docs/modules/sale/locations/order-properties.md`: заполнение свойств местоположения; `@docs/modules/sale/locations/taxes.md`: налоговый расчет.
 
 ## Параметры
 

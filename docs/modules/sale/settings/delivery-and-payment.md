@@ -18,8 +18,7 @@ tags: [bitrix, sale, settings, delivery, paysystem, restrictions]
 ## Границы
 
 - Покрывает: `Delivery\Services\Manager::getActiveList()`, `getRestrictedList()`, `PaySystem\Manager::getListWithRestrictions()` и режимы проверки.
-- Не покрывает: настройку самих служб доставки и создание оплаты.
-- Смежное — `@docs/modules/sale/delivery/overview.md`, `@docs/modules/sale/payments/create.md`.
+- Не покрывает: настройку самих служб доставки и создание оплаты. Смежное: `@docs/modules/sale/delivery/overview.md`, `@docs/modules/sale/payments/create.md`.
 
 ## Как выбрать
 

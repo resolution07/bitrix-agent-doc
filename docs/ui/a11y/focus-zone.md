@@ -23,8 +23,7 @@ tags: [bitrix, ui, a11y, focus, focus-zone, keyboard, javascript]
 ## Границы
 
 - Покрывает: `FocusZone` — `activate()`, `deactivate()`, `isActive()`, `getCurrentFocusedElement()`, `refreshElements()`, отладку.
-- Не покрывает: параметры `FocusZoneOptions`, константы клавиш, режим активного потомка.
-- Смежное — `@docs/ui/a11y/focus-zone-options.md`, `@docs/ui/a11y/focus-zone-custom-navigation.md`.
+- Не покрывает: параметры `FocusZoneOptions`, константы клавиш, режим активного потомка. Смежное: `@docs/ui/a11y/focus-zone-options.md`, `@docs/ui/a11y/focus-zone-custom-navigation.md`.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, d7, orm, query, result, fetch]
 ## Границы
 
 - Покрывает: объект `Query`, `exec()`, `Result`, `fetch()`, `fetchAll()`, `fetchObject()` и `fetchCollection()`.
-- Не покрывает: способы сборки запроса и работу с полученной коллекцией.
-- Смежное — `@docs/orm/query-builder/three-ways-to-build-query.md` — способы сборки запроса; `@docs/orm/objects/read-object-values.md` — чтение данных объекта.
+- Не покрывает: способы сборки запроса и работу с полученной коллекцией. Смежное: `@docs/orm/query-builder/three-ways-to-build-query.md` — способы сборки запроса; `@docs/orm/objects/read-object-values.md` — чтение данных объекта.
 
 ## Как выбрать
 
@@ -74,6 +73,5 @@ $books = BookTable::query()
 ## Связанные разделы
 
 - @docs/orm/query-builder/three-ways-to-build-query.md — сравнение способов сборки запроса.
-- @docs/orm/query-builder/three-ways-to-build-query.md — создание `Query` методом `query()`.
 - @docs/orm/objects/read-object-values.md — чтение данных полученного объекта.
 - @docs/orm/collections/collections-overview.md — работа с `fetchCollection()`.

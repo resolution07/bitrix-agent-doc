@@ -42,8 +42,7 @@ Bitrix Framework поддерживает два подхода к обрабо�
 ## Границы
 
 - Покрывает: два подхода — контроллеры с роутингом через `/bitrix/routing_index.php` и физические страницы с `header.php`, `footer.php` и `IncludeComponent()`.
-- Не покрывает: включение роутинга, API контроллеров и структуру страницы.
-- Смежное — `@docs/framework/routing/routing-setup.md` — настройка роутинга; `@docs/framework/controllers/controller-basics.md` — контроллеры.
+- Не покрывает: включение роутинга, API контроллеров и структуру страницы. Смежное: `@docs/framework/routing/routing-setup.md` — настройка роутинга; `@docs/framework/controllers/controller-basics.md` — контроллеры.
 
 ## Как выбрать
 

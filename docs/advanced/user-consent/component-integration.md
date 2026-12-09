@@ -18,8 +18,7 @@ tags: [bitrix, user-consent, components, ajax, forms]
 ## Границы
 
 - Покрывает: параметр `USER_CONSENT`, компонент `bitrix:main.userconsent.request`, `AUTO_SAVE`, `SUBMIT_EVENT_NAME`, `REPLACE` и AJAX-сценарии получения согласия.
-- Не покрывает: создание самого соглашения и регистрацию источников через API.
-- Смежное — `@docs/advanced/user-consent/agreements.md`; API и источники — `@docs/advanced/user-consent/api-and-providers.md`.
+- Не покрывает: создание самого соглашения и регистрацию источников через API. Смежное: `@docs/advanced/user-consent/agreements.md`; API и источники — `@docs/advanced/user-consent/api-and-providers.md`.
 
 ## Как выбрать
 

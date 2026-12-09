@@ -38,8 +38,7 @@ tags: [bitrix, multisite, agents, data-model, statistics]
 ## Границы
 
 - Покрывает: привязку данных к сайту (страницы, заказы, налоги, `robots.txt`, рассылки) и общие для установки агенты без контекста сайта.
-- Не покрывает: архитектуру многосайтовости, настройку доменов и сквозную авторизацию.
-- Смежное — `@docs/advanced/multisite/overview-and-architecture.md`; обработка запросов и агенты — `@docs/framework/architecture/request-processing.md`.
+- Не покрывает: архитектуру многосайтовости, настройку доменов и сквозную авторизацию. Смежное: `@docs/advanced/multisite/overview-and-architecture.md`; обработка запросов и агенты — `@docs/framework/architecture/request-processing.md`.
 
 ## Параметры
 

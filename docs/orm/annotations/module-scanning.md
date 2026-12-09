@@ -25,8 +25,7 @@ tags: [bitrix, d7, orm, annotations, orm-annotate, modules, cli]
 ## Границы
 
 - Покрывает: опцию `-m`/`--modules`, значение по умолчанию `main`, список модулей через запятую и значение `all`.
-- Не покрывает: полный сброс ключом `-c`, путь файла результата.
-- Смежное — `@docs/orm/annotations/orm-annotate-command.md`, `@docs/orm/annotations/output-file-and-inside.md`.
+- Не покрывает: полный сброс ключом `-c`, путь файла результата. Смежное: `@docs/orm/annotations/orm-annotate-command.md`, `@docs/orm/annotations/output-file-and-inside.md`.
 
 ## Как выбрать
 

@@ -14,8 +14,7 @@ tags: [bitrix, ui, buttons, methods, javascript]
 ## Границы
 
 - Покрывает: методы `Button` — `render()`, `renderTo()`, сеттеры текста, оформления, состояния, ссылки, атрибутов, `setDataSet()` и перелив.
-- Не покрывает: параметры конструктора, значения состояний и счетчиков, меню кнопки.
-- Смежное — `@docs/ui/controls/buttons-states.md`, `@docs/ui/controls/buttons-counters.md`.
+- Не покрывает: параметры конструктора, значения состояний и счетчиков, меню кнопки. Смежное: `@docs/ui/controls/buttons-states.md`, `@docs/ui/controls/buttons-counters.md`.
 
 ## Как выбрать
 

@@ -41,8 +41,7 @@ if (document.readyState === 'loading') {
 ## Границы
 
 - Покрывает: `Asset::getInstance()->addCss()` и `addJs()`, вывод через `ShowHead()`, инициализацию по `DOMContentLoaded`, объединение CSS в `/bitrix/cache/css/`, gzip-сжатие.
-- Не покрывает: выбор места хранения CSS, стили шаблонов компонентов и JS-расширений.
-- Смежное — `@docs/cms-basics/styles/css-placement.md`, `@docs/cms-basics/styles/component-and-extension.md`.
+- Не покрывает: выбор места хранения CSS, стили шаблонов компонентов и JS-расширений. Смежное: `@docs/cms-basics/styles/css-placement.md`, `@docs/cms-basics/styles/component-and-extension.md`.
 
 ## Как выбрать
 

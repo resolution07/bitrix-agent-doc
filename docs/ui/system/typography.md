@@ -24,8 +24,7 @@ import { Headline, Text } from 'ui.system.typography';
 ## Границы
 
 - Покрывает: `Headline.render()` и `Text.render()` из `ui.system.typography`, параметры `size`, `tag`, `accent`, `align`, `transform`, `wrap`, `className`.
-- Не покрывает: Vue-компоненты типографики, подключение расширений.
-- Смежное — `@docs/ui/system/typography-vue.md`; подключение расширений — `@docs/framework/extensions/extension-usage.md`.
+- Не покрывает: Vue-компоненты типографики, подключение расширений. Смежное: `@docs/ui/system/typography-vue.md`; подключение расширений — `@docs/framework/extensions/extension-usage.md`.
 
 ## Как выбрать
 

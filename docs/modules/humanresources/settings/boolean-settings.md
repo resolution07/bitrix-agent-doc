@@ -33,8 +33,7 @@ tags: [bitrix, humanresources, settings, boolean, departments, autocheckin]
 ## Границы
 
 - Покрывает: boolean-настройки `WelcomeBox`, `AutoCheckin`, `DayStartCheckinRequired`, `AiReports` и методы чтения по узлам и ролям.
-- Не покрывает: изменение настроек управляемых подразделений и обработку ошибок сервисов.
-- Смежное — `@docs/modules/humanresources/settings/update-settings.md`: изменение настроек; `@docs/modules/humanresources/settings/errors.md`: результаты и исключения.
+- Не покрывает: изменение настроек управляемых подразделений и обработку ошибок сервисов. Смежное: `@docs/modules/humanresources/settings/update-settings.md`: изменение настроек; `@docs/modules/humanresources/settings/errors.md`: результаты и исключения.
 
 ## Как выбрать
 

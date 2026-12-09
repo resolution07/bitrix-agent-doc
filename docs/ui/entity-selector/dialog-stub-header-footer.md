@@ -21,9 +21,7 @@ tags: [bitrix, ui, entity-selector, dialog, stub, header, footer, javascript]
 ## Границы
 
 - Покрывает: пары `BaseStub`/`DefaultStub`, `BaseHeader`/`DefaultHeader`, `BaseFooter`/`DefaultFooter`, `stubOptions`, `render()` и `getContent()`.
-- Не покрывает: `HeaderOptions`, `FooterOptions` и футер диалога или вкладки.
-- Смежное — `@docs/ui/entity-selector/dialog-footer.md`: футер диалога.
-- Смежное — `@docs/ui/entity-selector/options-header-footer.md`: `HeaderOptions` и `FooterOptions`.
+- Не покрывает: `HeaderOptions`, `FooterOptions` и футер диалога или вкладки. Смежное: `@docs/ui/entity-selector/dialog-footer.md`: футер диалога; `@docs/ui/entity-selector/options-header-footer.md`: `HeaderOptions` и `FooterOptions`.
 
 ## Как выбрать
 

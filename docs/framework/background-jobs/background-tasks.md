@@ -24,8 +24,7 @@ tags: [bitrix, background-jobs, performance, application, async]
 ## Границы
 
 - Покрывает: `addBackgroundJob()`, аргументы `$job`, `$args`, `$priority`, константы `JOB_PRIORITY_NORMAL` и `JOB_PRIORITY_LOW`.
-- Не покрывает: агентов, запуск задач в эпилоге и очередь сообщений.
-- Смежное — `@docs/framework/background-jobs/agents-vs-jobs.md` — сравнение; `@docs/framework/messenger/messenger-overview.md` — очередь с гарантиями.
+- Не покрывает: агентов, запуск задач в эпилоге и очередь сообщений. Смежное: `@docs/framework/background-jobs/agents-vs-jobs.md` — сравнение; `@docs/framework/messenger/messenger-overview.md` — очередь с гарантиями.
 
 ## Как выбрать
 

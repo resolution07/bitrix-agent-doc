@@ -20,8 +20,7 @@ tags: [bitrix, security, captcha, ccaptcha, forms, cmain]
 ## Границы
 
 - Покрывает: `CCaptcha` и методы `$APPLICATION` — `CaptchaGetCode()`, `CaptchaCheckCode()`, `SetCodeCrypt()`, `CheckCodeCrypt()`, `SetCodeLength()`, `GetSID()`.
-- Не покрывает: включение CAPTCHA в модулях, компонентах и группах, настройку внешнего вида.
-- Смежное — `@docs/security/captcha.md`; экранирование полей — `@docs/security/xss.md`.
+- Не покрывает: включение CAPTCHA в модулях, компонентах и группах, настройку внешнего вида. Смежное: `@docs/security/captcha.md`; экранирование полей — `@docs/security/xss.md`.
 
 ## Как выбрать
 

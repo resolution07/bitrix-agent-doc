@@ -18,8 +18,7 @@ tags: [bitrix, sale, cashbox, checks, status, reporting]
 ## Границы
 
 - Покрывает: `getPrintedChecks()`, `CheckManager::getCheckInfo()` и `getList()`, `CashboxCheckTable`, поля чека, статусы `N`, `P`, `Y`, `E`, ссылку `LINK`.
-- Не покрывает: создание чеков и повтор ошибок печати.
-- Смежное — `@docs/modules/sale/cashbox/checks-create.md`: создание чеков; `@docs/modules/sale/cashbox/checks-errors.md`: обработка ошибок и повтор печати.
+- Не покрывает: создание чеков и повтор ошибок печати. Смежное: `@docs/modules/sale/cashbox/checks-create.md`: создание чеков; `@docs/modules/sale/cashbox/checks-errors.md`: обработка ошибок и повтор печати.
 
 ## Как выбрать
 

@@ -24,8 +24,7 @@ tags: [bitrix, console, orm, messenger, localization, updates]
 ## Границы
 
 - Покрывает: `orm:annotate`, `messenger:consume`, `translate:index`, `update:modules`, `update:versions`, `update:languages` и их опции.
-- Не покрывает: генераторы `make` и общий запуск консоли.
-- Смежное — `@docs/orm/annotations/orm-annotate-command.md` — `orm:annotate`; `@docs/framework/messenger/worker-modes.md` — обработка очередей.
+- Не покрывает: генераторы `make` и общий запуск консоли. Смежное: `@docs/orm/annotations/orm-annotate-command.md` — `orm:annotate`; `@docs/framework/messenger/worker-modes.md` — обработка очередей.
 
 ## Как выбрать
 

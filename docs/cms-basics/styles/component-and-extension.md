@@ -24,8 +24,7 @@ tags: [bitrix, styles, component-template, js-extension, extension-load]
 ## Границы
 
 - Покрывает: состав шаблона компонента (`template.php`, `style.css`, `script.js`), копию шаблона в `/local/templates/.../components/...`, CSS JS-расширения в `config.php` и подключение через `Extension::load()`.
-- Не покрывает: файлы стилей шаблона сайта, ручное подключение CSS через `Asset::addCss()`.
-- Смежное — `@docs/cms-basics/styles/css-placement.md`, `@docs/framework/components/component-structure.md`.
+- Не покрывает: файлы стилей шаблона сайта, ручное подключение CSS через `Asset::addCss()`. Смежное: `@docs/cms-basics/styles/css-placement.md`, `@docs/framework/components/component-structure.md`.
 
 ## Как выбрать
 

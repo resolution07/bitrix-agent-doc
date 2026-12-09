@@ -22,8 +22,7 @@ tags: [bitrix, properties, setpageproperty, setdirproperty, getproperty]
 ## Границы
 
 - Покрывает: `SetPageProperty()`, `SetDirProperty()`, `GetPageProperty()`, `GetDirProperty()`, `GetProperty()`, файл `.section.php` с `$arDirProperties` и `$sSectionName`.
-- Не покрывает: вывод значений и приоритет, назначение свойств и типы.
-- Смежное — `@docs/cms-basics/properties/overview.md`, `@docs/cms-basics/properties/output-and-priority.md`.
+- Не покрывает: вывод значений и приоритет, назначение свойств и типы. Смежное: `@docs/cms-basics/properties/overview.md`, `@docs/cms-basics/properties/output-and-priority.md`.
 
 ## Как выбрать
 

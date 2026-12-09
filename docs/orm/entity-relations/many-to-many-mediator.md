@@ -29,8 +29,7 @@ tags: [bitrix, d7, orm, relations, manytomany, mediator, configure]
 ## Границы
 
 - Покрывает: скрытую промежуточную сущность `ManyToMany` — имена `BOOK_ID`, `AUTHOR_ID` и методы `configureLocalPrimary`, `configureRemotePrimary`, `configureLocalReference`, `configureRemoteReference`.
-- Не покрывает: создание промежуточной таблицы и операции добавления и выборки связи.
-- Смежное — `@docs/orm/entity-relations/many-to-many.md` — базовая связь N:M; `@docs/orm/entity-relations/many-to-many-data.md` — операции со связью.
+- Не покрывает: создание промежуточной таблицы и операции добавления и выборки связи. Смежное: `@docs/orm/entity-relations/many-to-many.md` — базовая связь N:M; `@docs/orm/entity-relations/many-to-many-data.md` — операции со связью.
 
 ## Как выбрать
 

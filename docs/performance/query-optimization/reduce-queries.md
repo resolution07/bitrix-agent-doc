@@ -27,8 +27,7 @@ if (!\Bitrix\Main\Loader::includeModule('iblock'))
 ## Границы
 
 - Покрывает: сбор идентификаторов, одну выборку вместо запросов в цикле, раскладку результата по ключам в `GetList` и `ElementTable::getList`.
-- Не покрывает: состав полей `select`, фильтры и пагинацию.
-- Смежное — `@docs/performance/query-optimization/data-selection.md`, `@docs/performance/query-optimization/filters-and-pagination.md`.
+- Не покрывает: состав полей `select`, фильтры и пагинацию. Смежное: `@docs/performance/query-optimization/data-selection.md`, `@docs/performance/query-optimization/filters-and-pagination.md`.
 
 ## Как выбрать
 

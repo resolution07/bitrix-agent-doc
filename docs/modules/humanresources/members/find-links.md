@@ -20,8 +20,7 @@ tags: [bitrix, humanresources, members, entities, filters]
 ## Границы
 
 - Покрывает: `findAllByEntityIds()` — поиск узлов пользователей, параметры `nodeIds`, `structureId`, `structureAction`, `nodeActiveFilter`.
-- Не покрывает: поиск участников по роли и связи в запросах `UserTable`.
-- Смежное — `@docs/modules/humanresources/members/roles.md`: участники по роли; `@docs/modules/humanresources/members/user-queries.md`: связи в запросах пользователей.
+- Не покрывает: поиск участников по роли и связи в запросах `UserTable`. Смежное: `@docs/modules/humanresources/members/roles.md`: участники по роли; `@docs/modules/humanresources/members/user-queries.md`: связи в запросах пользователей.
 
 ## Как выбрать
 

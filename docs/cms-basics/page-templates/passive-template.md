@@ -27,8 +27,7 @@ $TEMPLATE['new.php'] = ['name' => 'Новый шаблон', 'sort' => 4];
 ## Границы
 
 - Покрывает: пассивный шаблон с готовым содержимым, копирование `standard.php`, запись в `.content.php`, языковые файлы `lang/ru/page_templates/.content.php`.
-- Не покрывает: активные шаблоны с мастером создания, общее размещение шаблонов страниц.
-- Смежное — `@docs/cms-basics/page-templates/overview.md`, `@docs/cms-basics/page-templates/active-template.md`.
+- Не покрывает: активные шаблоны с мастером создания, общее размещение шаблонов страниц. Смежное: `@docs/cms-basics/page-templates/overview.md`, `@docs/cms-basics/page-templates/active-template.md`.
 
 ## Как выбрать
 

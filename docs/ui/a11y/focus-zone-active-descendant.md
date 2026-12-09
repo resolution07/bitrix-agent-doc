@@ -16,8 +16,7 @@ tags: [bitrix, ui, a11y, focus, focus-zone, combobox, aria, javascript]
 ## Границы
 
 - Покрывает: `activeDescendantControl`, `onActiveDescendantChanged()`, `ignoreHoverEvents`, `focusInStrategy: 'initial'`.
-- Не покрывает: клавиши навигации, поведение на краях зоны, общий жизненный цикл `FocusZone`.
-- Смежное — `@docs/ui/a11y/focus-zone.md`, `@docs/ui/a11y/focus-zone-options.md`.
+- Не покрывает: клавиши навигации, поведение на краях зоны, общий жизненный цикл `FocusZone`. Смежное: `@docs/ui/a11y/focus-zone.md`, `@docs/ui/a11y/focus-zone-options.md`.
 
 ## Как выбрать
 

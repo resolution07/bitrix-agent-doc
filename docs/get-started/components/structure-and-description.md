@@ -20,8 +20,7 @@ tags: [bitrix, get-started, components, structure, parameters, local, inheritanc
 ## Границы
 
 - Покрывает: размещение в `/local/components/`, именование `my:user.card`, `.description.php`, `.parameters.php`, проверку `B_PROLOG_INCLUDED`.
-- Не покрывает: логику класса, шаблон и размещение компонента на странице.
-- Смежное — `@docs/get-started/components/class-and-template.md`; `@docs/framework/components/component-inheritance.md`.
+- Не покрывает: логику класса, шаблон и размещение компонента на странице. Смежное: `@docs/get-started/components/class-and-template.md`; `@docs/framework/components/component-inheritance.md`.
 
 ## Как выбрать
 

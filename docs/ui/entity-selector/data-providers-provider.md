@@ -18,9 +18,7 @@ tags: [bitrix, ui, entity-selector, providers, php, baseprovider]
 ## Границы
 
 - Покрывает: `BaseProvider` — `isAvailable()`, `getItems()`, `fillDialog()`, `doSearch()`, `getPreselectedItems()`, `getChildren()` и `handleBeforeItemSave()`.
-- Не покрывает: регистрацию типа объекта, фильтры и серверный `Dialog`.
-- Смежное — `@docs/ui/entity-selector/data-providers.md`: регистрация типа объекта.
-- Смежное — `@docs/ui/entity-selector/data-providers-php-dialog.md`: серверный `Dialog`.
+- Не покрывает: регистрацию типа объекта, фильтры и серверный `Dialog`. Смежное: `@docs/ui/entity-selector/data-providers.md`: регистрация типа объекта; `@docs/ui/entity-selector/data-providers-php-dialog.md`: серверный `Dialog`.
 
 ## Как выбрать
 

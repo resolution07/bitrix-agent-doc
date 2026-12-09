@@ -16,8 +16,7 @@ tags: [bitrix, geolocation, geoip, manager, api]
 ## Границы
 
 - Покрывает: статические методы `\Bitrix\Main\Service\GeoIp\Manager` — `getCityName()`, `getCountryName()`, `getCountryCode()`, `getGeoPosition()`, `getDataResult()`, `setLogErrors()`, `getRealIp()`.
-- Не покрывает: настройку обработчиков, их параметры и приоритет.
-- Смежное — `@docs/advanced/geolocation/handlers.md`.
+- Не покрывает: настройку обработчиков, их параметры и приоритет. Смежное: `@docs/advanced/geolocation/handlers.md`.
 
 ## Как выбрать
 

@@ -26,8 +26,7 @@ $ php bitrix.php make:agent UpdateRating -m my.module -n
 ## Границы
 
 - Покрывает: класс агента из `make:agent`, методы `run()` и `runInternal()`, возврат строки следующего вызова и регистрацию через `CAgent::AddAgent()`.
-- Не покрывает: функции агентов, параметры `AddAgent()` и перевод запуска на cron.
-- Смежное — `@docs/framework/background-jobs/agent-registration.md` — параметры регистрации; `@docs/framework/console-commands/make-commands.md` — генератор `make:agent`.
+- Не покрывает: функции агентов, параметры `AddAgent()` и перевод запуска на cron. Смежное: `@docs/framework/background-jobs/agent-registration.md` — параметры регистрации; `@docs/framework/console-commands/make-commands.md` — генератор `make:agent`.
 
 ## Как выбрать
 

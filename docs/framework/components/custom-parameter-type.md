@@ -22,8 +22,7 @@ tags: [bitrix, components, custom-parameter, javascript, parameters-php]
 ## Границы
 
 - Покрывает: `TYPE=CUSTOM`, ключи `JS_FILE`, `JS_EVENT`, `JS_DATA`, объект данных функции отрисовки и пример `map.google.view`.
-- Не покрывает: базовые типы параметров и структуру `.parameters.php`.
-- Смежное — `@docs/framework/components/parameter-definition.md` — типы `TYPE`; `@docs/framework/components/parameters-php.md` — `.parameters.php`.
+- Не покрывает: базовые типы параметров и структуру `.parameters.php`. Смежное: `@docs/framework/components/parameter-definition.md` — типы `TYPE`; `@docs/framework/components/parameters-php.md` — `.parameters.php`.
 
 ## Как выбрать
 

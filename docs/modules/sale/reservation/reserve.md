@@ -16,8 +16,7 @@ tags: [bitrix, sale, reservation, shipment, tryreserve, reservequantity]
 ## Границы
 
 - Покрывает: `Shipment::isReserved()`, `tryReserve()`, `ReserveQuantityCollection::create()`, `setStoreId()` и `setQuantity()`.
-- Не покрывает: списание товара и снятие резерва.
-- Смежное — `@docs/modules/sale/reservation/deduct.md`, `@docs/modules/sale/reservation/available-and-cleanup.md`.
+- Не покрывает: списание товара и снятие резерва. Смежное: `@docs/modules/sale/reservation/deduct.md`, `@docs/modules/sale/reservation/available-and-cleanup.md`.
 
 ## Как выбрать
 

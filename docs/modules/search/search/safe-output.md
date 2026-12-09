@@ -18,8 +18,7 @@ tags: [bitrix, search, csearch, output, xss, escaping]
 ## Границы
 
 - Покрывает: поля `TITLE_FORMATED`, `BODY_FORMATED`, `URL`, исходные значения с префиксом `~`, проверку схемы и `htmlspecialcharsbx()`.
-- Не покрывает: сортировку и навигацию, динамические URL.
-- Смежное — `@docs/modules/search/search/sorting-and-results.md`, `@docs/modules/search/events/url-events.md`.
+- Не покрывает: сортировку и навигацию, динамические URL. Смежное: `@docs/modules/search/search/sorting-and-results.md`, `@docs/modules/search/events/url-events.md`.
 
 ## Как выбрать
 

@@ -30,8 +30,7 @@ tags: [bitrix, humanresources, roles, members, nodememberrole]
 ## Границы
 
 - Покрывает: `findAllByRoleIdAndNodeId()`, перечисление `NodeMemberRole`, поиск по `roleXmlIds` в `Node\UserService`.
-- Не покрывает: состав связей участников и фильтр ролей в билдере.
-- Смежное — `@docs/modules/humanresources/builders/member-filter.md`: `RoleFilter`; `@docs/modules/humanresources/users/roles-and-nodes.md`: проверка ролей пользователя.
+- Не покрывает: состав связей участников и фильтр ролей в билдере. Смежное: `@docs/modules/humanresources/builders/member-filter.md`: `RoleFilter`; `@docs/modules/humanresources/users/roles-and-nodes.md`: проверка ролей пользователя.
 
 ## Как выбрать
 

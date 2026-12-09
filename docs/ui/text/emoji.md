@@ -20,8 +20,7 @@ tags: [bitrix, emoji, utf8, orm, php]
 ## Границы
 
 - Покрывает: класс `Bitrix\Main\Text\Emoji`, формат `:код:`, параметры `save_data_modification` и `fetch_data_modification` в ORM.
-- Не покрывает: ручную обработку без ORM, настройку кодировки проекта.
-- Смежное — `@docs/ui/text/emoji-save-and-read.md`; кодировка проекта — `@docs/advanced/encoding/utf8-setup.md`.
+- Не покрывает: ручную обработку без ORM, настройку кодировки проекта. Смежное: `@docs/ui/text/emoji-save-and-read.md`; кодировка проекта — `@docs/advanced/encoding/utf8-setup.md`.
 
 ## Как выбрать
 

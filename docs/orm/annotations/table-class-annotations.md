@@ -25,8 +25,7 @@ phpDoc-блоком. Исходный файл класса таблицы ко�
 ## Границы
 
 - Покрывает: заглушку класса таблицы с phpDoc и типы статических методов `query`, `getByPrimary`, `getList`, `createObject`, `wakeUpObject`.
-- Не покрывает: классы `EO_*` для объектов и коллекций, пути файла аннотаций.
-- Смежное — `@docs/orm/annotations/generated-entity-classes.md`, `@docs/orm/annotations/output-file-and-inside.md`.
+- Не покрывает: классы `EO_*` для объектов и коллекций, пути файла аннотаций. Смежное: `@docs/orm/annotations/generated-entity-classes.md`, `@docs/orm/annotations/output-file-and-inside.md`.
 
 ## Параметры
 

@@ -22,8 +22,7 @@ tags: [bitrix, sale, delivery, extraservices, custom, events]
 ## Границы
 
 - Покрывает: наследование `ExtraServices\Base`, `getClassTitle()`, `getCostShipment()`, `prepareParamsToSave()`, `getAdminParamsControl()`, регистрацию события.
-- Не покрывает: встроенные типы услуг и расчет стоимости доставки.
-- Смежное — `@docs/modules/sale/delivery/extra-services.md`: встроенные услуги; `@docs/modules/sale/delivery/custom-service.md`: собственная служба доставки.
+- Не покрывает: встроенные типы услуг и расчет стоимости доставки. Смежное: `@docs/modules/sale/delivery/extra-services.md`: встроенные услуги; `@docs/modules/sale/delivery/custom-service.md`: собственная служба доставки.
 
 ## Параметры
 

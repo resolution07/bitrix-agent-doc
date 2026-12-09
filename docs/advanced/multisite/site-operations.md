@@ -32,8 +32,7 @@ tags: [bitrix, multisite, maintenance, site-selector, deletion]
 ## Границы
 
 - Покрывает: закрытие одного сайта через `OnBeforeProlog`, компонент `bitrix:main.site.selector` и поля `$arResult['SITES']`, резервное копирование и удаление сайта.
-- Не покрывает: архитектуру многосайтовости и настройку доменов.
-- Смежное — `@docs/advanced/backup/multisite-and-troubleshooting.md`; общие правила шаблонов — `@docs/cms-basics/site-templates/template-conventions.md`.
+- Не покрывает: архитектуру многосайтовости и настройку доменов. Смежное: `@docs/advanced/backup/multisite-and-troubleshooting.md`; общие правила шаблонов — `@docs/cms-basics/site-templates/template-conventions.md`.
 
 ## Как выбрать
 

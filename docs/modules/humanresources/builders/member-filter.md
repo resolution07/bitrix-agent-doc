@@ -29,8 +29,7 @@ tags: [bitrix, humanresources, builders, nodememberfilter, roles, exclusion]
 ## Границы
 
 - Покрывает: `NodeMemberFilter` — `entityIdFilter`, `entityType`, `nodeFilter`, `findRelatedMembers`, `active`, `roleFilter`.
-- Не покрывает: фабрики отдельных фильтров и поиск подчиненных через сервис.
-- Смежное — `@docs/modules/humanresources/builders/factories.md`: готовые фильтры; `@docs/modules/humanresources/users/subordinates.md`: подчиненные через сервис.
+- Не покрывает: фабрики отдельных фильтров и поиск подчиненных через сервис. Смежное: `@docs/modules/humanresources/builders/factories.md`: готовые фильтры; `@docs/modules/humanresources/users/subordinates.md`: подчиненные через сервис.
 
 ## Как выбрать
 

@@ -20,8 +20,7 @@ tags: [bitrix, crm, integration, agent, reconcile]
 ## Границы
 
 - Покрывает: `runExchangeAgent()`, десятиминутную блокировку агента, учет удалений через очередь, `findDealMismatches()`.
-- Не покрывает: контракт обмена и настройки, импорт записей и отчет.
-- Смежное — `@docs/modules/crm/integration/export-stages.md`: экспорт стадий; `@docs/modules/crm/integration/import-report-retry.md`: отчет и повтор.
+- Не покрывает: контракт обмена и настройки, импорт записей и отчет. Смежное: `@docs/modules/crm/integration/export-stages.md`: экспорт стадий; `@docs/modules/crm/integration/import-report-retry.md`: отчет и повтор.
 
 ## Параметры
 

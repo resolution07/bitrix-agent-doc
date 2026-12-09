@@ -24,8 +24,7 @@ tags: [bitrix, messenger, messages, delay, processing-param]
 ## Границы
 
 - Покрывает: `send('queue_name')`, `DelayParam`, `ItemIdParam`, `ProcessingParamInterface::applyTo()`, состав данных при отложенной обработке.
-- Не покрывает: устройство класса сообщения и стратегию повторной обработки.
-- Смежное — `@docs/framework/messenger/message-class.md`, `@docs/framework/messenger/retry-and-limits.md`.
+- Не покрывает: устройство класса сообщения и стратегию повторной обработки. Смежное: `@docs/framework/messenger/message-class.md`, `@docs/framework/messenger/retry-and-limits.md`.
 
 ## Как выбрать
 

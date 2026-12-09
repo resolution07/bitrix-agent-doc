@@ -51,8 +51,7 @@ tags: [bitrix, site-template, header, footer, page-structure]
 ## Границы
 
 - Покрывает: состав шаблона сайта (`header.php`, `footer.php`, `description.php`, стили, `components`, `lang`, `page_templates`), три части страницы, маркер `#WORK_AREA#`.
-- Не покрывает: хранение и создание шаблонов в `/local/templates`, соглашения по Asset, Loc и экранированию.
-- Смежное — `@docs/cms-basics/site-templates/storage-and-management.md`, `@docs/cms-basics/site-templates/template-conventions.md`.
+- Не покрывает: хранение и создание шаблонов в `/local/templates`, соглашения по Asset, Loc и экранированию. Смежное: `@docs/cms-basics/site-templates/storage-and-management.md`, `@docs/cms-basics/site-templates/template-conventions.md`.
 
 ## Пример
 
@@ -88,6 +87,5 @@ require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/footer.php');
 ## Связанные разделы
 
 - @docs/cms-basics/site-templates/storage-and-management.md — где хранятся шаблоны и как ими управлять.
-- @docs/cms-basics/site-templates/storage-and-management.md — разработка шаблона и минимальный шаблон.
 - @docs/cms-basics/site-templates/template-conventions.md — Asset, Loc, включаемые области и result_modifier.
 - @docs/cms-basics/styles/css-placement.md — работа со стилями сайта.

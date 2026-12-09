@@ -29,8 +29,7 @@ tags: [bitrix, crm, smart-process, entitytypeid, type]
 ## Границы
 
 - Покрывает: различие `getId()` и `getEntityTypeId()`, методы `getType()`, `getTypeByEntityTypeId()`, `isPossibleDynamicTypeId()` и `ResolveName()`.
-- Не покрывает: работу с элементами типа и повторный поиск типа по коду.
-- Смежное — `@docs/modules/crm/smart-processes/find-type.md`; `@docs/modules/crm/smart-processes/dynamic-items.md`.
+- Не покрывает: работу с элементами типа и повторный поиск типа по коду. Смежное: `@docs/modules/crm/smart-processes/find-type.md`; `@docs/modules/crm/smart-processes/dynamic-items.md`.
 
 ## Как выбрать
 

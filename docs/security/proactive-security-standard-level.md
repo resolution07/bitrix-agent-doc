@@ -19,8 +19,7 @@ tags: [bitrix, security, proactive-security, standard-level, captcha, error-repo
 ## Границы
 
 - Покрывает: требования стандартного уровня — фильтр без исключений, журнал вторжений, контроль активности, CAPTCHA, вывод ошибок, `$DBDebug`.
-- Не покрывает: высокий и повышенный уровни, настройку самого проактивного фильтра.
-- Смежное — `@docs/security/proactive-security-high-level.md`; фильтр — `@docs/security/firewall.md`.
+- Не покрывает: высокий и повышенный уровни, настройку самого проактивного фильтра. Смежное: `@docs/security/proactive-security-high-level.md`; фильтр — `@docs/security/firewall.md`.
 
 ## Как выбрать
 

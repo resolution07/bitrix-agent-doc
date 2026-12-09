@@ -23,8 +23,7 @@ tags: [bitrix, crm, fields, required, operation]
 ## Границы
 
 - Покрывает: `getRequiredFields()` операции, зависимость обязательности от операции, направления, стадии и пользователя.
-- Не покрывает: описания полей и `isRequired()`, подготовку значений к записи.
-- Смежное — `@docs/modules/crm/fields/item-fields.md`: описания полей; `@docs/modules/crm/stages/change-stage.md`: смена стадии.
+- Не покрывает: описания полей и `isRequired()`, подготовку значений к записи. Смежное: `@docs/modules/crm/fields/item-fields.md`: описания полей; `@docs/modules/crm/stages/change-stage.md`: смена стадии.
 
 ## Параметры
 

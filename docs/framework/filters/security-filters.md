@@ -22,8 +22,7 @@ tags: [bitrix, controllers, filters, authentication, csrf, http-method, scope]
 ## Границы
 
 - Покрывает: `HttpMethod`, `Authentication` с редиректом на `/auth/?backurl=`, `Csrf` с токеном `sessid`, `Scope` с областями AJAX и REST.
-- Не покрывает: `CloseSession`, `Cors`, `ContentType` и общий набор фильтров контроллера.
-- Смежное — `@docs/framework/filters/filters-overview.md`, `@docs/framework/filters/filter-modifiers.md`.
+- Не покрывает: `CloseSession`, `Cors`, `ContentType` и общий набор фильтров контроллера. Смежное: `@docs/framework/filters/filters-overview.md`, `@docs/framework/filters/filter-modifiers.md`.
 
 ## Как выбрать
 

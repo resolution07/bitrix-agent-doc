@@ -18,8 +18,7 @@ tags: [bitrix, sale, reservation, deduct, catalog, shipment]
 ## Границы
 
 - Покрывает: объекты `ReserveQuantity`, `ReserveQuantityCollection`, `BasketReservationService`, `Shipment`, `ShipmentItem` и настройки `Configuration`.
-- Не покрывает: пошаговое создание резерва и списание при отгрузке.
-- Смежное — `@docs/modules/sale/reservation/reserve.md`, `@docs/modules/sale/reservation/deduct.md`.
+- Не покрывает: пошаговое создание резерва и списание при отгрузке. Смежное: `@docs/modules/sale/reservation/reserve.md`, `@docs/modules/sale/reservation/deduct.md`.
 
 ## Как выбрать
 

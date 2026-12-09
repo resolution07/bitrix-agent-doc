@@ -20,8 +20,7 @@ tags: [bitrix, ui, notification, javascript, notifications]
 ## Границы
 
 - Покрывает: расширение `ui.notification-manager`, `Notifier.notify()`, `Notifier.notifyViaBrowserProvider()`, параметры `id`, `title`, `text`, `icon`, кнопки и поле быстрого ответа.
-- Не покрывает: события уведомлений и серверную отправку через Pull.
-- Смежное — `@docs/ui/notifications/notification-manager-events.md`; `@docs/ui/notifications/notification-manager-server.md`.
+- Не покрывает: события уведомлений и серверную отправку через Pull. Смежное: `@docs/ui/notifications/notification-manager-events.md`; `@docs/ui/notifications/notification-manager-server.md`.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ tags: [bitrix, uploader, php, files, security]
 ## Границы
 
 - Покрывает: `\Bitrix\Main\UI\Uploader\Uploader`, параметры `controlId`, `allowUpload`, `uploadMaxFilesize`, `copies`, `storage`, `events`, метод `checkPost()`, страницу `/bitrix/tools/upload.php`.
-- Не покрывает: готовый компонент поля, хранилище и фрагменты.
-- Смежное — `@docs/ui/data/uploader.md`; события — `@docs/ui/data/uploader-events-copies.md`.
+- Не покрывает: готовый компонент поля, хранилище и фрагменты. Смежное: `@docs/ui/data/uploader.md`; события — `@docs/ui/data/uploader-events-copies.md`.
 
 ## Как выбрать
 

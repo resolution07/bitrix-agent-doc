@@ -16,8 +16,7 @@ tags: [bitrix, search, index, document, fields]
 ## Границы
 
 - Покрывает: поля документа `TITLE`, `BODY`, `URL`, `SITE_ID`, даты, `PERMISSIONS`, `PARAM1`, `PARAM2`, `PARAMS` и служебные поля.
-- Не покрывает: коды доступа и подготовку значений в модуле-источнике.
-- Смежное — `@docs/modules/search/architecture/access-permissions.md`, `@docs/modules/search/indexing/prepare-document.md`.
+- Не покрывает: коды доступа и подготовку значений в модуле-источнике. Смежное: `@docs/modules/search/architecture/access-permissions.md`, `@docs/modules/search/indexing/prepare-document.md`.
 
 ## Как выбрать
 

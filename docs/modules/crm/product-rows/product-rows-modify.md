@@ -24,8 +24,7 @@ tags: [bitrix, crm, product-rows, add, update, remove]
 ## Границы
 
 - Покрывает: `addToProductRows()`, `updateProductRow()`, `removeFromProductRows()`, `getByPrimary()` и выбор предложения в `PRODUCT_ID`.
-- Не покрывает: полную замену набора и расчет цен, скидок и налогов.
-- Смежное — `@docs/modules/crm/product-rows/product-rows-replace.md`: полная замена; `@docs/modules/crm/product-rows/product-row-prices.md`: цены.
+- Не покрывает: полную замену набора и расчет цен, скидок и налогов. Смежное: `@docs/modules/crm/product-rows/product-rows-replace.md`: полная замена; `@docs/modules/crm/product-rows/product-row-prices.md`: цены.
 
 ## Как выбрать
 

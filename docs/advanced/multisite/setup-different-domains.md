@@ -21,8 +21,7 @@ tags: [bitrix, multisite, symlinks, apache, vhosts]
 ## Границы
 
 - Покрывает: режим разных доменов — отдельные папки сайтов, символические ссылки на `bitrix`, `upload`, `local`, служебные файлы, виртуальные хосты Apache и сортировку поддомена.
-- Не покрывает: режим одного домена и сквозную авторизацию между доменами.
-- Смежное — `@docs/advanced/multisite/setup-same-domain.md`; авторизация между доменами — `@docs/advanced/multisite/user-sessions.md`.
+- Не покрывает: режим одного домена и сквозную авторизацию между доменами. Смежное: `@docs/advanced/multisite/setup-same-domain.md`; авторизация между доменами — `@docs/advanced/multisite/user-sessions.md`.
 
 ## Как выбрать
 

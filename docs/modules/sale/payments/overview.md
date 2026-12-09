@@ -19,8 +19,7 @@ tags: [bitrix, sale, payments, paysystem, paymentcollection, d7]
 ## Границы
 
 - Покрывает: объекты `Payment`, `PaymentCollection`, `PaySystem\Manager`, `PaySystem\Service`, `PaySystem\ServiceHandler`, `PaySystem\ServiceResult` и базовый сценарий оплаты.
-- Не покрывает: создание оплаты и настройку собственного обработчика.
-- Смежное — `@docs/modules/sale/payments/create.md` и `@docs/modules/sale/payments/pay-flow.md`.
+- Не покрывает: создание оплаты и настройку собственного обработчика. Смежное: `@docs/modules/sale/payments/create.md` и `@docs/modules/sale/payments/pay-flow.md`.
 
 ## Параметры
 

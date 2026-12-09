@@ -14,8 +14,7 @@ tags: [bitrix, sale, delivery, config, settings, input]
 ## Границы
 
 - Покрывает: структуру `getConfigStructure()`, группы `TITLE`, `DESCRIPTION`, `ITEMS`, параметры полей и специальные типы доставки.
-- Не покрывает: класс службы и профили.
-- Смежное — `@docs/modules/sale/delivery/custom-service.md`: класс службы доставки; `@docs/modules/sale/delivery/profiles.md`: профили на основе класса.
+- Не покрывает: класс службы и профили. Смежное: `@docs/modules/sale/delivery/custom-service.md`: класс службы доставки; `@docs/modules/sale/delivery/profiles.md`: профили на основе класса.
 
 ## Как выбрать
 

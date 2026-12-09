@@ -14,8 +14,7 @@ tags: [bitrix, ui, viewer, php, formats, transformer]
 ## Границы
 
 - Покрывает: типы `image`, `video`, `audio`, `document`, `code`, `unknown`, ограничения размера, конвертацию через `transformer` и `generatePreview()`.
-- Не покрывает: разметку ссылки, точку отдачи файла и JavaScript API.
-- Смежное — `@docs/ui/data/viewer.md`; отдача — `@docs/ui/data/viewer-endpoint.md`.
+- Не покрывает: разметку ссылки, точку отдачи файла и JavaScript API. Смежное: `@docs/ui/data/viewer.md`; отдача — `@docs/ui/data/viewer-endpoint.md`.
 
 ## Как выбрать
 

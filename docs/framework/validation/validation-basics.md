@@ -24,8 +24,7 @@ tags: [bitrix, d7, validation, attributes, validationservice]
 ## Границы
 
 - Покрывает: систему валидации на атрибутах, `ValidationService` по ключу `main.validation.service`, `ValidationResult`, nullable-свойства.
-- Не покрывает: готовые правила и валидацию в контроллерах.
-- Смежное — `@docs/framework/validation/validation-rules.md`; `@docs/framework/validation/validation-in-controllers.md`.
+- Не покрывает: готовые правила и валидацию в контроллерах. Смежное: `@docs/framework/validation/validation-rules.md`; `@docs/framework/validation/validation-in-controllers.md`.
 
 ## Как выбрать
 

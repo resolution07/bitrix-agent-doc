@@ -18,8 +18,7 @@ tags: [bitrix, mail, mail-events, mail-template, macros, theme]
 ## Границы
 
 - Покрывает: типы почтовых событий, шаблоны писем, системные макросы, макросы из `C_FIELDS` и `$arParams`, темы оформления с `TYPE => 'mail'`, `EventMessageThemeCompiler::includeComponent()`.
-- Не покрывает: создание типов и шаблонов через API, настройку sendmail и SMTP на сервере.
-- Смежное — `@docs/cms-basics/mail/api.md`, `@docs/cms-basics/site-templates/overview-and-structure.md`.
+- Не покрывает: создание типов и шаблонов через API, настройку sendmail и SMTP на сервере. Смежное: `@docs/cms-basics/mail/api.md`, `@docs/cms-basics/site-templates/overview-and-structure.md`.
 
 ## Как выбрать
 

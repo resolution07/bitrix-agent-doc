@@ -18,8 +18,7 @@ tags: [bitrix, sale, discounts, priority, conditions, actions]
 ## Границы
 
 - Покрывает: поля правила, `PRIORITY`, `SORT`, `LAST_DISCOUNT`, `LAST_LEVEL_DISCOUNT`, порядок применения.
-- Не покрывает: создание деревьев условий и диагностику результата.
-- Смежное — `@docs/modules/sale/discounts/rule-create.md`: деревья `CONDITIONS` и `ACTIONS`; `@docs/modules/sale/discounts/result-and-troubleshooting.md`: почему правило не применилось.
+- Не покрывает: создание деревьев условий и диагностику результата. Смежное: `@docs/modules/sale/discounts/rule-create.md`: деревья `CONDITIONS` и `ACTIONS`; `@docs/modules/sale/discounts/result-and-troubleshooting.md`: почему правило не применилось.
 
 ## Как выбрать
 

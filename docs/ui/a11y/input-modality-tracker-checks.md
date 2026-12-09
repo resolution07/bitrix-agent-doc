@@ -14,8 +14,7 @@ tags: [bitrix, ui, a11y, input-modality, keyboard-navigation, javascript]
 ## Границы
 
 - Покрывает: `getLastModality()`, `getLastPointerType()`, `getLastNavigationKey()`, `isLastNavigationReversed()`.
-- Не покрывает: подключение и отключение документа, общий экземпляр трекера.
-- Смежное — `@docs/ui/a11y/input-modality-tracker.md`, `@docs/ui/a11y/focus-zone-behavior.md`.
+- Не покрывает: подключение и отключение документа, общий экземпляр трекера. Смежное: `@docs/ui/a11y/input-modality-tracker.md`, `@docs/ui/a11y/focus-zone-behavior.md`.
 
 ## Как выбрать
 

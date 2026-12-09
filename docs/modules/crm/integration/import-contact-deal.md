@@ -25,8 +25,7 @@ tags: [bitrix, crm, integration, import, contact, deal]
 ## Границы
 
 - Покрывает: `importContact()`, поиск по ключу и email, `FM` через `getFm()`, `bindContacts()`, начальную стадию.
-- Не покрывает: общий поиск записей по ключам, отчет и повтор порции.
-- Смежное — `@docs/modules/crm/integration/match-records.md`: поиск по ключам; `@docs/modules/crm/relations/manage-contacts.md`: привязка контактов.
+- Не покрывает: общий поиск записей по ключам, отчет и повтор порции. Смежное: `@docs/modules/crm/integration/match-records.md`: поиск по ключам; `@docs/modules/crm/relations/manage-contacts.md`: привязка контактов.
 
 ## Как выбрать
 

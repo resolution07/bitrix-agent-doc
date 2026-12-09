@@ -21,8 +21,7 @@ BitrixVue поддерживает два типа компонентов.
 ## Границы
 
 - Покрывает: классические и мутабельные компоненты BitrixVue, `mutableComponent()` с именем `модуль-компонент`, порядок свойств, локальные и глобальные события, `$Bitrix.Loc`.
-- Не покрывает: мутацию и клонирование готовых компонентов, создание приложения.
-- Смежное — `@docs/advanced/vue/component-mutation.md`; приложение и контроллер — `@docs/advanced/vue/create-app-and-controller.md`.
+- Не покрывает: мутацию и клонирование готовых компонентов, создание приложения. Смежное: `@docs/advanced/vue/component-mutation.md`; приложение и контроллер — `@docs/advanced/vue/create-app-and-controller.md`.
 
 ## Как выбрать
 

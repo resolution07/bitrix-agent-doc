@@ -31,8 +31,7 @@ tags: [bitrix, page-templates, page-structure, content-php, local]
 ## Границы
 
 - Покрывает: строение страницы из шапки, рабочей области и подвала, размещение шаблонов в `/local/templates/.../page_templates`, служебный файл `.content.php`.
-- Не покрывает: активные и пассивные шаблоны по отдельности, структуру шаблона сайта.
-- Смежное — `@docs/cms-basics/page-templates/passive-template.md`, `@docs/cms-basics/page-templates/active-template.md`.
+- Не покрывает: активные и пассивные шаблоны по отдельности, структуру шаблона сайта. Смежное: `@docs/cms-basics/page-templates/passive-template.md`, `@docs/cms-basics/page-templates/active-template.md`.
 
 ## Как выбрать
 

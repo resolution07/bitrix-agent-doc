@@ -42,8 +42,7 @@ Bitrix Framework состоит из независимых модулей, ко
 ## Границы
 
 - Покрывает: модульный монолит, принципы архитектуры, схему MVC и роли компонентов, расширений, агентов, фильтров, событий и сервисов.
-- Не покрывает: порядок обработки запроса и API контроллеров.
-- Смежное — `@docs/framework/architecture/request-processing.md` — контроллеры и страницы; `@docs/framework/controllers/controller-basics.md` — контроллеры.
+- Не покрывает: порядок обработки запроса и API контроллеров. Смежное: `@docs/framework/architecture/request-processing.md` — контроллеры и страницы; `@docs/framework/controllers/controller-basics.md` — контроллеры.
 
 ## Как выбрать
 

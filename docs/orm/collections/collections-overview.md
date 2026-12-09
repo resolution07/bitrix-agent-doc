@@ -27,8 +27,7 @@ API для доступа к объектам, отбора элементов, 
 ## Границы
 
 - Покрывает: назначение коллекции, `fetchCollection()`, класс коллекции и базовые методы `add()`, `getByPrimary()`, `fill()`, `save()`.
-- Не покрывает: перебор и сохранение коллекции, чтение значений объекта.
-- Смежное — `@docs/orm/collections/fetch-collection.md`, `@docs/orm/collections/iterate-collection.md`.
+- Не покрывает: перебор и сохранение коллекции, чтение значений объекта. Смежное: `@docs/orm/collections/fetch-collection.md`, `@docs/orm/collections/iterate-collection.md`.
 
 ## Как выбрать
 

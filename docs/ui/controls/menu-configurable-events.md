@@ -16,8 +16,7 @@ tags: [bitrix, ui, menu-configurable, javascript, events, promise]
 ## Границы
 
 - Покрывает: результат `open()`, признак `isCanceled`, `getItemsFromMenu()`, события `Save` и `Cancel`, методы `setItems()` и `close()`.
-- Не покрывает: параметры и создание меню, меню обычной кнопки.
-- Смежное — `@docs/ui/controls/menu-configurable.md`, `@docs/ui/controls/buttons-menu.md`.
+- Не покрывает: параметры и создание меню, меню обычной кнопки. Смежное: `@docs/ui/controls/menu-configurable.md`, `@docs/ui/controls/buttons-menu.md`.
 
 ## Как выбрать
 

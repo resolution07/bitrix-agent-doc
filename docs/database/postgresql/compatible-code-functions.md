@@ -16,8 +16,7 @@ Framework. Если функция используется в прямом SQL-
 ## Границы
 
 - Покрывает: замены `ifnull`, `mid`, `if`, `YEAR`, `LOCATE`, `get_lock`, `date_add`, `date_format`, `concat`, `rand`, `sha1` и методы `SqlHelper`.
-- Не покрывает: замену конструкций запросов и совместимость схемы.
-- Смежное — `@docs/database/postgresql/compatible-code-queries.md`, `@docs/database/sql-helper-and-expression/sqlhelper-dates-and-functions.md`.
+- Не покрывает: замену конструкций запросов и совместимость схемы. Смежное: `@docs/database/postgresql/compatible-code-queries.md`, `@docs/database/sql-helper-and-expression/sqlhelper-dates-and-functions.md`.
 
 ## Как выбрать
 

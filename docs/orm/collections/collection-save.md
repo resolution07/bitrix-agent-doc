@@ -27,8 +27,7 @@ tags: [bitrix, d7, orm, collection, save, ignoreevents]
 ## Границы
 
 - Покрывает: `save($ignoreEvents = false)`, групповое добавление и обновление, возврат `Data\Result`, параметр `$ignoreEvents`.
-- Не покрывает: изменение состава коллекции, регистрацию обработчиков событий.
-- Смежное — `@docs/orm/collections/collection-modify.md`, `@docs/orm/entity-operations/events-and-handlers.md`.
+- Не покрывает: изменение состава коллекции, регистрацию обработчиков событий. Смежное: `@docs/orm/collections/collection-modify.md`, `@docs/orm/entity-operations/events-and-handlers.md`.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ tags: [bitrix, ui, timeline, javascript, comments, editor]
 ## Границы
 
 - Покрывает: `CommentEditor`, абстрактный `Editor`, события `onLoadVisualEditor`, `beforeSave`, `onSave`, `afterSave`, `error`, класс `Comment` и методы записи.
-- Не покрывает: создание ленты и ее параметры, серверные классы комментариев.
-- Смежное — `@docs/ui/data/timeline.md`; события — `@docs/ui/data/timeline-events.md`.
+- Не покрывает: создание ленты и ее параметры, серверные классы комментариев. Смежное: `@docs/ui/data/timeline.md`; события — `@docs/ui/data/timeline-events.md`.
 
 ## Как выбрать
 

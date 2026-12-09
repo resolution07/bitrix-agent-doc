@@ -22,8 +22,7 @@ tags: [bitrix, extensions, extension-load, import, runtime]
 ## Границы
 
 - Покрывает: `Extension::load()` в PHP, `import {Loader} from 'main.loader'`, импорт старого расширения и отложенную загрузку через `Runtime.loadExtension()`.
-- Не покрывает: сборку расширения и параметры `config.php`.
-- Смежное — `@docs/framework/extensions/create-extension.md`, `@docs/framework/extensions/extension-config.md`.
+- Не покрывает: сборку расширения и параметры `config.php`. Смежное: `@docs/framework/extensions/create-extension.md`, `@docs/framework/extensions/extension-config.md`.
 
 ## Как выбрать
 

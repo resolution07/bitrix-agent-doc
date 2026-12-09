@@ -18,8 +18,7 @@ tags: [bitrix, crm, permissions, read, filter]
 ## Границы
 
 - Покрывает: `getItemsFilteredByPermissions()`, `getItemsCountFilteredByPermissions()`, фильтр по ID и обработку пустого результата.
-- Не покрывает: параметры выборки без прав и порционную обработку.
-- Смежное — `@docs/modules/crm/permissions/read-filtered.md`: общий сценарий доступа; `@docs/modules/crm/items/get-items.md`: параметры выборки.
+- Не покрывает: параметры выборки без прав и порционную обработку. Смежное: `@docs/modules/crm/permissions/read-filtered.md`: общий сценарий доступа; `@docs/modules/crm/items/get-items.md`: параметры выборки.
 
 ## Как выбрать
 

@@ -20,8 +20,7 @@ tags: [bitrix, ui, dialog, javascript, system]
 ## Границы
 
 - Покрывает: `Dialog` из `ui.system.dialog` — `content`, `title`, `subtitle`, `width`, `hasOverlay`, `leftButtons`/`centerButtons`/`rightButtons` и `Dialog.show()`.
-- Не покрывает: методы управления открытым диалогом, события, базовое всплывающее окно.
-- Смежное — `@docs/ui/system/dialog-control.md`; кнопки — `@docs/ui/controls/buttons-overview.md`.
+- Не покрывает: методы управления открытым диалогом, события, базовое всплывающее окно. Смежное: `@docs/ui/system/dialog-control.md`; кнопки — `@docs/ui/controls/buttons-overview.md`.
 
 ## Как выбрать
 

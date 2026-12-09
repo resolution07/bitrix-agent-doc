@@ -19,8 +19,7 @@ tags: [bitrix, d7, database, nosql, redis, cluster, session]
 ## Границы
 
 - Покрывает: Redis для кеша, сессий и очередей, именованные соединения, режимы Multi-Master и Master-Slave, `getResource()`.
-- Не покрывает: параметры соединения Redis и выбор хранилища Memcached.
-- Смежное — `@docs/database/configuration/redis-connections.md`, `@docs/framework/sessions/session-basics.md`.
+- Не покрывает: параметры соединения Redis и выбор хранилища Memcached. Смежное: `@docs/database/configuration/redis-connections.md`, `@docs/framework/sessions/session-basics.md`.
 
 ## Как выбрать
 

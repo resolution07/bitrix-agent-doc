@@ -18,8 +18,7 @@ tags: [bitrix, search, components, cache, permissions]
 ## Границы
 
 - Покрывает: `CACHE_TYPE` со значениями `A`, `Y`, `N`, `CACHE_TIME`, зависимость выдачи от пользователя и кеш облака тегов.
-- Не покрывает: модель прав индекса и безопасный вывод в шаблоне.
-- Смежное — `@docs/modules/search/architecture/access-permissions.md`, `@docs/modules/search/components/template-customization.md`.
+- Не покрывает: модель прав индекса и безопасный вывод в шаблоне. Смежное: `@docs/modules/search/architecture/access-permissions.md`, `@docs/modules/search/components/template-customization.md`.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, sale, properties, settings, enum, relations]
 ## Границы
 
 - Покрывает: `OrderPropsGroupTable::add()`, `OrderPropsTable::add()`, `OrderPropsVariantTable`, `OrderPropsRelationTable` и удаление настройки.
-- Не покрывает: заполнение значений в заказе и форматы значений.
-- Смежное — `@docs/modules/sale/properties/overview.md` и `@docs/modules/sale/properties/value-types.md`.
+- Не покрывает: заполнение значений в заказе и форматы значений. Смежное: `@docs/modules/sale/properties/overview.md` и `@docs/modules/sale/properties/value-types.md`.
 
 ## Как выбрать
 

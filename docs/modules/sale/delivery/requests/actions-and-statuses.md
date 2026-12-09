@@ -16,8 +16,7 @@ tags: [bitrix, sale, delivery, requests, actions, statuses, events]
 ## Границы
 
 - Покрывает: `getDeliveryRequestActions()`, `executeDeliveryRequestAction()`, `updateDeliveryRequest()`, `deleteDeliveryRequest()`, статусы и события заявки.
-- Не покрывает: создание заявки и ее состав.
-- Смежное — `@docs/modules/sale/delivery/requests/manage.md`: состав и чтение заявки; `@docs/modules/sale/delivery/requests/overview.md`: устройство заявки.
+- Не покрывает: создание заявки и ее состав. Смежное: `@docs/modules/sale/delivery/requests/manage.md`: состав и чтение заявки; `@docs/modules/sale/delivery/requests/overview.md`: устройство заявки.
 
 ## Параметры
 

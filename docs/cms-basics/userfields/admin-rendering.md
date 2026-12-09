@@ -20,8 +20,7 @@ tags: [bitrix, userfields, geteditformhtml, adminlist, filter]
 ## Границы
 
 - Покрывает: `GetEditFormHTML`, `EditFormTab`, `EditFormShowTab`, `AdminListAddHeaders`, `AddUserFields`, методы фильтра и `ShowScript`.
-- Не покрывает: вывод полей в публичной части и настройки поля в интерфейсе.
-- Смежное — `@docs/cms-basics/userfields/rendering.md`, `@docs/cms-basics/admin-panel/panel-api.md`.
+- Не покрывает: вывод полей в публичной части и настройки поля в интерфейсе. Смежное: `@docs/cms-basics/userfields/rendering.md`, `@docs/cms-basics/admin-panel/panel-api.md`.
 
 ## Как выбрать
 

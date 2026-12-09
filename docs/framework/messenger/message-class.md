@@ -24,8 +24,7 @@ tags: [bitrix, messenger, messages, abstractmessage, json]
 ## Границы
 
 - Покрывает: `AbstractMessage`, публичные readonly-свойства, `jsonSerialize()`, `createFromData()`, требования к сериализуемым данным.
-- Не покрывает: обработчик сообщения и параметры отправки `DelayParam`, `ItemIdParam`.
-- Смежное — `@docs/framework/messenger/receiver.md`, `@docs/framework/messenger/sending-messages.md`.
+- Не покрывает: обработчик сообщения и параметры отправки `DelayParam`, `ItemIdParam`. Смежное: `@docs/framework/messenger/receiver.md`, `@docs/framework/messenger/sending-messages.md`.
 
 ## Как выбрать
 

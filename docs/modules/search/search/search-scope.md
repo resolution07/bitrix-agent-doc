@@ -16,8 +16,7 @@ tags: [bitrix, search, csearch, filter, scope]
 ## Границы
 
 - Покрывает: первый аргумент `Search()` — `QUERY`, `SITE_ID`, `TAGS`, `MODULE_ID`, `ITEM_ID`, `PARAM1`, `PARAM2`, даты, `URL`, `PARAMS`.
-- Не покрывает: сортировку и чтение результатов, различия фильтров по движкам.
-- Смежное — `@docs/modules/search/search/sorting-and-results.md`, `@docs/modules/search/engines/api-differences.md`.
+- Не покрывает: сортировку и чтение результатов, различия фильтров по движкам. Смежное: `@docs/modules/search/search/sorting-and-results.md`, `@docs/modules/search/engines/api-differences.md`.
 
 ## Как выбрать
 

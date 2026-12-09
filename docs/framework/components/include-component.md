@@ -14,8 +14,7 @@ tags: [bitrix, components, includecomponent, api]
 ## Границы
 
 - Покрывает: `$APPLICATION->IncludeComponent()`, аргументы `$componentName`, `$componentTemplate`, `$arParams`, `$parentComponent`, `$arFunctionParams`, `$returnResult` и ключи `HIDE_ICONS`, `ACTIVE_COMPONENT`.
-- Не покрывает: внутреннюю структуру компонента и наследование.
-- Смежное — `@docs/framework/components/component-structure.md` — структура; `@docs/framework/components/component-inheritance.md` — наследование.
+- Не покрывает: внутреннюю структуру компонента и наследование. Смежное: `@docs/framework/components/component-structure.md` — структура; `@docs/framework/components/component-inheritance.md` — наследование.
 
 ## Как выбрать
 

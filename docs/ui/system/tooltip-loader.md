@@ -16,8 +16,7 @@ tags: [bitrix, ui, tooltip, loader, json, javascript]
 ## Границы
 
 - Покрывает: атрибут `bx-tooltip-loader`, GET-запрос за разметкой, параметры `USER_ID`, `site`, `MODE` и ключи объекта `RESULT`.
-- Не покрывает: штатный путь данных через `bitrix:ui.tooltip`, события карточки.
-- Смежное — `@docs/ui/system/tooltip.md`; состав карточки — `@docs/ui/system/tooltip-content.md`.
+- Не покрывает: штатный путь данных через `bitrix:ui.tooltip`, события карточки. Смежное: `@docs/ui/system/tooltip.md`; состав карточки — `@docs/ui/system/tooltip-content.md`.
 
 ## Как выбрать
 

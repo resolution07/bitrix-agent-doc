@@ -21,8 +21,7 @@ UPDATE` и учитывают первичные поля таблицы.
 ## Границы
 
 - Покрывает: `prepareMerge()`, `prepareMergeValues()`, `prepareMergeSelect()`, `prepareMergeMultiple()`, параметры `primaryFields`, `insertFields`, `insertRows`, `updateFields`.
-- Не покрывает: одиночную вставку через `add()`/`addMulti()` и плейсхолдеры `SqlExpression`.
-- Смежное — `@docs/database/query-execution/insert-queries.md` — вставка; `@docs/database/sql-helper-and-expression/sqlexpression-placeholders.md` — выражения.
+- Не покрывает: одиночную вставку через `add()`/`addMulti()` и плейсхолдеры `SqlExpression`. Смежное: `@docs/database/query-execution/insert-queries.md` — вставка; `@docs/database/sql-helper-and-expression/sqlexpression-placeholders.md` — выражения.
 
 ## Как выбрать
 

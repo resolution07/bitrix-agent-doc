@@ -16,8 +16,7 @@ tags: [bitrix, ui, alert, javascript, vue]
 ## Границы
 
 - Покрывает: `Alert` — `render()`, `destroy()`, свойства `content`, `design`, `leftImage`, `hasCloseButton`, `onClose`, `container` и Vue-компонент.
-- Не покрывает: создание алерта, значения `AlertDesign`, варианты оформления и подключение расширения.
-- Смежное — `@docs/ui/system/alert.md`; работа с Vue 3 — `@docs/advanced/vue/bitrixvue-overview.md`.
+- Не покрывает: создание алерта, значения `AlertDesign`, варианты оформления и подключение расширения. Смежное: `@docs/ui/system/alert.md`; работа с Vue 3 — `@docs/advanced/vue/bitrixvue-overview.md`.
 
 ## Как выбрать
 

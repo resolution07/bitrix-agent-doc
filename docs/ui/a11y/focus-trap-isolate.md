@@ -18,8 +18,7 @@ tags: [bitrix, ui, a11y, focus, focus-trap, inert, javascript]
 ## Границы
 
 - Покрывает: `isolateOutside`, `outsideExceptionSelectors`, атрибут `data-a11y-ignore-inert` и снятие `inert`.
-- Не покрывает: начальный фокус, `restoreFocus`, проверку фокусируемости внутри `inert`.
-- Смежное — `@docs/ui/a11y/focus-trap.md`, `@docs/ui/a11y/interactivity-checker-focus.md`.
+- Не покрывает: начальный фокус, `restoreFocus`, проверку фокусируемости внутри `inert`. Смежное: `@docs/ui/a11y/focus-trap.md`, `@docs/ui/a11y/interactivity-checker-focus.md`.
 
 ## Как выбрать
 

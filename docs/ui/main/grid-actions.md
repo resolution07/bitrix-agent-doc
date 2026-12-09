@@ -18,8 +18,7 @@ tags: [bitrix, ui, grid, actions, php]
 ## Границы
 
 - Покрывает: ключ `actions`, групповую панель `ACTION_PANEL`, параметры `SHOW_ROW_CHECKBOXES`, `SHOW_ACTION_PANEL`, `SHOW_SELECTED_COUNTER`, `TYPE` и `ONCHANGE`.
-- Не покрывает: описание колонок и строк, сортировку и пагинацию.
-- Смежное — `@docs/ui/main/grid-columns-and-rows.md` — ключи строки; `@docs/ui/main/grid.md` — вывод таблицы.
+- Не покрывает: описание колонок и строк, сортировку и пагинацию. Смежное: `@docs/ui/main/grid-columns-and-rows.md` — ключи строки; `@docs/ui/main/grid.md` — вывод таблицы.
 
 ## Как выбрать
 

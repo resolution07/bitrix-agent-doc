@@ -29,8 +29,7 @@ PHP-классов `DOMDocument` и `ZipArchive` и не повторяет вс
 ## Границы
 
 - Покрывает: подключение модуля через `Loader::includeModule()`, `Driver::isEnabled()`, зависимости `DOMDocument`, `ZipArchive`, `humanresources`, `transformer`, `disk`.
-- Не покрывает: преобразование файлов в PDF и JPG и выбор хранилища.
-- Смежное — `@docs/modules/documentgenerator/files/pdf-jpg.md`; `@docs/modules/documentgenerator/files/storage.md`.
+- Не покрывает: преобразование файлов в PDF и JPG и выбор хранилища. Смежное: `@docs/modules/documentgenerator/files/pdf-jpg.md`; `@docs/modules/documentgenerator/files/storage.md`.
 
 ## Как выбрать
 

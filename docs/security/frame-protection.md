@@ -28,8 +28,7 @@ tags: [bitrix, security, frame-protection, clickjacking, x-frame-options, csp]
 ## Границы
 
 - Покрывает: защиту от фреймов и кликджекинга, заголовки `X-Frame-Options: SAMEORIGIN` и `Content-Security-Policy: frame-ancestors`.
-- Не покрывает: настройку заголовка в NGINX BitrixVM, требования уровней безопасности.
-- Смежное — `@docs/security/frame-protection-bitrixvm.md`; высокий уровень — `@docs/security/proactive-security-high-level.md`.
+- Не покрывает: настройку заголовка в NGINX BitrixVM, требования уровней безопасности. Смежное: `@docs/security/frame-protection-bitrixvm.md`; высокий уровень — `@docs/security/proactive-security-high-level.md`.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ tags: [bitrix, ui, a11y, input-modality, attach, javascript]
 ## Границы
 
 - Покрывает: `attach(doc)`, `detach(doc)`, `enableDebug()` и `disableDebug()` отдельного `InputModalityTracker`.
-- Не покрывает: общий трекер `FocusMonitor`, методы проверок способа ввода.
-- Смежное — `@docs/ui/a11y/input-modality-tracker.md`, `@docs/ui/a11y/input-modality-tracker-checks.md`.
+- Не покрывает: общий трекер `FocusMonitor`, методы проверок способа ввода. Смежное: `@docs/ui/a11y/input-modality-tracker.md`, `@docs/ui/a11y/input-modality-tracker-checks.md`.
 
 ## Как выбрать
 

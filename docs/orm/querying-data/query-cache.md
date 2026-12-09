@@ -27,8 +27,7 @@ tags: [bitrix, d7, orm, cache, performance]
 ## Границы
 
 - Покрывает: ключ `cache` с `ttl` и `cache_joins`, `setCacheTtl()`, `cacheJoins()`, `cleanCache()` и автосброс при `add`/`update`/`delete`.
-- Не покрывает: неуправляемый и управляемый кеш, тегированный кеш и композитный сайт.
-- Смежное — `@docs/orm/querying-data/getlist-basics.md`, `@docs/orm/querying-data/runtime-expressions.md`.
+- Не покрывает: неуправляемый и управляемый кеш, тегированный кеш и композитный сайт. Смежное: `@docs/orm/querying-data/getlist-basics.md`, `@docs/orm/querying-data/runtime-expressions.md`.
 
 ## Как выбрать
 

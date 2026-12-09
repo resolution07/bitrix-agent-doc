@@ -18,8 +18,7 @@ tags: [bitrix, security, proactive-security, high-level, sessions, redirects]
 ## Границы
 
 - Покрывает: высокий уровень — журналирование Главного модуля, защиту от фреймов, защиту админчасти по IP, хранение сессий, смену ID сессии, защиту редиректов.
-- Не покрывает: стандартный и повышенный уровни, настройку заголовка в NGINX.
-- Смежное — `@docs/security/proactive-security-standard-level.md`; повышенный — `@docs/security/proactive-security-enhanced-level.md`.
+- Не покрывает: стандартный и повышенный уровни, настройку заголовка в NGINX. Смежное: `@docs/security/proactive-security-standard-level.md`; повышенный — `@docs/security/proactive-security-enhanced-level.md`.
 
 ## Параметры
 

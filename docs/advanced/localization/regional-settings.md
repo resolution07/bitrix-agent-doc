@@ -22,8 +22,7 @@ tags: [bitrix, localization, culture, languages, i18n]
 ## Границы
 
 - Покрывает: региональные настройки (форматы даты, времени, имени, первый день недели), языки интерфейса и их поля (ID, IETF BCP 47, сортировка), объект `Culture`.
-- Не покрывает: языковые файлы и `Loc`, работу с датами в коде.
-- Смежное — `@docs/advanced/localization/language-files.md`, `@docs/advanced/datetime/date-class.md`.
+- Не покрывает: языковые файлы и `Loc`, работу с датами в коде. Смежное: `@docs/advanced/localization/language-files.md`, `@docs/advanced/datetime/date-class.md`.
 
 ## Параметры
 

@@ -22,8 +22,7 @@ tags: [bitrix, breadcrumbs, shownavchain, getnavchain, component-template]
 ## Границы
 
 - Покрывает: `ShowNavChain()`, `GetNavChain()`, компонент `bitrix:breadcrumb`, файл `chain_template.php`, собственный `template.php` и подключение CSS.
-- Не покрывает: источники пунктов цепочки и управление ими.
-- Смежное — `@docs/cms-basics/breadcrumbs/overview-and-sources.md`; типовые ошибки — `@docs/cms-basics/breadcrumbs/manage-and-troubleshooting.md`.
+- Не покрывает: источники пунктов цепочки и управление ими. Смежное: `@docs/cms-basics/breadcrumbs/overview-and-sources.md`; типовые ошибки — `@docs/cms-basics/breadcrumbs/manage-and-troubleshooting.md`.
 
 ## Как выбрать
 

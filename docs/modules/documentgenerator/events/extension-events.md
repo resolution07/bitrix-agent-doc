@@ -37,8 +37,7 @@ tags: [bitrix, documentgenerator, events, registry, dataprovider, body, storage]
 ## Границы
 
 - Покрывает: реестры `onGetDataProviderList`, `onGetBodyTypeList`, `onGetStorageTypeList` и формат описания `NAME`, `CLASS`, `MODULE`.
-- Не покрывает: подмену уже зарегистрированных классов и события жизненного цикла.
-- Смежное — `@docs/modules/documentgenerator/events/replace-classes.md`; `@docs/modules/documentgenerator/data-providers/access-and-registry.md`.
+- Не покрывает: подмену уже зарегистрированных классов и события жизненного цикла. Смежное: `@docs/modules/documentgenerator/events/replace-classes.md`; `@docs/modules/documentgenerator/data-providers/access-and-registry.md`.
 
 ## Как выбрать
 

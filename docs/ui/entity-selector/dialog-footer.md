@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, dialog, footer, javascript]
 ## Границы
 
 - Покрывает: `footer` диалога — HTML-строку, DOM-узел, массив узлов, классы `DefaultFooter` и `BaseFooter`, `footerOptions`, `showDefaultFooter`.
-- Не покрывает: `FooterOptions` и футер вкладки в `TabOptions`.
-- Смежное — `@docs/ui/entity-selector/dialog-tab-options.md`: футер вкладки.
-- Смежное — `@docs/ui/entity-selector/dialog-stub-header-footer.md`: `BaseFooter` и `DefaultFooter`.
+- Не покрывает: `FooterOptions` и футер вкладки в `TabOptions`. Смежное: `@docs/ui/entity-selector/dialog-tab-options.md`: футер вкладки; `@docs/ui/entity-selector/dialog-stub-header-footer.md`: `BaseFooter` и `DefaultFooter`.
 
 ## Как выбрать
 

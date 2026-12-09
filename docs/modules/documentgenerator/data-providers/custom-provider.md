@@ -26,8 +26,7 @@ tags: [bitrix, documentgenerator, dataprovider, custom, nameable, hasaccess]
 ## Границы
 
 - Покрывает: реализацию `DataProvider` с `Nameable`: загрузку в конструкторе, `getFields()`, `isLoaded()`, `hasAccess()`, `isRootProvider()`.
-- Не покрывает: формат описания полей и регистрацию провайдера.
-- Смежное — `@docs/modules/documentgenerator/data-providers/describing-fields.md`; `@docs/modules/documentgenerator/data-providers/access-and-registry.md`.
+- Не покрывает: формат описания полей и регистрацию провайдера. Смежное: `@docs/modules/documentgenerator/data-providers/describing-fields.md`; `@docs/modules/documentgenerator/data-providers/access-and-registry.md`.
 
 ## Как выбрать
 

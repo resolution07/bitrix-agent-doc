@@ -27,8 +27,7 @@ tags: [bitrix, humanresources, nodes, access-code, root-node]
 ## Границы
 
 - Покрывает: `getById()`, `getByAccessCode()`, `getRootNode()` и формат кодов доступа `SN`, `SNT`, `SND`, `D`, `DR`.
-- Не покрывает: множественные выборки по кодам и обработку исключений сервиса.
-- Смежное — `@docs/modules/humanresources/nodes/find-nodes.md`: выборки по кодам; `@docs/modules/humanresources/nodes/configure-query.md`: параметры доступа.
+- Не покрывает: множественные выборки по кодам и обработку исключений сервиса. Смежное: `@docs/modules/humanresources/nodes/find-nodes.md`: выборки по кодам; `@docs/modules/humanresources/nodes/configure-query.md`: параметры доступа.
 
 ## Как выбрать
 

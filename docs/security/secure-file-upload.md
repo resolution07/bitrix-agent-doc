@@ -20,8 +20,7 @@ tags: [bitrix, security, file-upload, cfile, csrf, permissions]
 ## Границы
 
 - Покрывает: проверку прав и CSRF-токена, `CFile::CheckFile()`, `CFile::CheckImageFile()`, запрет исполнения скриптов в `/upload`.
-- Не покрывает: загрузку по URL и защиту исходящих запросов.
-- Смежное — `@docs/security/ssrf.md`; CSRF — `@docs/security/csrf.md`.
+- Не покрывает: загрузку по URL и защиту исходящих запросов. Смежное: `@docs/security/ssrf.md`; CSRF — `@docs/security/csrf.md`.
 
 ## Как выбрать
 

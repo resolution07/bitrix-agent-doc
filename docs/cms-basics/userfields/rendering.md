@@ -26,8 +26,7 @@ $userField = $userFields['UF_PHONE'] ?? null;
 ## Границы
 
 - Покрывает: `GetUserFields`, `GetPublicView`, `GetPublicEdit`, `Renderer`, `getPublicText` и формат значения по типу.
-- Не покрывает: вывод в административных формах и списках, замену отрисовки событиями.
-- Смежное — `@docs/cms-basics/userfields/admin-rendering.md`, `@docs/cms-basics/userfields/override-rendering.md`.
+- Не покрывает: вывод в административных формах и списках, замену отрисовки событиями. Смежное: `@docs/cms-basics/userfields/admin-rendering.md`, `@docs/cms-basics/userfields/override-rendering.md`.
 
 ## Как выбрать
 

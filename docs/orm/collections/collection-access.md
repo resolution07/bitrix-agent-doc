@@ -25,8 +25,7 @@ tags: [bitrix, d7, orm, collection, getall, getbyprimary]
 ## Границы
 
 - Покрывает: `getAll()` и `getByPrimary()`, поиск по простому и составному первичному ключу, поведение при отсутствии объекта.
-- Не покрывает: проверку наличия и количества, поиск и отбор объектов в памяти.
-- Смежное — `@docs/orm/collections/collection-presence.md`, `@docs/orm/collections/collection-search.md`.
+- Не покрывает: проверку наличия и количества, поиск и отбор объектов в памяти. Смежное: `@docs/orm/collections/collection-presence.md`, `@docs/orm/collections/collection-search.md`.
 
 ## Как выбрать
 

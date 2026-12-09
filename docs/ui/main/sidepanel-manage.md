@@ -18,8 +18,7 @@ tags: [bitrix, ui, sidepanel, javascript, events]
 ## Границы
 
 - Покрывает: стек слайдеров `BX.SidePanel.Instance` — `getTopSlider`, `getSlider`, `close`, `closeAll`, `destroy`, `hide`, `unhide`, полноэкранный режим и сообщения.
-- Не покрывает: открытие панели и параметры слайдера.
-- Смежное — `@docs/ui/main/sidepanel-open.md`; `@docs/ui/main/sidepanel-options.md`.
+- Не покрывает: открытие панели и параметры слайдера. Смежное: `@docs/ui/main/sidepanel-open.md`; `@docs/ui/main/sidepanel-options.md`.
 
 ## Как выбрать
 

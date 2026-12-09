@@ -14,8 +14,7 @@ tags: [bitrix, ui, progress, progressbar, status, javascript]
 ## Границы
 
 - Покрывает: `ProgressBar.Status` со значениями `NONE`, `PERCENT`, `COUNTER`, подписи `textBefore` и `textAfter`, `clickAfterCallback` и правило задания до `renderTo()`.
-- Не покрывает: методы полосы, параметры кольца и его статусы.
-- Смежное — `@docs/ui/system/progressbar.md`; методы — `@docs/ui/system/progressbar-methods.md`.
+- Не покрывает: методы полосы, параметры кольца и его статусы. Смежное: `@docs/ui/system/progressbar.md`; методы — `@docs/ui/system/progressbar-methods.md`.
 
 ## Как выбрать
 

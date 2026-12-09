@@ -22,8 +22,7 @@ tags: [bitrix, d7, errors, errorcollection, orm, controllers]
 ## Границы
 
 - Покрывает: `ErrorCollection` — `add()`, `setError()`, `getErrorByCode()`, передачу ошибок `Result` в контроллер, проверку `isSuccess()` у результатов ORM.
-- Не покрывает: сам класс `Result` и формирование JSON-ответа с ошибками.
-- Смежное — `@docs/framework/results-and-errors/result-class.md`, `@docs/framework/controllers/errors.md`.
+- Не покрывает: сам класс `Result` и формирование JSON-ответа с ошибками. Смежное: `@docs/framework/results-and-errors/result-class.md`, `@docs/framework/controllers/errors.md`.
 
 ## Как выбрать
 

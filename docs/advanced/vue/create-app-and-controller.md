@@ -24,8 +24,7 @@ tags: [bitrix, vue, createapp, controller, frontend]
 ## Границы
 
 - Покрывает: `BitrixVue.createApp(rootComponent, rootProps)`, `mount()`, `unmount()`, передачу начальных данных из PHP, контроллер и `$bitrix.Application`.
-- Не покрывает: типы компонентов, мутацию, события и роутинг.
-- Смежное — `@docs/advanced/vue/bitrixvue-overview.md`; компоненты — `@docs/advanced/vue/components.md`.
+- Не покрывает: типы компонентов, мутацию, события и роутинг. Смежное: `@docs/advanced/vue/bitrixvue-overview.md`; компоненты — `@docs/advanced/vue/components.md`.
 
 ## Параметры
 

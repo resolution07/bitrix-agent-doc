@@ -35,8 +35,7 @@ tags: [bitrix, documentgenerator, document, duplicates, errors, retry]
 ## Границы
 
 - Покрывает: защиту от дублей по сохраненному `ID`, рекурсию событий и проверки на этапах создания, доступа, полей, сохранения и преобразования.
-- Не покрывает: детали обновления документа и диагностику нагрузки.
-- Смежное — `@docs/modules/documentgenerator/documents/update-and-actualize.md`; `@docs/modules/documentgenerator/events/lifecycle-events.md`.
+- Не покрывает: детали обновления документа и диагностику нагрузки. Смежное: `@docs/modules/documentgenerator/documents/update-and-actualize.md`; `@docs/modules/documentgenerator/events/lifecycle-events.md`.
 
 ## Как выбрать
 

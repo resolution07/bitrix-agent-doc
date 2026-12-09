@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, dialog, options, javascript]
 ## Границы
 
 - Покрывает: `DialogOptions` для данных и поведения — `items`, `selectedItems`, `preselectedItems`, `undeselectedItems`, `multiple`, поиск и окно.
-- Не покрывает: вид, заголовок, футер, `EntityOptions` и `ItemOptions`.
-- Смежное — `@docs/ui/entity-selector/dialog-options-appearance.md`: заголовок, вид и служебные параметры.
-- Смежное — `@docs/ui/entity-selector/dialog-item-options.md`: параметры элемента.
+- Не покрывает: вид, заголовок, футер, `EntityOptions` и `ItemOptions`. Смежное: `@docs/ui/entity-selector/dialog-options-appearance.md`: заголовок, вид и служебные параметры; `@docs/ui/entity-selector/dialog-item-options.md`: параметры элемента.
 
 ## Как выбрать
 

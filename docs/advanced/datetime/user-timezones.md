@@ -21,8 +21,7 @@ tags: [bitrix, datetime, timezone, user-time, d7]
 ## Границы
 
 - Покрывает: настройку часовых поясов в Главном модуле, `createFromUserTime()`, `toUserTime()`, автоматический перевод при выводе, `disableUserTime()`, `enableUserTime()`, `isUserTimeEnabled()`.
-- Не покрывает: создание объектов `DateTime` и форматы вывода, региональные настройки.
-- Смежное — `@docs/advanced/datetime/datetime-class.md`, `@docs/advanced/datetime/date-class.md`.
+- Не покрывает: создание объектов `DateTime` и форматы вывода, региональные настройки. Смежное: `@docs/advanced/datetime/datetime-class.md`, `@docs/advanced/datetime/date-class.md`.
 
 ## Параметры
 

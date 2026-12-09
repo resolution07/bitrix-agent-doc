@@ -18,8 +18,7 @@ tags: [bitrix, performance, replication, master-only, backup, cluster]
 ## Границы
 
 - Покрывает: `ConnectionPool::useMasterOnly()` и парные вызовы, настройку slave как резервной копии, особенности Master-Master.
-- Не покрывает: первоначальное подключение slave и привилегии MySQL.
-- Смежное — `@docs/performance/replication/overview-and-setup.md`, `@docs/performance/replication/privileges.md`.
+- Не покрывает: первоначальное подключение slave и привилегии MySQL. Смежное: `@docs/performance/replication/overview-and-setup.md`, `@docs/performance/replication/privileges.md`.
 
 ## Как выбрать
 

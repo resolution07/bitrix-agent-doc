@@ -20,8 +20,7 @@ tags: [bitrix, titles, showtitle, h1, section-properties]
 ## Границы
 
 - Покрывает: `ShowTitle()` в тегах `<h1>` и `<title>`, влияние свойства `title` из `.section.php`, второй параметр HTML-тегов, порядок перезаписи заголовков.
-- Не покрывает: установку заголовков методами `SetTitle()` и `SetPageProperty()`, назначение свойств.
-- Смежное — `@docs/cms-basics/titles/set-titles.md`, `@docs/cms-basics/properties/output-and-priority.md`.
+- Не покрывает: установку заголовков методами `SetTitle()` и `SetPageProperty()`, назначение свойств. Смежное: `@docs/cms-basics/titles/set-titles.md`, `@docs/cms-basics/properties/output-and-priority.md`.
 
 ## Как выбрать
 

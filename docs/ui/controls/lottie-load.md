@@ -16,8 +16,7 @@ Lottie-анимации хранятся в формате JSON. Формат п
 ## Границы
 
 - Покрывает: расширение `ui.lottie`, метод `BX.UI.Lottie.loadAnimation()` и параметры `container`, `path`, `animationData`, `renderer`, `loop`, `autoplay`, `name`.
-- Не покрывает: методы `AnimationItem`, события анимации, формат Lottie-файла.
-- Смежное — `@docs/ui/controls/lottie-control.md`.
+- Не покрывает: методы `AnimationItem`, события анимации, формат Lottie-файла. Смежное: `@docs/ui/controls/lottie-control.md`.
 
 ## Как выбрать
 

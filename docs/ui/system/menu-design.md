@@ -18,8 +18,7 @@ tags: [bitrix, ui, menu, design, javascript]
 ## Границы
 
 - Покрывает: `MenuItemDesign`, `MenuSectionDesign`, `MenuRichHeaderDesign` и связь секций с пунктами через `code` и `sectionCode`.
-- Не покрывает: создание меню, вложенные меню, методы меню и Vue-компонент.
-- Смежное — `@docs/ui/system/menu.md`; вложенные меню — `@docs/ui/system/menu-extras.md`.
+- Не покрывает: создание меню, вложенные меню, методы меню и Vue-компонент. Смежное: `@docs/ui/system/menu.md`; вложенные меню — `@docs/ui/system/menu-extras.md`.
 
 ## Как выбрать
 

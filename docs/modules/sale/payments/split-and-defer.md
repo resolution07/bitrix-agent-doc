@@ -20,8 +20,7 @@ tags: [bitrix, sale, payments, partial, split, deferred, status]
 ## Границы
 
 - Покрывает: несколько `Payment` в `PaymentCollection`, деление суммы заказа, отложенную оплату после смены статуса и `OrderStatus::isAllowPay()`.
-- Не покрывает: выбор платежной системы и запуск шаблона оплаты.
-- Смежное — `@docs/modules/sale/payments/create.md` и `@docs/modules/sale/orders/update/change-payments.md`.
+- Не покрывает: выбор платежной системы и запуск шаблона оплаты. Смежное: `@docs/modules/sale/payments/create.md` и `@docs/modules/sale/orders/update/change-payments.md`.
 
 ## Как выбрать
 

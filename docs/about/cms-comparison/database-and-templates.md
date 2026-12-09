@@ -50,8 +50,7 @@ WordPress использует темы, которые состоят из PHP-
 ## Границы
 
 - Покрывает: работу с данными в Битриксе (ORM и `CIBlockElement::GetList`), WordPress (`WP_Query`, `$wpdb`), Joomla (`JDatabase`, `JDatabaseQuery`); шаблоны сайта и компонентов против тем и позиций модулей.
-- Не покрывает: модель контента, инфоблоки и поддержку расширений.
-- Смежное — `@docs/about/cms-comparison/content-model.md`, `@docs/about/comparison/http-layer.md`.
+- Не покрывает: модель контента, инфоблоки и поддержку расширений. Смежное: `@docs/about/cms-comparison/content-model.md`, `@docs/about/comparison/http-layer.md`.
 
 ## Исключения и legacy
 

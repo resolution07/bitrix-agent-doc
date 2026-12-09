@@ -20,8 +20,7 @@ tags: [bitrix, ui, label, javascript, system]
 ## Границы
 
 - Покрывает: `Label` из `ui.system.label` — `value`, `size` из `LabelSize`, `style` из `LabelStyle`, `border`, `icon`.
-- Не покрывает: методы изменения метки, серверную сборку, метку `ui.label` с `LabelColor`.
-- Смежное — `@docs/ui/system/label-icons-and-methods.md`; Vue-компонент — `@docs/ui/system/label-vue.md`.
+- Не покрывает: методы изменения метки, серверную сборку, метку `ui.label` с `LabelColor`. Смежное: `@docs/ui/system/label-icons-and-methods.md`; Vue-компонент — `@docs/ui/system/label-vue.md`.
 
 ## Как выбрать
 

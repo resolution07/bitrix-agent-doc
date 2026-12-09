@@ -22,8 +22,7 @@ tags: [bitrix, controllers, make-controller, routing, http, json]
 ## Границы
 
 - Покрывает: генерацию `make:controller`, атрибуты `Authentication` и `HttpMethod`, маршрут в `/local/routes/web.php`, секцию `routing`, проверку через curl.
-- Не покрывает: AJAX-контроллеры и их регистрацию, форматы ответов действия.
-- Смежное — `@docs/framework/routing/routing-setup.md`, `@docs/framework/controllers/responses.md`.
+- Не покрывает: AJAX-контроллеры и их регистрацию, форматы ответов действия. Смежное: `@docs/framework/routing/routing-setup.md`, `@docs/framework/controllers/responses.md`.
 
 ## Как выбрать
 

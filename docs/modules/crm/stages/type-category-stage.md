@@ -18,8 +18,7 @@ tags: [bitrix, crm, stages, category, status]
 ## Границы
 
 - Покрывает: различие `entityTypeId`, `CATEGORY_ID`, `STAGE_ID`, `ENTITY_ID` набора стадий и проверки `isCategoriesSupported()`, `isStagesEnabled()`.
-- Не покрывает: чтение стадий с семантикой и создание элемента в направлении.
-- Смежное — `@docs/modules/crm/stages/read-categories.md`; `@docs/modules/crm/stages/read-stages.md`.
+- Не покрывает: чтение стадий с семантикой и создание элемента в направлении. Смежное: `@docs/modules/crm/stages/read-categories.md`; `@docs/modules/crm/stages/read-stages.md`.
 
 ## Как выбрать
 

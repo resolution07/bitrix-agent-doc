@@ -30,8 +30,7 @@ tags: [bitrix, d7, orm, object, get, require, remindactual]
 ## Границы
 
 - Покрывает: `get()`, `require()`, `remindActual()`, свойство `primary` и разницу между текущим и исходным значением.
-- Не покрывает: запись значений и чтение всех значений массивом.
-- Смежное — `@docs/orm/objects/write-object-values.md` — запись значений; `@docs/orm/objects/object-collect-values.md` — все значения массивом.
+- Не покрывает: запись значений и чтение всех значений массивом. Смежное: `@docs/orm/objects/write-object-values.md` — запись значений; `@docs/orm/objects/object-collect-values.md` — все значения массивом.
 
 ## Как выбрать
 

@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, dialog, entity-options, javascript]
 ## Границы
 
 - Покрывает: `EntityOptions` — `id`, `options`, `itemOptions`, `tagOptions`, `badgeOptions`, `filters`, `searchFields`, `dynamicLoad`, `dynamicSearch`, `substituteEntityId`.
-- Не покрывает: JS-класс `Entity`, регистрацию провайдера и фильтры `BaseFilter`.
-- Смежное — `@docs/ui/entity-selector/dialog-entities.md`: загрузка элементов типа.
-- Смежное — `@docs/ui/entity-selector/dialog-search.md`: клиентский и серверный поиск.
+- Не покрывает: JS-класс `Entity`, регистрацию провайдера и фильтры `BaseFilter`. Смежное: `@docs/ui/entity-selector/dialog-entities.md`: загрузка элементов типа; `@docs/ui/entity-selector/dialog-search.md`: клиентский и серверный поиск.
 
 ## Как выбрать
 

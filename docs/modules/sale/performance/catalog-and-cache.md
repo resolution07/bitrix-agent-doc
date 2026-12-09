@@ -20,8 +20,7 @@ tags: [bitrix, sale, performance, catalog, basket, cache]
 ## Границы
 
 - Покрывает: большие корзины, пакетный запрос товаров и цен по `PRODUCT_ID`, поле `MODULE` и провайдера, правила кеширования заказов.
-- Не покрывает: общее кеширование и устройство корзины.
-- Смежное — `@docs/modules/sale/performance/overview.md` и `@docs/performance/caching/overview.md`.
+- Не покрывает: общее кеширование и устройство корзины. Смежное: `@docs/modules/sale/performance/overview.md` и `@docs/performance/caching/overview.md`.
 
 ## Как выбрать
 

@@ -20,8 +20,7 @@ tags: [bitrix, sale, properties, events, eventresult, validation]
 ## Границы
 
 - Покрывает: `OnBeforeSalePropertyValueSetField`, `OnSalePropertyValueSetField`, `OnSalePropertyValueEntitySaved`, `OnSalePropertyValueDeleted`, параметры и нормализацию значения.
-- Не покрывает: очистку значений и события заказа.
-- Смежное — `@docs/modules/sale/properties/edit.md` и `@docs/modules/sale/orders/events.md`.
+- Не покрывает: очистку значений и события заказа. Смежное: `@docs/modules/sale/properties/edit.md` и `@docs/modules/sale/orders/events.md`.
 
 ## Как выбрать
 

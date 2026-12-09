@@ -14,8 +14,7 @@ tags: [bitrix, ui, stepprocessing, javascript, state, events]
 ## Границы
 
 - Покрывает: `getState()`, состояния `ProcessState`, `ProcessResultStatus`, обработчики `StateChanged`, `StepCompleted`, `RequestStart`, `RequestStop`, `RequestFinalize` и события `EventEmitter`.
-- Не покрывает: очередь шагов и параметры процесса, подписи диалога.
-- Смежное — `@docs/ui/process/stepprocessing-queue.md`; `@docs/ui/process/stepprocessing-messages.md`.
+- Не покрывает: очередь шагов и параметры процесса, подписи диалога. Смежное: `@docs/ui/process/stepprocessing-queue.md`; `@docs/ui/process/stepprocessing-messages.md`.
 
 ## Как выбрать
 

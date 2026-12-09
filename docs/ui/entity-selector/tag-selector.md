@@ -18,9 +18,7 @@ TagSelector подходит для множественного выбора у
 ## Границы
 
 - Покрывает: `TagSelector` — создание, `renderTo()`, связь с `Dialog` через `dialogOptions`, локальные `items`, `preselectedItems`, `readonly`, `locked`, `deselectable`.
-- Не покрывает: полный список параметров, методы `TagSelector`, класс `TagItem` и события.
-- Смежное — `@docs/ui/entity-selector/tag-selector-options.md`: все параметры селектора и тега.
-- Смежное — `@docs/ui/entity-selector/tag-selector-methods.md`: методы `TagSelector`.
+- Не покрывает: полный список параметров, методы `TagSelector`, класс `TagItem` и события. Смежное: `@docs/ui/entity-selector/tag-selector-options.md`: все параметры селектора и тега; `@docs/ui/entity-selector/tag-selector-methods.md`: методы `TagSelector`.
 
 ## Как выбрать
 

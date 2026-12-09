@@ -25,8 +25,7 @@ tags: [bitrix, security, sanitizer, cbxsanitizer, xss, html]
 ## Границы
 
 - Покрывает: `CBXSanitizer` — `AddTags()`, `DelTags()`, `DeleteAttributes()`, `SetLevel()`, `SanitizeHtml()`.
-- Не покрывает: наборы тегов уровней фильтрации и экранирование обычного текста.
-- Смежное — `@docs/security/sanitizer-levels.md`; экранирование — `@docs/security/xss.md`.
+- Не покрывает: наборы тегов уровней фильтрации и экранирование обычного текста. Смежное: `@docs/security/sanitizer-levels.md`; экранирование — `@docs/security/xss.md`.
 
 ## Как выбрать
 

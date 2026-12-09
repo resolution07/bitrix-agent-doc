@@ -33,8 +33,7 @@ ORM и пользовательские поля не вернули ошибо�
 ## Границы
 
 - Покрывает: `add()`, `update()`, `delete()`, результаты `AddResult`, `UpdateResult`, `DeleteResult` и замену множественных полей.
-- Не покрывает: обработку ошибок и дублей, работу с файловыми полями.
-- Смежное — `@docs/modules/highloadblocks/records/errors.md`: ошибки и повторный запуск; `@docs/modules/highloadblocks/records/file-fields.md`: файловые поля.
+- Не покрывает: обработку ошибок и дублей, работу с файловыми полями. Смежное: `@docs/modules/highloadblocks/records/errors.md`: ошибки и повторный запуск; `@docs/modules/highloadblocks/records/file-fields.md`: файловые поля.
 
 ## Параметры
 

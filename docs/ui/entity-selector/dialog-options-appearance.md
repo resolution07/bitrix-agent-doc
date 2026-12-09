@@ -14,9 +14,7 @@ tags: [bitrix, ui, entity-selector, dialog, options, popup, javascript]
 ## Границы
 
 - Покрывает: `DialogOptions` для заголовка, футера, вида и недавних — `header`, `footer`, `showAvatars`, `compactView`, `context`, `id`, `tagSelector`.
-- Не покрывает: источники данных, режим выбора, поиск и загрузку.
-- Смежное — `@docs/ui/entity-selector/dialog-options.md`: данные, выбор и окно.
-- Смежное — `@docs/ui/entity-selector/dialog-footer.md`: варианты футера.
+- Не покрывает: источники данных, режим выбора, поиск и загрузку. Смежное: `@docs/ui/entity-selector/dialog-options.md`: данные, выбор и окно; `@docs/ui/entity-selector/dialog-footer.md`: варианты футера.
 
 ## Как выбрать
 

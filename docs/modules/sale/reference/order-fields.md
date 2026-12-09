@@ -16,8 +16,7 @@ tags: [bitrix, sale, ordertable, database, fields, reference]
 ## Границы
 
 - Покрывает: поля `OrderTable` с типами, признаками оплаты, доставки и отмены, служебными данными обмена.
-- Не покрывает: поля оплат и отгрузок.
-- Смежное — `@docs/modules/sale/reference/payment-fields.md` и `@docs/modules/sale/reference/shipment-fields.md`.
+- Не покрывает: поля оплат и отгрузок. Смежное: `@docs/modules/sale/reference/payment-fields.md` и `@docs/modules/sale/reference/shipment-fields.md`.
 
 ## Параметры
 

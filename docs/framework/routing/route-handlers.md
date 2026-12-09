@@ -24,8 +24,7 @@ tags: [bitrix, routing, controllers, actions, public-page-controller]
 ## Границы
 
 - Покрывает: замыкание, метод контроллера, класс действия с `RoutableAction`, `PublicPageController`, автоподключение модуля через `Loader::requireClass()`.
-- Не покрывает: создание контроллера и перенос публичных страниц.
-- Смежное — `@docs/framework/controllers/create-controller.md`; `@docs/framework/routing/public-pages.md`.
+- Не покрывает: создание контроллера и перенос публичных страниц. Смежное: `@docs/framework/controllers/create-controller.md`; `@docs/framework/routing/public-pages.md`.
 
 ## Как выбрать
 

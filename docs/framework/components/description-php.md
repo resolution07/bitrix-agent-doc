@@ -29,8 +29,7 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
 ## Границы
 
 - Покрывает: `.description.php`, массив `$arComponentDescription`, ключи `NAME`, `DESCRIPTION`, `ICON`, `PATH`, `AREA_BUTTONS`, `CACHE_PATH`, `COMPLEX`.
-- Не покрывает: входные параметры компонента и структуру папки.
-- Смежное — `@docs/framework/components/parameters-php.md` — параметры; `@docs/framework/components/component-structure.md` — структура.
+- Не покрывает: входные параметры компонента и структуру папки. Смежное: `@docs/framework/components/parameters-php.md` — параметры; `@docs/framework/components/component-structure.md` — структура.
 
 ## Параметры
 

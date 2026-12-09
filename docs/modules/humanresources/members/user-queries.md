@@ -25,8 +25,7 @@ tags: [bitrix, humanresources, members, usertable, orm, sorting]
 ## Границы
 
 - Покрывает: `injectUserNodeSubquery()`, `injectUserNodeSort()`, `setDistinct()` в запросах к `UserTable`.
-- Не покрывает: готовые методы поиска связей и общий обзор сервиса участников.
-- Смежное — `@docs/modules/humanresources/members/service.md`: обзор сервиса; `@docs/modules/humanresources/performance/optimization.md`: ограничение подзапроса и дублей.
+- Не покрывает: готовые методы поиска связей и общий обзор сервиса участников. Смежное: `@docs/modules/humanresources/members/service.md`: обзор сервиса; `@docs/modules/humanresources/performance/optimization.md`: ограничение подзапроса и дублей.
 
 ## Как выбрать
 

@@ -20,8 +20,7 @@ CRM не проверяет уникальность пары `ORIGINATOR_ID` и
 ## Границы
 
 - Покрывает: поиск по `ORIGINATOR_ID` и `ORIGIN_ID`, `getItems()` без фильтра прав, поиск дубля по email, ограничения ключа.
-- Не покрывает: поиск дублей по телефону и email как отдельный критерий, импорт записей.
-- Смежное — `@docs/modules/crm/fields/communication-duplicates.md`: поиск дублей; `@docs/modules/crm/integration/import-contact-deal.md`: импорт записей.
+- Не покрывает: поиск дублей по телефону и email как отдельный критерий, импорт записей. Смежное: `@docs/modules/crm/fields/communication-duplicates.md`: поиск дублей; `@docs/modules/crm/integration/import-contact-deal.md`: импорт записей.
 
 ## Как выбрать
 

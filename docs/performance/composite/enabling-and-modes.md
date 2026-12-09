@@ -21,8 +21,7 @@ tags: [bitrix, performance, composite, autocomposite, nginx, setup]
 ## Границы
 
 - Покрывает: включение композитного сайта, настройку NGINX, выбор режима Автокомпозит или Композит, проверку работы технологии.
-- Не покрывает: детальные настройки кеша и отладку страниц.
-- Смежное — `@docs/performance/composite/overview.md`, `@docs/performance/composite/settings.md`.
+- Не покрывает: детальные настройки кеша и отладку страниц. Смежное: `@docs/performance/composite/overview.md`, `@docs/performance/composite/settings.md`.
 
 ## Как выбрать
 

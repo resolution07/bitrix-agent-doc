@@ -28,8 +28,7 @@ tags: [bitrix, d7, orm, scope, query, architecture]
 ## Границы
 
 - Покрывает: `setDefaultScope(Query $query)` для глобальных предустановленных выборок и методы `with*` на объекте `Query` для локальных условий.
-- Не покрывает: базовые методы объектного фильтра `where*` и описание сущностей через `getMap()`.
-- Смежное — `@docs/orm/querying-data/filter-where.md`, `@docs/orm/orm-concepts/orm-and-entities.md`.
+- Не покрывает: базовые методы объектного фильтра `where*` и описание сущностей через `getMap()`. Смежное: `@docs/orm/querying-data/filter-where.md`, `@docs/orm/orm-concepts/orm-and-entities.md`.
 
 ## Как выбрать
 

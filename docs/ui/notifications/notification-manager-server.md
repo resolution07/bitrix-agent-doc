@@ -20,8 +20,7 @@ tags: [bitrix, ui, notification, php, pull]
 ## Границы
 
 - Покрывает: `Bitrix\UI\NotificationManager\Notifier::notify()`, объект `Notification`, идентификатор пользователя, требования модуля `pull` и расширения `ui.notification-manager`.
-- Не покрывает: показ уведомлений в браузере и события уведомлений.
-- Смежное — `@docs/ui/notifications/notification-manager.md`; `@docs/ui/notifications/notification-manager-events.md`.
+- Не покрывает: показ уведомлений в браузере и события уведомлений. Смежное: `@docs/ui/notifications/notification-manager.md`; `@docs/ui/notifications/notification-manager-events.md`.
 
 ## Как выбрать
 

@@ -20,8 +20,7 @@ tags: [bitrix, crm, stages, semantics, phasessemantics]
 ## Границы
 
 - Покрывает: `getStages()`, `getStage()`, `getStageFromCategory()`, `canReadInStage()`, семантику `PhaseSemantics` и `getSuccessfulStage()`.
-- Не покрывает: переход стадии и различие типа, направления и стадии.
-- Смежное — `@docs/modules/crm/stages/change-stage.md`; `@docs/modules/crm/stages/type-category-stage.md`.
+- Не покрывает: переход стадии и различие типа, направления и стадии. Смежное: `@docs/modules/crm/stages/change-stage.md`; `@docs/modules/crm/stages/type-category-stage.md`.
 
 ## Как выбрать
 

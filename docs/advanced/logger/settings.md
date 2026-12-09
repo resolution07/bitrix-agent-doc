@@ -28,8 +28,7 @@ tags: [bitrix, logger, settings, httpclient, configuration, psr3]
 ## Границы
 
 - Покрывает: секцию `loggers` в `.settings.php` — `constructor`, `level`, `formatter`, идентификаторы `main.HttpClient`, `main.GeoIpManager`, `main.Default`, `.settings_extra.php` и `exception_handling`.
-- Не покрывает: классы логгеров и уровни важности, форматирование сообщений.
-- Смежное — `@docs/advanced/logger/integration.md`, `@docs/advanced/logger/formatters.md`, `@docs/advanced/http-client/transport-and-events.md`.
+- Не покрывает: классы логгеров и уровни важности, форматирование сообщений. Смежное: `@docs/advanced/logger/integration.md`, `@docs/advanced/logger/formatters.md`, `@docs/advanced/http-client/transport-and-events.md`.
 
 ## Как выбрать
 

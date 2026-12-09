@@ -26,8 +26,7 @@ tags: [bitrix, d7, orm, relations, reference, getpublisher]
 ## Границы
 
 - Покрывает: `getPublisher()`, `setPublisher()`, `wakeUpObject()` и выборку связи через `select` с `PUBLISHER`.
-- Не покрывает: описание поля `Reference` и представление связи в массивах.
-- Смежное — `@docs/orm/entity-relations/reference-relation.md` — описание `Reference`; `@docs/orm/entity-relations/reference-array-result.md` — связь в массивах.
+- Не покрывает: описание поля `Reference` и представление связи в массивах. Смежное: `@docs/orm/entity-relations/reference-relation.md` — описание `Reference`; `@docs/orm/entity-relations/reference-array-result.md` — связь в массивах.
 
 ## Как выбрать
 

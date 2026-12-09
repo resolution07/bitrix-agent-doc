@@ -28,8 +28,7 @@ tags: [bitrix, d7, orm, object, eo, getobjectclass]
 ## Границы
 
 - Покрывает: класс `EO_Book`, наследование `EntityObject`, `getObjectClass()` и служебные свойства `primary`, `entity`, `dataClass`.
-- Не покрывает: создание объекта и генерацию классов `EO_*` по аннотациям.
-- Смежное — `@docs/orm/objects/create-object.md` — создание объекта; `@docs/orm/annotations/generated-entity-classes.md` — генерация `EO_*`.
+- Не покрывает: создание объекта и генерацию классов `EO_*` по аннотациям. Смежное: `@docs/orm/objects/create-object.md` — создание объекта; `@docs/orm/annotations/generated-entity-classes.md` — генерация `EO_*`.
 
 ## Как выбрать
 

@@ -33,8 +33,7 @@ tags: [bitrix, documentgenerator, document, update, actualize, loadbyid]
 ## Границы
 
 - Покрывает: `loadById()`, `update()`, `actualize()`, замену исходного файла и сброс `PDF_ID` и `IMAGE_ID`.
-- Не покрывает: создание нового документа и повторный запуск после ошибки.
-- Смежное — `@docs/modules/documentgenerator/documents/create-and-save.md`; `@docs/modules/documentgenerator/documents/errors.md`.
+- Не покрывает: создание нового документа и повторный запуск после ошибки. Смежное: `@docs/modules/documentgenerator/documents/create-and-save.md`; `@docs/modules/documentgenerator/documents/errors.md`.
 
 ## Как выбрать
 

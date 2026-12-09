@@ -24,8 +24,7 @@ tags: [bitrix, humanresources, nodes, errors, exceptions, diagnostics]
 ## Границы
 
 - Покрывает: различие `null` и пустой `NodeCollection`, исключения `NodeService` и порядок диагностики пустого результата.
-- Не покрывает: методы множественной выборки и параметры фильтров.
-- Смежное — `@docs/modules/humanresources/nodes/find-nodes.md`: методы выборки; `@docs/modules/humanresources/performance/diagnostics.md`: пошаговая диагностика.
+- Не покрывает: методы множественной выборки и параметры фильтров. Смежное: `@docs/modules/humanresources/nodes/find-nodes.md`: методы выборки; `@docs/modules/humanresources/performance/diagnostics.md`: пошаговая диагностика.
 
 ## Как выбрать
 

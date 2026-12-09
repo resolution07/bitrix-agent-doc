@@ -16,8 +16,7 @@ PHP-классы `Bitrix\UI\Buttons` нужны, когда кнопку фор�
 ## Границы
 
 - Покрывает: PHP-классы `Bitrix\UI\Buttons`, `render()`, параметры `air`, `counterStyle`, `target`, `JsCode`, `JsHandler`, `ButtonManager` и Split-варианты.
-- Не покрывает: JavaScript-класс `Button`, Vue-компонент кнопки, места кнопок в панели инструментов.
-- Смежное — `@docs/ui/controls/buttons-overview.md`, `@docs/ui/controls/buttons-split.md`.
+- Не покрывает: JavaScript-класс `Button`, Vue-компонент кнопки, места кнопок в панели инструментов. Смежное: `@docs/ui/controls/buttons-overview.md`, `@docs/ui/controls/buttons-split.md`.
 
 ## Как выбрать
 

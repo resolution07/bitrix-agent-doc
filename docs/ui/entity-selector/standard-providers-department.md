@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, providers, department, intranet]
 ## Границы
 
 - Покрывает: `DepartmentProvider` — `selectMode`, `allowFlatDepartments`, `allowOnlyUserDepartments`, `depthLevel`, `userOptions` и вкладку «Отделы».
-- Не покрывает: провайдер `user`, составные элементы `meta-user` и общий список провайдеров.
-- Смежное — `@docs/ui/entity-selector/standard-providers.md`: обзор провайдеров.
-- Смежное — `@docs/ui/entity-selector/standard-providers-user.md`: параметры `userOptions`.
+- Не покрывает: провайдер `user`, составные элементы `meta-user` и общий список провайдеров. Смежное: `@docs/ui/entity-selector/standard-providers.md`: обзор провайдеров; `@docs/ui/entity-selector/standard-providers-user.md`: параметры `userOptions`.
 
 ## Как выбрать
 

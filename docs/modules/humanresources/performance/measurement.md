@@ -20,8 +20,7 @@ tags: [bitrix, humanresources, performance, sqltracker, measurement]
 ## Границы
 
 - Покрывает: измерение выборки через `Bitrix\Main\Diag\SqlTracker` — запросы, время, память и состав результата.
-- Не покрывает: приемы оптимизации и диагностику пустых результатов.
-- Смежное — `@docs/modules/humanresources/performance/optimization.md`: что оптимизировать; `@docs/modules/humanresources/performance/diagnostics.md`: диагностика результата.
+- Не покрывает: приемы оптимизации и диагностику пустых результатов. Смежное: `@docs/modules/humanresources/performance/optimization.md`: что оптимизировать; `@docs/modules/humanresources/performance/diagnostics.md`: диагностика результата.
 
 ## Параметры
 

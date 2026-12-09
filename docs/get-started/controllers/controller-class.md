@@ -16,8 +16,7 @@ tags: [bitrix, get-started, controllers, actionfilter, csrf, validation]
 ## Границы
 
 - Покрывает: `getDefaultPreFilters()`, `ActionFilter\Authentication`, `HttpMethod`, `Csrf`, autowire параметров действия и `addError(new Error())`.
-- Не покрывает: правила вызова действий из JavaScript и реализацию сервиса.
-- Смежное — `@docs/get-started/controllers/ajax-actions.md`; `@docs/get-started/controllers/service-layer.md`.
+- Не покрывает: правила вызова действий из JavaScript и реализацию сервиса. Смежное: `@docs/get-started/controllers/ajax-actions.md`; `@docs/get-started/controllers/service-layer.md`.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, breadcrumbs, troubleshooting, section-properties, component-param
 ## Границы
 
 - Покрывает: переименование и скрытие пунктов цепочки, свойство `not_show_nav_chain`, исправление дублей через `INCLUDE_IBLOCK_INTO_CHAIN` и `ADD_SECTIONS_CHAIN`.
-- Не покрывает: источники пунктов цепочки и методы ее вывода.
-- Смежное — `@docs/cms-basics/breadcrumbs/overview-and-sources.md`; вывод и шаблоны — `@docs/cms-basics/breadcrumbs/output-and-appearance.md`.
+- Не покрывает: источники пунктов цепочки и методы ее вывода. Смежное: `@docs/cms-basics/breadcrumbs/overview-and-sources.md`; вывод и шаблоны — `@docs/cms-basics/breadcrumbs/output-and-appearance.md`.
 
 ## Как выбрать
 

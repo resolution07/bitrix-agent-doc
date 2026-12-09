@@ -20,8 +20,7 @@ tags: [bitrix, menu, menu-params, target, images]
 ## Границы
 
 - Покрывает: массив `$arItem['PARAMS']`, доп. ссылки для подсветки, `target`, `A_TITLE`, `IMG`, графическое меню с `ACT` и `NOACT`.
-- Не покрывает: расширенный режим редактирования меню, шаблон меню и экранирование значений.
-- Смежное — `@docs/cms-basics/menu/templates.md`, `@docs/cms-basics/menu/manage-in-interface.md`.
+- Не покрывает: расширенный режим редактирования меню, шаблон меню и экранирование значений. Смежное: `@docs/cms-basics/menu/templates.md`, `@docs/cms-basics/menu/manage-in-interface.md`.
 
 ## Как выбрать
 

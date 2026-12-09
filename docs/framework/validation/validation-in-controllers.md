@@ -22,8 +22,7 @@ tags: [bitrix, validation, controllers, dto, autowiring, errors]
 ## Границы
 
 - Покрывает: правило на параметре действия, DTO с `createFromRequest()`, `ValidationParameter` в `getAutoWiredParameters()`, формат ответа при ошибке.
-- Не покрывает: DTO реквеста и общий формат ошибок контроллера.
-- Смежное — `@docs/framework/controllers/request-dto.md`; `@docs/framework/controllers/errors.md`.
+- Не покрывает: DTO реквеста и общий формат ошибок контроллера. Смежное: `@docs/framework/controllers/request-dto.md`; `@docs/framework/controllers/errors.md`.
 
 ## Как выбрать
 

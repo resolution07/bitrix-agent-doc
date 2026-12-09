@@ -18,8 +18,7 @@ tags: [bitrix, ui, a11y, focus, restore-focus, javascript]
 ## Границы
 
 - Покрывает: `restoreFocus()`, `getRoot()`, настройку `restoreLostFocus` и корневой элемент `data-focus-root`.
-- Не покрывает: проверку способа ввода, возврат фокуса в `FocusTrap` и `FocusNavigator`.
-- Смежное — `@docs/ui/a11y/focus-monitor-modality.md`, `@docs/ui/a11y/focus-navigator-move.md`.
+- Не покрывает: проверку способа ввода, возврат фокуса в `FocusTrap` и `FocusNavigator`. Смежное: `@docs/ui/a11y/focus-monitor-modality.md`, `@docs/ui/a11y/focus-navigator-move.md`.
 
 ## Как выбрать
 

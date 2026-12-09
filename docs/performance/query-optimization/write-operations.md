@@ -18,8 +18,7 @@ tags: [bitrix, performance, sale, order, payment, d7]
 ## Границы
 
 - Покрывает: изменение оплаты заказа через `Payment::setPaid()`, проверку `isSuccess()` и сохранение через `Order::save()`.
-- Не покрывает: выборку заказов и кеширование ORM-запросов.
-- Смежное — `@docs/performance/query-optimization/query-cache.md`, `@docs/orm/orm-concepts/orm-and-entities.md`.
+- Не покрывает: выборку заказов и кеширование ORM-запросов. Смежное: `@docs/performance/query-optimization/query-cache.md`, `@docs/orm/orm-concepts/orm-and-entities.md`.
 
 ## Как выбрать
 

@@ -14,8 +14,7 @@ tags: [bitrix, ui, entity-catalog, javascript, items]
 ## Границы
 
 - Покрывает: поля карточки — `id`, `title`, `subtitle`, `groupIds`, `description`, `tags`, `button`, `customData` и обработчик `button.action`.
-- Не покрывает: поля групп, окно каталога, поиск и фильтры.
-- Смежное — `@docs/ui/data/entity-catalog.md`; поиск — `@docs/ui/data/entity-catalog-search.md`.
+- Не покрывает: поля групп, окно каталога, поиск и фильтры. Смежное: `@docs/ui/data/entity-catalog.md`; поиск — `@docs/ui/data/entity-catalog-search.md`.
 
 ## Как выбрать
 

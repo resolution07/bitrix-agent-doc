@@ -20,8 +20,7 @@ tags: [bitrix, crm, permissions, read, filter]
 ## Границы
 
 - Покрывает: `getItemsFilteredByPermissions()`, `getItemsCountFilteredByPermissions()`, фильтр прав в порциях и чтение связанных записей.
-- Не покрывает: проверки прав по действиям и чтение одной записи со счетчиком.
-- Смежное — `@docs/modules/crm/permissions/check-access.md`: проверки по действиям; `@docs/modules/crm/relations/read-client.md`: чтение клиента.
+- Не покрывает: проверки прав по действиям и чтение одной записи со счетчиком. Смежное: `@docs/modules/crm/permissions/check-access.md`: проверки по действиям; `@docs/modules/crm/relations/read-client.md`: чтение клиента.
 
 ## Как выбрать
 

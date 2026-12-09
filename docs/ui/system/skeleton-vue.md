@@ -42,8 +42,7 @@ export const UserCardPlaceholder = {
 ## Границы
 
 - Покрывает: расширение `ui.system.skeleton.vue` и компоненты `BLine` (`width`, `height`, `radius`) и `BCircle` (`size`).
-- Не покрывает: функции `Line` и `Circle` в JavaScript, `renderSkeleton()`, обычные JS-интерфейсы.
-- Смежное — `@docs/ui/system/skeleton.md`; работа с Vue 3 — `@docs/advanced/vue/bitrixvue-overview.md`.
+- Не покрывает: функции `Line` и `Circle` в JavaScript, `renderSkeleton()`, обычные JS-интерфейсы. Смежное: `@docs/ui/system/skeleton.md`; работа с Vue 3 — `@docs/advanced/vue/bitrixvue-overview.md`.
 
 ## Как выбрать
 

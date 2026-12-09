@@ -22,8 +22,7 @@ tags: [bitrix, d7, orm, getlist, fetch, database]
 ## Границы
 
 - Покрывает: `getList` с параметрами `select`, `filter`, `group`, `order`, `limit`, `offset`, `runtime`, `count_total` и чтение через `fetch()`/`fetchAll()`.
-- Не покрывает: короткие методы `getById`/`getRow`, построитель `Query` и кеширование выборки.
-- Смежное — `@docs/orm/querying-data/short-methods.md`, `@docs/orm/querying-data/select-and-filter.md`.
+- Не покрывает: короткие методы `getById`/`getRow`, построитель `Query` и кеширование выборки. Смежное: `@docs/orm/querying-data/short-methods.md`, `@docs/orm/querying-data/select-and-filter.md`.
 
 ## Как выбрать
 

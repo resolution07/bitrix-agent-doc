@@ -26,8 +26,7 @@ tags: [bitrix, ui, tooltip, javascript, user-card]
 ## Границы
 
 - Покрывает: расширение `ui.tooltip`, атрибуты `bx-tooltip-user-id`, `bx-tooltip-classname`, `bx-tooltip-params`, `bx-tooltip-loader`, задержку показа и условия скрытия.
-- Не покрывает: состав карточки, свой обработчик данных, события и отключение.
-- Смежное — `@docs/ui/system/tooltip-content.md`; свой обработчик — `@docs/ui/system/tooltip-loader.md`.
+- Не покрывает: состав карточки, свой обработчик данных, события и отключение. Смежное: `@docs/ui/system/tooltip-content.md`; свой обработчик — `@docs/ui/system/tooltip-loader.md`.
 
 ## Как выбрать
 

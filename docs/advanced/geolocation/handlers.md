@@ -22,8 +22,7 @@ tags: [bitrix, geolocation, geoip, maxmind, sypex, handlers]
 ## Границы
 
 - Покрывает: обработчики геолокации GeoIP2, MaxMind и Sypex Geo, их параметры и приоритет, собственный обработчик на `\Bitrix\Main\Service\GeoIp\Base` и событие `onMainGeoIpHandlersBuildList`.
-- Не покрывает: получение геоданных через API `GeoIp\Manager`.
-- Смежное — `@docs/advanced/geolocation/manager-api.md`.
+- Не покрывает: получение геоданных через API `GeoIp\Manager`. Смежное: `@docs/advanced/geolocation/manager-api.md`.
 
 ## Как выбрать
 

@@ -22,8 +22,7 @@ tags: [bitrix, controllers, filters, modifiers, events]
 ## Границы
 
 - Покрывает: модификаторы `+prefilters` и `-prefilters`, атрибуты `EnablePrefilters` и `DisablePrefilters`, постфильтры, подмену результата в `onAfterAction`.
-- Не покрывает: набор фильтров по умолчанию и поведение конкретных фильтров доступа.
-- Смежное — `@docs/framework/filters/filters-overview.md`, `@docs/framework/filters/security-filters.md`.
+- Не покрывает: набор фильтров по умолчанию и поведение конкретных фильтров доступа. Смежное: `@docs/framework/filters/filters-overview.md`, `@docs/framework/filters/security-filters.md`.
 
 ## Как выбрать
 

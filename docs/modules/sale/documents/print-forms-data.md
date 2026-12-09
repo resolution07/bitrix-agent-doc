@@ -18,8 +18,7 @@ tags: [bitrix, sale, documents, print, order, basket]
 ## Границы
 
 - Покрывает: пять групп данных `ORDER`, `ITEMS`, `PROPERTIES`, `PAYMENTS`, `SHIPMENTS`, сборку в `/local`, выбор оплаты и отгрузки в коллекциях.
-- Не покрывает: HTML-шаблон и подключение формы в меню.
-- Смежное — `@docs/modules/sale/documents/print-forms-template.md`: вывод данных в HTML; `@docs/modules/sale/documents/print-forms.md`: назначение печатной формы.
+- Не покрывает: HTML-шаблон и подключение формы в меню. Смежное: `@docs/modules/sale/documents/print-forms-template.md`: вывод данных в HTML; `@docs/modules/sale/documents/print-forms.md`: назначение печатной формы.
 
 ## Параметры
 

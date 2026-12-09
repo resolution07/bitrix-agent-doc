@@ -27,8 +27,7 @@ tags: [bitrix, crm, requisites, address, bankdetail]
 ## Границы
 
 - Покрывает: различие полей элемента, реквизитов, банковских реквизитов и адресов, чтение через `EntityRequisite`.
-- Не покрывает: создание, изменение и удаление реквизитов, проверку доступа к элементу.
-- Смежное — `@docs/modules/crm/fields/requisites-write.md`: запись реквизитов; `@docs/modules/crm/permissions/check-access.md`: проверка доступа.
+- Не покрывает: создание, изменение и удаление реквизитов, проверку доступа к элементу. Смежное: `@docs/modules/crm/fields/requisites-write.md`: запись реквизитов; `@docs/modules/crm/permissions/check-access.md`: проверка доступа.
 
 ## Параметры
 

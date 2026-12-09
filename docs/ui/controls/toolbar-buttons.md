@@ -14,8 +14,7 @@ tags: [bitrix, ui, toolbar, buttons, php, air-design]
 ## Границы
 
 - Покрывает: `addButton()`, места `ButtonLocation`, сворачивание кнопок, `deleteButtons()`, `shuffleButtons()`, `getButtons()` и air-оформление панели.
-- Не покрывает: заголовок панели, фильтр и стандартные элементы, компонент и JavaScript API.
-- Смежное — `@docs/ui/controls/toolbar.md`, `@docs/ui/controls/toolbar-elements.md`.
+- Не покрывает: заголовок панели, фильтр и стандартные элементы, компонент и JavaScript API. Смежное: `@docs/ui/controls/toolbar.md`, `@docs/ui/controls/toolbar-elements.md`.
 
 ## Как выбрать
 

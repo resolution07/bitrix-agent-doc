@@ -18,8 +18,7 @@ tags: [bitrix, ui, a11y, live-announcer, destroy, javascript]
 ## Границы
 
 - Покрывает: отдельный `LiveAnnouncer` для контейнера, `destroy()` экземпляра и `LiveAnnouncer.destroy()`.
-- Не покрывает: метод `announce()` и приоритеты, задержки и длину сообщения.
-- Смежное — `@docs/ui/a11y/live-announcer.md`, `@docs/ui/a11y/live-announcer-options.md`.
+- Не покрывает: метод `announce()` и приоритеты, задержки и длину сообщения. Смежное: `@docs/ui/a11y/live-announcer.md`, `@docs/ui/a11y/live-announcer-options.md`.
 
 ## Как выбрать
 

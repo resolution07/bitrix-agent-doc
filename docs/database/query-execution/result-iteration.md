@@ -20,8 +20,7 @@ tags: [bitrix, d7, database, result, fetch, converter]
 ## Границы
 
 - Покрывает: `Result`, `fetch()`, `fetchRaw()`, `setConverters()`, `addFetchDataModifier()`, `getSelectedRowsCount()`, `getResource()` и `getFields()`.
-- Не покрывает: выполнение SELECT-запросов и параметр `$binds`.
-- Смежное — `@docs/database/query-execution/select-queries.md`, `@docs/database/query-execution/query-binds.md`.
+- Не покрывает: выполнение SELECT-запросов и параметр `$binds`. Смежное: `@docs/database/query-execution/select-queries.md`, `@docs/database/query-execution/query-binds.md`.
 
 ## Как выбрать
 

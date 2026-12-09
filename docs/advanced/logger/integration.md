@@ -24,8 +24,7 @@ tags: [bitrix, logger, dependency-injection, factory, psr3, d7]
 ## Границы
 
 - Покрывает: `LoggerAwareInterface` и `LoggerAwareTrait`, `Logger::create()`, `NullLogger`, внедрение логгера через конструктор и секцию `services` в `.settings.php`.
-- Не покрывает: встроенные логгеры и уровни, форматирование сообщений.
-- Смежное — `@docs/advanced/logger/overview-and-loggers.md`, `@docs/advanced/logger/settings.md`, `@docs/get-started/composer/composer-overview.md`.
+- Не покрывает: встроенные логгеры и уровни, форматирование сообщений. Смежное: `@docs/advanced/logger/overview-and-loggers.md`, `@docs/advanced/logger/settings.md`, `@docs/get-started/composer/composer-overview.md`.
 
 ## Как выбрать
 

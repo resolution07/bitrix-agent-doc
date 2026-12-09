@@ -20,8 +20,7 @@ tags: [bitrix, crm, events, registration, module]
 ## Границы
 
 - Покрывает: `addEventHandler()`, `addEventHandlerCompatible()`, регистрацию в `init.php` и установщике модуля, снятие обработчика.
-- Не покрывает: конкретные события CRM с их аргументами и выбор точки расширения.
-- Смежное — `@docs/modules/crm/events/before-save-events.md`: обработчик до записи; `@docs/framework/events/event-basics.md`: регистрация событий Framework.
+- Не покрывает: конкретные события CRM с их аргументами и выбор точки расширения. Смежное: `@docs/modules/crm/events/before-save-events.md`: обработчик до записи; `@docs/framework/events/event-basics.md`: регистрация событий Framework.
 
 ## Как выбрать
 

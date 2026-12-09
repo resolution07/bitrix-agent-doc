@@ -21,8 +21,7 @@ tags: [bitrix, user-groups, access, security-policy, cgroup]
 ## Границы
 
 - Покрывает: системные группы 1 и 2, группу Сотрудники, вкладки Параметры, Безопасность и Доступ.
-- Не покрывает: программную работу с группами и модель прав доступа в коде.
-- Смежное — `@docs/cms-basics/user-groups/api.md`, `@docs/security/access-control.md`.
+- Не покрывает: программную работу с группами и модель прав доступа в коде. Смежное: `@docs/cms-basics/user-groups/api.md`, `@docs/security/access-control.md`.
 
 ## Как выбрать
 

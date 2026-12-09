@@ -14,8 +14,7 @@ tags: [bitrix, ui, forms, css, appearance, disabled]
 ## Границы
 
 - Покрывает: цветовые классы `ui-ctl-orange`, `ui-ctl-link`, `ui-ctl-white`, форму `ui-ctl-round`, `ui-ctl-underline`, отключенное и принудительные состояния.
-- Не покрывает: показ ошибки и успешной проверки, размеры и раскладку поля.
-- Смежное — `@docs/ui/forms/forms-layout.md`, `@docs/ui/forms/forms-errors.md`.
+- Не покрывает: показ ошибки и успешной проверки, размеры и раскладку поля. Смежное: `@docs/ui/forms/forms-layout.md`, `@docs/ui/forms/forms-errors.md`.
 
 ## Как выбрать
 

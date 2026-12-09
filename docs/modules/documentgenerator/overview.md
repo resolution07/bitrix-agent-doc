@@ -33,8 +33,7 @@ tags: [bitrix, documentgenerator, templates, documents, overview]
 ## Границы
 
 - Покрывает: назначение модуля, модель «шаблон + объект + значения → файл» и роли `Template`, `Document`, `DataProvider`, `Body`, `Storage`, `Driver`.
-- Не покрывает: подключение модуля и пошаговый сценарий первого документа.
-- Смежное — `@docs/modules/documentgenerator/terms.md`; `@docs/modules/documentgenerator/connection.md`.
+- Не покрывает: подключение модуля и пошаговый сценарий первого документа. Смежное: `@docs/modules/documentgenerator/terms.md`; `@docs/modules/documentgenerator/connection.md`.
 
 ## Как выбрать
 

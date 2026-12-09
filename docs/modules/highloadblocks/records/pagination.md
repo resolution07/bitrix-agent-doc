@@ -28,8 +28,7 @@ tags: [bitrix, highloadblock, pagination, batch, offset, counttotal]
 ## Границы
 
 - Покрывает: страницы через `limit`, `offset`, `count_total` и пакетный обход по возрастающему `ID`.
-- Не покрывает: общие правила чтения записей и настройку индексов под фильтры.
-- Смежное — `@docs/modules/highloadblocks/records/read.md`: методы выборки; `@docs/modules/highloadblocks/performance/indexes-cache.md`: индексы для обхода.
+- Не покрывает: общие правила чтения записей и настройку индексов под фильтры. Смежное: `@docs/modules/highloadblocks/records/read.md`: методы выборки; `@docs/modules/highloadblocks/performance/indexes-cache.md`: индексы для обхода.
 
 ## Как выбрать
 

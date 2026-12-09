@@ -20,8 +20,7 @@ tags: [bitrix, ecosystem, edition, license, solution, installation]
 ## Границы
 
 - Покрывает: редакцию как набор модулей, лицензию и лицензионный ключ, готовое решение с модулями, компонентами, шаблонами и демоданными.
-- Не покрывает: состав продуктов экосистемы и установку модулей.
-- Смежное — `@docs/about/ecosystem/framework-and-products.md`, `@docs/modules/architecture/install.md`.
+- Не покрывает: состав продуктов экосистемы и установку модулей. Смежное: `@docs/about/ecosystem/framework-and-products.md`, `@docs/modules/architecture/install.md`.
 
 ## Как выбрать
 
@@ -64,5 +63,4 @@ tags: [bitrix, ecosystem, edition, license, solution, installation]
 ## Связанные разделы
 
 - @docs/about/ecosystem/framework-and-products.md — продукты экосистемы и их модули.
-- @docs/about/ecosystem/framework-and-products.md — как модули образуют единое приложение.
 - @docs/modules/architecture/install.md — установка модулей в системе.

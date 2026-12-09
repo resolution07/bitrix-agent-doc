@@ -20,8 +20,7 @@ tags: [bitrix, ui, dialogs, checkbox-list, javascript, events]
 ## Границы
 
 - Покрывает: события `onApply`, `onCancel`, `onDefault` и их данные, параметры `params`, методы `show()`, `hide()`, `selectOption()`, `apply()`, `saveColumns()`, `subscribe()`.
-- Не покрывает: структуру вариантов и категорий, подключение окна.
-- Смежное — `@docs/ui/dialogs/checkbox-list.md`; варианты — `@docs/ui/dialogs/checkbox-list-options.md`.
+- Не покрывает: структуру вариантов и категорий, подключение окна. Смежное: `@docs/ui/dialogs/checkbox-list.md`; варианты — `@docs/ui/dialogs/checkbox-list-options.md`.
 
 ## Как выбрать
 

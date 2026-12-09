@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, dialog, badge, textnode, javascript]
 ## Границы
 
 - Покрывает: `ItemBadge` и `TextNode` — `title`, `textColor`, `bgColor`, `border`, `getText()`, `getType()`, `renderTo()`.
-- Не покрывает: структуры `ItemBadgeOptions`, `BadgesOptions`, `CaptionOptions` и поля `ItemOptions`.
-- Смежное — `@docs/ui/entity-selector/options.md`: `TextNodeOptions`.
-- Смежное — `@docs/ui/entity-selector/options-caption-badges.md`: `ItemBadgeOptions` и `BadgesOptions`.
+- Не покрывает: структуры `ItemBadgeOptions`, `BadgesOptions`, `CaptionOptions` и поля `ItemOptions`. Смежное: `@docs/ui/entity-selector/options.md`: `TextNodeOptions`; `@docs/ui/entity-selector/options-caption-badges.md`: `ItemBadgeOptions` и `BadgesOptions`.
 
 ## Как выбрать
 

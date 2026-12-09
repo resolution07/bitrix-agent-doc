@@ -16,8 +16,7 @@ tags: [bitrix, ui, stageflow, javascript, events, inheritance]
 ## Границы
 
 - Покрывает: `onStageChange`, объект `Stage` (`getId`, `getName`, `isSuccess`, `isFail`), методы чтения `Chart`, `setCurrentStageId()`, `addBackLightUpToStage()` и `isDisable`.
-- Не покрывает: создание потока и описание стадий, финальную стадию.
-- Смежное — `@docs/ui/process/stageflow.md`; `@docs/ui/process/stageflow-final.md`.
+- Не покрывает: создание потока и описание стадий, финальную стадию. Смежное: `@docs/ui/process/stageflow.md`; `@docs/ui/process/stageflow-final.md`.
 
 ## Как выбрать
 

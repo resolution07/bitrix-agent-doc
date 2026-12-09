@@ -36,8 +36,7 @@ API поддерживает два направления чтения. От у
 ## Границы
 
 - Покрывает: связи структуры, узла, участника и роли, а также два направления чтения данных.
-- Не покрывает: методы `NodeService` и выбор сервиса под задачу.
-- Смежное — `@docs/modules/humanresources/nodes/service-and-results.md`: методы узлов; `@docs/modules/humanresources/members/service.md`: связи участников и роли.
+- Не покрывает: методы `NodeService` и выбор сервиса под задачу. Смежное: `@docs/modules/humanresources/nodes/service-and-results.md`: методы узлов; `@docs/modules/humanresources/members/service.md`: связи участников и роли.
 
 ## Как выбрать
 

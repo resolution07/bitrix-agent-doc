@@ -22,8 +22,7 @@ tags: [bitrix, d7, orm, runtime, expression, sql]
 ## Границы
 
 - Покрывает: параметр `runtime`, `ExpressionField`, фильтрацию и сортировку по вычисляемым полям, вложенные выражения в `select`.
-- Не покрывает: параметры `group`, `order`, `limit` и выборку связанных данных.
-- Смежное — `@docs/orm/querying-data/group-order-limit.md`, `@docs/database/sql-helper-and-expression/sqlhelper-escaping.md`.
+- Не покрывает: параметры `group`, `order`, `limit` и выборку связанных данных. Смежное: `@docs/orm/querying-data/group-order-limit.md`, `@docs/database/sql-helper-and-expression/sqlhelper-escaping.md`.
 
 ## Как выбрать
 

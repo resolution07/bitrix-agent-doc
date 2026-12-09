@@ -19,8 +19,7 @@ Memcache и Memcached — key-value хранилища, которые в Bitrix
 ## Границы
 
 - Покрывает: `MemcacheConnection`, `MemcachedConnection`, параметры `host`, `port`, `persistent`, `connectionTimeout`, `serializer` и кластер `servers`.
-- Не покрывает: использование Memcached как хранилища и выбор между Redis и Memcached.
-- Смежное — `@docs/database/nosql/memcached.md`, `@docs/database/configuration/redis-connections.md`.
+- Не покрывает: использование Memcached как хранилища и выбор между Redis и Memcached. Смежное: `@docs/database/nosql/memcached.md`, `@docs/database/configuration/redis-connections.md`.
 
 ## Как выбрать
 

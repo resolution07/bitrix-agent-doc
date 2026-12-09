@@ -18,8 +18,7 @@ tags: [bitrix, sale, cashbox, checks, errors, reprint, logging]
 ## Границы
 
 - Покрывает: диагностику ошибок на уровне `Result` и записи чека, `ERROR_MESSAGE`, `Logger::addError()`, статус `E`, повтор через `reprint()`.
-- Не покрывает: создание чеков и чтение статусов печати.
-- Смежное — `@docs/modules/sale/cashbox/checks-read.md`: статусы и чтение чеков; `@docs/modules/sale/cashbox/paysystem.md`: печать через платежную систему.
+- Не покрывает: создание чеков и чтение статусов печати. Смежное: `@docs/modules/sale/cashbox/checks-read.md`: статусы и чтение чеков; `@docs/modules/sale/cashbox/paysystem.md`: печать через платежную систему.
 
 ## Параметры
 

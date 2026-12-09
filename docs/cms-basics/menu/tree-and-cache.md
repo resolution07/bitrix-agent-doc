@@ -18,8 +18,7 @@ tags: [bitrix, menu, tree-menu, menu-cache, page-properties]
 ## Границы
 
 - Покрывает: доработку шаблона `tree`, скрытие бокового меню через `hide_menu` и `SetPageProperty('menu')`, параметры `MENU_CACHE_TYPE`, `MENU_CACHE_TIME`, `MENU_CACHE_USE_GROUPS`, `MENU_CACHE_GET_VARS`.
-- Не покрывает: параметры компонента `bitrix:menu`, файлы меню и наследование.
-- Смежное — `@docs/cms-basics/menu/component.md`, `@docs/cms-basics/properties/set-and-get.md`.
+- Не покрывает: параметры компонента `bitrix:menu`, файлы меню и наследование. Смежное: `@docs/cms-basics/menu/component.md`, `@docs/cms-basics/properties/set-and-get.md`.
 
 ## Как выбрать
 

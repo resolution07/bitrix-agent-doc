@@ -29,8 +29,7 @@ ORM-классу, иначе метод выбросит исключение `B
 ## Границы
 
 - Покрывает: `add()` и `$collection[]`, `remove()` и `removeByPrimary()`, изменение состава коллекции в памяти до `save()`.
-- Не покрывает: объединение коллекций, удаление объекта из базы данных.
-- Смежное — `@docs/orm/collections/collection-save.md`, `@docs/orm/objects/delete-object.md`.
+- Не покрывает: объединение коллекций, удаление объекта из базы данных. Смежное: `@docs/orm/collections/collection-save.md`, `@docs/orm/objects/delete-object.md`.
 
 ## Как выбрать
 

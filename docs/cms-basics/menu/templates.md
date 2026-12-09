@@ -24,8 +24,7 @@ tags: [bitrix, menu, menu-template, escaping, result-modifier]
 ## Границы
 
 - Покрывает: системные шаблоны `bitrix:menu`, три части шаблона, файл `style.css`, экранирование `TEXT`, `LINK` и `PARAMS`, правила `template.php`.
-- Не покрывает: параметры компонента `bitrix:menu`, файлы меню и массив `$aMenuLinks`.
-- Смежное — `@docs/cms-basics/menu/component.md`, `@docs/cms-basics/styles/component-and-extension.md`.
+- Не покрывает: параметры компонента `bitrix:menu`, файлы меню и массив `$aMenuLinks`. Смежное: `@docs/cms-basics/menu/component.md`, `@docs/cms-basics/styles/component-and-extension.md`.
 
 ## Как выбрать
 

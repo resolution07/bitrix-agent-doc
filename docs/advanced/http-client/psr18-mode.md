@@ -35,8 +35,7 @@ interface ClientInterface
 ## Границы
 
 - Покрывает: PSR-18 `sendRequest()`, объекты PSR-7 `Uri`, `Request`, `Response`, `Stream`, `MultipartStream`, исключения клиента и ручную обработку редиректов.
-- Не покрывает: упрощенные методы `get()`, `post()`, `download()`, асинхронные запросы.
-- Смежное — `@docs/advanced/http-client/async-requests.md`, `@docs/advanced/http-client/legacy-mode.md`.
+- Не покрывает: упрощенные методы `get()`, `post()`, `download()`, асинхронные запросы. Смежное: `@docs/advanced/http-client/async-requests.md`, `@docs/advanced/http-client/legacy-mode.md`.
 
 ## Параметры
 

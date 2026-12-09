@@ -18,8 +18,7 @@ tags: [bitrix, crm, fields, userfields, crmfields]
 ## Границы
 
 - Покрывает: создание поля через `CCrmFields`, `getUserFieldEntityId()`, `AddField()`, сброс кеша коллекции, запись значения через `Item`.
-- Не покрывает: описания полей и их типы, подготовку значений к записи.
-- Смежное — `@docs/modules/crm/fields/item-fields.md`: коллекция полей; `@docs/modules/crm/fields/prepare-values.md`: форматы значений.
+- Не покрывает: описания полей и их типы, подготовку значений к записи. Смежное: `@docs/modules/crm/fields/item-fields.md`: коллекция полей; `@docs/modules/crm/fields/prepare-values.md`: форматы значений.
 
 ## Параметры
 

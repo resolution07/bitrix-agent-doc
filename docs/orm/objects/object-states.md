@@ -27,8 +27,7 @@ tags: [bitrix, d7, orm, object, state, lifecycle]
 ## Границы
 
 - Покрывает: состояния `RAW`, `ACTUAL`, `CHANGED`, `DELETED`, свойство `state` и константы `Bitrix\Main\ORM\Objectify\State`.
-- Не покрывает: сохранение и удаление объекта и проверку полей.
-- Смежное — `@docs/orm/objects/save-object.md` — сохранение объекта; `@docs/orm/objects/object-field-checks.md` — проверка полей.
+- Не покрывает: сохранение и удаление объекта и проверку полей. Смежное: `@docs/orm/objects/save-object.md` — сохранение объекта; `@docs/orm/objects/object-field-checks.md` — проверка полей.
 
 ## Как выбрать
 

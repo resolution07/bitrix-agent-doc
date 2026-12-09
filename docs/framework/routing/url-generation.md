@@ -22,8 +22,7 @@ tags: [bitrix, routing, url, named-routes, router]
 ## Границы
 
 - Покрывает: `getRouter()->route($name, $parameters)`, подстановку параметров и дополнительные query-параметры.
-- Не покрывает: объявление маршрутов и назначение имен.
-- Смежное — `@docs/framework/routing/http-methods-and-parameters.md`; `@docs/framework/routing/route-groups.md`.
+- Не покрывает: объявление маршрутов и назначение имен. Смежное: `@docs/framework/routing/http-methods-and-parameters.md`; `@docs/framework/routing/route-groups.md`.
 
 ## Как выбрать
 

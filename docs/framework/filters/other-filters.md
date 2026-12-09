@@ -22,8 +22,7 @@ tags: [bitrix, controllers, filters, cors, content-type, session]
 ## Границы
 
 - Покрывает: `CloseSession`, `Cors`, `ContentType`, их аргументы `$enabled`, `$origin`, `$credentials`, `$allowedTypes` и аналоги-атрибуты.
-- Не покрывает: фильтры доступа `HttpMethod`, `Authentication`, `Csrf`, `Scope`.
-- Смежное — `@docs/framework/filters/filters-overview.md`, `@docs/framework/sessions/session-basics.md`.
+- Не покрывает: фильтры доступа `HttpMethod`, `Authentication`, `Csrf`, `Scope`. Смежное: `@docs/framework/filters/filters-overview.md`, `@docs/framework/sessions/session-basics.md`.
 
 ## Как выбрать
 

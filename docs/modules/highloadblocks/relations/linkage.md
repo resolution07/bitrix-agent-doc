@@ -32,8 +32,7 @@ tags: [bitrix, highloadblock, relations, hlblock, userfields, multiple]
 ## Границы
 
 - Покрывает: поле типа `hlblock`, настройки `HLBLOCK_ID`, `HLFIELD_ID`, `DISPLAY`, `MULTIPLE` и связь с тем же блоком.
-- Не покрывает: выборку связанных записей через `_REF` и правила удаления связей.
-- Смежное — `@docs/modules/highloadblocks/relations/ref.md`: получение через `_REF`; `@docs/modules/highloadblocks/relations/integrity.md`: правила удаления.
+- Не покрывает: выборку связанных записей через `_REF` и правила удаления связей. Смежное: `@docs/modules/highloadblocks/relations/ref.md`: получение через `_REF`; `@docs/modules/highloadblocks/relations/integrity.md`: правила удаления.
 
 ## Как выбрать
 

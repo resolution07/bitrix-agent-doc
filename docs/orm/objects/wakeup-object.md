@@ -27,8 +27,7 @@ tags: [bitrix, d7, orm, object, wakeup]
 ## Границы
 
 - Покрывает: `wakeUp()` по первичному ключу или массиву данных, значения отношений и вызов через `wakeUpObject()`.
-- Не покрывает: создание нового объекта и восстановление коллекции.
-- Смежное — `@docs/orm/objects/create-object.md` — создание объекта; `@docs/orm/collections/collection-wakeup.md` — восстановление коллекции.
+- Не покрывает: создание нового объекта и восстановление коллекции. Смежное: `@docs/orm/objects/create-object.md` — создание объекта; `@docs/orm/collections/collection-wakeup.md` — восстановление коллекции.
 
 ## Как выбрать
 

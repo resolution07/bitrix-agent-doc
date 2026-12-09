@@ -23,8 +23,7 @@ tags: [bitrix, pagination, reversepagenavigation, offset, limit]
 ## Границы
 
 - Покрывает: `\Bitrix\Main\UI\ReversePageNavigation`, обязательное число записей в конструкторе, расчет страниц от конца выборки, распределение остатка.
-- Не покрывает: прямую навигацию `PageNavigation`, вывод ссылок через `main.pagenavigation`.
-- Смежное — `@docs/cms-basics/page-navigation/class-pagenavigation.md`, `@docs/cms-basics/page-navigation/display-and-large-tables.md`.
+- Не покрывает: прямую навигацию `PageNavigation`, вывод ссылок через `main.pagenavigation`. Смежное: `@docs/cms-basics/page-navigation/class-pagenavigation.md`, `@docs/cms-basics/page-navigation/display-and-large-tables.md`.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ tags: [bitrix, sale, cashbox, handler, integration, ffd]
 ## Границы
 
 - Покрывает: наследование `Cashbox`, `buildCheckQuery()`, `printImmediately()`, `buildZReportQuery()`, `extractCheckData()`, регистрацию через `OnGetCustomCashboxHandlers`.
-- Не покрывает: кассы платежных систем и события чеков.
-- Смежное — `@docs/modules/sale/cashbox/paysystem.md`: касса платежной системы; `@docs/modules/sale/cashbox/events.md`: событие `OnGetCustomCashboxHandlers` и другие.
+- Не покрывает: кассы платежных систем и события чеков. Смежное: `@docs/modules/sale/cashbox/paysystem.md`: касса платежной системы; `@docs/modules/sale/cashbox/events.md`: событие `OnGetCustomCashboxHandlers` и другие.
 
 ## Как выбрать
 

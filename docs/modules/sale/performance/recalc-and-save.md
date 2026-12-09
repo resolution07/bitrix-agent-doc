@@ -16,8 +16,7 @@ tags: [bitrix, sale, performance, save, dofinalaction, result]
 ## Границы
 
 - Покрывает: `Basket::refresh()`, `calculateDelivery()`, `doFinalAction(true)`, `Order::save()`, обработку `Result` и защиту от рекурсии.
-- Не покрывает: диагностику медленных операций и пакетное чтение.
-- Смежное — `@docs/modules/sale/performance/overview.md` и `@docs/modules/sale/orders/update/recalc-save.md`.
+- Не покрывает: диагностику медленных операций и пакетное чтение. Смежное: `@docs/modules/sale/performance/overview.md` и `@docs/modules/sale/orders/update/recalc-save.md`.
 
 ## Как выбрать
 

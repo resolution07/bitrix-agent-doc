@@ -18,8 +18,7 @@ tags: [bitrix, crm, performance, errors, result, diagnostics]
 ## Границы
 
 - Покрывает: `Result`, `isSuccess()`, `getErrors()`, `getCode()`, коды `CRM_ITEM_UPDATE_ACCESS_DENIED` и `CRM_ITEM_HAS_RUNNING_WORKFLOWS`.
-- Не покрывает: массовые изменения и перенос элемента в другое направление.
-- Смежное — `@docs/modules/crm/performance/bulk-update.md`: массовые изменения; `@docs/modules/crm/stages/change-category.md`: перенос.
+- Не покрывает: массовые изменения и перенос элемента в другое направление. Смежное: `@docs/modules/crm/performance/bulk-update.md`: массовые изменения; `@docs/modules/crm/stages/change-category.md`: перенос.
 
 ## Как выбрать
 

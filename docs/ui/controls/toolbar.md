@@ -22,8 +22,7 @@ tags: [bitrix, ui, toolbar, php, title]
 ## Границы
 
 - Покрывает: фасад `Bitrix\UI\Toolbar\Facade\Toolbar`, подключение модуля `ui`, заголовок и методы `setTitle()`, `hideTitle()`, ширины, переноса.
-- Не покрывает: кнопки и их места, фильтр и стандартные элементы, компонент и JavaScript API.
-- Смежное — `@docs/ui/controls/toolbar-buttons.md`, `@docs/ui/controls/toolbar-elements.md`.
+- Не покрывает: кнопки и их места, фильтр и стандартные элементы, компонент и JavaScript API. Смежное: `@docs/ui/controls/toolbar-buttons.md`, `@docs/ui/controls/toolbar-elements.md`.
 
 ## Как выбрать
 

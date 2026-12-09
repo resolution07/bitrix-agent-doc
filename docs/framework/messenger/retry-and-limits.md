@@ -24,8 +24,7 @@ tags: [bitrix, messenger, retry, limits, broker, database]
 ## Границы
 
 - Покрывает: `limit`, `total_processing_limit`, `retry_strategy` с `max_retries`, `delay`, `multiplier`, `max_delay`, свою таблицу наследником `MessengerMessageTable`.
-- Не покрывает: типы исключений обработчика и конфигурацию брокеров.
-- Смежное — `@docs/framework/messenger/receiver.md`, `@docs/framework/messenger/queue-configuration.md`.
+- Не покрывает: типы исключений обработчика и конфигурацию брокеров. Смежное: `@docs/framework/messenger/receiver.md`, `@docs/framework/messenger/queue-configuration.md`.
 
 ## Как выбрать
 

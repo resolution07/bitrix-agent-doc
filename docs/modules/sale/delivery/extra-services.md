@@ -16,8 +16,7 @@ tags: [bitrix, sale, delivery, extraservices, rights, shipment]
 ## Границы
 
 - Покрывает: встроенные типы `Checkbox`, `Enum`, `Quantity`, `Store`, запись в `ExtraServices\Table`, `RIGHTS`, `setExtraServices()`.
-- Не покрывает: собственный тип услуги и расчет стоимости доставки.
-- Смежное — `@docs/modules/sale/delivery/custom-extra-service.md`: собственный тип услуги; `@docs/modules/sale/delivery/calculate-price.md`: расчет стоимости.
+- Не покрывает: собственный тип услуги и расчет стоимости доставки. Смежное: `@docs/modules/sale/delivery/custom-extra-service.md`: собственный тип услуги; `@docs/modules/sale/delivery/calculate-price.md`: расчет стоимости.
 
 ## Как выбрать
 

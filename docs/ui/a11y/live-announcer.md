@@ -18,8 +18,7 @@ tags: [bitrix, ui, a11y, live-announcer, aria-live, screen-reader, javascript]
 ## Границы
 
 - Покрывает: `LiveAnnouncer.announce()`, приоритеты `polite` и `assertive`, `destroy()` и отладку.
-- Не покрывает: задержки и длину сообщений, отдельный экземпляр для контейнера.
-- Смежное — `@docs/ui/a11y/live-announcer-options.md`, `@docs/ui/a11y/live-announcer-instance.md`.
+- Не покрывает: задержки и длину сообщений, отдельный экземпляр для контейнера. Смежное: `@docs/ui/a11y/live-announcer-options.md`, `@docs/ui/a11y/live-announcer-instance.md`.
 
 ## Как выбрать
 

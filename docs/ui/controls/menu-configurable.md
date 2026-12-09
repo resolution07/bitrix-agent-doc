@@ -30,8 +30,7 @@ import { Menu } from 'ui.menu-configurable';
 ## Границы
 
 - Покрывает: класс `Menu` из `ui.menu-configurable`, параметры `items`, `id`, `bindElement`, `maxVisibleItems`, `maxWidth` и поля пункта.
-- Не покрывает: результат `open()`, события `Save` и `Cancel`, меню обычной кнопки.
-- Смежное — `@docs/ui/controls/menu-configurable-events.md`, `@docs/ui/controls/buttons-menu.md`.
+- Не покрывает: результат `open()`, события `Save` и `Cancel`, меню обычной кнопки. Смежное: `@docs/ui/controls/menu-configurable-events.md`, `@docs/ui/controls/buttons-menu.md`.
 
 ## Как выбрать
 

@@ -19,8 +19,7 @@ tags: [bitrix, d7, database, query-builder, orm]
 ## Границы
 
 - Покрывает: отсутствие абстрактного построителя запросов и выбор построителя ORM для конкретных таблиц.
-- Не покрывает: синтаксис ORM-построителя и выполнение прямых запросов.
-- Смежное — `@docs/orm/query-builder/three-ways-to-build-query.md`, `@docs/database/query-execution/select-queries.md`.
+- Не покрывает: синтаксис ORM-построителя и выполнение прямых запросов. Смежное: `@docs/orm/query-builder/three-ways-to-build-query.md`, `@docs/database/query-execution/select-queries.md`.
 
 ## Как выбрать
 

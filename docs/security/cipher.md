@@ -23,8 +23,7 @@ Bitrix Framework. Подходит для защиты конфиденциал�
 ## Границы
 
 - Покрывает: `Bitrix\Main\Security\Cipher` — конструктор, `encrypt()`, `decrypt()`, `aes-256-ctr`, `sha256`, кодирование в base64.
-- Не покрывает: автоматическое шифрование полей ORM и защищенные cookie.
-- Смежное — `@docs/security/cryptofield.md`; защищенные cookie — `@docs/security/secure-cookies.md`.
+- Не покрывает: автоматическое шифрование полей ORM и защищенные cookie. Смежное: `@docs/security/cryptofield.md`; защищенные cookie — `@docs/security/secure-cookies.md`.
 
 ## Как выбрать
 

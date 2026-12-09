@@ -26,8 +26,7 @@ ORM-класс отклоняет некоторые изменения и во�
 ## Границы
 
 - Покрывает: изменение настроек через `getTypeByEntityTypeId()` и `save()`, проверки `canUpdate()`, `isTypeSettingsRestricted()`, добавление направления через `createCategory()`.
-- Не покрывает: перечень доступных настроек и создание нового типа.
-- Смежное — `@docs/modules/crm/smart-processes/type-settings.md`; `@docs/modules/crm/stages/read-categories.md`.
+- Не покрывает: перечень доступных настроек и создание нового типа. Смежное: `@docs/modules/crm/smart-processes/type-settings.md`; `@docs/modules/crm/stages/read-categories.md`.
 
 ## Как выбрать
 

@@ -14,8 +14,7 @@ tags: [bitrix, performance, composite, cache-rewrite, assetmode, head]
 ## Границы
 
 - Покрывает: причины частой перезаписи композитного кеша — случайные ID, зависимость от браузера и сессии, `REQUEST_URI`, CSS и JS в `head`.
-- Не покрывает: настройку композита, отладку логов и создание динамических зон.
-- Смежное — `@docs/performance/composite/debugging.md`, `@docs/performance/composite/dynamic-areas.md`.
+- Не покрывает: настройку композита, отладку логов и создание динамических зон. Смежное: `@docs/performance/composite/debugging.md`, `@docs/performance/composite/dynamic-areas.md`.
 
 ## Как выбрать
 

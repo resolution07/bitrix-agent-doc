@@ -33,8 +33,7 @@ tags: [bitrix, d7, controllers, lifecycle, events]
 ## Границы
 
 - Покрывает: последовательность вызовов при выполнении действия — `init()`, `prepareParams()`, `processBeforeAction()`, `onBeforeAction`, метод действия, `onAfterAction`, `finalizeResponse()`.
-- Не покрывает: назначение контроллера и выбор точки входа, состав и подключение фильтров.
-- Смежное — `@docs/framework/filters/filters-overview.md`, `@docs/framework/controllers/autowiring.md`.
+- Не покрывает: назначение контроллера и выбор точки входа, состав и подключение фильтров. Смежное: `@docs/framework/filters/filters-overview.md`, `@docs/framework/controllers/autowiring.md`.
 
 ## Как выбрать
 

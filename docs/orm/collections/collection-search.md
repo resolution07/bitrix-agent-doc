@@ -26,8 +26,7 @@ tags: [bitrix, d7, orm, collection, find, filter]
 ## Границы
 
 - Покрывает: `find(callable)` и `filter(callable)`, работу в памяти и `CollectionFilterException` при изменённом составе.
-- Не покрывает: проверку наличия и количества объектов, доступ по первичному ключу.
-- Смежное — `@docs/orm/collections/collection-presence.md`, `@docs/orm/collections/collection-access.md`.
+- Не покрывает: проверку наличия и количества объектов, доступ по первичному ключу. Смежное: `@docs/orm/collections/collection-presence.md`, `@docs/orm/collections/collection-access.md`.
 
 ## Как выбрать
 

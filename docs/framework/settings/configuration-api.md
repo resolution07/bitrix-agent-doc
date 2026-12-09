@@ -26,8 +26,7 @@ tags: [bitrix, settings, configuration, api, save]
 ## Границы
 
 - Покрывает: `Bitrix\Main\Config\Configuration` — `wnc()`, `getValue()`, `setValue()`, `getInstance()`, `add()`, `addReadonly()`, `saveConfiguration()`.
-- Не покрывает: структуру и назначение секций `.settings.php`.
-- Смежное — `@docs/framework/settings/settings-file.md`; `@docs/framework/settings/db-and-errors.md`.
+- Не покрывает: структуру и назначение секций `.settings.php`. Смежное: `@docs/framework/settings/settings-file.md`; `@docs/framework/settings/db-and-errors.md`.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, sale, payments, restrictions, custom, events]
 ## Границы
 
 - Покрывает: класс на базе `Services\Base\Restriction`, `extractParams()`, `check()`, `getParamsStructure()`, `getSeverity()`, регистрацию событием и привязку `save()`.
-- Не покрывает: встроенные ограничения платежных систем и ограничения доставки.
-- Смежное — `@docs/modules/sale/payments/restrictions.md` и `@docs/modules/sale/delivery/custom-restriction.md`.
+- Не покрывает: встроенные ограничения платежных систем и ограничения доставки. Смежное: `@docs/modules/sale/payments/restrictions.md` и `@docs/modules/sale/delivery/custom-restriction.md`.
 
 ## Как выбрать
 

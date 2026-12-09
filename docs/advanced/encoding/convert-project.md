@@ -18,8 +18,7 @@ tags: [bitrix, encoding, utf8, conversion, files]
 ## Границы
 
 - Покрывает: UTF-8 без BOM в файлах проекта, `Encoding::convertEncoding()`, мастер Конвертация в utf8 и порядок перевода проекта с однобайтовой кодировкой.
-- Не покрывает: уровни настроек кодировки, чек-лист настройки UTF-8 в окружении и БД.
-- Смежное — `@docs/advanced/encoding/utf8-setup.md`, `@docs/advanced/encoding/utf8-levels.md`.
+- Не покрывает: уровни настроек кодировки, чек-лист настройки UTF-8 в окружении и БД. Смежное: `@docs/advanced/encoding/utf8-setup.md`, `@docs/advanced/encoding/utf8-levels.md`.
 
 ## Как выбрать
 

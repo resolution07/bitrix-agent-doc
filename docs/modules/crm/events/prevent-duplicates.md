@@ -22,8 +22,7 @@ tags: [bitrix, crm, events, duplicates, idempotency]
 ## Границы
 
 - Покрывает: защиту от вложенного вызова и повторов между запросами, ключи, блокировки и атомарный захват задания.
-- Не покрывает: устройство действий операции и массовые изменения элементов.
-- Смежное — `@docs/modules/crm/events/operation-actions.md`: действия операции; `@docs/modules/crm/integration/import-report-retry.md`: повтор обмена.
+- Не покрывает: устройство действий операции и массовые изменения элементов. Смежное: `@docs/modules/crm/events/operation-actions.md`: действия операции; `@docs/modules/crm/integration/import-report-retry.md`: повтор обмена.
 
 ## Как выбрать
 

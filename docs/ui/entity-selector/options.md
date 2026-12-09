@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, options, textnode, avatar, javascript]
 ## Границы
 
 - Покрывает: `TextNodeOptions` (`text`, `type` `TEXT` или `HTML`) и `AvatarOptions` (`bgSize`, `bgColor`, `bgImage`, `border`, `borderRadius`, `icon`).
-- Не покрывает: `CaptionOptions`, `BadgesOptions`, `HeaderOptions` и поля `ItemOptions`.
-- Смежное — `@docs/ui/entity-selector/options-caption-badges.md`: подписи и бейджи.
-- Смежное — `@docs/ui/entity-selector/dialog-item-options.md`: поля элемента.
+- Не покрывает: `CaptionOptions`, `BadgesOptions`, `HeaderOptions` и поля `ItemOptions`. Смежное: `@docs/ui/entity-selector/options-caption-badges.md`: подписи и бейджи; `@docs/ui/entity-selector/dialog-item-options.md`: поля элемента.
 
 ## Как выбрать
 

@@ -14,8 +14,7 @@ tags: [bitrix, crm, fields, factory, getfields]
 ## Границы
 
 - Покрывает: системные поля фабричной модели, поля подключаемых возможностей, их типы и условия появления.
-- Не покрывает: поля конкретных готовых типов, объект `Field` и описания полей.
-- Смежное — `@docs/modules/crm/architecture/type-fields.md`: поля готовых типов; `@docs/modules/crm/fields/item-fields.md`: описания полей.
+- Не покрывает: поля конкретных готовых типов, объект `Field` и описания полей. Смежное: `@docs/modules/crm/architecture/type-fields.md`: поля готовых типов; `@docs/modules/crm/fields/item-fields.md`: описания полей.
 
 ## Как выбрать
 

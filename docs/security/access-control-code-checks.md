@@ -21,8 +21,7 @@ tags: [bitrix, security, access-control, idor, controllers, iblock]
 ## Границы
 
 - Покрывает: проверку права на действие с конкретным объектом — `$USER->IsAdmin()`, `CMain::GetUserRight()`, `CIBlock::GetPermission()`, `CurrentUser`, контроллеры доступа модуля, `CHECK_PERMISSIONS`.
-- Не покрывает: настройку прав в интерфейсе для файлов, инфоблоков и модулей.
-- Смежное — `@docs/security/access-control-iblocks.md`; риски IDOR в ORM — `@docs/security/sql-injection-orm.md`.
+- Не покрывает: настройку прав в интерфейсе для файлов, инфоблоков и модулей. Смежное: `@docs/security/access-control-iblocks.md`; риски IDOR в ORM — `@docs/security/sql-injection-orm.md`.
 
 ## Как выбрать
 

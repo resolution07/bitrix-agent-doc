@@ -20,8 +20,7 @@ tags: [bitrix, crm, activities, getlist, complete]
 ## Границы
 
 - Покрывает: `CCrmActivity::GetList()`, фильтры `OWNER_TYPE_ID`, `OWNER_ID`, `COMPLETED`, `BINDINGS`, завершение через `Update()`.
-- Не покрывает: создание и привязку дела, отличие дела от истории изменений.
-- Смежное — `@docs/modules/crm/activities/create-activity.md`: создание дела; `@docs/modules/crm/integration/match-records.md`: соответствие внешних ключей.
+- Не покрывает: создание и привязку дела, отличие дела от истории изменений. Смежное: `@docs/modules/crm/activities/create-activity.md`: создание дела; `@docs/modules/crm/integration/match-records.md`: соответствие внешних ключей.
 
 ## Как выбрать
 

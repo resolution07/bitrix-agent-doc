@@ -18,8 +18,7 @@ tags: [bitrix, d7, orm, query-builder, getlist, query]
 ## Границы
 
 - Покрывает: три способа сборки запроса — `getList`, объект `Query` и цепочку вызовов, их соотношение.
-- Не покрывает: состав параметров запроса и работу с результатом `exec()`.
-- Смежное — `@docs/orm/query-builder/query-object-and-result.md` — объект `Query` и результат `exec()`.
+- Не покрывает: состав параметров запроса и работу с результатом `exec()`. Смежное: `@docs/orm/query-builder/query-object-and-result.md` — объект `Query` и результат `exec()`.
 
 ## Как выбрать
 

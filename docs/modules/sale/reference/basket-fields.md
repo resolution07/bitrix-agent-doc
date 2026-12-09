@@ -16,8 +16,7 @@ tags: [bitrix, sale, baskettable, database, fields, reference]
 ## Границы
 
 - Покрывает: поля `BasketTable`, товарные, расчетные и служебные признаки, связь позиции с заказом через `ORDER_ID`.
-- Не покрывает: жизненный цикл корзины и поля заказа.
-- Смежное — `@docs/modules/sale/basket/overview.md` и `@docs/modules/sale/reference/order-fields.md`.
+- Не покрывает: жизненный цикл корзины и поля заказа. Смежное: `@docs/modules/sale/basket/overview.md` и `@docs/modules/sale/reference/order-fields.md`.
 
 ## Параметры
 

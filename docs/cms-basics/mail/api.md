@@ -20,8 +20,7 @@ tags: [bitrix, mail, api, event-send, ceventmessage, queue]
 ## Границы
 
 - Покрывает: `CEventType::Add()`, `CEventMessage::Add()`, `\Bitrix\Main\Mail\Event::send()` и `sendImmediate()`, очередь `b_event`, `SUCCESS_EXEC`, вложения через `FILE`.
-- Не покрывает: создание типов и шаблонов в административном интерфейсе, настройку почтового окружения сервера.
-- Смежное — `@docs/cms-basics/mail/events-and-templates.md` (макросы и шаблоны), `@docs/cms-basics/mail/sending-setup.md` (настройка отправки).
+- Не покрывает: создание типов и шаблонов в административном интерфейсе, настройку почтового окружения сервера. Смежное: `@docs/cms-basics/mail/events-and-templates.md` (макросы и шаблоны), `@docs/cms-basics/mail/sending-setup.md` (настройка отправки).
 
 ## Как выбрать
 

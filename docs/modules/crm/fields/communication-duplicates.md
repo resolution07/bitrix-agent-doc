@@ -20,8 +20,7 @@ tags: [bitrix, crm, duplicates, email, phone, integrity]
 ## Границы
 
 - Покрывает: `DuplicateCommunicationCriterion`, нормализацию телефона и email, поиск по индексу дублей, `getEntityIDsByType()`.
-- Не покрывает: изменение способов связи и сопоставление записей при обмене.
-- Смежное — `@docs/modules/crm/fields/fm-modify.md`: добавление способов связи; `@docs/modules/crm/permissions/read-filtered.md`: отбор доступных записей.
+- Не покрывает: изменение способов связи и сопоставление записей при обмене. Смежное: `@docs/modules/crm/fields/fm-modify.md`: добавление способов связи; `@docs/modules/crm/permissions/read-filtered.md`: отбор доступных записей.
 
 ## Как выбрать
 

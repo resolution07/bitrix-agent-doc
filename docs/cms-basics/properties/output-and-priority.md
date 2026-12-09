@@ -20,8 +20,7 @@ tags: [bitrix, properties, showproperty, showmeta, buffer, priority]
 ## Границы
 
 - Покрывает: `ShowProperty()`, `ShowMeta()`, отложенный вывод через `AddBufferContent()` и `EndBufferContent()`, приоритет свойств страницы и разделов.
-- Не покрывает: установку свойств методами `SetPageProperty` и `SetDirProperty`, назначение свойств и типы.
-- Смежное — `@docs/cms-basics/properties/set-and-get.md`, `@docs/cms-basics/titles/output-and-priority.md`.
+- Не покрывает: установку свойств методами `SetPageProperty` и `SetDirProperty`, назначение свойств и типы. Смежное: `@docs/cms-basics/properties/set-and-get.md`, `@docs/cms-basics/titles/output-and-priority.md`.
 
 ## Как выбрать
 

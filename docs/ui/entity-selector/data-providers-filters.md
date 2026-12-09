@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, providers, filters, php]
 ## Границы
 
 - Покрывает: `Bitrix\UI\EntitySelector\BaseFilter`, регистрацию фильтра в `ui.entity-selector`, `isAvailable()`, `apply(array $items, Dialog $dialog)`, `entities[].filters` и `setHidden()`.
-- Не покрывает: регистрацию типа объекта, создание провайдера и клиентские параметры `EntityOptions.filters`.
-- Смежное — `@docs/ui/entity-selector/data-providers.md`: регистрация типов объектов.
-- Смежное — `@docs/ui/entity-selector/data-providers-provider.md`: создание провайдера.
+- Не покрывает: регистрацию типа объекта, создание провайдера и клиентские параметры `EntityOptions.filters`. Смежное: `@docs/ui/entity-selector/data-providers.md`: регистрация типов объектов; `@docs/ui/entity-selector/data-providers-provider.md`: создание провайдера.
 
 ## Как выбрать
 

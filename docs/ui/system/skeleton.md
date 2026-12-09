@@ -28,8 +28,7 @@ import { Line, Circle, renderSkeleton } from 'ui.system.skeleton';
 ## Границы
 
 - Покрывает: `Line(width, height, radius)` и `Circle(size)` из `ui.system.skeleton`, значения по умолчанию и правило передачи `null`.
-- Не покрывает: `renderSkeleton()` и HTML-шаблоны, Vue-компоненты скелетона.
-- Смежное — `@docs/ui/system/skeleton-template.md`; Vue-вариант — `@docs/ui/system/skeleton-vue.md`.
+- Не покрывает: `renderSkeleton()` и HTML-шаблоны, Vue-компоненты скелетона. Смежное: `@docs/ui/system/skeleton-template.md`; Vue-вариант — `@docs/ui/system/skeleton-vue.md`.
 
 ## Как выбрать
 

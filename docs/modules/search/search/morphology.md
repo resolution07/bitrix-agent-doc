@@ -18,8 +18,7 @@ tags: [bitrix, search, morphology, stemming, stop-words]
 ## Границы
 
 - Покрывает: настройку `use_stemming`, параметр `STEMMING` третьего аргумента `Search()`, стоп-слова, короткие слова и ошибку `3`.
-- Не покрывает: операторы и кавычки запроса, собственный языковой анализатор.
-- Смежное — `@docs/modules/search/search/query-language.md`, `@docs/modules/search/maintenance/settings.md`.
+- Не покрывает: операторы и кавычки запроса, собственный языковой анализатор. Смежное: `@docs/modules/search/search/query-language.md`, `@docs/modules/search/maintenance/settings.md`.
 
 ## Как выбрать
 

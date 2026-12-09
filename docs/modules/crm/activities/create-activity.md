@@ -22,8 +22,7 @@ tags: [bitrix, crm, activities, meeting, bindings]
 ## Границы
 
 - Покрывает: `CCrmActivity::Add()`, поля встречи, `OWNER_TYPE_ID` и `OWNER_ID`, массив `BINDINGS`, внешний ключ `ORIGIN_ID`.
-- Не покрывает: поиск и завершение дел, отличие дела от истории изменений.
-- Смежное — `@docs/modules/crm/activities/find-and-complete-activities.md`: поиск и завершение; `@docs/modules/crm/relations/manage-contacts.md`: связь контакта со сделкой.
+- Не покрывает: поиск и завершение дел, отличие дела от истории изменений. Смежное: `@docs/modules/crm/activities/find-and-complete-activities.md`: поиск и завершение; `@docs/modules/crm/relations/manage-contacts.md`: связь контакта со сделкой.
 
 ## Параметры
 

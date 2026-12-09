@@ -20,8 +20,7 @@ tags: [bitrix, humanresources, nodes, hierarchy, parents, children]
 ## Границы
 
 - Покрывает: `findParentsByNodeId()`, `findChildrenByNodeIds()`, `depthLevel` и различия типов результата.
-- Не покрывает: обход через `NodeDataBuilder` и общие параметры выборки.
-- Смежное — `@docs/modules/humanresources/builders/hierarchy.md`: обход через билдер; `@docs/modules/humanresources/nodes/configure-query.md`: значения `depthLevel`.
+- Не покрывает: обход через `NodeDataBuilder` и общие параметры выборки. Смежное: `@docs/modules/humanresources/builders/hierarchy.md`: обход через билдер; `@docs/modules/humanresources/nodes/configure-query.md`: значения `depthLevel`.
 
 ## Как выбрать
 

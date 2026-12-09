@@ -21,8 +21,7 @@ tags: [bitrix, documentgenerator, result, getfile, downloadurl, pdfurl]
 ## Границы
 
 - Покрывает: ключи `Result` после `getFile()`: `id`, `downloadUrl`, `title`, `number`, `isTransformationError`, `pullTag`, `pdfUrl`, `imageUrl`, `printUrl`.
-- Не покрывает: создание документа и разбор ошибок по этапам.
-- Смежное — `@docs/modules/documentgenerator/documents/create-and-save.md`; `@docs/modules/documentgenerator/documents/errors.md`.
+- Не покрывает: создание документа и разбор ошибок по этапам. Смежное: `@docs/modules/documentgenerator/documents/create-and-save.md`; `@docs/modules/documentgenerator/documents/errors.md`.
 
 ## Параметры
 

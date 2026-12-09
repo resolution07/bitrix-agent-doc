@@ -24,8 +24,7 @@ tags: [bitrix, agents, cagent, examples, limitations]
 ## Границы
 
 - Покрывает: функцию агента, возврат строки следующего вызова, размещение в модуле или `init.php`, ограничение числа запусков и ограничения среды выполнения.
-- Не покрывает: классы агентов в модуле и параметры регистрации.
-- Смежное — `@docs/framework/background-jobs/agent-class.md` — агент в виде класса; `@docs/framework/background-jobs/agents.md` — контракт агента.
+- Не покрывает: классы агентов в модуле и параметры регистрации. Смежное: `@docs/framework/background-jobs/agent-class.md` — агент в виде класса; `@docs/framework/background-jobs/agents.md` — контракт агента.
 
 ## Как выбрать
 

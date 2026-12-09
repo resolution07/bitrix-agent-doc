@@ -26,8 +26,7 @@ BitrixVM — это виртуальная машина для работы с �
 ## Границы
 
 - Покрывает: `X-Frame-Options` в NGINX BitrixVM, файл `general-add_header.conf`, значения `DENY` и `SAMEORIGIN`, дублирование заголовков.
-- Не покрывает: включение защиты на сайте и заголовки Content-Security-Policy.
-- Смежное — `@docs/security/frame-protection.md`; высокий уровень — `@docs/security/proactive-security-high-level.md`.
+- Не покрывает: включение защиты на сайте и заголовки Content-Security-Policy. Смежное: `@docs/security/frame-protection.md`; высокий уровень — `@docs/security/proactive-security-high-level.md`.
 
 ## Как выбрать
 

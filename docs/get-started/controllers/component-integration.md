@@ -14,8 +14,7 @@ tags: [bitrix, get-started, controllers, components, cache, servicelocator]
 ## Границы
 
 - Покрывает: AJAX-вызов из `script.js`, блок лайка в шаблоне, дополнительный ключ кеша `startResultCache()` и получение `LikeService` через `ServiceLocator`.
-- Не покрывает: фильтры контроллера и реализацию сервиса.
-- Смежное — `@docs/get-started/controllers/controller-class.md`; `@docs/get-started/controllers/service-layer.md`.
+- Не покрывает: фильтры контроллера и реализацию сервиса. Смежное: `@docs/get-started/controllers/controller-class.md`; `@docs/get-started/controllers/service-layer.md`.
 
 ## Как выбрать
 

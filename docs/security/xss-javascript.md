@@ -16,8 +16,7 @@ tags: [bitrix, security, xss, javascript, jsescape, json, main-core]
 ## Границы
 
 - Покрывает: `CUtil::JSEscape`, `BX.Text.encode`, `Text` из `main.core`, `Json::encode`, двойное экранирование.
-- Не покрывает: экранирование HTML и вывод данных в шаблоне компонента.
-- Смежное — `@docs/security/xss.md`; вывод в шаблоне — `@docs/security/xss-component-output.md`.
+- Не покрывает: экранирование HTML и вывод данных в шаблоне компонента. Смежное: `@docs/security/xss.md`; вывод в шаблоне — `@docs/security/xss-component-output.md`.
 
 ## Как выбрать
 

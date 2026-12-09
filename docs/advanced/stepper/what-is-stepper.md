@@ -22,8 +22,7 @@ tags: [bitrix, stepper, d7, background-jobs, long-operations]
 ## Границы
 
 - Покрывает: `\Bitrix\Main\Update\Stepper`, создание наследника, `$moduleId`, `execute(array &$option)`, константы `CONTINUE_EXECUTION` и `FINISH_EXECUTION`, `getTitle()`, `$deleteFile`.
-- Не покрывает: запуск итератора, передачу параметров и хранение прогресса.
-- Смежное — `@docs/advanced/stepper/running-stepper.md`; состояние итератора — `@docs/advanced/stepper/stepper-state.md`.
+- Не покрывает: запуск итератора, передачу параметров и хранение прогресса. Смежное: `@docs/advanced/stepper/running-stepper.md`; состояние итератора — `@docs/advanced/stepper/stepper-state.md`.
 
 ## Параметры
 

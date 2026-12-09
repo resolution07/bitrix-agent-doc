@@ -25,8 +25,7 @@ tags: [bitrix, crm, events, operation, action]
 ## Границы
 
 - Покрывает: `Operation\Action::process()`, `ACTION_BEFORE_SAVE`, `ACTION_AFTER_SAVE`, `addAction()`, `sort`, `getItemBeforeSave()`.
-- Не покрывает: события CRM, подмену фабрики и общий порядок этапов операции.
-- Смежное — `@docs/modules/crm/events/factory-override.md`: действие для всех операций; `@docs/modules/crm/architecture/operation-lifecycle.md`: этапы операции.
+- Не покрывает: события CRM, подмену фабрики и общий порядок этапов операции. Смежное: `@docs/modules/crm/events/factory-override.md`: действие для всех операций; `@docs/modules/crm/architecture/operation-lifecycle.md`: этапы операции.
 
 ## Как выбрать
 

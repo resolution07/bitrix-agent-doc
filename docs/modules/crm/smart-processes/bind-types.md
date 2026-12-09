@@ -20,8 +20,7 @@ tags: [bitrix, crm, smart-process, relations, bindtypes]
 ## Границы
 
 - Покрывает: `bindTypes()`, `unbindTypes()`, `areTypesBound()`, `RelationIdentifier`, `Relation\Settings` и поле `PARENT_ID_*` у потомков.
-- Не покрывает: привязку отдельного элемента к родителю и общие виды связей CRM.
-- Смежное — `@docs/modules/crm/relations/smart-process-parent.md`; `@docs/modules/crm/relations/relation-types.md`.
+- Не покрывает: привязку отдельного элемента к родителю и общие виды связей CRM. Смежное: `@docs/modules/crm/relations/smart-process-parent.md`; `@docs/modules/crm/relations/relation-types.md`.
 
 ## Как выбрать
 

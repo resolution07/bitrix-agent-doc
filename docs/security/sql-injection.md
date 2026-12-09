@@ -22,8 +22,7 @@ SQL-инъекция — уязвимость, которая позволяет
 ## Границы
 
 - Покрывает: защиту прямых запросов — приведение типов, `ForSql()`, `PrepareInsert`, `PrepareUpdate`, ключи с `~`.
-- Не покрывает: ORM и выражения `SqlExpression`.
-- Смежное — `@docs/security/sql-injection-orm.md`; построение запросов — `@docs/database/query-builder.md`.
+- Не покрывает: ORM и выражения `SqlExpression`. Смежное: `@docs/security/sql-injection-orm.md`; построение запросов — `@docs/database/query-builder.md`.
 
 ## Как выбрать
 

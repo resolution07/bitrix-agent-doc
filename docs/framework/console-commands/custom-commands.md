@@ -22,8 +22,7 @@ tags: [bitrix, console, symfony, cli, modules, settings]
 ## Границы
 
 - Покрывает: класс команды — наследник `Command` из Symfony Console, регистрацию в секции `console` файла `.settings.php` модуля и размещение в `lib/Cli/Command/`.
-- Не покрывает: запуск команд и встроенные служебные команды.
-- Смежное — `@docs/framework/console-commands/running-commands.md` — запуск и справка; `@docs/framework/settings/settings-file.md` — `.settings.php`.
+- Не покрывает: запуск команд и встроенные служебные команды. Смежное: `@docs/framework/console-commands/running-commands.md` — запуск и справка; `@docs/framework/settings/settings-file.md` — `.settings.php`.
 
 ## Параметры
 

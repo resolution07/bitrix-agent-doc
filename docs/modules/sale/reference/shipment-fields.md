@@ -16,8 +16,7 @@ tags: [bitrix, sale, shipmenttable, delivery, database, fields, reference]
 ## Границы
 
 - Покрывает: поля `ShipmentTable`, службу и стоимость доставки, статусы, трекинг, списание и `ShipmentItemTable`.
-- Не покрывает: поля заказа и оплат.
-- Смежное — `@docs/modules/sale/delivery/overview.md` и `@docs/modules/sale/delivery/shipment-state.md`.
+- Не покрывает: поля заказа и оплат. Смежное: `@docs/modules/sale/delivery/overview.md` и `@docs/modules/sale/delivery/shipment-state.md`.
 
 ## Параметры
 

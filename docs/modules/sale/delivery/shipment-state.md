@@ -18,8 +18,7 @@ tags: [bitrix, sale, delivery, shipment, deduct, tracking]
 ## Границы
 
 - Покрывает: `allowDelivery()`, `disallowDelivery()`, `DEDUCTED`, `TRACKING_NUMBER`, документы доставки, `setTrackingClass()`.
-- Не покрывает: состав отгрузки и транспортные заявки.
-- Смежное — `@docs/modules/sale/reservation/deduct.md`: списание товаров; `@docs/modules/sale/delivery/requests/overview.md`: транспортные заявки.
+- Не покрывает: состав отгрузки и транспортные заявки. Смежное: `@docs/modules/sale/reservation/deduct.md`: списание товаров; `@docs/modules/sale/delivery/requests/overview.md`: транспортные заявки.
 
 ## Как выбрать
 

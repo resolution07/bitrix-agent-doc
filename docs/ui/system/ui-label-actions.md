@@ -14,8 +14,7 @@ tags: [bitrix, ui, label, javascript, event, css]
 ## Границы
 
 - Покрывает: параметры `link`, `status` со значениями `loading` и `check`, `icon` с обработчиками, `customClass` и сеттеры `Label` — `setText`, `setColor`, `setStatus`.
-- Не покрывает: создание метки, константы `LabelColor` и `LabelSize`, системную метку.
-- Смежное — `@docs/ui/system/ui-label.md`; цвета и размеры — `@docs/ui/system/ui-label-colors-sizes.md`.
+- Не покрывает: создание метки, константы `LabelColor` и `LabelSize`, системную метку. Смежное: `@docs/ui/system/ui-label.md`; цвета и размеры — `@docs/ui/system/ui-label-colors-sizes.md`.
 
 ## Как выбрать
 

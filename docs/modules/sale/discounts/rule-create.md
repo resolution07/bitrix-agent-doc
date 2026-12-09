@@ -18,8 +18,7 @@ tags: [bitrix, sale, discounts, conditions, actions, csalediscount]
 ## Границы
 
 - Покрывает: `CSaleDiscount::Add()`, деревья `CONDITIONS` и `ACTIONS`, узлы `CLASS_ID`, `DATA`, `CHILDREN`, параметры `logic`, `All`, `True`, `Value`.
-- Не покрывает: порядок применения правил и готовые примеры.
-- Смежное — `@docs/modules/sale/discounts/rule-examples.md`: примеры скидок на товар, раздел и доставку; `@docs/modules/sale/discounts/rule-structure.md`: порядок применения правил.
+- Не покрывает: порядок применения правил и готовые примеры. Смежное: `@docs/modules/sale/discounts/rule-examples.md`: примеры скидок на товар, раздел и доставку; `@docs/modules/sale/discounts/rule-structure.md`: порядок применения правил.
 
 ## Как выбрать
 

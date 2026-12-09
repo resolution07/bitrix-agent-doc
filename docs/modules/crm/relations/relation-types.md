@@ -16,8 +16,7 @@ tags: [bitrix, crm, relations, relationmanager, client]
 ## Границы
 
 - Покрывает: родителя и потомка в связи, поля связи, `RelationManager`, `isPredefined()` и предопределенные связи типов.
-- Не покрывает: идентификаторы и привязку родителя смарт-процесса.
-- Смежное — `@docs/modules/crm/relations/identifiers.md`: идентификаторы; `@docs/modules/crm/relations/smart-process-parent.md`: родитель смарт-процесса.
+- Не покрывает: идентификаторы и привязку родителя смарт-процесса. Смежное: `@docs/modules/crm/relations/identifiers.md`: идентификаторы; `@docs/modules/crm/relations/smart-process-parent.md`: родитель смарт-процесса.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ tags: [bitrix, get-started, customization, local, security, updates]
 ## Границы
 
 - Покрывает: резервные копии, отдельную среду разработки, размещение изменений в `/local/`, список запрещенных папок ядра.
-- Не покрывает: конкретные инструменты кастомизации и структуру `/local/`.
-- Смежное — `@docs/get-started/customization/tools.md`; `@docs/get-started/directory-structure/local-folder.md`.
+- Не покрывает: конкретные инструменты кастомизации и структуру `/local/`. Смежное: `@docs/get-started/customization/tools.md`; `@docs/get-started/directory-structure/local-folder.md`.
 
 ## Как выбрать
 

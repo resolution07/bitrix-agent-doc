@@ -14,8 +14,7 @@ tags: [bitrix, performance, composite, settings, cookies, memcached]
 ## Границы
 
 - Покрывает: вкладку «Настройки» композита — голосование компонентов, режим перезаписи, домены, параметры URL, хранилище, группы, префикс cookies.
-- Не покрывает: включение технологии, выбор режима и отладку.
-- Смежное — `@docs/performance/composite/enabling-and-modes.md`, `@docs/performance/composite/debugging.md`.
+- Не покрывает: включение технологии, выбор режима и отладку. Смежное: `@docs/performance/composite/enabling-and-modes.md`, `@docs/performance/composite/debugging.md`.
 
 ## Как выбрать
 

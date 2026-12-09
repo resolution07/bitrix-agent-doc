@@ -18,8 +18,7 @@ tags: [bitrix, sale, properties, enum, multiple, location]
 ## Границы
 
 - Покрывает: значения `LOCATION`, `ENUM` и множественных свойств, проверку вариантов через `getOptions()`, запись массива без сериализации.
-- Не покрывает: файловые и адресные значения.
-- Смежное — `@docs/modules/sale/properties/file-and-address.md` и `@docs/modules/sale/properties/overview.md`.
+- Не покрывает: файловые и адресные значения. Смежное: `@docs/modules/sale/properties/file-and-address.md` и `@docs/modules/sale/properties/overview.md`.
 
 ## Параметры
 

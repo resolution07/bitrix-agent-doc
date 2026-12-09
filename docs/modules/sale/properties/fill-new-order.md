@@ -18,8 +18,7 @@ tags: [bitrix, sale, properties, order, validation, save]
 ## Границы
 
 - Покрывает: `Order::create()`, `setPersonTypeId()`, `getPropertyCollection()`, запись и проверку обязательных свойств, `Order::save()`.
-- Не покрывает: изменение существующего заказа и форматы значений по типам.
-- Смежное — `@docs/modules/sale/properties/overview.md` и `@docs/modules/sale/properties/value-types.md`.
+- Не покрывает: изменение существующего заказа и форматы значений по типам. Смежное: `@docs/modules/sale/properties/overview.md` и `@docs/modules/sale/properties/value-types.md`.
 
 ## Как выбрать
 

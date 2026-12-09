@@ -18,8 +18,7 @@ tags: [bitrix, crm, product-rows, products, item]
 ## Границы
 
 - Покрывает: `isLinkWithProductsEnabled()`, `FIELD_NAME_PRODUCTS`, `getProductRows()` и поля строки `ProductRow`.
-- Не покрывает: изменение строк и расчет цен, скидок и налогов.
-- Смежное — `@docs/modules/crm/product-rows/product-rows-modify.md`: изменение строк; `@docs/modules/crm/product-rows/product-row-prices.md`: цены.
+- Не покрывает: изменение строк и расчет цен, скидок и налогов. Смежное: `@docs/modules/crm/product-rows/product-rows-modify.md`: изменение строк; `@docs/modules/crm/product-rows/product-row-prices.md`: цены.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ tags: [bitrix, ui, a11y, interactivity-checker, focus, javascript]
 ## Границы
 
 - Покрывает: статический `InteractivityChecker` — `isDisabled()`, `isVisible()`, `hasNegativeTabIndex()`, `isFocusable()`, `isTabbable()`.
-- Не покрывает: подробности проверки фокуса и состояния, перемещение фокуса.
-- Смежное — `@docs/ui/a11y/interactivity-checker-state.md`, `@docs/ui/a11y/interactivity-checker-focus.md`.
+- Не покрывает: подробности проверки фокуса и состояния, перемещение фокуса. Смежное: `@docs/ui/a11y/interactivity-checker-state.md`, `@docs/ui/a11y/interactivity-checker-focus.md`.
 
 ## Как выбрать
 

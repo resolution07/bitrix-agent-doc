@@ -18,8 +18,7 @@ tags: [bitrix, ui, hint, javascript, html]
 ## Границы
 
 - Покрывает: расширение `ui.hint`, атрибут `data-hint`, класс `ui-hint` и дополнительные атрибуты `data-hint-*`.
-- Не покрывает: динамическую инициализацию и отдельный менеджер, подсказки во Vue 3.
-- Смежное — `@docs/ui/controls/hint-manager.md`, `@docs/ui/controls/hint-vue.md`.
+- Не покрывает: динамическую инициализацию и отдельный менеджер, подсказки во Vue 3. Смежное: `@docs/ui/controls/hint-manager.md`, `@docs/ui/controls/hint-vue.md`.
 
 ## Как выбрать
 

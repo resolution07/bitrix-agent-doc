@@ -16,8 +16,7 @@ tags: [bitrix, sale, payments, description, template, business-values]
 ## Границы
 
 - Покрывает: `.description.php` с массивом `$data` и `CODES`, бизнес-значения, порядок поиска шаблона и шаблон без платежной логики.
-- Не покрывает: класс обработчика и обработку уведомлений платежного сервиса.
-- Смежное — `@docs/modules/sale/payments/handler.md` и `@docs/modules/sale/payments/process-request.md`.
+- Не покрывает: класс обработчика и обработку уведомлений платежного сервиса. Смежное: `@docs/modules/sale/payments/handler.md` и `@docs/modules/sale/payments/process-request.md`.
 
 ## Параметры
 

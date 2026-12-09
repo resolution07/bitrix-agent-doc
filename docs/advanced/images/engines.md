@@ -23,8 +23,7 @@ tags: [bitrix, images, gd, imagick, d7, configuration]
 ## Границы
 
 - Покрывает: движки `Bitrix\Main\File\Image\Gd` и `Imagick`, выбор через сервис `main.imageEngine`, параметры Imagick `allowAnimatedImages`, `maxSize`, `substImage`, `jpegLoadSize`.
-- Не покрывает: загрузку и методы обработки, сохранение и освобождение памяти.
-- Смежное — `@docs/advanced/images/load-and-process.md`, `@docs/advanced/images/save-and-cleanup.md`.
+- Не покрывает: загрузку и методы обработки, сохранение и освобождение памяти. Смежное: `@docs/advanced/images/load-and-process.md`, `@docs/advanced/images/save-and-cleanup.md`.
 
 ## Как выбрать
 

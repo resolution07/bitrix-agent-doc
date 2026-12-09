@@ -24,8 +24,7 @@ tags: [bitrix, crm, relations, requisite, entitylink]
 ## Границы
 
 - Покрывает: `EntityLink::getByEntity()`, `checkConsistence()`, `register()`, `unregister()` и определение клиента элемента.
-- Не покрывает: чтение реквизитов и права на них, смену компании элемента.
-- Смежное — `@docs/modules/crm/fields/requisites.md`: реквизиты и права; `@docs/modules/crm/relations/company-bindings.md`: смена компании.
+- Не покрывает: чтение реквизитов и права на них, смену компании элемента. Смежное: `@docs/modules/crm/fields/requisites.md`: реквизиты и права; `@docs/modules/crm/relations/company-bindings.md`: смена компании.
 
 ## Как выбрать
 

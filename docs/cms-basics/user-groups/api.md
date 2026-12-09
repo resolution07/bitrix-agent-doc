@@ -20,8 +20,7 @@ tags: [bitrix, user-groups, cgroup, grouptable, usergrouptable]
 ## Границы
 
 - Покрывает: `CGroup` (`Add`, `Update`, `Delete`), `GroupTable`, `UserGroupTable`, `CUser::getPolicy` и `RulesCollection`.
-- Не покрывает: интерфейс настройки групп и политики безопасности, выборку пользователей.
-- Смежное — `@docs/cms-basics/user-groups/overview-and-settings.md`, `@docs/cms-basics/users/api.md`.
+- Не покрывает: интерфейс настройки групп и политики безопасности, выборку пользователей. Смежное: `@docs/cms-basics/user-groups/overview-and-settings.md`, `@docs/cms-basics/users/api.md`.
 
 ## Как выбрать
 

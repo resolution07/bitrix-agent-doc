@@ -18,8 +18,7 @@ tags: [bitrix, ui, hint, vue, javascript]
 ## Границы
 
 - Покрывает: директиву `hint` из `ui.vue3.directives.hint` и компонент `Hint` из `ui.vue3.components.hint`.
-- Не покрывает: подсказки в обычной HTML-разметке, отдельный менеджер `BX.UI.Hint`.
-- Смежное — `@docs/ui/controls/hint-markup.md`, `@docs/ui/controls/hint-manager.md`.
+- Не покрывает: подсказки в обычной HTML-разметке, отдельный менеджер `BX.UI.Hint`. Смежное: `@docs/ui/controls/hint-markup.md`, `@docs/ui/controls/hint-manager.md`.
 
 ## Как выбрать
 

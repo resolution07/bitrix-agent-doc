@@ -32,8 +32,7 @@ tags: [bitrix, cookies, samesite, httponly, secure, settings]
 ## Границы
 
 - Покрывает: методы `set*`/`get*` класса `Web\Cookie` — домен, срок, `HttpOnly`, имя, путь, `Secure`, `SameSite` — и секцию `cookies`.
-- Не покрывает: создание cookie, чтение из запроса, установку cookie из AJAX-действия.
-- Смежное — `@docs/framework/cookies/cookie-basics.md`, `@docs/security/csrf-samesite.md`.
+- Не покрывает: создание cookie, чтение из запроса, установку cookie из AJAX-действия. Смежное: `@docs/framework/cookies/cookie-basics.md`, `@docs/security/csrf-samesite.md`.
 
 ## Как выбрать
 

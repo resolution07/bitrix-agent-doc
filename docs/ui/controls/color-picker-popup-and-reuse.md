@@ -20,8 +20,7 @@ tags: [bitrix, ui, color-picker, popup, javascript]
 ## Границы
 
 - Покрывает: нижнюю панель, параметры `colorPreview`, `allowCustomColor`, `defaultColor`, `popupOptions`, методы `getPopupWindow()` и `open(options)`.
-- Не покрывает: формат кодов цвета, палитру, создание экземпляра диалога.
-- Смежное — `@docs/ui/controls/color-picker.md`, `@docs/ui/controls/color-picker-palette.md`.
+- Не покрывает: формат кодов цвета, палитру, создание экземпляра диалога. Смежное: `@docs/ui/controls/color-picker.md`, `@docs/ui/controls/color-picker-palette.md`.
 
 ## Как выбрать
 

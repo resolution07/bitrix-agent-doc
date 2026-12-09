@@ -18,8 +18,7 @@ tags: [bitrix, sale, delivery, requests, shipments, update]
 ## Границы
 
 - Покрывает: `addShipmentsToDeliveryRequest()`, `deleteShipmentsFromDeliveryRequest()`, чтение `RequestTable` и `ShipmentTable`, `getRequestIdByShipmentId()`, `updateShipmentsFromDeliveryRequest()`.
-- Не покрывает: создание заявки и выполнение действий.
-- Смежное — `@docs/modules/sale/delivery/requests/create.md`: создание заявки; `@docs/modules/sale/delivery/requests/actions-and-statuses.md`: действия и статусы.
+- Не покрывает: создание заявки и выполнение действий. Смежное: `@docs/modules/sale/delivery/requests/create.md`: создание заявки; `@docs/modules/sale/delivery/requests/actions-and-statuses.md`: действия и статусы.
 
 ## Параметры
 

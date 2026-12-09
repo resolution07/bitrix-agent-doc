@@ -18,8 +18,7 @@ tags: [bitrix, sale, properties, report, security, privacy]
 ## Границы
 
 - Покрывает: чтение через `OrderPropsValueTable`, фильтры по заказу и `ENTITY_TYPE`, ограничение доступа к персональным данным и параллельные изменения.
-- Не покрывает: изменение значений и чтение через объект заказа.
-- Смежное — `@docs/modules/sale/properties/read.md` и `@docs/modules/sale/orders/reports.md`.
+- Не покрывает: изменение значений и чтение через объект заказа. Смежное: `@docs/modules/sale/properties/read.md` и `@docs/modules/sale/orders/reports.md`.
 
 ## Как выбрать
 

@@ -18,9 +18,7 @@ tags: [bitrix, ui, entity-selector, dialog, entities, dynamic-load, javascript]
 ## Границы
 
 - Покрывает: параметр `entities` в `Dialog` — `id`, `dynamicLoad`, `dynamicSearch`, `itemOptions`, `tagOptions`, `filters`, `searchFields`, `searchCacheLimits`.
-- Не покрывает: полный список `EntityOptions` и класс `Entity`.
-- Смежное — `@docs/ui/entity-selector/dialog-entity-options.md`: все параметры `EntityOptions`.
-- Смежное — `@docs/ui/entity-selector/data-providers.md`: регистрация провайдера.
+- Не покрывает: полный список `EntityOptions` и класс `Entity`. Смежное: `@docs/ui/entity-selector/dialog-entity-options.md`: все параметры `EntityOptions`; `@docs/ui/entity-selector/data-providers.md`: регистрация провайдера.
 
 ## Как выбрать
 

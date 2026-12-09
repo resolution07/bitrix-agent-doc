@@ -23,8 +23,7 @@ tags: [bitrix, menu, tree-menu, dropdown-menu, menu-sections]
 ## Границы
 
 - Покрывает: древовидное меню на шаблоне `tree`, выпадающее меню на `catalog_vertical` и других шаблонах, меню из разделов инфоблока через `.submenu.menu_ext.php`.
-- Не покрывает: параметры компонента `bitrix:menu`, формат `$aMenuLinks` и наследование файлов меню.
-- Смежное — `@docs/cms-basics/menu/component.md`, `@docs/cms-basics/menu/templates.md`.
+- Не покрывает: параметры компонента `bitrix:menu`, формат `$aMenuLinks` и наследование файлов меню. Смежное: `@docs/cms-basics/menu/component.md`, `@docs/cms-basics/menu/templates.md`.
 
 ## Как выбрать
 

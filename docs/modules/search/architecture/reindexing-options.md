@@ -18,8 +18,7 @@ tags: [bitrix, search, reindexing, engine, architecture]
 ## Границы
 
 - Покрывает: одиночную, модульную, неполную и полную переиндексацию, выбор движка по `full_text_engine`.
-- Не покрывает: запуск и продолжение прохода, требования конкретных движков.
-- Смежное — `@docs/modules/search/maintenance/run-and-resume.md`, `@docs/modules/search/engines/overview.md`.
+- Не покрывает: запуск и продолжение прохода, требования конкретных движков. Смежное: `@docs/modules/search/maintenance/run-and-resume.md`, `@docs/modules/search/engines/overview.md`.
 
 ## Как выбрать
 

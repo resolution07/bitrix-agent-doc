@@ -20,8 +20,7 @@ tags: [bitrix, vue, events, eventemitter, frontend]
 ## Границы
 
 - Покрывает: три уровня событий BitrixVue — локальные события Vue, `$Bitrix.eventEmitter` приложения и глобальный `EventEmitter`, формат имени `модуль:компонент:действие`.
-- Не покрывает: остальные классы `$Bitrix` и устройство компонентов.
-- Смежное — `@docs/advanced/vue/components.md`; интеграция `$Bitrix` — `@docs/advanced/vue/bitrix-integration.md`.
+- Не покрывает: остальные классы `$Bitrix` и устройство компонентов. Смежное: `@docs/advanced/vue/components.md`; интеграция `$Bitrix` — `@docs/advanced/vue/bitrix-integration.md`.
 
 ## Как выбрать
 

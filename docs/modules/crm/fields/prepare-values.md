@@ -21,8 +21,7 @@ tags: [bitrix, crm, fields, set, validation]
 ## Границы
 
 - Покрывает: форматы значений для `Item::set()`, множественные, пользовательские и клиентские поля, поля только для чтения.
-- Не покрывает: описания полей и коллекцию `Field`, обязательные поля операции.
-- Смежное — `@docs/modules/crm/fields/item-fields.md`: описания полей; `@docs/modules/crm/fields/fm-modify.md`: работа с коллекцией `FM`.
+- Не покрывает: описания полей и коллекцию `Field`, обязательные поля операции. Смежное: `@docs/modules/crm/fields/item-fields.md`: описания полей; `@docs/modules/crm/fields/fm-modify.md`: работа с коллекцией `FM`.
 
 ## Как выбрать
 

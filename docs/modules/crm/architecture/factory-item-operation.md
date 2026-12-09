@@ -16,8 +16,7 @@ API CRM работает с записью через ее тип. Сервис�
 ## Границы
 
 - Покрывает: объекты `Container`, `Factory`, `Item`, `Context`, `Operation`, `Result` и маршрут работы с элементом.
-- Не покрывает: идентификаторы элемента, порядок этапов операции и обработку ошибок.
-- Смежное — `@docs/modules/crm/architecture/item-type-and-id.md`: тип и идентификатор; `@docs/modules/crm/architecture/operation-lifecycle.md`: этапы сохранения.
+- Не покрывает: идентификаторы элемента, порядок этапов операции и обработку ошибок. Смежное: `@docs/modules/crm/architecture/item-type-and-id.md`: тип и идентификатор; `@docs/modules/crm/architecture/operation-lifecycle.md`: этапы сохранения.
 
 ## Как выбрать
 

@@ -24,8 +24,7 @@ tags: [bitrix, backup, cron, automation, cli]
 ## Границы
 
 - Покрывает: регулярное копирование — расписание, методы запуска (облачный сервис, cron `cron_events.php`, прямой `backup.php`), хранение пароля шифрования.
-- Не покрывает: ручное создание копии и состав архива, восстановление сайта.
-- Смежное — `@docs/advanced/backup/create-backup.md`, `@docs/advanced/backup/restore.md`.
+- Не покрывает: ручное создание копии и состав архива, восстановление сайта. Смежное: `@docs/advanced/backup/create-backup.md`, `@docs/advanced/backup/restore.md`.
 
 ## Как выбрать
 

@@ -22,8 +22,7 @@ tags: [bitrix, routing, groups, prefix, named-routes]
 ## Границы
 
 - Покрывает: `group()`, `prefix()`, `where()` и `name()` на уровне группы, вложенные группы.
-- Не покрывает: параметры отдельного маршрута и генерацию ссылок по имени.
-- Смежное — `@docs/framework/routing/http-methods-and-parameters.md`; `@docs/framework/routing/url-generation.md`.
+- Не покрывает: параметры отдельного маршрута и генерацию ссылок по имени. Смежное: `@docs/framework/routing/http-methods-and-parameters.md`; `@docs/framework/routing/url-generation.md`.
 
 ## Как выбрать
 

@@ -22,8 +22,7 @@ tags: [bitrix, d7, orm, relations, reference, join]
 ## Границы
 
 - Покрывает: `Reference($name, $referenceEntity, $referenceFilter)`, `Join::on` с префиксами `this.` и `ref.`, `configureJoinType()`.
-- Не покрывает: чтение и установку связи и обратную сторону связи 1:N.
-- Смежное — `@docs/orm/entity-relations/reference-read-write.md` — чтение и установка; `@docs/orm/entity-relations/one-to-many.md` — обратная сторона.
+- Не покрывает: чтение и установку связи и обратную сторону связи 1:N. Смежное: `@docs/orm/entity-relations/reference-read-write.md` — чтение и установка; `@docs/orm/entity-relations/one-to-many.md` — обратная сторона.
 
 ## Как выбрать
 

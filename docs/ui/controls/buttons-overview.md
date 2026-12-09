@@ -24,8 +24,7 @@ tags: [bitrix, ui, buttons, javascript, php, vue]
 ## Границы
 
 - Покрывает: `ui.buttons`, создание `Button` и `SplitButton`, методы `render()` и `renderTo()`, выбор между JavaScript, Vue и PHP.
-- Не покрывает: полный список параметров, методы управления, PHP-классы `Bitrix\UI\Buttons`.
-- Смежное — `@docs/ui/controls/buttons-parameters.md`, `@docs/ui/controls/buttons-php.md`.
+- Не покрывает: полный список параметров, методы управления, PHP-классы `Bitrix\UI\Buttons`. Смежное: `@docs/ui/controls/buttons-parameters.md`, `@docs/ui/controls/buttons-php.md`.
 
 ## Как выбрать
 

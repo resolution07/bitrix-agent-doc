@@ -20,8 +20,7 @@ tags: [bitrix, mail, postfix, sendmail, smtp, bitrixvm]
 ## Границы
 
 - Покрывает: отправку через sendmail и postfix на Linux, msmtp на BitrixVM, SMTP на Windows, секцию `smtp` в `/bitrix/.settings.php`, константу `BX_CRONTAB_SUPPORT`.
-- Не покрывает: параметры модуля Почта и почтовые ящики, типы событий и шаблоны писем.
-- Смежное — `@docs/cms-basics/mail/module-settings.md`, `@docs/cms-basics/mail/api.md`.
+- Не покрывает: параметры модуля Почта и почтовые ящики, типы событий и шаблоны писем. Смежное: `@docs/cms-basics/mail/module-settings.md`, `@docs/cms-basics/mail/api.md`.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ tags: [bitrix, search, components, form, filter]
 ## Границы
 
 - Покрывает: `bitrix:search.form`, параметры `PAGE`, `USE_SUGGEST`, `arrFILTER`, `FILTER_NAME`, `arrWHERE`, `SHOW_WHEN`.
-- Не покрывает: параметры страницы результатов и фильтры `CSearch` в PHP.
-- Смежное — `@docs/modules/search/components/search-page.md`, `@docs/modules/search/search/search-scope.md`.
+- Не покрывает: параметры страницы результатов и фильтры `CSearch` в PHP. Смежное: `@docs/modules/search/components/search-page.md`, `@docs/modules/search/search/search-scope.md`.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, sale, settings, statuses, statuslang, orm]
 ## Границы
 
 - Покрывает: `StatusTable::add()`, константы `TYPE_ORDER` и `TYPE_SHIPMENT`, добавление названия через `StatusLangTable`.
-- Не покрывает: права на переходы и смену статуса заказа.
-- Смежное — `@docs/modules/sale/orders/statuses.md`, `@docs/modules/sale/permissions/status-matrix.md`.
+- Не покрывает: права на переходы и смену статуса заказа. Смежное: `@docs/modules/sale/orders/statuses.md`, `@docs/modules/sale/permissions/status-matrix.md`.
 
 ## Как выбрать
 

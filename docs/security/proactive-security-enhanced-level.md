@@ -16,8 +16,7 @@ tags: [bitrix, security, proactive-security, enhanced-level, otp, integrity, ant
 ## Границы
 
 - Покрывает: повышенный уровень — OTP, контроль целостности с кодовым словом, веб-антивирус.
-- Не покрывает: стандартный и высокий уровни, поиск вредоносного кода.
-- Смежное — `@docs/security/proactive-security-high-level.md`; поиск троянов — `@docs/security/trojan-search.md`.
+- Не покрывает: стандартный и высокий уровни, поиск вредоносного кода. Смежное: `@docs/security/proactive-security-high-level.md`; поиск троянов — `@docs/security/trojan-search.md`.
 
 ## Параметры
 

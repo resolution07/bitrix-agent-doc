@@ -16,8 +16,7 @@ tags: [bitrix, ui, a11y, focus, focus-navigator, options, javascript]
 ## Границы
 
 - Покрывает: `FocusNavigatorOptions` — `from`, `tabbableOnly`, `wrap`, `accept`, `preventScroll`, `focusVisible`.
-- Не покрывает: методы поиска и перемещения, проверку `isFocusable()` и `isTabbable()`.
-- Смежное — `@docs/ui/a11y/focus-navigator.md`, `@docs/ui/a11y/interactivity-checker-focus.md`.
+- Не покрывает: методы поиска и перемещения, проверку `isFocusable()` и `isTabbable()`. Смежное: `@docs/ui/a11y/focus-navigator.md`, `@docs/ui/a11y/interactivity-checker-focus.md`.
 
 ## Как выбрать
 

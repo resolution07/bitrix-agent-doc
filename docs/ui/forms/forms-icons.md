@@ -14,8 +14,7 @@ tags: [bitrix, ui, forms, css, icons, ui-ctl]
 ## Границы
 
 - Покрывает: иконки внутри поля `ui.forms` — классы положения `ui-ctl-before` и `ui-ctl-after`, отступы `ui-ctl-before-icon`, набор изображений и значки CRM.
-- Не покрывает: наборы иконок `ui.icon-set`, сборку поля и его цвета.
-- Смежное — `@docs/ui/forms/forms-layout.md`, `@docs/ui/icons/icon-sets.md`.
+- Не покрывает: наборы иконок `ui.icon-set`, сборку поля и его цвета. Смежное: `@docs/ui/forms/forms-layout.md`, `@docs/ui/icons/icon-sets.md`.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, vue, pinia, vuex, state-management]
 ## Границы
 
 - Покрывает: централизованное состояние в BitrixVue — Pinia (`createPinia`, `defineStore`, `mapState`, `mapActions`) и Vuex (`createStore`, модули, `namespaced`).
-- Не покрывает: событийную модель и роутинг SPA.
-- Смежное — `@docs/advanced/vue/create-app-and-controller.md`; роутинг — `@docs/advanced/vue/routing.md`.
+- Не покрывает: событийную модель и роутинг SPA. Смежное: `@docs/advanced/vue/create-app-and-controller.md`; роутинг — `@docs/advanced/vue/routing.md`.
 
 ## Как выбрать
 

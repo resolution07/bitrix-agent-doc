@@ -20,8 +20,7 @@ tags: [bitrix, ui, label, php, template]
 ## Границы
 
 - Покрывает: `Bitrix\UI\Public\System\Label\Label` — `create()`, конструктор, перечисления `Style`, `Size`, `Icon`, сеттеры и `render()`.
-- Не покрывает: JS-класс `Label`, Vue-компонент, стили системной метки.
-- Смежное — `@docs/ui/system/label.md`; вывод в шаблоне — `@docs/framework/components/include-component.md`.
+- Не покрывает: JS-класс `Label`, Vue-компонент, стили системной метки. Смежное: `@docs/ui/system/label.md`; вывод в шаблоне — `@docs/framework/components/include-component.md`.
 
 ## Как выбрать
 

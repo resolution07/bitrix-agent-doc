@@ -24,8 +24,7 @@ tags: [bitrix, cookies, http, response, request]
 ## Границы
 
 - Покрывает: `Bitrix\Main\Web\Cookie`, `HttpResponse::addCookie()`, чтение через `getCookie()` и `getCookieRaw()`, префикс `BITRIX_SM_`, значения по умолчанию.
-- Не покрывает: отдельные методы `set*`/`get*` параметров cookie и установку cookie из AJAX.
-- Смежное — `@docs/framework/cookies/cookie-parameters.md`, `@docs/framework/cookies/cookie-ajax.md`.
+- Не покрывает: отдельные методы `set*`/`get*` параметров cookie и установку cookie из AJAX. Смежное: `@docs/framework/cookies/cookie-parameters.md`, `@docs/framework/cookies/cookie-ajax.md`.
 
 ## Как выбрать
 

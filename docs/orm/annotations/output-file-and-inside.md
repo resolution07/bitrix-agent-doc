@@ -27,8 +27,7 @@ tags: [bitrix, d7, orm, annotations, orm-annotate, output, inside]
 ## Границы
 
 - Покрывает: аргумент `output`, опцию `--inside`, путь `/local/modules/<id>/meta/orm.php` и ограничения режима.
-- Не покрывает: выбор нескольких модулей через `-m`, полный сброс аннотаций.
-- Смежное — `@docs/orm/annotations/orm-annotate-command.md`, `@docs/orm/annotations/managing-annotations.md`.
+- Не покрывает: выбор нескольких модулей через `-m`, полный сброс аннотаций. Смежное: `@docs/orm/annotations/orm-annotate-command.md`, `@docs/orm/annotations/managing-annotations.md`.
 
 ## Как выбрать
 

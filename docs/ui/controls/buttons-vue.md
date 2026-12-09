@@ -20,8 +20,7 @@ tags: [bitrix, ui, buttons, vue, javascript, air-design]
 ## Границы
 
 - Покрывает: Vue-компонент `Button` из `ui.vue3.components.button`, его свойства, событие `click` и обновление при изменении props.
-- Не покрывает: JavaScript-класс `Button`, Vue-директивы подсказок, PHP-рендер кнопки.
-- Смежное — `@docs/ui/controls/buttons-air-design.md`, `@docs/advanced/vue/bitrixvue-overview.md`.
+- Не покрывает: JavaScript-класс `Button`, Vue-директивы подсказок, PHP-рендер кнопки. Смежное: `@docs/ui/controls/buttons-air-design.md`, `@docs/advanced/vue/bitrixvue-overview.md`.
 
 ## Как выбрать
 

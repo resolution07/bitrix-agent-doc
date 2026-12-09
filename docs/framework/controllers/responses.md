@@ -22,8 +22,7 @@ JSON используется по умолчанию. Явно создавай
 ## Границы
 
 - Покрывает: типы ответов контроллера — `AjaxJson`, `Json`, `Response\File`, `BFile`, `ResizedImage`, правила безопасной отдачи файлов.
-- Не покрывает: HTML-ответы и рендеринг, общую настройку заголовков `HttpResponse`.
-- Смежное — `@docs/framework/controllers/rendering.md`, `@docs/framework/request-response/response-formats.md`.
+- Не покрывает: HTML-ответы и рендеринг, общую настройку заголовков `HttpResponse`. Смежное: `@docs/framework/controllers/rendering.md`, `@docs/framework/request-response/response-formats.md`.
 
 ## Как выбрать
 

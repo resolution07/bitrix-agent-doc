@@ -16,8 +16,7 @@ tags: [bitrix, performance, orm, caching, ttl, joins]
 ## Границы
 
 - Покрывает: параметр `cache` в `getList` — `ttl`, `cache_joins`, выбор срока и способы сброса кеша ORM.
-- Не покрывает: управляемый кеш и общие уровни кеширования.
-- Смежное — `@docs/performance/caching/overview.md`, `@docs/performance/caching/managed-caching.md`.
+- Не покрывает: управляемый кеш и общие уровни кеширования. Смежное: `@docs/performance/caching/overview.md`, `@docs/performance/caching/managed-caching.md`.
 
 ## Как выбрать
 

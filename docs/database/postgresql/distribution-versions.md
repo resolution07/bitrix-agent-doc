@@ -16,8 +16,7 @@ MySQL-сборок. Таблицы ниже помогают сверить ве
 ## Границы
 
 - Покрывает: версии модулей в дистрибутивах «Энтерпрайз для Постгрес» для Битрикс24 и 1С-Битрикс и наличие модулей в MySQL и PostgreSQL.
-- Не покрывает: поддержку PostgreSQL в модулях и порядок миграции.
-- Смежное — `@docs/database/postgresql/module-support.md`, `@docs/database/postgresql/migration.md`.
+- Не покрывает: поддержку PostgreSQL в модулях и порядок миграции. Смежное: `@docs/database/postgresql/module-support.md`, `@docs/database/postgresql/migration.md`.
 
 ## Параметры
 

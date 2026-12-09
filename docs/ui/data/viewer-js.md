@@ -14,8 +14,7 @@ tags: [bitrix, ui, viewer, javascript, events, pdf]
 ## Границы
 
 - Покрывает: `BX.UI.Viewer.Instance` (`openByNode`, `open`, `showNext`, `close`, `getCurrentItem`, `reloadCurrentItem`), `buildItemByNode()`, `bind()`, события `Controller`, `SingleDocumentController`, `InlineController`.
-- Не покрывает: разметку `ItemAttributes`, группы файлов и действия.
-- Смежное — `@docs/ui/data/viewer.md`; группы — `@docs/ui/data/viewer-groups-actions.md`.
+- Не покрывает: разметку `ItemAttributes`, группы файлов и действия. Смежное: `@docs/ui/data/viewer.md`; группы — `@docs/ui/data/viewer-groups-actions.md`.
 
 ## Как выбрать
 

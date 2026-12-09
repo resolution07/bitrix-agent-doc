@@ -22,8 +22,7 @@ tags: [bitrix, controllers, request, currentuser, json, pagination]
 ## Границы
 
 - Покрывает: связывание аргументов действия с запросом по имени и типу, `CurrentUser`, `JsonPayload`, `PageNavigation`, поля `data`, `json`, `navigation`.
-- Не покрывает: DTO с валидацией и правила автоваринга собственных классов.
-- Смежное — `@docs/framework/controllers/request-dto.md`, `@docs/framework/controllers/autowiring.md`.
+- Не покрывает: DTO с валидацией и правила автоваринга собственных классов. Смежное: `@docs/framework/controllers/request-dto.md`, `@docs/framework/controllers/autowiring.md`.
 
 ## Как выбрать
 

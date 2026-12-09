@@ -14,8 +14,7 @@ tags: [bitrix, uploader, php, events, images]
 ## Границы
 
 - Покрывает: события `onUploadIsStarted`, `onUploadIsContinued`, `onPackageIsStarted`, `onPackageIsContinued`, `onFileIsStarted`, `onFileIsContinued`, `onFileIsUploaded`, `onPackageIsFinished`, копии и `checkCanvases()`.
-- Не покрывает: коды ошибок, создание своего обработчика и хранилище.
-- Смежное — `@docs/ui/data/uploader.md`; обработчик — `@docs/ui/data/uploader-handler.md`.
+- Не покрывает: коды ошибок, создание своего обработчика и хранилище. Смежное: `@docs/ui/data/uploader.md`; обработчик — `@docs/ui/data/uploader-handler.md`.
 
 ## Как выбрать
 

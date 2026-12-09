@@ -14,8 +14,7 @@ tags: [bitrix, ui, toolbar, javascript, component, events]
 ## Границы
 
 - Покрывает: компонент `bitrix:ui.toolbar`, параметры `TOOLBAR_ID`, `FAVORITES_URL`, `FAVORITES_TITLE_TEMPLATE`, `Manager` и `BX.UI.ToolbarManager`.
-- Не покрывает: заголовок, кнопки, фильтр и стандартные элементы панели.
-- Смежное — `@docs/ui/controls/toolbar.md`, `@docs/ui/controls/toolbar-buttons.md`.
+- Не покрывает: заголовок, кнопки, фильтр и стандартные элементы панели. Смежное: `@docs/ui/controls/toolbar.md`, `@docs/ui/controls/toolbar-buttons.md`.
 
 ## Как выбрать
 

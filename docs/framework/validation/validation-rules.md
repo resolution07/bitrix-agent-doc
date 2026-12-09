@@ -37,8 +37,7 @@ Bitrix Framework предоставляет готовые атрибуты и �
 ## Границы
 
 - Покрывает: готовые атрибуты свойств и классов, валидаторы без атрибутов, параметры `Email`, `NotEmpty`, `RegExp`, `Range`.
-- Не покрывает: создание собственных валидаторов и сообщения об ошибках.
-- Смежное — `@docs/framework/validation/custom-validators.md`; `@docs/framework/validation/nested-and-arrays.md`.
+- Не покрывает: создание собственных валидаторов и сообщения об ошибках. Смежное: `@docs/framework/validation/custom-validators.md`; `@docs/framework/validation/nested-and-arrays.md`.
 
 ## Как выбрать
 

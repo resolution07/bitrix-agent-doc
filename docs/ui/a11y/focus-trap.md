@@ -16,8 +16,7 @@ tags: [bitrix, ui, a11y, focus, focus-trap, modal, javascript]
 ## Границы
 
 - Покрывает: `FocusTrap` — конструктор, `activate()`, `deactivate()`, `destroy()`, `isActive()`, `contains()`, `getId()`.
-- Не покрывает: состав `FocusTrapOptions`, начальный фокус, изоляцию и директиву Vue.
-- Смежное — `@docs/ui/a11y/focus-trap-options.md`, `@docs/ui/a11y/focus-trap-vue.md`.
+- Не покрывает: состав `FocusTrapOptions`, начальный фокус, изоляцию и директиву Vue. Смежное: `@docs/ui/a11y/focus-trap-options.md`, `@docs/ui/a11y/focus-trap-vue.md`.
 
 ## Как выбрать
 

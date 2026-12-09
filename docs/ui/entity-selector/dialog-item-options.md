@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, dialog, item-options, javascript]
 ## Границы
 
 - Покрывает: `ItemOptions` — обязательные `id` и `entityId`, `title`, `subtitle`, `caption`, `avatar`, `badges`, `tabs`, `children`, `searchable`.
-- Не покрывает: JS-класс `Item`, `TextNodeOptions`, `CaptionOptions` и `BadgesOptions`.
-- Смежное — `@docs/ui/entity-selector/dialog-options.md`: источники элементов.
-- Смежное — `@docs/ui/entity-selector/options.md`: `TextNodeOptions` и `AvatarOptions`.
+- Не покрывает: JS-класс `Item`, `TextNodeOptions`, `CaptionOptions` и `BadgesOptions`. Смежное: `@docs/ui/entity-selector/dialog-options.md`: источники элементов; `@docs/ui/entity-selector/options.md`: `TextNodeOptions` и `AvatarOptions`.
 
 ## Как выбрать
 

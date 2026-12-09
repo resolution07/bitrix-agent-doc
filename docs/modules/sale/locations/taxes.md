@@ -18,8 +18,7 @@ tags: [bitrix, sale, taxes, vat, location, csaletax]
 ## Границы
 
 - Покрывает: налоги заказа по местоположению, `CSaleTax`, `CSaleTaxRate`, `TAX_LOCATION`, `Order::getTaxValue()`, `CSaleOrderTax::GetList()`.
-- Не покрывает: НДС товара в каталоге и заполнение местоположения.
-- Смежное — `@docs/modules/sale/locations/order-properties.md`: заполнение налогового местоположения; `@docs/modules/sale/locations/overview.md`: адрес и регион заказа.
+- Не покрывает: НДС товара в каталоге и заполнение местоположения. Смежное: `@docs/modules/sale/locations/order-properties.md`: заполнение налогового местоположения; `@docs/modules/sale/locations/overview.md`: адрес и регион заказа.
 
 ## Как выбрать
 

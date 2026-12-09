@@ -27,8 +27,7 @@ tags: [bitrix, multisite, subfolders, apache, setup]
 ## Границы
 
 - Покрывает: режим одного домена — подпапки корневого каталога, параметры Папка сайта и Доменное имя, один виртуальный хост Apache.
-- Не покрывает: режим разных доменов и выбор режима многосайтовости.
-- Смежное — `@docs/advanced/multisite/setup-different-domains.md`; выбор режима — `@docs/advanced/multisite/overview-and-architecture.md`.
+- Не покрывает: режим разных доменов и выбор режима многосайтовости. Смежное: `@docs/advanced/multisite/setup-different-domains.md`; выбор режима — `@docs/advanced/multisite/overview-and-architecture.md`.
 
 ## Параметры
 

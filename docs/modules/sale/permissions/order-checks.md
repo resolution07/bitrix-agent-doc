@@ -19,8 +19,7 @@ tags: [bitrix, sale, permissions, csaleorder, order, access]
 ## Границы
 
 - Покрывает: методы `CSaleOrder::CanUser*`, предварительную проверку владельца и уровня модуля, значения `PERM_PAYMENT`, `PERM_DELIVERY`, `PERM_DEDUCTION`.
-- Не покрывает: матрицу прав статусов и бизнес-правила проекта.
-- Смежное — `@docs/modules/sale/permissions/overview.md` и `@docs/modules/sale/permissions/status-matrix.md`.
+- Не покрывает: матрицу прав статусов и бизнес-правила проекта. Смежное: `@docs/modules/sale/permissions/overview.md` и `@docs/modules/sale/permissions/status-matrix.md`.
 
 ## Как выбрать
 

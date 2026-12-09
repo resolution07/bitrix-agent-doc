@@ -27,8 +27,7 @@ tags: [bitrix, d7, orm, object, createobject, new]
 ## Границы
 
 - Покрывает: создание объекта через `new Book()`, `new EO_Author()`, `BookTable::createObject()` и аргумент `false` для отключения значений по умолчанию.
-- Не покрывает: сохранение объекта и класс объекта `EO_Book`.
-- Смежное — `@docs/orm/objects/save-object.md` — сохранение объекта; `@docs/orm/objects/object-class.md` — класс объекта.
+- Не покрывает: сохранение объекта и класс объекта `EO_Book`. Смежное: `@docs/orm/objects/save-object.md` — сохранение объекта; `@docs/orm/objects/object-class.md` — класс объекта.
 
 ## Как выбрать
 

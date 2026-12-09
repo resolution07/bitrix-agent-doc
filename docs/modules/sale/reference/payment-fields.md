@@ -16,8 +16,7 @@ tags: [bitrix, sale, paymenttable, payableitem, database, fields, reference]
 ## Границы
 
 - Покрывает: поля `PaymentTable`, статусы сервиса, признаки возврата и поля `PayableItemTable`.
-- Не покрывает: поля заказа и отгрузок.
-- Смежное — `@docs/modules/sale/payments/overview.md` и `@docs/modules/sale/payments/refunds.md`.
+- Не покрывает: поля заказа и отгрузок. Смежное: `@docs/modules/sale/payments/overview.md` и `@docs/modules/sale/payments/refunds.md`.
 
 ## Параметры
 

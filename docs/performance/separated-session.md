@@ -20,8 +20,7 @@ tags: [bitrix, performance, sessions, kernel-session, cookies, redis]
 ## Границы
 
 - Покрывает: разделенный режим сессии — hot-данные в `KernelSession` и зашифрованных cookies, cold-данные в блокирующей сессии, параметры `session`.
-- Не покрывает: композитный сайт и общие уровни кеширования.
-- Смежное — `@docs/performance/composite/overview.md`, `@docs/performance/caching/overview.md`.
+- Не покрывает: композитный сайт и общие уровни кеширования. Смежное: `@docs/performance/composite/overview.md`, `@docs/performance/caching/overview.md`.
 
 ## Как выбрать
 

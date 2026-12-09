@@ -39,8 +39,7 @@ tags: [bitrix, performance, composite, caching, ajax, html-cache]
 ## Границы
 
 - Покрывает: принцип работы композита — разделение статического и динамического контента, `createFrame()`, границы `bxdynamic_*`, AJAX-догрузку.
-- Не покрывает: включение режимов, настройки и отладку.
-- Смежное — `@docs/performance/composite/enabling-and-modes.md`, `@docs/performance/composite/dynamic-areas.md`.
+- Не покрывает: включение режимов, настройки и отладку. Смежное: `@docs/performance/composite/enabling-and-modes.md`, `@docs/performance/composite/dynamic-areas.md`.
 
 ## Как выбрать
 

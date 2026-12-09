@@ -25,8 +25,7 @@ SQL-запросе, например через `ExpressionField`, и прихо
 ## Границы
 
 - Покрывает: чтение `runtime`-поля через `get('FULL_NAME')`, проверку `has()` и запрет изменения через `set()`.
-- Не покрывает: ограничения `ArrayAccess` и регистрацию выражений в запросе.
-- Смежное — `@docs/orm/objects/array-access.md` — ограничения `ArrayAccess`; `@docs/orm/querying-data/runtime-expressions.md` — вычисляемые поля запроса.
+- Не покрывает: ограничения `ArrayAccess` и регистрацию выражений в запросе. Смежное: `@docs/orm/objects/array-access.md` — ограничения `ArrayAccess`; `@docs/orm/querying-data/runtime-expressions.md` — вычисляемые поля запроса.
 
 ## Как выбрать
 

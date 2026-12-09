@@ -20,8 +20,7 @@ ORM-класс типов сам не проверяет права пользо
 ## Границы
 
 - Покрывает: создание типа через класс из `getDynamicTypeDataClass()`: `save()`, `generateName()`, проверки `canAdd()` и `isCreateTypeRestricted()`.
-- Не покрывает: изменение настроек существующего типа и поиск уже созданного типа по коду.
-- Смежное — `@docs/modules/crm/smart-processes/type-settings.md`; `@docs/modules/crm/smart-processes/find-type.md`.
+- Не покрывает: изменение настроек существующего типа и поиск уже созданного типа по коду. Смежное: `@docs/modules/crm/smart-processes/type-settings.md`; `@docs/modules/crm/smart-processes/find-type.md`.
 
 ## Как выбрать
 

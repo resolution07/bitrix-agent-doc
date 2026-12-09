@@ -14,8 +14,7 @@ tags: [bitrix, ui, buttons, menu, events, javascript]
 ## Границы
 
 - Покрывает: параметр `menu`, `getMenuWindow()`, подписку и отписку от DOM-событий методами `bindEvent`, `bindEvents`, `unbindEvent`, `unbindEvents`.
-- Не покрывает: настраиваемое меню `ui.menu-configurable`, разделенную кнопку с меню.
-- Смежное — `@docs/ui/controls/buttons-methods.md`, `@docs/ui/controls/buttons-split.md`.
+- Не покрывает: настраиваемое меню `ui.menu-configurable`, разделенную кнопку с меню. Смежное: `@docs/ui/controls/buttons-methods.md`, `@docs/ui/controls/buttons-split.md`.
 
 ## Как выбрать
 

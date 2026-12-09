@@ -19,8 +19,7 @@ tags: [bitrix, sale, delivery, shipments, shipmentcollection, restrictions]
 ## Границы
 
 - Покрывает: `Shipment`, `ShipmentCollection`, `ShipmentItemCollection`, `Services\Manager`, `getRestrictedList()`, базовый сценарий оформления.
-- Не покрывает: расчет стоимости и создание позиций отгрузки.
-- Смежное — `@docs/modules/sale/delivery/shipments.md`: создание отгрузок и позиций; `@docs/modules/sale/delivery/calculate-price.md`: расчет стоимости.
+- Не покрывает: расчет стоимости и создание позиций отгрузки. Смежное: `@docs/modules/sale/delivery/shipments.md`: создание отгрузок и позиций; `@docs/modules/sale/delivery/calculate-price.md`: расчет стоимости.
 
 ## Как выбрать
 

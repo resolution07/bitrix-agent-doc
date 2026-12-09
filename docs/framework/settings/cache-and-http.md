@@ -20,8 +20,7 @@ tags: [bitrix, settings, cache, redis, http-client, loggers]
 ## Границы
 
 - Покрывает: секции `cache`, `http_client_options` и `loggers` в `.settings.php`.
-- Не покрывает: API кеширования и настройку HTTP-клиента в коде.
-- Смежное — `@docs/performance/caching/overview.md`; `@docs/advanced/http-client/configuration.md`.
+- Не покрывает: API кеширования и настройку HTTP-клиента в коде. Смежное: `@docs/performance/caching/overview.md`; `@docs/advanced/http-client/configuration.md`.
 
 ## Как выбрать
 

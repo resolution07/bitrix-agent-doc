@@ -35,8 +35,7 @@ tags: [bitrix, documentgenerator, events, substitution, driver, provider]
 ## Границы
 
 - Покрывает: `onDataProviderManagerFillSubstitutionProviders`, `onDriverCollectClasses`, карту замен, требования к наследникам и опцию `noSubstitution`.
-- Не покрывает: регистрацию новых классов через реестры и события жизненного цикла.
-- Смежное — `@docs/modules/documentgenerator/events/extension-events.md`; `@docs/modules/documentgenerator/data-providers/custom-provider.md`.
+- Не покрывает: регистрацию новых классов через реестры и события жизненного цикла. Смежное: `@docs/modules/documentgenerator/events/extension-events.md`; `@docs/modules/documentgenerator/data-providers/custom-provider.md`.
 
 ## Как выбрать
 

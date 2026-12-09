@@ -22,8 +22,7 @@ tags: [bitrix, crm, performance, bulk, launch]
 ## Границы
 
 - Покрывает: стоимость `launch()`, журнал задания, верхнюю границу ID, список ошибок и `disableAllChecks()`, `disableAutomation()`.
-- Не покрывает: полный цикл обхода порциями и диагностику кодов ошибок.
-- Смежное — `@docs/modules/crm/items/process-in-batches.md`: полный цикл; `@docs/modules/crm/performance/diagnose-errors.md`: разбор ошибок.
+- Не покрывает: полный цикл обхода порциями и диагностику кодов ошибок. Смежное: `@docs/modules/crm/items/process-in-batches.md`: полный цикл; `@docs/modules/crm/performance/diagnose-errors.md`: разбор ошибок.
 
 ## Как выбрать
 

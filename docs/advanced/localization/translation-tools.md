@@ -16,8 +16,7 @@ tags: [bitrix, localization, csv, import, export, i18n]
 ## Границы
 
 - Покрывает: экспорт и импорт фраз через CSV на странице Просмотр файлов, сбор и загрузку пакетов локализации, параметры кодировки.
-- Не покрывает: структуру языковых файлов и `Loc`, региональные настройки.
-- Смежное — `@docs/advanced/localization/language-files.md`, `@docs/advanced/localization/regional-settings.md`.
+- Не покрывает: структуру языковых файлов и `Loc`, региональные настройки. Смежное: `@docs/advanced/localization/language-files.md`, `@docs/advanced/localization/regional-settings.md`.
 
 ## Как выбрать
 

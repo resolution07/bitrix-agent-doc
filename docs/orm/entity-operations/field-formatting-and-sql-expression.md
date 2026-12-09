@@ -28,8 +28,7 @@ tags: [bitrix, d7, orm, arrayfield, sqlexpression, security]
 ## Границы
 
 - Покрывает: `ArrayField` с `configureSerializationJson`, `addSaveDataModifier()`, `addFetchDataModifier()` и `SqlExpression` с плейсхолдерами.
-- Не покрывает: полный список плейсхолдеров `SqlHelper`, риски SQL-инъекций.
-- Смежное — `@docs/database/sql-helper-and-expression/sqlhelper-escaping.md`, `@docs/security/sql-injection.md`.
+- Не покрывает: полный список плейсхолдеров `SqlHelper`, риски SQL-инъекций. Смежное: `@docs/database/sql-helper-and-expression/sqlhelper-escaping.md`, `@docs/security/sql-injection.md`.
 
 ## Как выбрать
 

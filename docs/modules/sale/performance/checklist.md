@@ -14,8 +14,7 @@ tags: [bitrix, sale, performance, mistakes, checklist, validation]
 ## Границы
 
 - Покрывает: сводку типичных ошибок чтения и изменения заказов и условия проверки результата оптимизации.
-- Не покрывает: диагностику причин и приемы пакетного чтения.
-- Смежное — `@docs/modules/sale/performance/overview.md` и `@docs/modules/sale/performance/batch-reads.md`.
+- Не покрывает: диагностику причин и приемы пакетного чтения. Смежное: `@docs/modules/sale/performance/overview.md` и `@docs/modules/sale/performance/batch-reads.md`.
 
 ## Параметры
 

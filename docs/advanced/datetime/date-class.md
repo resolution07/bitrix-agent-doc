@@ -31,8 +31,7 @@ echo $datetime->format('d.m.Y H:i:s'); // 25.11.2025 14:30:00
 ## Границы
 
 - Покрывает: `Bitrix\Main\Type\Date` — конструктор, `createFromPhp()`, `createFromText()`, `createFromTimestamp()`, `format()`, `add()`, `setDate()`, `getTimestamp()`, `getDiff()`, `isCorrect()`, форматы `Culture`.
-- Не покрывает: `DateTime`, работу с часовыми поясами пользователя.
-- Смежное — `@docs/advanced/datetime/datetime-class.md`, `@docs/advanced/datetime/user-timezones.md`, `@docs/advanced/localization/regional-settings.md`.
+- Не покрывает: `DateTime`, работу с часовыми поясами пользователя. Смежное: `@docs/advanced/datetime/datetime-class.md`, `@docs/advanced/datetime/user-timezones.md`, `@docs/advanced/localization/regional-settings.md`.
 
 ## Как выбрать
 

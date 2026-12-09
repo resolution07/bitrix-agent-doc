@@ -24,8 +24,7 @@ tags: [bitrix, humanresources, builders, access, permissions]
 ## Границы
 
 - Покрывает: `NodeAccessFilter` в параметре `accessFilter` — `action`, `userId`, `allowedLevels`, обязательный `entityTypeFilter`.
-- Не покрывает: остальные условия `NodeFilter` и диагностику пустых результатов.
-- Смежное — `@docs/modules/humanresources/builders/node-filter.md`: параметры фильтра узлов; `@docs/modules/humanresources/performance/diagnostics.md`: разбор пустых результатов.
+- Не покрывает: остальные условия `NodeFilter` и диагностику пустых результатов. Смежное: `@docs/modules/humanresources/builders/node-filter.md`: параметры фильтра узлов; `@docs/modules/humanresources/performance/diagnostics.md`: разбор пустых результатов.
 
 ## Как выбрать
 

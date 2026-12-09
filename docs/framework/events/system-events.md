@@ -27,8 +27,7 @@ tags: [bitrix, events, system-events, orm, compatibility]
 ## Границы
 
 - Покрывает: системные события `OnPageStart`, `OnBeforeIBlockElementAdd`, `OnAfterUserAdd`, события ORM и режим совместимости старых событий.
-- Не покрывает: регистрацию обработчиков и создание собственных событий.
-- Смежное — `@docs/framework/events/event-handlers.md`, `@docs/orm/entity-operations/events-and-handlers.md`.
+- Не покрывает: регистрацию обработчиков и создание собственных событий. Смежное: `@docs/framework/events/event-handlers.md`, `@docs/orm/entity-operations/events-and-handlers.md`.
 
 ## Как выбрать
 

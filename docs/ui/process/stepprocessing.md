@@ -22,8 +22,7 @@ tags: [bitrix, ui, stepprocessing, javascript, php, ajax]
 ## Границы
 
 - Покрывает: расширение `ui.stepprocessing`, `ProcessManager`, `Process`, `Dialog`, диалог длительной операции, `PROCESS_TOKEN` и подключение расширения.
-- Не покрывает: параметры процесса, очередь шагов, состояния и обработчики.
-- Смежное — `@docs/ui/process/stepprocessing-options.md`; `@docs/ui/process/stepprocessing-queue.md`.
+- Не покрывает: параметры процесса, очередь шагов, состояния и обработчики. Смежное: `@docs/ui/process/stepprocessing-options.md`; `@docs/ui/process/stepprocessing-queue.md`.
 
 ## Как выбрать
 

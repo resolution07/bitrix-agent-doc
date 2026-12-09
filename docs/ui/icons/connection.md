@@ -20,8 +20,7 @@ tags: [bitrix, ui, icons, javascript, extensions]
 ## Границы
 
 - Покрывает: библиотеку `ui.icon-set`, расширения `ui.icon-set.api.core` и `ui.icon-set.api.vue`, подключение CSS-расширения набора из PHP и модульного JavaScript.
-- Не покрывает: параметры класса `Icon` и Vue-компонента `BIcon`, каталоги имен иконок.
-- Смежное — `@docs/ui/icons/js-icon.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/html.md`.
+- Не покрывает: параметры класса `Icon` и Vue-компонента `BIcon`, каталоги имен иконок. Смежное: `@docs/ui/icons/js-icon.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/html.md`.
 
 ## Как выбрать
 

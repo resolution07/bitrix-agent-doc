@@ -14,8 +14,7 @@ Air Design включается параметром `useAirDesign: true`. Дл�
 ## Границы
 
 - Покрывает: `useAirDesign`, стили `AirButtonStyle`, счетчики `leftCounter` и `rightCounter`, скругления `removeLeftCorners`/`removeRightCorners` и поведение `noCaps`.
-- Не покрывает: обычные кнопки без Air Design, значения `ButtonColor`, самостоятельный счетчик `Counter`.
-- Смежное — `@docs/ui/controls/buttons-counters.md`, `@docs/ui/controls/buttons-colors.md`.
+- Не покрывает: обычные кнопки без Air Design, значения `ButtonColor`, самостоятельный счетчик `Counter`. Смежное: `@docs/ui/controls/buttons-counters.md`, `@docs/ui/controls/buttons-colors.md`.
 
 ## Как выбрать
 

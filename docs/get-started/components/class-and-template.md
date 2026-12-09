@@ -16,8 +16,7 @@ tags: [bitrix, get-started, components, class-php, template, xss]
 ## Границы
 
 - Покрывает: `class.php` с `executeComponent()`, `onPrepareComponentParams()`, `startResultCache()`, `abortResultCache()`, `includeComponentTemplate()` и `template.php`.
-- Не покрывает: структуру и параметры компонента и размещение на странице.
-- Смежное — `@docs/get-started/components/structure-and-description.md`; `@docs/framework/components/component-conventions.md`.
+- Не покрывает: структуру и параметры компонента и размещение на странице. Смежное: `@docs/get-started/components/structure-and-description.md`; `@docs/framework/components/component-conventions.md`.
 
 ## Как выбрать
 

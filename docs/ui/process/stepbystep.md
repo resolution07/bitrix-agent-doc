@@ -20,8 +20,7 @@ tags: [bitrix, ui, stepbystep, javascript, steps]
 ## Границы
 
 - Покрывает: расширение `ui.stepbystep`, класс `StepByStep`, параметры `target` и `content`, метод `init()` и вставку списка на страницу.
-- Не покрывает: описание шагов, заголовки и подсказки.
-- Смежное — `@docs/ui/process/stepbystep-steps.md`; `@docs/ui/controls/hint-markup.md`.
+- Не покрывает: описание шагов, заголовки и подсказки. Смежное: `@docs/ui/process/stepbystep-steps.md`; `@docs/ui/controls/hint-markup.md`.
 
 ## Как выбрать
 

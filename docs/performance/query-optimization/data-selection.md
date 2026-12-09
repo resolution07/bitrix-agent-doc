@@ -16,8 +16,7 @@ tags: [bitrix, performance, orm, getlist, select, joins]
 ## Границы
 
 - Покрывает: ограничение полей в `GetList`/`getList` через `select` и получение связанных данных одним запросом через связи ORM.
-- Не покрывает: фильтры, пагинацию и сокращение числа запросов в цикле.
-- Смежное — `@docs/performance/query-optimization/reduce-queries.md`, `@docs/performance/query-optimization/filters-and-pagination.md`.
+- Не покрывает: фильтры, пагинацию и сокращение числа запросов в цикле. Смежное: `@docs/performance/query-optimization/reduce-queries.md`, `@docs/performance/query-optimization/filters-and-pagination.md`.
 
 ## Как выбрать
 

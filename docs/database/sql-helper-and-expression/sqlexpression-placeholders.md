@@ -17,8 +17,7 @@ SQL-строки.
 ## Границы
 
 - Покрывает: класс `SqlExpression` — плейсхолдеры `?`, `?s`, `?i`, `?f`, `?#`, `?v`, `compile()` и экранирование значений при компиляции.
-- Не покрывает: экранирование через `SqlHelper`, параметр `$binds` и пакетные upsert-запросы.
-- Смежное — `@docs/database/sql-helper-and-expression/sqlhelper-escaping.md` — `quote()` и `forSql()`; `@docs/database/query-execution/query-binds.md` — параметр `$binds`.
+- Не покрывает: экранирование через `SqlHelper`, параметр `$binds` и пакетные upsert-запросы. Смежное: `@docs/database/sql-helper-and-expression/sqlhelper-escaping.md` — `quote()` и `forSql()`; `@docs/database/query-execution/query-binds.md` — параметр `$binds`.
 
 ## Как выбрать
 

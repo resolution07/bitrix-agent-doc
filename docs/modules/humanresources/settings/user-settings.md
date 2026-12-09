@@ -20,8 +20,7 @@ tags: [bitrix, humanresources, settings, users, exclusions, reports]
 ## Границы
 
 - Покрывает: `getBusinessProcAuthoritySettings()` и `getReportsAuthoritySettings()` сервиса пользователя с исключениями `BusinessProcExcludeNodes` и `ReportsExcludeNodes`.
-- Не покрывает: настройки полномочий узла и полный список связей пользователя.
-- Смежное — `@docs/modules/humanresources/settings/overview.md`: настройки полномочий узлов; `@docs/modules/humanresources/members/find-links.md`: все связи пользователя.
+- Не покрывает: настройки полномочий узла и полный список связей пользователя. Смежное: `@docs/modules/humanresources/settings/overview.md`: настройки полномочий узлов; `@docs/modules/humanresources/members/find-links.md`: все связи пользователя.
 
 ## Как выбрать
 

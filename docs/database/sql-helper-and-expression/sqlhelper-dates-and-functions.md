@@ -17,8 +17,7 @@ SQL-конструкции в качестве параметров.
 ## Границы
 
 - Покрывает: `convertToDbDate()`, `convertToDbDateTime()`, `formatDate()`, `addSecondsToDateTime()`, `addDaysToDateTime()`, `getCurrentDateTimeFunction()`, `getConcatFunction()`, `getSubstrFunction()`.
-- Не покрывает: экранирование значений и идентификаторов, сортировку и фильтры по датам в ORM.
-- Смежное — `@docs/database/sql-helper-and-expression/sqlhelper-escaping.md` — `forSql()` и `convertToDb()`; `@docs/database/postgresql/compatible-code-schema.md` — переносимость.
+- Не покрывает: экранирование значений и идентификаторов, сортировку и фильтры по датам в ORM. Смежное: `@docs/database/sql-helper-and-expression/sqlhelper-escaping.md` — `forSql()` и `convertToDb()`; `@docs/database/postgresql/compatible-code-schema.md` — переносимость.
 
 ## Как выбрать
 

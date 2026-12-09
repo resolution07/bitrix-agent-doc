@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, dialog, recent-items, context, javascript]
 ## Границы
 
 - Покрывает: недавние элементы диалога — `context`, локальный и глобальный наборы, `recentItemsLimit`, `clearUnavailableItems`, `recentTabOptions`.
-- Не покрывает: серверные `RecentCollection` и методы провайдера для истории.
-- Смежное — `@docs/ui/entity-selector/dialog-options-appearance.md`: параметры `context` и лимитов.
-- Смежное — `@docs/ui/entity-selector/dialog-tabs.md`: системная вкладка `recents`.
+- Не покрывает: серверные `RecentCollection` и методы провайдера для истории. Смежное: `@docs/ui/entity-selector/dialog-options-appearance.md`: параметры `context` и лимитов; `@docs/ui/entity-selector/dialog-tabs.md`: системная вкладка `recents`.
 
 ## Как выбрать
 

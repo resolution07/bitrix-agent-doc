@@ -68,8 +68,7 @@ Composer создаст папку `vendor/` рядом с `composer.json` и у
 ## Границы
 
 - Покрывает: `composer.config_path` в `.settings.php`, размещение `composer.json`, подключение `composer-bx.json` через Composer Merge Plugin.
-- Не покрывает: установку Composer и работу с отдельными пакетами.
-- Смежное — `@docs/get-started/composer/composer-overview.md`; `@docs/get-started/composer/composer-packages.md`.
+- Не покрывает: установку Composer и работу с отдельными пакетами. Смежное: `@docs/get-started/composer/composer-overview.md`; `@docs/get-started/composer/composer-packages.md`.
 
 ## Как выбрать
 

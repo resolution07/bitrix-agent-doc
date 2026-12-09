@@ -14,8 +14,7 @@ tags: [bitrix, ui, feedback-form, crm, localization, configuration]
 ## Границы
 
 - Покрывает: поля `id`, `sec`, `lang`, `zones` описания формы, порядок выбора по региону лицензии и языку, адрес портала.
-- Не покрывает: параметры компонента и открытие формы из JavaScript.
-- Смежное — `@docs/ui/forms/feedback-form.md`, `@docs/ui/forms/feedback-form-component.md`.
+- Не покрывает: параметры компонента и открытие формы из JavaScript. Смежное: `@docs/ui/forms/feedback-form.md`, `@docs/ui/forms/feedback-form-component.md`.
 
 ## Как выбрать
 

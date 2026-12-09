@@ -20,8 +20,7 @@ tags: [bitrix, security, access-control, access-php, permissions, files]
 ## Границы
 
 - Покрывает: `/.access.php` и массив `$PERM`, ID групп, уровни `D`, `R`, `U`, `W`, `X`, проверку прав в прологе.
-- Не покрывает: права на инфоблоки и права внутри логики модулей.
-- Смежное — `@docs/security/access-control.md`; проверка прав в коде — `@docs/security/access-control-code-checks.md`.
+- Не покрывает: права на инфоблоки и права внутри логики модулей. Смежное: `@docs/security/access-control.md`; проверка прав в коде — `@docs/security/access-control-code-checks.md`.
 
 ## Как выбрать
 

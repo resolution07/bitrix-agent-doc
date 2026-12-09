@@ -24,8 +24,7 @@ tags: [bitrix, d7, orm, object, arrayaccess, runtime]
 ## Границы
 
 - Покрывает: `ArrayAccess` — чтение и запись `$author['NAME']`, ограничения для `runtime`-полей и исключения `ArgumentException` и `SystemException`.
-- Не покрывает: именованные методы доступа к полям и чтение `runtime`-полей запросом.
-- Смежное — `@docs/orm/objects/named-methods.md` — именованные методы; `@docs/orm/objects/object-runtime-fields.md` — `runtime`-поля.
+- Не покрывает: именованные методы доступа к полям и чтение `runtime`-полей запросом. Смежное: `@docs/orm/objects/named-methods.md` — именованные методы; `@docs/orm/objects/object-runtime-fields.md` — `runtime`-поля.
 
 ## Как выбрать
 

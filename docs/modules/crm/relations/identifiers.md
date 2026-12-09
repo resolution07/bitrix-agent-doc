@@ -16,8 +16,7 @@ tags: [bitrix, crm, relations, itemidentifier, relationidentifier]
 ## Границы
 
 - Покрывает: `ItemIdentifier`, `RelationIdentifier`, `createByParams()`, `createByItem()` и проверку формата значений.
-- Не покрывает: виды связей и связывание элементов через `RelationManager`.
-- Смежное — `@docs/modules/crm/relations/relation-types.md`: виды связей; `@docs/modules/crm/relations/relation-manager-bind.md`: связывание.
+- Не покрывает: виды связей и связывание элементов через `RelationManager`. Смежное: `@docs/modules/crm/relations/relation-types.md`: виды связей; `@docs/modules/crm/relations/relation-manager-bind.md`: связывание.
 
 ## Как выбрать
 

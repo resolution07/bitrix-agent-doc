@@ -20,8 +20,7 @@ tags: [bitrix, humanresources, settings, update, aireports, cascade]
 ## Границы
 
 - Покрывает: методы `set...ForMyManagedDepartments()`, каскад на дочерние узлы `DEPARTMENT`, `$affectedNodeIds` и `getUsersByMaxRoleWithAiReportsEnabled()`.
-- Не покрывает: чтение boolean-настроек и общие побочные эффекты изменений.
-- Смежное — `@docs/modules/humanresources/settings/boolean-settings.md`: чтение настроек; `@docs/modules/humanresources/performance/side-effects.md`: каскад и побочные эффекты.
+- Не покрывает: чтение boolean-настроек и общие побочные эффекты изменений. Смежное: `@docs/modules/humanresources/settings/boolean-settings.md`: чтение настроек; `@docs/modules/humanresources/performance/side-effects.md`: каскад и побочные эффекты.
 
 ## Как выбрать
 

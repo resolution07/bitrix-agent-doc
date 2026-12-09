@@ -16,8 +16,7 @@ tags: [bitrix, components, inheritance, include-component-class, class-php, para
 ## Границы
 
 - Покрывает: наследование компонента, подключение родителя через `CBitrixComponent::includeComponentClass()`, переопределение параметров и запрет `require_once`.
-- Не покрывает: общие правила компонента и работу с `class.php` без наследования.
-- Смежное — `@docs/framework/components/class-php.md` — `class.php`; `@docs/framework/components/parameters-php.md` — параметры.
+- Не покрывает: общие правила компонента и работу с `class.php` без наследования. Смежное: `@docs/framework/components/class-php.md` — `class.php`; `@docs/framework/components/parameters-php.md` — параметры.
 
 ## Как выбрать
 

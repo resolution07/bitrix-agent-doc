@@ -18,8 +18,7 @@ tags: [bitrix, sale, discounts, basket, calculation, rules]
 ## Границы
 
 - Покрывает: назначение правил, `Discount`, `DiscountCouponsManager`, `OrderDiscount`, ORM-таблицы результата, общий расчет.
-- Не покрывает: деревья `CONDITIONS` и `ACTIONS`, порядок применения.
-- Смежное — `@docs/modules/sale/discounts/rule-structure.md`: поля, условия и порядок правил; `@docs/modules/sale/discounts/rule-create.md`: создание правил через `CSaleDiscount::Add()`.
+- Не покрывает: деревья `CONDITIONS` и `ACTIONS`, порядок применения. Смежное: `@docs/modules/sale/discounts/rule-structure.md`: поля, условия и порядок правил; `@docs/modules/sale/discounts/rule-create.md`: создание правил через `CSaleDiscount::Add()`.
 
 ## Как выбрать
 

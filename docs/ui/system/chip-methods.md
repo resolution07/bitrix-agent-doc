@@ -18,8 +18,7 @@ Vue-компонент доступен в расширении `ui.system.chip.
 ## Границы
 
 - Покрывает: методы `Chip` — `setText`, `setDesign`, `setSize`, `setIcon`, `setWithClear`, `setDropdown`, геттеры, состояния и `Chip.getByNode()`.
-- Не покрывает: параметры конструктора, значения `ChipDesign`, поле ввода с чипами.
-- Смежное — `@docs/ui/system/chip.md`; чипы в поле — `@docs/ui/system/input.md`.
+- Не покрывает: параметры конструктора, значения `ChipDesign`, поле ввода с чипами. Смежное: `@docs/ui/system/chip.md`; чипы в поле — `@docs/ui/system/input.md`.
 
 ## Как выбрать
 

@@ -14,8 +14,7 @@ tags: [bitrix, about, comparison, agents, queues, events, cli]
 ## Границы
 
 - Покрывает: агенты (`CAgent::AddAgent()`, `run()`, `make:agent`), очереди `\Bitrix\Main\Messenger`, события `\Bitrix\Main\EventManager`, CLI `php bitrix.php` и `@bitrix/cli`.
-- Не покрывает: установку и удаление модуля, HTTP-слой и контроллеры.
-- Смежное — `@docs/get-started/modules/installer.md`, `@docs/about/comparison/http-layer.md`.
+- Не покрывает: установку и удаление модуля, HTTP-слой и контроллеры. Смежное: `@docs/get-started/modules/installer.md`, `@docs/about/comparison/http-layer.md`.
 
 ## Как выбрать
 

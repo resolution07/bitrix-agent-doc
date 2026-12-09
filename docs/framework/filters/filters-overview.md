@@ -24,8 +24,7 @@ tags: [bitrix, controllers, filters, prefilters, postfilters]
 ## Границы
 
 - Покрывает: префильтры и постфильтры, `configureActions()`, атрибуты `Prefilters` и `Postfilters`, `getDefaultPreFilters()`, набор `Authentication`, `HttpMethod`, `Csrf`.
-- Не покрывает: дополнение и вычитание фильтров, поведение отдельных фильтров.
-- Смежное — `@docs/framework/filters/filter-modifiers.md`, `@docs/framework/filters/security-filters.md`.
+- Не покрывает: дополнение и вычитание фильтров, поведение отдельных фильтров. Смежное: `@docs/framework/filters/filter-modifiers.md`, `@docs/framework/filters/security-filters.md`.
 
 ## Как выбрать
 

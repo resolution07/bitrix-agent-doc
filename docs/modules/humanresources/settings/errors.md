@@ -30,8 +30,7 @@ tags: [bitrix, humanresources, settings, errors, exceptions]
 ## Границы
 
 - Покрывает: смысл пустых результатов методов настроек, исключения слоя данных и добавление контекста ошибки.
-- Не покрывает: значения настроек по умолчанию и три состояния boolean-настройки.
-- Смежное — `@docs/modules/humanresources/settings/overview.md`: значения по умолчанию; `@docs/modules/humanresources/settings/boolean-settings.md`: три состояния настройки.
+- Не покрывает: значения настроек по умолчанию и три состояния boolean-настройки. Смежное: `@docs/modules/humanresources/settings/overview.md`: значения по умолчанию; `@docs/modules/humanresources/settings/boolean-settings.md`: три состояния настройки.
 
 ## Параметры
 

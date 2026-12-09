@@ -14,8 +14,7 @@ tags: [bitrix, ui, a11y, focus, focus-zone, options, javascript]
 ## Границы
 
 - Покрывает: тип `FocusZoneOptions` и значения по умолчанию его параметров.
-- Не покрывает: константы `FocusKeys`, поведение зоны на краях, свою навигацию.
-- Смежное — `@docs/ui/a11y/focus-zone.md`, `@docs/ui/a11y/focus-zone-keys.md`.
+- Не покрывает: константы `FocusKeys`, поведение зоны на краях, свою навигацию. Смежное: `@docs/ui/a11y/focus-zone.md`, `@docs/ui/a11y/focus-zone-keys.md`.
 
 ## Как выбрать
 

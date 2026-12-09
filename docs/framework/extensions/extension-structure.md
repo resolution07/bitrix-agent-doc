@@ -26,8 +26,7 @@ tags: [bitrix, extensions, javascript, structure, bundling]
 ## Границы
 
 - Покрывает: расположение расширений в `/bitrix/js/` и `/local/js/`, обязательные `src`, `dist`, `bundle.config.js`, `config.php`, необязательные `lang`, `test`, `@types`.
-- Не покрывает: параметры сборки и подключение расширения на странице.
-- Смежное — `@docs/framework/extensions/extension-config.md`, `@docs/framework/extensions/create-extension.md`.
+- Не покрывает: параметры сборки и подключение расширения на странице. Смежное: `@docs/framework/extensions/extension-config.md`, `@docs/framework/extensions/create-extension.md`.
 
 ## Как выбрать
 

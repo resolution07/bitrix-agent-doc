@@ -29,8 +29,7 @@ tags: [bitrix, humanresources, performance, optimization, cache, pagination]
 ## Границы
 
 - Покрывает: ограничение выборки структурой, типами, глубиной, пагинацией, набором полей и кешем.
-- Не покрывает: измерение эффекта и диагностику пустых результатов.
-- Смежное — `@docs/modules/humanresources/performance/measurement.md`: измерение эффекта; `@docs/modules/humanresources/performance/diagnostics.md`: диагностика результатов.
+- Не покрывает: измерение эффекта и диагностику пустых результатов. Смежное: `@docs/modules/humanresources/performance/measurement.md`: измерение эффекта; `@docs/modules/humanresources/performance/diagnostics.md`: диагностика результатов.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ tags: [bitrix, crm, items, prepare, context]
 ## Границы
 
 - Покрывает: выбор `entityTypeId`, ID записи, ID пользователя, контекст `Service\Context` и проверки перед запуском.
-- Не покрывает: параметры выборки списка и проверки прав по действиям.
-- Смежное — `@docs/modules/crm/items/get-items.md`: чтение элемента; `@docs/modules/crm/permissions/operation-user.md`: контекст операции.
+- Не покрывает: параметры выборки списка и проверки прав по действиям. Смежное: `@docs/modules/crm/items/get-items.md`: чтение элемента; `@docs/modules/crm/permissions/operation-user.md`: контекст операции.
 
 ## Как выбрать
 

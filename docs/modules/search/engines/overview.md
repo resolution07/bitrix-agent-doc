@@ -18,8 +18,7 @@ tags: [bitrix, search, engines, fulltext, architecture]
 ## Границы
 
 - Покрывает: роль движка, настройку `full_text_engine`, `CSearchFullText::getInstance()` и сохранение API при смене движка.
-- Не покрывает: сравнение движков и различия их API.
-- Смежное — `@docs/modules/search/engines/comparison.md`, `@docs/modules/search/engines/api-differences.md`.
+- Не покрывает: сравнение движков и различия их API. Смежное: `@docs/modules/search/engines/comparison.md`, `@docs/modules/search/engines/api-differences.md`.
 
 ## Параметры
 

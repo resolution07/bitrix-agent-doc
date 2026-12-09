@@ -18,8 +18,7 @@ Vue-компонент доступен через пространство `Vue
 ## Границы
 
 - Покрывает: Vue-компонент `Label` из `ui.system.label.vue` — свойства `value`, `size`, `style`, `icon`, `bordered`.
-- Не покрывает: JS-класс `Label` и его методы, серверную сборку метки.
-- Смежное — `@docs/ui/system/label.md`; работа с Vue 3 — `@docs/advanced/vue/bitrixvue-overview.md`.
+- Не покрывает: JS-класс `Label` и его методы, серверную сборку метки. Смежное: `@docs/ui/system/label.md`; работа с Vue 3 — `@docs/advanced/vue/bitrixvue-overview.md`.
 
 ## Параметры
 

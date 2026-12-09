@@ -14,8 +14,7 @@ tags: [bitrix, ui, timeline, javascript, tasks, scroll]
 ## Границы
 
 - Покрывает: `createItem()`, `addItem()`, `renderItems()`, `insertItem()`, `deleteItem()`, `pinItem()`, `unPinItem()`, `update()`, `updateTasks()`, подгрузку по `onScrollToTheBottom`.
-- Не покрывает: классы отрисовки записей, события ленты и их данные.
-- Смежное — `@docs/ui/data/timeline.md`; типы записей — `@docs/ui/data/timeline-items.md`.
+- Не покрывает: классы отрисовки записей, события ленты и их данные. Смежное: `@docs/ui/data/timeline.md`; типы записей — `@docs/ui/data/timeline-items.md`.
 
 ## Как выбрать
 

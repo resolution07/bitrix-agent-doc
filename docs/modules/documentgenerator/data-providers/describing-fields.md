@@ -27,8 +27,7 @@ tags: [bitrix, documentgenerator, dataprovider, getfields, value, provider]
 ## Границы
 
 - Покрывает: ключи `TITLE`, `VALUE`, `TYPE`, `FORMAT`, `PROVIDER`, `OPTIONS`, `REQUIRED`, `HIDE_ROW` массива `getFields()`.
-- Не покрывает: вложенные и множественные провайдеры и классы `Value`.
-- Смежное — `@docs/modules/documentgenerator/data-providers/provider-tree.md`; `@docs/modules/documentgenerator/templates/typed-values.md`.
+- Не покрывает: вложенные и множественные провайдеры и классы `Value`. Смежное: `@docs/modules/documentgenerator/data-providers/provider-tree.md`; `@docs/modules/documentgenerator/templates/typed-values.md`.
 
 ## Как выбрать
 

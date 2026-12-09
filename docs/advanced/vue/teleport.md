@@ -20,8 +20,7 @@ tags: [bitrix, vue, teleport, modal, dom, frontend]
 ## Границы
 
 - Покрывает: компонент `<teleport>`, атрибут `to`, `:disabled`, `v-if` и сохранение логической связи содержимого с компонентом.
-- Не покрывает: общую структуру компонентов и монтирование приложения.
-- Смежное — `@docs/advanced/vue/create-app-and-controller.md`; компоненты — `@docs/advanced/vue/components.md`.
+- Не покрывает: общую структуру компонентов и монтирование приложения. Смежное: `@docs/advanced/vue/create-app-and-controller.md`; компоненты — `@docs/advanced/vue/components.md`.
 
 ## Параметры
 

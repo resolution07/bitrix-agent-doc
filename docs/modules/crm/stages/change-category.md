@@ -24,8 +24,7 @@ tags: [bitrix, crm, stages, category, move]
 ## Границы
 
 - Покрывает: перенос элемента между направлениями через `setCategoryId()` и `setStageId()` одной операцией, подбор стадии по семантике.
-- Не покрывает: переход внутри направления и чтение доступных направлений.
-- Смежное — `@docs/modules/crm/stages/change-stage.md`; `@docs/modules/crm/stages/read-categories.md`.
+- Не покрывает: переход внутри направления и чтение доступных направлений. Смежное: `@docs/modules/crm/stages/change-stage.md`; `@docs/modules/crm/stages/read-categories.md`.
 
 ## Как выбрать
 

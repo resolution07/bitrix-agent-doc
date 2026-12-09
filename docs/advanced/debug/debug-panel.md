@@ -16,8 +16,7 @@ tags: [bitrix, debug, performance, sql, cache]
 ## Границы
 
 - Покрывает: кнопку Отладка в панели администрирования и режимы — суммарная статистика, SQL-запросы, кеш, включаемые области, время исполнения страницы.
-- Не покрывает: программное отслеживание запросов через `SqlTracker`, запись отладочных данных в лог.
-- Смежное — `@docs/advanced/debug/sql-tracker.md`, `@docs/database/sql-tracker.md`, `@docs/performance/caching/overview.md`.
+- Не покрывает: программное отслеживание запросов через `SqlTracker`, запись отладочных данных в лог. Смежное: `@docs/database/sql-tracker.md`, `@docs/database/sql-tracker.md`, `@docs/performance/caching/overview.md`.
 
 ## Параметры
 
@@ -46,6 +45,5 @@ tags: [bitrix, debug, performance, sql, cache]
 
 ## Связанные разделы
 
-- @docs/advanced/debug/sql-tracker.md — программное отслеживание SQL-запросов.
-- @docs/database/sql-tracker.md — отладка запросов к базе данных.
+- @docs/database/sql-tracker.md — программное отслеживание SQL-запросов.
 - @docs/performance/caching/overview.md — кеширование и его диагностика.

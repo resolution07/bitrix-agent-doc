@@ -31,8 +31,7 @@ Loc::loadMessages(__FILE__);
 ## Границы
 
 - Покрывает: класс-наследник `CBitrixComponent`, `executeComponent()`, `Loc::loadMessages(__FILE__)`, `startResultCache()`, `includeComponentTemplate()` и `includeComponentClass()`.
-- Не покрывает: структуру папки компонента и полный список правил проектирования.
-- Смежное — `@docs/framework/components/component-structure.md` — структура папки; `@docs/framework/components/component-conventions.md` — правила компонента.
+- Не покрывает: структуру папки компонента и полный список правил проектирования. Смежное: `@docs/framework/components/component-structure.md` — структура папки; `@docs/framework/components/component-conventions.md` — правила компонента.
 
 ## Как выбрать
 

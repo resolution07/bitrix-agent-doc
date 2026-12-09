@@ -22,8 +22,7 @@ tags: [bitrix, d7, storage, persistentstorage, ttl, service-locator]
 ## Границы
 
 - Покрывает: `PersistentStorageInterface`, `set()`, `get()`, `delete()`, пакетные методы, формат ключей и TTL.
-- Не покрывает: отложенную запись и общую архитектуру хранилищ.
-- Смежное — `@docs/framework/storage/deferred-storage.md`; `@docs/framework/storage/storage-overview.md`.
+- Не покрывает: отложенную запись и общую архитектуру хранилищ. Смежное: `@docs/framework/storage/deferred-storage.md`; `@docs/framework/storage/storage-overview.md`.
 
 ## Как выбрать
 

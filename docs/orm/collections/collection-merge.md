@@ -26,8 +26,7 @@ tags: [bitrix, d7, orm, collection, merge]
 ## Границы
 
 - Покрывает: `merge()` коллекций, проверку класса, `ArgumentException` для чужой коллекции и необходимость `save()`.
-- Не покрывает: добавление и удаление объектов, сохранение коллекции.
-- Смежное — `@docs/orm/collections/collection-modify.md`, `@docs/orm/collections/collection-save.md`.
+- Не покрывает: добавление и удаление объектов, сохранение коллекции. Смежное: `@docs/orm/collections/collection-modify.md`, `@docs/orm/collections/collection-save.md`.
 
 ## Как выбрать
 

@@ -25,8 +25,7 @@ Apart) защищает сайт от действий роботов: авто�
 ## Границы
 
 - Покрывает: включение CAPTCHA, библиотеки FreeType и GD, параметры изображения, настройки модулей, компонентов и групп пользователей.
-- Не покрывает: использование CAPTCHA в собственном коде, двухэтапную авторизацию.
-- Смежное — `@docs/security/captcha-custom-forms.md`; стандартный уровень — `@docs/security/proactive-security-standard-level.md`.
+- Не покрывает: использование CAPTCHA в собственном коде, двухэтапную авторизацию. Смежное: `@docs/security/captcha-custom-forms.md`; стандартный уровень — `@docs/security/proactive-security-standard-level.md`.
 
 ## Как выбрать
 

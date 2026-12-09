@@ -18,8 +18,7 @@ tags: [bitrix, ui, popup, parameters, javascript]
 ## Границы
 
 - Покрывает: параметры `Popup` — `width`, `height`, `resizable`, `targetContainer`, `disableScroll`, `closeIcon`, `overlay`, `angle`, `animation`, `padding`, `darkMode`.
-- Не покрывает: создание окна, методы и события, выпадающее меню.
-- Смежное — `@docs/ui/main/popup-create.md` — создание окна; `@docs/ui/main/popup-manage.md` — методы окна.
+- Не покрывает: создание окна, методы и события, выпадающее меню. Смежное: `@docs/ui/main/popup-create.md` — создание окна; `@docs/ui/main/popup-manage.md` — методы окна.
 
 ## Как выбрать
 

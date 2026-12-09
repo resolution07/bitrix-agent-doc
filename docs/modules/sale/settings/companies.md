@@ -16,8 +16,7 @@ tags: [bitrix, sale, settings, company, restrictions, payments]
 ## Границы
 
 - Покрывает: `CompanyTable::add()`, поля `NAME`, `CODE`, `ACTIVE`, `ADDRESS` и `Services\Company\Manager::getAvailableCompanyIdByEntity()`.
-- Не покрывает: подбор кассы и правила доступности платежных систем.
-- Смежное — `@docs/modules/sale/payments/company-and-cashbox.md`, `@docs/modules/sale/settings/overview.md`.
+- Не покрывает: подбор кассы и правила доступности платежных систем. Смежное: `@docs/modules/sale/payments/company-and-cashbox.md`, `@docs/modules/sale/settings/overview.md`.
 
 ## Как выбрать
 

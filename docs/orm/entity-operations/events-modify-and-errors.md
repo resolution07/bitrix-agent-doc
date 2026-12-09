@@ -28,8 +28,7 @@ tags: [bitrix, d7, orm, events, modifyfields, validation]
 ## Границы
 
 - Покрывает: `modifyFields()`, `unsetFields()`, `addError()` с `EntityError` и `FieldError`, обязательный возврат `EventResult`.
-- Не покрывает: регистрацию обработчиков и список событий.
-- Смежное — `@docs/orm/entity-operations/events-and-handlers.md`.
+- Не покрывает: регистрацию обработчиков и список событий. Смежное: `@docs/orm/entity-operations/events-and-handlers.md`.
 
 ## Как выбрать
 

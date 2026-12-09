@@ -27,8 +27,7 @@ tags: [bitrix, stepper, state, d7, background-jobs]
 ## Границы
 
 - Покрывает: массив `$option` с `steps`, `count` и `last_processed_id`, ограничения на объем состояния, порционную обработку через `calculateTotalItems()` и `processNextBatch()`.
-- Не покрывает: создание класса-итератора и его запуск.
-- Смежное — `@docs/advanced/stepper/what-is-stepper.md`; запуск — `@docs/advanced/stepper/running-stepper.md`.
+- Не покрывает: создание класса-итератора и его запуск. Смежное: `@docs/advanced/stepper/what-is-stepper.md`; запуск — `@docs/advanced/stepper/running-stepper.md`.
 
 ## Параметры
 

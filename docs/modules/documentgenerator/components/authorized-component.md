@@ -37,8 +37,7 @@ tags: [bitrix, documentgenerator, components, custom, view, permissions]
 ## Границы
 
 - Покрывает: собственный компонент в `/local/components/`: `canViewDocuments()`, `hasAccess()`, `getFile(false)`, ключи `DOWNLOAD_URL`, `PDF_URL`, `IMAGE_URL`, `PRINT_URL`.
-- Не покрывает: выбор способа встраивания и управление публичной ссылкой.
-- Смежное — `@docs/modules/documentgenerator/components/embedding.md`; `@docs/modules/documentgenerator/files/get-file.md`.
+- Не покрывает: выбор способа встраивания и управление публичной ссылкой. Смежное: `@docs/modules/documentgenerator/components/embedding.md`; `@docs/modules/documentgenerator/files/get-file.md`.
 
 ## Параметры
 

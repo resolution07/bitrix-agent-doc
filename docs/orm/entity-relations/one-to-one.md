@@ -27,8 +27,7 @@ tags: [bitrix, d7, orm, relations, one-to-one, reference]
 ## Границы
 
 - Покрывает: связь 1:1 через два поля `Reference`, обратное условие `Join::on('this.ID', 'ref.COVER_ID')` и уникальное ограничение на `my_book.COVER_ID`.
-- Не покрывает: связь 1:N и параметры самого поля `Reference`.
-- Смежное — `@docs/orm/entity-relations/reference-relation.md` — параметры `Reference`; `@docs/orm/entity-relations/one-to-many.md` — отличие от 1:N.
+- Не покрывает: связь 1:N и параметры самого поля `Reference`. Смежное: `@docs/orm/entity-relations/reference-relation.md` — параметры `Reference`; `@docs/orm/entity-relations/one-to-many.md` — отличие от 1:N.
 
 ## Как выбрать
 

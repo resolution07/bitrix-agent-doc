@@ -22,8 +22,7 @@ tags: [bitrix, console, make, generators, scaffolding]
 ## Границы
 
 - Покрывает: команды `make:component`, `make:controller`, `make:tablet`, `make:agent`, `make:entity`, `make:event`, `make:message`, `make:module`, `make:request`, `make:service` и опции генерации.
-- Не покрывает: собственную консольную команду и структуру созданного компонента.
-- Смежное — `@docs/framework/console-commands/custom-commands.md` — своя команда; `@docs/framework/components/component-structure.md` — структура.
+- Не покрывает: собственную консольную команду и структуру созданного компонента. Смежное: `@docs/framework/console-commands/custom-commands.md` — своя команда; `@docs/framework/components/component-structure.md` — структура.
 
 ## Как выбрать
 

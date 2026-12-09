@@ -20,8 +20,7 @@ tags: [bitrix, breadcrumbs, navigation, section, addchainitem]
 ## Границы
 
 - Покрывает: источники пунктов цепочки — `$sSectionName` в `.section.php`, `AddChainItem()` и параметры *Включать инфоблок/раздел/элемент в цепочку навигации*.
-- Не покрывает: методы вывода цепочки и управление готовыми пунктами.
-- Смежное — `@docs/cms-basics/breadcrumbs/output-and-appearance.md`; типовые ошибки — `@docs/cms-basics/breadcrumbs/manage-and-troubleshooting.md`.
+- Не покрывает: методы вывода цепочки и управление готовыми пунктами. Смежное: `@docs/cms-basics/breadcrumbs/output-and-appearance.md`; типовые ошибки — `@docs/cms-basics/breadcrumbs/manage-and-troubleshooting.md`.
 
 ## Параметры
 

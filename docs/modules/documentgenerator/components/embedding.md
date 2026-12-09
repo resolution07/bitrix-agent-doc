@@ -35,8 +35,7 @@ tags: [bitrix, documentgenerator, components, embedding, publicurl, interface]
 ## Границы
 
 - Покрывает: публичную ссылку `enablePublicUrl()` и `getPublicUrl()`, собственный компонент и действие в другом модуле.
-- Не покрывает: реализацию компонента и детальные проверки доступа к документам.
-- Смежное — `@docs/modules/documentgenerator/components/authorized-component.md`; `@docs/modules/documentgenerator/files/public-links.md`.
+- Не покрывает: реализацию компонента и детальные проверки доступа к документам. Смежное: `@docs/modules/documentgenerator/components/authorized-component.md`; `@docs/modules/documentgenerator/files/public-links.md`.
 
 ## Как выбрать
 

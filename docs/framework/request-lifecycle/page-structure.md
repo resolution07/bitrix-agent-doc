@@ -24,8 +24,7 @@ AJAX-контроллеры вызываются через `/bitrix/services/ma
 ## Границы
 
 - Покрывает: путь HTTP-запроса — физические файлы, `urlrewrite.php`, `routing_index.php`, AJAX-точку `ajax.php`, три части страницы.
-- Не покрывает: события и порядок шагов пролога и эпилога.
-- Смежное — `@docs/framework/request-lifecycle/prolog-before.md`, `@docs/framework/request-lifecycle/prolog-after.md`.
+- Не покрывает: события и порядок шагов пролога и эпилога. Смежное: `@docs/framework/request-lifecycle/prolog-before.md`, `@docs/framework/request-lifecycle/prolog-after.md`.
 
 ## Как выбрать
 

@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, dialog, events, javascript]
 ## Границы
 
 - Покрывает: события `Dialog` — `onBeforeSearch`, `onLoad`, `onShow`, `Item:*`, `Tab:*`, `Search:onItemCreateAsync`, `Entity:onError`.
-- Не покрывает: события `TagSelector` и методы диалога.
-- Смежное — `@docs/ui/entity-selector/dialog.md`: создание диалога.
-- Смежное — `@docs/ui/entity-selector/dialog-search.md`: поиск и создание элемента.
+- Не покрывает: события `TagSelector` и методы диалога. Смежное: `@docs/ui/entity-selector/dialog.md`: создание диалога; `@docs/ui/entity-selector/dialog-search.md`: поиск и создание элемента.
 
 ## Как выбрать
 

@@ -25,8 +25,7 @@ tags: [bitrix, d7, orm, collection, fill, fieldtypemask]
 ## Границы
 
 - Покрывает: `fill()` коллекции с именем поля, массивом имён и масками `FieldTypeMask`, возврат результата одного поля.
-- Не покрывает: восстановление коллекции через `wakeUp()`, значения полей через `get*List()`.
-- Смежное — `@docs/orm/collections/collection-wakeup.md`, `@docs/orm/collections/collection-values.md`.
+- Не покрывает: восстановление коллекции через `wakeUp()`, значения полей через `get*List()`. Смежное: `@docs/orm/collections/collection-wakeup.md`, `@docs/orm/collections/collection-values.md`.
 
 ## Как выбрать
 

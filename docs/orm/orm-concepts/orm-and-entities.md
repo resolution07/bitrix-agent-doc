@@ -24,8 +24,7 @@ ORM (Object-Relational Mapping) — это технология, которая 
 ## Границы
 
 - Покрывает: концепцию ORM, сущность как таблицу, поля как колонки и схему каталога книг `Book`.
-- Не покрывает: описание класса `BookTable` и выборку данных через `getList()`.
-- Смежное — `@docs/orm/orm-concepts/entity-class-and-map.md` — класс сущности и `getMap()`; `@docs/orm/querying-data/getlist-basics.md` — выборка через `getList()`.
+- Не покрывает: описание класса `BookTable` и выборку данных через `getList()`. Смежное: `@docs/orm/orm-concepts/entity-class-and-map.md` — класс сущности и `getMap()`; `@docs/orm/querying-data/getlist-basics.md` — выборка через `getList()`.
 
 ## Параметры
 
@@ -84,5 +83,4 @@ Book
 ## Связанные разделы
 
 - @docs/orm/orm-concepts/entity-class-and-map.md — класс сущности и `getMap()`.
-- @docs/orm/orm-concepts/entity-class-and-map.md — полная модель `BookTable`.
 - @docs/orm/querying-data/getlist-basics.md — выборка данных через `getList()`.

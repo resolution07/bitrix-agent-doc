@@ -16,8 +16,7 @@ tags: [bitrix, sale, delivery, profiles, parent, service]
 ## Границы
 
 - Покрывает: `PARENT_ID`, `PROFILE_ID`, `canHasProfiles()`, `getProfilesList()`, `getChildrenClassNames()`, `createProfileObject()`.
-- Не покрывает: настройки службы и расчет стоимости.
-- Смежное — `@docs/modules/sale/delivery/custom-service.md`: родительская служба доставки; `@docs/modules/sale/delivery/service-config.md`: настройки службы.
+- Не покрывает: настройки службы и расчет стоимости. Смежное: `@docs/modules/sale/delivery/custom-service.md`: родительская служба доставки; `@docs/modules/sale/delivery/service-config.md`: настройки службы.
 
 ## Как выбрать
 

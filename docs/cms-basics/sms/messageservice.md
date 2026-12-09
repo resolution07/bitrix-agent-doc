@@ -20,8 +20,7 @@ tags: [bitrix, sms, messageservice, smsmanager, providers]
 ## Границы
 
 - Покрывает: модуль `messageservice`, `SmsManager`, провайдеров `Sms\`, `createMessage()`, `send()`, `sendDirectly()`, `getMessageStatus()`, событие `OnMessageSuccessfullySent`.
-- Не покрывает: класс `\Bitrix\Main\Sms\Event` и шаблоны СМС-событий.
-- Смежное — `@docs/cms-basics/sms/event-class.md`, `@docs/cms-basics/sms/overview.md`.
+- Не покрывает: класс `\Bitrix\Main\Sms\Event` и шаблоны СМС-событий. Смежное: `@docs/cms-basics/sms/event-class.md`, `@docs/cms-basics/sms/overview.md`.
 
 ## Как выбрать
 

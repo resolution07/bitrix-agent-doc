@@ -16,8 +16,7 @@ tags: [bitrix, search, lifecycle, index, consistency]
 ## Границы
 
 - Покрывает: этапы подготовки, индексации, запроса и вывода, ключ `MODULE_ID` и `ITEM_ID`, действия при изменениях объекта.
-- Не покрывает: варианты переиндексации и проверку результата.
-- Смежное — `@docs/modules/search/architecture/reindexing-options.md`, `@docs/modules/search/maintenance/verify-results.md`.
+- Не покрывает: варианты переиндексации и проверку результата. Смежное: `@docs/modules/search/architecture/reindexing-options.md`, `@docs/modules/search/maintenance/verify-results.md`.
 
 ## Как выбрать
 

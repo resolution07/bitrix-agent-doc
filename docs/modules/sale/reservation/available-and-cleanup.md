@@ -16,8 +16,7 @@ tags: [bitrix, sale, reservation, unreserve, available, cleanup]
 ## Границы
 
 - Покрывает: `Shipment::tryUnreserve()`, `ReserveQuantity::delete()`, `BasketReservationService`, `AvailableQuantityCalculator` и `ReservedProductCleaner::execute()`.
-- Не покрывает: создание резерва и списание товара при отгрузке.
-- Смежное — `@docs/modules/sale/reservation/reserve.md`, `@docs/modules/sale/reservation/deduct.md`.
+- Не покрывает: создание резерва и списание товара при отгрузке. Смежное: `@docs/modules/sale/reservation/reserve.md`, `@docs/modules/sale/reservation/deduct.md`.
 
 ## Как выбрать
 

@@ -14,8 +14,7 @@ tags: [bitrix, ui, forms, validation, error, css]
 ## Границы
 
 - Покрывает: показ ошибки через модификатор `--error`, класс `ui-ctl-label-text-error`, `ui-ctl-warning` на контейнере и `ui-ctl-success`.
-- Не покрывает: цвета и отключенные состояния поля, сборку поля и контейнера.
-- Смежное — `@docs/ui/forms/forms-layout.md`, `@docs/ui/forms/forms-appearance.md`.
+- Не покрывает: цвета и отключенные состояния поля, сборку поля и контейнера. Смежное: `@docs/ui/forms/forms-layout.md`, `@docs/ui/forms/forms-appearance.md`.
 
 ## Как выбрать
 

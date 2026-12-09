@@ -17,8 +17,7 @@ tags: [bitrix, database, postgresql, migration, cli, mysqldump]
 ## Границы
 
 - Покрывает: ручную миграцию из консоли — `mysqldump`, `mysql_to_pgsql.php`, `install_add.sql`, правку `.settings.php` и удаление неподдерживаемых модулей.
-- Не покрывает: подготовку к миграции и пошаговый мастер.
-- Смежное — `@docs/database/postgresql/migration.md`, `@docs/database/postgresql/migration-wizard.md`.
+- Не покрывает: подготовку к миграции и пошаговый мастер. Смежное: `@docs/database/postgresql/migration.md`, `@docs/database/postgresql/migration-wizard.md`.
 
 ## Как выбрать
 

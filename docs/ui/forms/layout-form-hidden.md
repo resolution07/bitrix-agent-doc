@@ -20,8 +20,7 @@ tags: [bitrix, ui, layout-form, javascript, form, events]
 ## Границы
 
 - Покрывает: класс `LayoutForm` из `ui.layout-form`, разметку `data-form-row-hidden` и `ui-form-row-hidden`, параметр `container`, событие `onToggle`.
-- Не покрывает: каркас формы и строки, сборку полей `ui.forms`.
-- Смежное — `@docs/ui/forms/layout-form.md`, `@docs/ui/forms/layout-form-rows.md`.
+- Не покрывает: каркас формы и строки, сборку полей `ui.forms`. Смежное: `@docs/ui/forms/layout-form.md`, `@docs/ui/forms/layout-form-rows.md`.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, search, engines, api, limitations]
 ## Границы
 
 - Покрывает: различия Bitrix, MySQL, PostgreSQL, Sphinx и OpenSearch — сортировку, `TITLE_RANK`, фильтр `URL`, `OnSearchPrepareFilter`, `ChangeSite()`.
-- Не покрывает: выбор движка и синтаксис фильтра области поиска.
-- Смежное — `@docs/modules/search/engines/comparison.md`, `@docs/modules/search/search/search-scope.md`.
+- Не покрывает: выбор движка и синтаксис фильтра области поиска. Смежное: `@docs/modules/search/engines/comparison.md`, `@docs/modules/search/search/search-scope.md`.
 
 ## Как выбрать
 

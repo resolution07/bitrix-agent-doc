@@ -26,8 +26,7 @@ tags: [bitrix, d7, orm, relations, reference, fetch, alias]
 ## Границы
 
 - Покрывает: имена полей связи в `fetch()`, автоматические длинные имена и алиасы вида `'PUB_' => 'PUBLISHER'` в `select`.
-- Не покрывает: чтение связи объектом и общие параметры `select`.
-- Смежное — `@docs/orm/entity-relations/reference-read-write.md` — чтение связи объектом; `@docs/orm/querying-data/select-and-filter.md` — параметры `select`.
+- Не покрывает: чтение связи объектом и общие параметры `select`. Смежное: `@docs/orm/entity-relations/reference-read-write.md` — чтение связи объектом; `@docs/orm/querying-data/select-and-filter.md` — параметры `select`.
 
 ## Как выбрать
 

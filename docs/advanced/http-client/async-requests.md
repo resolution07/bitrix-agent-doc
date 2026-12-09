@@ -18,8 +18,7 @@ tags: [bitrix, httpclient, async, promise, http, d7]
 ## Границы
 
 - Покрывает: `sendAsyncRequest()`, объект `Promise` — `wait()`, `then()`, `getRequest()`, порядок ответов и выполнение очереди в фоне.
-- Не покрывает: синхронные запросы PSR-18 и legacy-методы, прокси и события клиента.
-- Смежное — `@docs/advanced/http-client/psr18-mode.md`, `@docs/advanced/http-client/transport-and-events.md`.
+- Не покрывает: синхронные запросы PSR-18 и legacy-методы, прокси и события клиента. Смежное: `@docs/advanced/http-client/psr18-mode.md`, `@docs/advanced/http-client/transport-and-events.md`.
 
 ## Как выбрать
 

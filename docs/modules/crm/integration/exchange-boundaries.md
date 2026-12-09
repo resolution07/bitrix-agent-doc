@@ -18,8 +18,7 @@ tags: [bitrix, crm, integration, sync, ownership]
 ## Границы
 
 - Покрывает: владельца каждого поля, направления обмена, правило конфликта и данные вне сценария обмена.
-- Не покрывает: формат порции и настройки интеграции, импорт контакта и сделки.
-- Смежное — `@docs/modules/crm/integration/contract-and-settings.md`: контракт и настройки; `@docs/modules/crm/integration/import-contact-deal.md`: импорт записей.
+- Не покрывает: формат порции и настройки интеграции, импорт контакта и сделки. Смежное: `@docs/modules/crm/integration/contract-and-settings.md`: контракт и настройки; `@docs/modules/crm/integration/import-contact-deal.md`: импорт записей.
 
 ## Как выбрать
 

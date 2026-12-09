@@ -14,8 +14,7 @@ tags: [bitrix, performance, composite, headers, http-304, ajax]
 ## Границы
 
 - Покрывает: заголовок `X-Bitrix-Composite` и его значения, условия ответа `304 Not Modified`, событие `onFrameDataRequestFail`.
-- Не покрывает: лог отладки с типами событий и сброс композитного кеша.
-- Смежное — `@docs/performance/composite/debugging.md`, `@docs/performance/composite/dynamic-areas.md`.
+- Не покрывает: лог отладки с типами событий и сброс композитного кеша. Смежное: `@docs/performance/composite/debugging.md`, `@docs/performance/composite/dynamic-areas.md`.
 
 ## Параметры
 

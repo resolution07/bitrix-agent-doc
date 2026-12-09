@@ -14,8 +14,7 @@ tags: [bitrix, ui, entity-catalog, javascript, popup, events]
 ## Границы
 
 - Покрывает: `popupOptions`, `title` и `customTitleBar`, `getPopup()`, `setGroups()`, `setItems()`, `updateItemById()`, `updateGroupCounter()`, `selectGroup()`, `close()`.
-- Не покрывает: слоты и состояние каталога, поля групп и элементов.
-- Смежное — `@docs/ui/data/entity-catalog.md`; слоты — `@docs/ui/data/entity-catalog-slots.md`.
+- Не покрывает: слоты и состояние каталога, поля групп и элементов. Смежное: `@docs/ui/data/entity-catalog.md`; слоты — `@docs/ui/data/entity-catalog-slots.md`.
 
 ## Как выбрать
 

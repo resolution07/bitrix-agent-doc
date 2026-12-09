@@ -26,8 +26,7 @@ tags: [bitrix, humanresources, builders, hierarchy, depthlevel, direction]
 ## Границы
 
 - Покрывает: обход иерархии в `NodeDataBuilder` через `idFilter`, `direction` и `depthLevel`.
-- Не покрывает: обход через `NodeService` и сортировку полученной ветви.
-- Смежное — `@docs/modules/humanresources/nodes/hierarchy.md`: обход через сервис; `@docs/modules/humanresources/builders/sort-and-cache.md`: сортировка ветви.
+- Не покрывает: обход через `NodeService` и сортировку полученной ветви. Смежное: `@docs/modules/humanresources/nodes/hierarchy.md`: обход через сервис; `@docs/modules/humanresources/builders/sort-and-cache.md`: сортировка ветви.
 
 ## Как выбрать
 

@@ -14,8 +14,7 @@ tags: [bitrix, get-started, customization, events, agents, rest-api, asset]
 ## Границы
 
 - Покрывает: no-code и low-code, REST API, события, агенты, пользовательские поля, `Asset`, компоненты и модули.
-- Не покрывает: правила безопасной кастомизации и устройство компонента.
-- Смежное — `@docs/get-started/customization/principles.md`; `@docs/get-started/components/structure-and-description.md`.
+- Не покрывает: правила безопасной кастомизации и устройство компонента. Смежное: `@docs/get-started/customization/principles.md`; `@docs/get-started/components/structure-and-description.md`.
 
 ## Как выбрать
 

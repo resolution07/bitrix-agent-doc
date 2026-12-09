@@ -14,8 +14,7 @@ tags: [bitrix, ui, forms, file, checkbox, css]
 ## Границы
 
 - Покрывает: поле файла на `label` (`ui-ctl-file-link`, `ui-ctl-file-btn`, `ui-ctl-file-drop`), флажки и переключатели, плитки selector, составное поле `ui-ctl__combined-input`.
-- Не покрывает: списки, `textarea` и поля даты, показ ошибки и успешной проверки.
-- Смежное — `@docs/ui/forms/forms-select-textarea.md`, `@docs/ui/forms/forms-errors.md`.
+- Не покрывает: списки, `textarea` и поля даты, показ ошибки и успешной проверки. Смежное: `@docs/ui/forms/forms-select-textarea.md`, `@docs/ui/forms/forms-errors.md`.
 
 ## Как выбрать
 

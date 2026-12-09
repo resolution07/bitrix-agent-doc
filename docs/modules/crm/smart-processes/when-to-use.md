@@ -23,8 +23,7 @@ tags: [bitrix, crm, smart-process, design, limits]
 ## Границы
 
 - Покрывает: выбор между смарт-процессом, направлением сделки, пользовательским полем, ORM-таблицей и highload-блоком, проверку лимита.
-- Не покрывает: создание типа и различие его идентификаторов.
-- Смежное — `@docs/modules/crm/smart-processes/type-vs-item.md`; `@docs/modules/crm/fields/custom-fields.md`.
+- Не покрывает: создание типа и различие его идентификаторов. Смежное: `@docs/modules/crm/smart-processes/type-vs-item.md`; `@docs/modules/crm/fields/custom-fields.md`.
 
 ## Как выбрать
 

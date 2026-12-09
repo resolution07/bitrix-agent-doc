@@ -22,8 +22,7 @@ tags: [bitrix, validation, validatable, elementstype, arrays, dto]
 ## Границы
 
 - Покрывает: `#[Validatable]`, `#[Validatable(iterable: true)]`, `#[ElementsType]`, `Type`, DTO для элементов массива.
-- Не покрывает: базовое применение `ValidationService` и список готовых правил.
-- Смежное — `@docs/framework/validation/validation-basics.md`; `@docs/framework/controllers/request-dto.md`.
+- Не покрывает: базовое применение `ValidationService` и список готовых правил. Смежное: `@docs/framework/validation/validation-basics.md`; `@docs/framework/controllers/request-dto.md`.
 
 ## Как выбрать
 

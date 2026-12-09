@@ -14,8 +14,7 @@ tags: [bitrix, ui, layout-form, forms, css, section]
 ## Границы
 
 - Покрывает: модификаторы `ui-form-line`, `ui-form-row-line`, `ui-form-row-middle`, секцию `ui-form-section`, группу `ui-form-row-group`, ряд `ui-form-row-inline`, `ui-form-link`.
-- Не покрывает: каркас формы и раскрытие блока по флажку, сборку полей `ui.forms`.
-- Смежное — `@docs/ui/forms/layout-form.md`, `@docs/ui/forms/layout-form-hidden.md`.
+- Не покрывает: каркас формы и раскрытие блока по флажку, сборку полей `ui.forms`. Смежное: `@docs/ui/forms/layout-form.md`, `@docs/ui/forms/layout-form-hidden.md`.
 
 ## Как выбрать
 

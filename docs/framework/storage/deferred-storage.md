@@ -22,8 +22,7 @@ tags: [bitrix, d7, storage, deferred, decorator, performance]
 ## Границы
 
 - Покрывает: `DeferredStorageDecorator`, накопление `set()` в памяти, `save()` и `reset($key)`.
-- Не покрывает: гарантированное хранилище и его TTL.
-- Смежное — `@docs/framework/storage/persistent-storage.md`; `@docs/framework/storage/storage-overview.md`.
+- Не покрывает: гарантированное хранилище и его TTL. Смежное: `@docs/framework/storage/persistent-storage.md`; `@docs/framework/storage/storage-overview.md`.
 
 ## Как выбрать
 

@@ -20,8 +20,7 @@ tags: [bitrix, ui, hint, javascript, popup]
 ## Границы
 
 - Покрывает: `BX.UI.Hint.init(context)`, `createNode(text)`, `createInstance(options)` и параметры отдельного менеджера подсказок.
-- Не покрывает: HTML-атрибуты статической разметки, Vue-директиву и компонент подсказки.
-- Смежное — `@docs/ui/controls/hint-markup.md`, `@docs/ui/controls/hint-vue.md`.
+- Не покрывает: HTML-атрибуты статической разметки, Vue-директиву и компонент подсказки. Смежное: `@docs/ui/controls/hint-markup.md`, `@docs/ui/controls/hint-vue.md`.
 
 ## Как выбрать
 

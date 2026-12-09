@@ -18,8 +18,7 @@ tags: [bitrix, sale, location, finder, hierarchy, orm]
 ## Границы
 
 - Покрывает: `LocationTable::getList()`, `Finder::find()`, `TypeTable`, `getPathToNodeByCode()`, `getByCode()`, учет языка названия.
-- Не покрывает: создание местоположения и заполнение свойств заказа.
-- Смежное — `@docs/modules/sale/locations/order-properties.md`: создание и заполнение свойств; `@docs/modules/sale/locations/delivery.md`: ограничения доставки по местоположению.
+- Не покрывает: создание местоположения и заполнение свойств заказа. Смежное: `@docs/modules/sale/locations/order-properties.md`: создание и заполнение свойств; `@docs/modules/sale/locations/delivery.md`: ограничения доставки по местоположению.
 
 ## Как выбрать
 

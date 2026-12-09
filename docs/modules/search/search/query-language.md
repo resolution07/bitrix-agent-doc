@@ -18,8 +18,7 @@ tags: [bitrix, search, query, operators, setoptions]
 ## Границы
 
 - Покрывает: операторы `AND`, `OR`, `NOT`, скобки и кавычки, `SetOptions()` с `NO_WORD_LOGIC` и `ERROR_ON_EMPTY_STEM`, лимит десяти операндов.
-- Не покрывает: морфологию и стоп-слова, коды ошибок анализатора.
-- Смежное — `@docs/modules/search/search/morphology.md`, `@docs/modules/search/search/errors.md`.
+- Не покрывает: морфологию и стоп-слова, коды ошибок анализатора. Смежное: `@docs/modules/search/search/morphology.md`, `@docs/modules/search/search/errors.md`.
 
 ## Как выбрать
 

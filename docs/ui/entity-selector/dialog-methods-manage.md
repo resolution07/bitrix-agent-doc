@@ -14,9 +14,7 @@ tags: [bitrix, ui, entity-selector, dialog, methods, tabs, appearance, javascrip
 ## Границы
 
 - Покрывает: методы `Dialog` для вкладок, типов объектов, заголовка и футера, недавних, связи с `TagSelector`, вида и служебных данных.
-- Не покрывает: управление окном, загрузку данных, элементы и поиск.
-- Смежное — `@docs/ui/entity-selector/dialog-methods.md`: окно, данные и поиск.
-- Смежное — `@docs/ui/entity-selector/dialog-tab-class.md`: методы `Tab`.
+- Не покрывает: управление окном, загрузку данных, элементы и поиск. Смежное: `@docs/ui/entity-selector/dialog-methods.md`: окно, данные и поиск; `@docs/ui/entity-selector/dialog-tab-class.md`: методы `Tab`.
 
 ## Как выбрать
 

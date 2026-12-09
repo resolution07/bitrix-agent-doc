@@ -16,8 +16,7 @@ tags: [bitrix, ui, lottie, animation, javascript, events]
 ## Границы
 
 - Покрывает: объект `AnimationItem` — `play()`, `stop()`, `pause()`, `setSpeed()`, `setDirection()`, `goToAndStop()`, `destroy()` и события.
-- Не покрывает: подключение расширения `ui.lottie` и параметры `loadAnimation()`.
-- Смежное — `@docs/ui/controls/lottie-load.md`.
+- Не покрывает: подключение расширения `ui.lottie` и параметры `loadAnimation()`. Смежное: `@docs/ui/controls/lottie-load.md`.
 
 ## Как выбрать
 

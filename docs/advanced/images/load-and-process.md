@@ -20,8 +20,7 @@ tags: [bitrix, images, imageprocessing, exif, d7]
 ## Границы
 
 - Покрывает: `\Bitrix\Main\File\Image` — создание объекта, `getInfo()` и геттеры `Info`, `getExifData()`, `load()`, `rotate()`, `resize()`, `filter()`, `drawWatermark()`, классы `Rectangle`, `Mask`, `ImageWatermark`.
-- Не покрывает: выбор движка GD2 или Imagick, сохранение результата и `clear()`.
-- Смежное — `@docs/advanced/images/engines.md`, `@docs/advanced/images/save-and-cleanup.md`.
+- Не покрывает: выбор движка GD2 или Imagick, сохранение результата и `clear()`. Смежное: `@docs/advanced/images/engines.md`, `@docs/advanced/images/save-and-cleanup.md`.
 
 ## Как выбрать
 

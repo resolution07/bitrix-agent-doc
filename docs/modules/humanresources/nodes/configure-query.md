@@ -20,8 +20,7 @@ tags: [bitrix, humanresources, nodes, filters, pagination, depthlevel]
 ## Границы
 
 - Покрывает: параметры выборки `NodeService` — `structureId`, `nodeTypes`, `structureAction`, `activeFilter`, `depthLevel`, `limit`, `offset`.
-- Не покрывает: обход иерархии и значения по умолчанию всех методов.
-- Смежное — `@docs/modules/humanresources/nodes/hierarchy.md`: обход родителей и потомков; `@docs/modules/humanresources/overview/defaults.md`: значения по умолчанию.
+- Не покрывает: обход иерархии и значения по умолчанию всех методов. Смежное: `@docs/modules/humanresources/nodes/hierarchy.md`: обход родителей и потомков; `@docs/modules/humanresources/overview/defaults.md`: значения по умолчанию.
 
 ## Как выбрать
 

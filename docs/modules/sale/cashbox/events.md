@@ -16,8 +16,7 @@ tags: [bitrix, sale, cashbox, events, checks, notification]
 ## Границы
 
 - Покрывает: `OnSaleCheckPrepareData`, `OnCheckCollateDocuments`, `OnGetCustomCashboxHandlers`, `OnGetCustomCheckList`, `OnPrintableCheckSend`, `OnCheckPrintError`.
-- Не покрывает: регистрацию собственного обработчика кассы и повтор печати.
-- Смежное — `@docs/modules/sale/cashbox/custom-handler.md`: регистрация обработчика кассы; `@docs/modules/sale/cashbox/checks-create.md`: создание чеков и сопоставление документов.
+- Не покрывает: регистрацию собственного обработчика кассы и повтор печати. Смежное: `@docs/modules/sale/cashbox/custom-handler.md`: регистрация обработчика кассы; `@docs/modules/sale/cashbox/checks-create.md`: создание чеков и сопоставление документов.
 
 ## Как выбрать
 

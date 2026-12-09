@@ -16,8 +16,7 @@ tags: [bitrix, security, trojan-search, malware, quarantine, htaccess]
 ## Границы
 
 - Покрывает: поиск вредоносного кода, оценку угрозы, карантин, проверку операционной системы и файлов `.htaccess`.
-- Не покрывает: сканер настроек и веб-антивирус.
-- Смежное — `@docs/security/security-scanner.md`; веб-антивирус — `@docs/security/proactive-security-enhanced-level.md`.
+- Не покрывает: сканер настроек и веб-антивирус. Смежное: `@docs/security/security-scanner.md`; веб-антивирус — `@docs/security/proactive-security-enhanced-level.md`.
 
 ## Как выбрать
 

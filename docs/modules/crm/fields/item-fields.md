@@ -16,8 +16,7 @@ tags: [bitrix, crm, fields, collection, factory]
 ## Границы
 
 - Покрывает: `getFieldsCollection()`, `getFieldsInfo()`, объект `Field` и его методы.
-- Не покрывает: обязательные поля конкретной операции и подготовку значений к записи.
-- Смежное — `@docs/modules/crm/fields/required-fields.md`: обязательные поля; `@docs/modules/crm/fields/custom-fields.md`: создание пользовательского поля.
+- Не покрывает: обязательные поля конкретной операции и подготовку значений к записи. Смежное: `@docs/modules/crm/fields/required-fields.md`: обязательные поля; `@docs/modules/crm/fields/custom-fields.md`: создание пользовательского поля.
 
 ## Как выбрать
 

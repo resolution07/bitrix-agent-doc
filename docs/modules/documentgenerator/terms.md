@@ -41,8 +41,7 @@ tags: [bitrix, documentgenerator, terms, template, dataprovider, document]
 ## Границы
 
 - Покрывает: термины шаблона, тела, поля, плейсхолдера, провайдера данных, значения, документа и хранилища.
-- Не покрывает: модель генерации и дерево провайдеров.
-- Смежное — `@docs/modules/documentgenerator/templates/template-model.md`; `@docs/modules/documentgenerator/data-providers/provider-tree.md`.
+- Не покрывает: модель генерации и дерево провайдеров. Смежное: `@docs/modules/documentgenerator/templates/template-model.md`; `@docs/modules/documentgenerator/data-providers/provider-tree.md`.
 
 ## Параметры
 

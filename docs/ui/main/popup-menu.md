@@ -18,8 +18,7 @@ tags: [bitrix, ui, popup, menu, javascript]
 ## Границы
 
 - Покрывает: класс `Menu` из `main.popup`, `bindElement`, `items`, поля пункта `text`, `onclick`, `href`, `disabled`, `delimiter`, вложенные `items` и значения по умолчанию.
-- Не покрывает: методы меню и `MenuItem`, окно `Popup`.
-- Смежное — `@docs/ui/main/popup-menu-manage.md` — методы меню; `@docs/ui/main/popup-create.md` — окно.
+- Не покрывает: методы меню и `MenuItem`, окно `Popup`. Смежное: `@docs/ui/main/popup-menu-manage.md` — методы меню; `@docs/ui/main/popup-create.md` — окно.
 
 ## Как выбрать
 

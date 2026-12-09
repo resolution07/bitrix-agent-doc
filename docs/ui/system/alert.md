@@ -18,8 +18,7 @@ tags: [bitrix, ui, alert, javascript, system]
 ## Границы
 
 - Покрывает: `Alert` и `AlertDesign` — `content`, `design`, `leftImage`, `hasCloseButton`, `events.closeButtonClick` и значения `tinted`, `tintedSuccess`, `tintedWarning`, `tintedAlert`.
-- Не покрывает: методы `render()` и `destroy()`, закрытие алерта и Vue-версию.
-- Смежное — `@docs/ui/system/alert-control.md`; короткие уведомления — `@docs/ui/notifications/notification-manager.md`.
+- Не покрывает: методы `render()` и `destroy()`, закрытие алерта и Vue-версию. Смежное: `@docs/ui/system/alert-control.md`; короткие уведомления — `@docs/ui/notifications/notification-manager.md`.
 
 ## Как выбрать
 

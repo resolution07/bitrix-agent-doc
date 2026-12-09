@@ -27,8 +27,7 @@ tags: [bitrix, d7, orm, collection, fetchcollection]
 ## Границы
 
 - Покрывает: `fetchCollection()`, сгенерированный класс `EO_Book_Collection` и привязку своего класса через `getCollectionClass()`.
-- Не покрывает: перебор коллекции, генерацию классов `EO_*`.
-- Смежное — `@docs/orm/collections/collections-overview.md`, `@docs/orm/annotations/generated-entity-classes.md`.
+- Не покрывает: перебор коллекции, генерацию классов `EO_*`. Смежное: `@docs/orm/collections/collections-overview.md`, `@docs/orm/annotations/generated-entity-classes.md`.
 
 ## Как выбрать
 

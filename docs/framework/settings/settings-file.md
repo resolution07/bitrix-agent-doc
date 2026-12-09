@@ -22,8 +22,7 @@ tags: [bitrix, settings, configuration, local, readonly, dbconn]
 ## Границы
 
 - Покрывает: `/bitrix/.settings.php`, `.settings_extra.php`, `dbconn.php`, файлы в `/local/`, параметр `readonly`.
-- Не покрывает: содержимое отдельных секций настроек.
-- Смежное — `@docs/framework/settings/db-and-errors.md`; `@docs/framework/service-locator/registration.md`.
+- Не покрывает: содержимое отдельных секций настроек. Смежное: `@docs/framework/settings/db-and-errors.md`; `@docs/framework/service-locator/registration.md`.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ tags: [bitrix, pagination, pagenavigation, initfromuri, offset]
 ## Границы
 
 - Покрывает: `\Bitrix\Main\UI\PageNavigation`, порядок вызовов, `setPageSize`, `setPageSizes`, `setRecordCount`, `initFromUri`, `getOffset`, `getLimit`, `getPageCount`.
-- Не покрывает: вывод ссылок через `main.pagenavigation`, сборку URL методами `addParams` и `clearParams`.
-- Смежное — `@docs/cms-basics/page-navigation/overview.md`, `@docs/cms-basics/page-navigation/links-and-admin.md`.
+- Не покрывает: вывод ссылок через `main.pagenavigation`, сборку URL методами `addParams` и `clearParams`. Смежное: `@docs/cms-basics/page-navigation/overview.md`, `@docs/cms-basics/page-navigation/links-and-admin.md`.
 
 ## Как выбрать
 

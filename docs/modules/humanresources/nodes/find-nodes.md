@@ -22,8 +22,7 @@ tags: [bitrix, humanresources, nodes, pagination, access-code]
 ## Границы
 
 - Покрывает: `findAll()`, `findAllByIds()`, `findAllByAccessCodes()`, `getNodeIdsByAccessCodes()` и их пагинацию.
-- Не покрывает: получение одного узла по коду доступа и поиск по названию.
-- Смежное — `@docs/modules/humanresources/nodes/single-node.md`: один узел по коду; `@docs/modules/humanresources/nodes/find-by-name-and-xmlid.md`: поиск по названию.
+- Не покрывает: получение одного узла по коду доступа и поиск по названию. Смежное: `@docs/modules/humanresources/nodes/single-node.md`: один узел по коду; `@docs/modules/humanresources/nodes/find-by-name-and-xmlid.md`: поиск по названию.
 
 ## Как выбрать
 

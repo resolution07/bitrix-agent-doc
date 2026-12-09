@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, dialog, item, javascript]
 ## Границы
 
 - Покрывает: JS-класс `Item` — `getId()`, `getEntityId()`, `select()`, `deselect()`, `lock()`, `setTitle()`, `createNode()`, `createTag()`.
-- Не покрывает: структуру `ItemOptions` и DOM-узел `ItemNode`.
-- Смежное — `@docs/ui/entity-selector/dialog-item-options.md`: параметры элемента.
-- Смежное — `@docs/ui/entity-selector/dialog-itemnode-class.md`: DOM-узел элемента.
+- Не покрывает: структуру `ItemOptions` и DOM-узел `ItemNode`. Смежное: `@docs/ui/entity-selector/dialog-item-options.md`: параметры элемента; `@docs/ui/entity-selector/dialog-itemnode-class.md`: DOM-узел элемента.
 
 ## Как выбрать
 

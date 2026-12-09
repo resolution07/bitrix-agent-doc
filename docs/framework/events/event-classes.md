@@ -22,8 +22,7 @@ Bitrix Framework предоставляет CLI-команды для работ
 ## Границы
 
 - Покрывает: `make:event`, `make:eventhandler`, класс-наследник `Event` с readonly-свойствами, возврат `EventResult` с типами `SUCCESS`, `ERROR`, `UNDEFINED`.
-- Не покрывает: отправку события и регистрацию обработчиков.
-- Смежное — `@docs/framework/events/event-basics.md`, `@docs/framework/events/event-handlers.md`.
+- Не покрывает: отправку события и регистрацию обработчиков. Смежное: `@docs/framework/events/event-basics.md`, `@docs/framework/events/event-handlers.md`.
 
 ## Как выбрать
 

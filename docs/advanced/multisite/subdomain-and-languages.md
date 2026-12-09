@@ -26,8 +26,7 @@ tags: [bitrix, multisite, subdomain, languages, seo]
 ## Границы
 
 - Покрывает: вынос раздела на поддомен (DNS, виртуальный хост, ссылки, условие шаблона по `HTTP_HOST`, меню) и языковые версии папками или сайтами.
-- Не покрывает: режим разных доменов целиком и операции с сайтами.
-- Смежное — `@docs/advanced/multisite/setup-different-domains.md`; закрытие и удаление сайта — `@docs/advanced/multisite/site-operations.md`.
+- Не покрывает: режим разных доменов целиком и операции с сайтами. Смежное: `@docs/advanced/multisite/setup-different-domains.md`; закрытие и удаление сайта — `@docs/advanced/multisite/site-operations.md`.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ tags: [bitrix, ui, filter, fields, php]
 ## Границы
 
 - Покрывает: типы полей `main.ui.filter` — `string`, `textarea`, `list`, `number`, `date`, `custom_date`, `entity_selector`, `dest_selector`, `custom_entity` и ключи `id`, `name`, `type`, `items`, `params`, `exclude`.
-- Не покрывает: вывод компонента фильтра, получение значений и пресеты.
-- Смежное — `@docs/ui/main/filter.md` — вывод фильтра и параметры компонента; `@docs/ui/main/filter-values.md` — получение значений.
+- Не покрывает: вывод компонента фильтра, получение значений и пресеты. Смежное: `@docs/ui/main/filter.md` — вывод фильтра и параметры компонента; `@docs/ui/main/filter-values.md` — получение значений.
 
 ## Как выбрать
 

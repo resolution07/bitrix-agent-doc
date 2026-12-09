@@ -14,8 +14,7 @@ tags: [bitrix, uploader, php, storage, chunks, security]
 ## Границы
 
 - Покрывает: `storage.moduleId` и `cloud`, имена фрагментов, загрузку по ссылке, режимы `upload`, `view`, `delete` и `FileInputUtility`.
-- Не покрывает: события и копии изображений, коды ошибок, свой обработчик.
-- Смежное — `@docs/ui/data/uploader.md`; обработчик — `@docs/ui/data/uploader-handler.md`.
+- Не покрывает: события и копии изображений, коды ошибок, свой обработчик. Смежное: `@docs/ui/data/uploader.md`; обработчик — `@docs/ui/data/uploader-handler.md`.
 
 ## Как выбрать
 

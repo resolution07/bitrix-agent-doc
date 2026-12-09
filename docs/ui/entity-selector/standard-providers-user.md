@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, providers, user, socialnetwork]
 ## Границы
 
 - Покрывает: `UserProvider` — `entityId` `user`, отбор по `userId`, `activeUsers`, `intranetUsersOnly`, `emailUsers`, `nameTemplate`, футер приглашений и лимиты.
-- Не покрывает: отделы `department`, составные элементы `meta-user` и историю недавних.
-- Смежное — `@docs/ui/entity-selector/standard-providers.md`: обзор провайдеров.
-- Смежное — `@docs/ui/entity-selector/standard-providers-department.md`: отделы и сотрудники.
+- Не покрывает: отделы `department`, составные элементы `meta-user` и историю недавних. Смежное: `@docs/ui/entity-selector/standard-providers.md`: обзор провайдеров; `@docs/ui/entity-selector/standard-providers-department.md`: отделы и сотрудники.
 
 ## Как выбрать
 

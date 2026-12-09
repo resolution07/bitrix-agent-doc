@@ -30,8 +30,7 @@ import { LayoutForm } from 'ui.layout-form';
 ## Границы
 
 - Покрывает: расширение `ui.layout-form` — классы `ui-form`, `ui-form-row`, `ui-form-label`, `ui-form-content`, подключение и отступы строк.
-- Не покрывает: подпись слева и секции, раскрытие блока по флажку, оформление полей.
-- Смежное — `@docs/ui/forms/layout-form-rows.md`, `@docs/ui/forms/layout-form-hidden.md`.
+- Не покрывает: подпись слева и секции, раскрытие блока по флажку, оформление полей. Смежное: `@docs/ui/forms/layout-form-rows.md`, `@docs/ui/forms/layout-form-hidden.md`.
 
 ## Параметры
 

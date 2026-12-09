@@ -18,8 +18,7 @@ tags: [bitrix, ui, grid, filter, php, orm]
 ## Границы
 
 - Покрывает: связку `FILTER_ID` и `GRID_ID`, `FilterOptions::getFilter()`, `GridOptions::getSorting()`, серверный слой `Bitrix\Main\Grid` и `ComponentParams::get($grid)`.
-- Не покрывает: параметры самого компонента таблицы и типы полей фильтра.
-- Смежное — `@docs/ui/main/grid.md` — вывод таблицы; `@docs/ui/main/filter.md` — компонент фильтра.
+- Не покрывает: параметры самого компонента таблицы и типы полей фильтра. Смежное: `@docs/ui/main/grid.md` — вывод таблицы; `@docs/ui/main/filter.md` — компонент фильтра.
 
 ## Как выбрать
 

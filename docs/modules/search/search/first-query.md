@@ -16,8 +16,7 @@ tags: [bitrix, search, csearch, query, fetch]
 ## Границы
 
 - Покрывает: `CSearch::Search()`, этапы разбора строки модулем, чтение результата через `Fetch()`, проверку `errorno`.
-- Не покрывает: сортировку и постраничную навигацию, причины ошибок разбора запроса.
-- Смежное — `@docs/modules/search/search/sorting-and-results.md`, `@docs/modules/search/search/errors.md`.
+- Не покрывает: сортировку и постраничную навигацию, причины ошибок разбора запроса. Смежное: `@docs/modules/search/search/sorting-and-results.md`, `@docs/modules/search/search/errors.md`.
 
 ## Параметры
 

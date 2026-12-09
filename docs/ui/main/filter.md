@@ -18,8 +18,7 @@ tags: [bitrix, ui, filter, component, php]
 ## Границы
 
 - Покрывает: компонент `bitrix:main.ui.filter`, обязательные `FILTER_ID` и `FILTER`, параметры `GRID_ID`, `ENABLE_LABEL`, `DISABLE_SEARCH`, `ENABLE_LIVE_SEARCH`, `COMPACT_STATE`, `LIMITS`, `FILTER_PRESETS`.
-- Не покрывает: типы полей и получение значений фильтра на сервере.
-- Смежное — `@docs/ui/main/filter-fields.md`; `@docs/ui/main/filter-values.md`.
+- Не покрывает: типы полей и получение значений фильтра на сервере. Смежное: `@docs/ui/main/filter-fields.md`; `@docs/ui/main/filter-values.md`.
 
 ## Как выбрать
 

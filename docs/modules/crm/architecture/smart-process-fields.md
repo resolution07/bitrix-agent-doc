@@ -18,8 +18,7 @@ tags: [bitrix, crm, smart-process, fields, dynamic]
 ## Границы
 
 - Покрывает: обязательный набор полей смарт-процесса и группы полей, которые добавляют настройки типа.
-- Не покрывает: базовые поля фабричной модели и настройки типа, добавляющие поля.
-- Смежное — `@docs/modules/crm/architecture/field-reference.md`: базовые поля; `@docs/modules/crm/smart-processes/type-settings.md`: настройки типа.
+- Не покрывает: базовые поля фабричной модели и настройки типа, добавляющие поля. Смежное: `@docs/modules/crm/architecture/field-reference.md`: базовые поля; `@docs/modules/crm/smart-processes/type-settings.md`: настройки типа.
 
 ## Параметры
 

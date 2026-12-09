@@ -16,8 +16,7 @@ tags: [bitrix, crm, items, delete, recyclebin]
 ## Границы
 
 - Покрывает: `getDeleteOperation()`, `canDeleteItem()`, `isRecyclebinEnabled()`, последствия для связей и проверку повторным чтением.
-- Не покрывает: отвязку отдельной связи и массовое удаление порциями.
-- Смежное — `@docs/modules/crm/relations/relation-manager-bind.md`: отвязка связи; `@docs/modules/crm/items/process-in-batches.md`: удаление порциями.
+- Не покрывает: отвязку отдельной связи и массовое удаление порциями. Смежное: `@docs/modules/crm/relations/relation-manager-bind.md`: отвязка связи; `@docs/modules/crm/items/process-in-batches.md`: удаление порциями.
 
 ## Как выбрать
 

@@ -26,8 +26,7 @@ tags: [bitrix, d7, orm, relations, manytomany, addto]
 ## Границы
 
 - Покрывает: `addToBooks()`, `addToAuthors()`, `save()` и выборку связи N:M через `select` с `AUTHORS` и `getAuthors()`.
-- Не покрывает: устройство промежуточной сущности и связь N:M с дополнительными полями.
-- Смежное — `@docs/orm/entity-relations/many-to-many-mediator.md` — устройство посредника; `@docs/orm/objects/object-relations.md` — универсальные `addTo`, `removeFrom`, `removeAll`.
+- Не покрывает: устройство промежуточной сущности и связь N:M с дополнительными полями. Смежное: `@docs/orm/entity-relations/many-to-many-mediator.md` — устройство посредника; `@docs/orm/objects/object-relations.md` — универсальные `addTo`, `removeFrom`, `removeAll`.
 
 ## Параметры
 

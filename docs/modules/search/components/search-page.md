@@ -18,8 +18,7 @@ tags: [bitrix, search, components, search-page, pagination]
 ## Границы
 
 - Покрывает: параметры `bitrix:search.page` — `DEFAULT_SORT`, `PAGE_RESULT_COUNT`, `CHECK_DATES`, `RESTART`, навигацию и кеш.
-- Не покрывает: форму и область поиска, сортировку в PHP API.
-- Смежное — `@docs/modules/search/components/search-form-and-scope.md`, `@docs/modules/search/search/sorting-and-results.md`.
+- Не покрывает: форму и область поиска, сортировку в PHP API. Смежное: `@docs/modules/search/components/search-form-and-scope.md`, `@docs/modules/search/search/sorting-and-results.md`.
 
 ## Как выбрать
 

@@ -23,8 +23,7 @@ tags: [bitrix, d7, orm, relations, crud, mediator]
 ## Границы
 
 - Покрывает: CRUD записей `StoreBookTable` — `createObject()`, `setBook()`, `setStore()`, `setQuantity()`, `save()`, `delete()`, `add()`, `update()`.
-- Не покрывает: описание сущности-посредника и общие правила добавления и изменения записей.
-- Смежное — `@docs/orm/entity-relations/many-to-many-extra-data.md` — описание сущности связи; `@docs/orm/entity-operations/crud-update-delete.md` — `update` и `delete`.
+- Не покрывает: описание сущности-посредника и общие правила добавления и изменения записей. Смежное: `@docs/orm/entity-relations/many-to-many-extra-data.md` — описание сущности связи; `@docs/orm/entity-operations/crud-update-delete.md` — `update` и `delete`.
 
 ## Как выбрать
 

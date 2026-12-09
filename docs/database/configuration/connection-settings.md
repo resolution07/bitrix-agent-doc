@@ -24,8 +24,7 @@ tags: [bitrix, d7, database, configuration, connection, settings]
 ## Границы
 
 - Покрывает: секцию `connections` в `/bitrix/.settings.php`, драйверы `MysqliConnection`, `PgsqlConnection`, `MssqlConnection`, `OracleConnection`, режимы `options` и `readonly`.
-- Не покрывает: дополнительные именованные соединения и подключение Redis.
-- Смежное — `@docs/database/configuration/extra-connections.md`, `@docs/database/configuration/redis-connections.md`.
+- Не покрывает: дополнительные именованные соединения и подключение Redis. Смежное: `@docs/database/configuration/extra-connections.md`, `@docs/database/configuration/redis-connections.md`.
 
 ## Как выбрать
 

@@ -14,8 +14,7 @@ tags: [bitrix, ui, stepprocessing, javascript, parameters, dialog]
 ## Границы
 
 - Покрывает: параметры `create()` — `id`, `controller`, `component`, `params`, `queue`, `optionsFields`, `messages`, `showButtons`, размеры диалога, `popupOptions` и методы процесса.
-- Не покрывает: устройство очереди и ответы контроллера, поля запуска.
-- Смежное — `@docs/ui/process/stepprocessing-queue.md`; `@docs/ui/process/stepprocessing-fields.md`.
+- Не покрывает: устройство очереди и ответы контроллера, поля запуска. Смежное: `@docs/ui/process/stepprocessing-queue.md`; `@docs/ui/process/stepprocessing-fields.md`.
 
 ## Как выбрать
 

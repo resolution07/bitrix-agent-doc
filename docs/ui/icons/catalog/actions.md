@@ -16,8 +16,7 @@ tags: [bitrix, ui, icons, actions, reference]
 ## Границы
 
 - Покрывает: таблицу иконок набора `Actions` — значения объекта и соответствующие CSS-классы.
-- Не покрывает: подключение библиотеки, наборы иконок и их CSS-расширения.
-- Смежное — `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
+- Не покрывает: подключение библиотеки, наборы иконок и их CSS-расширения. Смежное: `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
 
 ## Параметры
 

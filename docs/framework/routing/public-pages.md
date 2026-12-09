@@ -22,8 +22,7 @@ tags: [bitrix, routing, controllers, render-view, edit-mode]
 ## Границы
 
 - Покрывает: перенос публичной страницы на маршрут и действие контроллера, `renderView()`, `renderComponent()`, `renderExtension()`, режим правки.
-- Не покрывает: методы рендеринга и настройку фильтров контроллера.
-- Смежное — `@docs/framework/controllers/rendering.md`; `@docs/framework/filters/filters-overview.md`.
+- Не покрывает: методы рендеринга и настройку фильтров контроллера. Смежное: `@docs/framework/controllers/rendering.md`; `@docs/framework/filters/filters-overview.md`.
 
 ## Как выбрать
 

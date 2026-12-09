@@ -21,9 +21,7 @@ JavaScript-классы создают интерфейс в браузере и
 ## Границы
 
 - Покрывает: расширение `ui.entity-selector` — виджеты `Dialog` и `TagSelector`, PHP-классы `Bitrix\UI\EntitySelector`, подключение через `Extension::load()`.
-- Не покрывает: конкретные параметры диалога и работу провайдеров.
-- Смежное — `@docs/ui/entity-selector/dialog.md`: окно выбора `Dialog`.
-- Смежное — `@docs/ui/entity-selector/tag-selector.md`: поле с тегами `TagSelector`.
+- Не покрывает: конкретные параметры диалога и работу провайдеров. Смежное: `@docs/ui/entity-selector/dialog.md`: окно выбора `Dialog`; `@docs/ui/entity-selector/tag-selector.md`: поле с тегами `TagSelector`.
 
 ## Как выбрать
 

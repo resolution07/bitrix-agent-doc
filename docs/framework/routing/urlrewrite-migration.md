@@ -26,8 +26,7 @@ tags: [bitrix, routing, urlrewrite, migration, troubleshooting]
 ## Границы
 
 - Покрывает: перенос правил `urlrewrite.php` в маршруты с `PublicPageController`, эквивалент правила и типовые ошибки роутинга.
-- Не покрывает: настройку роутинга и создание контроллеров.
-- Смежное — `@docs/framework/routing/routing-setup.md`; `@docs/framework/routing/public-pages.md`.
+- Не покрывает: настройку роутинга и создание контроллеров. Смежное: `@docs/framework/routing/routing-setup.md`; `@docs/framework/routing/public-pages.md`.
 
 ## Как выбрать
 

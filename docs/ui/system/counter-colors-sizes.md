@@ -16,8 +16,7 @@ tags: [bitrix, ui, counter, color, size, air-design]
 ## Границы
 
 - Покрывает: `CounterColor`, `CounterSize` с высотами SMALL, MEDIUM, LARGE и `CounterStyle` для Air Design, а также правило их совместимости.
-- Не покрывает: параметры конструктора счетчика, методы изменения, счетчик кнопки.
-- Смежное — `@docs/ui/system/counter.md`; счетчик кнопки — `@docs/ui/controls/buttons-counters.md`.
+- Не покрывает: параметры конструктора счетчика, методы изменения, счетчик кнопки. Смежное: `@docs/ui/system/counter.md`; счетчик кнопки — `@docs/ui/controls/buttons-counters.md`.
 
 ## Как выбрать
 

@@ -30,8 +30,7 @@ tags: [bitrix, components, complex-components, templates, controllers]
 ## Границы
 
 - Покрывает: что такое компонент, его логику и шаблон, отличия простого и комплексного компонента, выбор между компонентом и контроллером.
-- Не покрывает: структуру папки компонента и правила проектирования.
-- Смежное — `@docs/framework/components/component-structure.md` — структура; `@docs/framework/controllers/controller-basics.md` — контроллеры.
+- Не покрывает: структуру папки компонента и правила проектирования. Смежное: `@docs/framework/components/component-structure.md` — структура; `@docs/framework/controllers/controller-basics.md` — контроллеры.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ tags: [bitrix, performance, composite, dynamic-areas, javascript, frame]
 ## Границы
 
 - Покрывает: `createFrame()`, `startDynamicWithID()`/`finishDynamicWithID()`, `FrameBuffered`, заглушки, `localStorage` и события `onFrame*`.
-- Не покрывает: включение композита и настройку режимов перезаписи кеша.
-- Смежное — `@docs/performance/composite/overview.md`, `@docs/performance/composite/adaptation-and-reset.md`.
+- Не покрывает: включение композита и настройку режимов перезаписи кеша. Смежное: `@docs/performance/composite/overview.md`, `@docs/performance/composite/adaptation-and-reset.md`.
 
 ## Как выбрать
 

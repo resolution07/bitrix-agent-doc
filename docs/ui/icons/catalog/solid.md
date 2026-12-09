@@ -16,8 +16,7 @@ tags: [bitrix, ui, icons, solid, reference]
 ## Границы
 
 - Покрывает: таблицу залитых иконок набора `Solid` — значения объекта и CSS-классы расширения `ui.icon-set.solid`.
-- Не покрывает: подключение библиотеки, контурные и продуктовые наборы, их каталоги.
-- Смежное — `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
+- Не покрывает: подключение библиотеки, контурные и продуктовые наборы, их каталоги. Смежное: `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
 
 ## Как выбрать
 

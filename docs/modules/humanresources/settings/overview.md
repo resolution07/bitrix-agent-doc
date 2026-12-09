@@ -25,8 +25,7 @@ tags: [bitrix, humanresources, settings, authority, business-processes]
 ## Границы
 
 - Покрывает: чтение полномочий бизнес-процессов и отчетов через `NodeSettingsService` и значения `NodeSettingsAuthorityType`.
-- Не покрывает: настройки пользователя с исключениями и boolean-настройки подразделений.
-- Смежное — `@docs/modules/humanresources/settings/user-settings.md`: подразделения пользователя с исключениями; `@docs/modules/humanresources/settings/boolean-settings.md`: настройки типа `boolean`.
+- Не покрывает: настройки пользователя с исключениями и boolean-настройки подразделений. Смежное: `@docs/modules/humanresources/settings/user-settings.md`: подразделения пользователя с исключениями; `@docs/modules/humanresources/settings/boolean-settings.md`: настройки типа `boolean`.
 
 ## Как выбрать
 

@@ -21,8 +21,7 @@ SQL-трекер, но не используют его для подстано�
 ## Границы
 
 - Покрывает: необязательный массив `$binds` в `query()`, `queryScalar()`, `queryExecute()`, поведение драйверов и `prepareUpdate()`.
-- Не покрывает: построение SELECT-запросов и плейсхолдеры `SqlExpression`.
-- Смежное — `@docs/database/query-execution/select-queries.md`, `@docs/database/sql-helper-and-expression/sqlexpression-placeholders.md`.
+- Не покрывает: построение SELECT-запросов и плейсхолдеры `SqlExpression`. Смежное: `@docs/database/query-execution/select-queries.md`, `@docs/database/sql-helper-and-expression/sqlexpression-placeholders.md`.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ tags: [bitrix, ui, icons, small-outline, reference]
 ## Границы
 
 - Покрывает: таблицу малых контурных иконок `SmallOutline` — значения объекта и CSS-классы расширения `ui.icon-set.small-outline`.
-- Не покрывает: подключение библиотеки, обычный `Outline` и остальные наборы, их каталоги.
-- Смежное — `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
+- Не покрывает: подключение библиотеки, обычный `Outline` и остальные наборы, их каталоги. Смежное: `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
 
 ## Параметры
 

@@ -30,8 +30,7 @@ tags: [bitrix, humanresources, builders, nodefilter, activity]
 ## Границы
 
 - Покрывает: параметры `NodeFilter` — `idFilter`, `entityTypeFilter`, `structureId`, `direction`, `depthLevel`, `active`, `accessFilter`, `name`.
-- Не покрывает: фильтр доступа `NodeAccessFilter` и общие методы билдера.
-- Смежное — `@docs/modules/humanresources/builders/access-filter.md`: фильтр доступа; `@docs/modules/humanresources/builders/overview.md`: методы настройки.
+- Не покрывает: фильтр доступа `NodeAccessFilter` и общие методы билдера. Смежное: `@docs/modules/humanresources/builders/access-filter.md`: фильтр доступа; `@docs/modules/humanresources/builders/overview.md`: методы настройки.
 
 ## Как выбрать
 

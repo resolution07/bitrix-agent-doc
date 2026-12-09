@@ -16,8 +16,7 @@ tags: [bitrix, ui, icons, social, crm, reference]
 ## Границы
 
 - Покрывает: таблицы наборов `Social`, `ContactCenter`, `CRM`, `Editor`, `Animated` — значения объектов и CSS-классы.
-- Не покрывает: подключение библиотеки, наборы `Actions`, `Main`, `Outline`, `Solid` и их каталоги.
-- Смежное — `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
+- Не покрывает: подключение библиотеки, наборы `Actions`, `Main`, `Outline`, `Solid` и их каталоги. Смежное: `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
 
 ## Параметры
 

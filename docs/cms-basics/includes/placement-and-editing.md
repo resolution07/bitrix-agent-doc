@@ -22,8 +22,7 @@ tags: [bitrix, includes, include-file, file-placement, editing]
 ## Границы
 
 - Покрывает: размещение файлов областей для режимов `sect`, `page`, `file`, создание через режим правки и менеджер файлов, подключение `IncludeFile()` и скрытие области.
-- Не покрывает: параметры компонента `bitrix:main.include` и правку областей через панель.
-- Смежное — `@docs/cms-basics/includes/overview.md`; режим правки — `@docs/cms-basics/admin-panel/edit-mode.md`.
+- Не покрывает: параметры компонента `bitrix:main.include` и правку областей через панель. Смежное: `@docs/cms-basics/includes/overview.md`; режим правки — `@docs/cms-basics/admin-panel/edit-mode.md`.
 
 ## Как выбрать
 

@@ -24,8 +24,7 @@ tags: [bitrix, crm, stages, changestage, transition]
 ## Границы
 
 - Покрывает: переход внутри направления: `setStageId()`, `getStageFromCategory()`, `canUpdateItem()`, `canChangeStage()`, `getRequiredFields()`.
-- Не покрывает: перенос между направлениями и чтение стадий с семантикой.
-- Смежное — `@docs/modules/crm/stages/read-stages.md`; `@docs/modules/crm/stages/change-category.md`.
+- Не покрывает: перенос между направлениями и чтение стадий с семантикой. Смежное: `@docs/modules/crm/stages/read-stages.md`; `@docs/modules/crm/stages/change-category.md`.
 
 ## Как выбрать
 

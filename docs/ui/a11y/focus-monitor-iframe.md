@@ -18,8 +18,7 @@ tags: [bitrix, ui, a11y, focus, iframe, javascript]
 ## Границы
 
 - Покрывает: `FocusMonitor.attachIframe()` и `detachIframe()` — подключение same-origin `iframe` к общей истории фокуса.
-- Не покрывает: cross-origin фреймы, выбор корневого элемента восстановления, проверку фокусируемости.
-- Смежное — `@docs/ui/a11y/focus-monitor.md`, `@docs/ui/a11y/focus-navigator-options.md`.
+- Не покрывает: cross-origin фреймы, выбор корневого элемента восстановления, проверку фокусируемости. Смежное: `@docs/ui/a11y/focus-monitor.md`, `@docs/ui/a11y/focus-navigator-options.md`.
 
 ## Как выбрать
 

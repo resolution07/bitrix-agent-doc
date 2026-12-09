@@ -18,8 +18,7 @@ tags: [bitrix, sale, properties, file, address, location]
 ## Границы
 
 - Покрывает: файловое свойство через `setValuesFromPost()`, проверку `MAXSIZE` и `ACCEPT`, тип `ADDRESS` через `Address::toArray()`.
-- Не покрывает: остальные типы значений и собственный тип свойства.
-- Смежное — `@docs/modules/sale/properties/value-types.md` и `@docs/modules/sale/properties/read.md`.
+- Не покрывает: остальные типы значений и собственный тип свойства. Смежное: `@docs/modules/sale/properties/value-types.md` и `@docs/modules/sale/properties/read.md`.
 
 ## Параметры
 

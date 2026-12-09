@@ -16,8 +16,7 @@ tags: [bitrix, crm, itemidentifier, entitytypeid, category]
 ## Границы
 
 - Покрывает: `entityTypeId` и ID элемента, `ItemIdentifier`, `createByItem()`, `createByParams()`, проверки категорий и стадий.
-- Не покрывает: объекты фабрики и операции, устройство связей между элементами.
-- Смежное — `@docs/modules/crm/architecture/factory-item-operation.md`: объекты API; `@docs/modules/crm/relations/identifiers.md`: идентификаторы в связях.
+- Не покрывает: объекты фабрики и операции, устройство связей между элементами. Смежное: `@docs/modules/crm/architecture/factory-item-operation.md`: объекты API; `@docs/modules/crm/relations/identifiers.md`: идентификаторы в связях.
 
 ## Как выбрать
 

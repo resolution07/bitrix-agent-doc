@@ -19,8 +19,7 @@ tags: [bitrix, d7, database, schema, create-table, index]
 ## Границы
 
 - Покрывает: `createTable()`, `createIndex()`, `createPrimaryIndex()`, `dropTable()`, `dropColumn()`, `renameTable()`, `truncateTable()`, `isTableExists()` и `getTableFields()`.
-- Не покрывает: INSERT-запросы и миграции модулей.
-- Смежное — `@docs/database/query-execution/insert-queries.md`, `@docs/orm/orm-concepts/entity-class-and-map.md`.
+- Не покрывает: INSERT-запросы и миграции модулей. Смежное: `@docs/database/query-execution/insert-queries.md`, `@docs/orm/orm-concepts/entity-class-and-map.md`.
 
 ## Как выбрать
 

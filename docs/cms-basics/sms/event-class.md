@@ -24,8 +24,7 @@ tags: [bitrix, sms, sms-event, send, onbeforesendsms]
 ## Границы
 
 - Покрывает: `\Bitrix\Main\Sms\Event`, конструктор, `setSite()`, `setLanguage()`, `setTemplate()`, `send()`, `createMessageList()` и событие `main:onBeforeSendSms`.
-- Не покрывает: настройку провайдеров и `SmsManager`, создание СМС-шаблонов в интерфейсе.
-- Смежное — `@docs/cms-basics/sms/messageservice.md`, `@docs/cms-basics/sms/overview.md`.
+- Не покрывает: настройку провайдеров и `SmsManager`, создание СМС-шаблонов в интерфейсе. Смежное: `@docs/cms-basics/sms/messageservice.md`, `@docs/cms-basics/sms/overview.md`.
 
 ## Как выбрать
 

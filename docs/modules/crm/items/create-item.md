@@ -16,8 +16,7 @@ tags: [bitrix, crm, items, create, operation]
 ## Границы
 
 - Покрывает: `createItem()`, `setStartStageIdPermittedForUser()`, `getAddOperation()->launch()`, контекст пользователя и `getId()`.
-- Не покрывает: изменение существующего элемента, обязательные поля и поиск дублей по внешнему ключу.
-- Смежное — `@docs/modules/crm/items/update-fields.md`: изменение; `@docs/modules/crm/integration/match-records.md`: поиск по внешнему ключу.
+- Не покрывает: изменение существующего элемента, обязательные поля и поиск дублей по внешнему ключу. Смежное: `@docs/modules/crm/items/update-fields.md`: изменение; `@docs/modules/crm/integration/match-records.md`: поиск по внешнему ключу.
 
 ## Как выбрать
 

@@ -24,8 +24,7 @@ tags: [bitrix, console, cli, bitrix.php, cron]
 ## Границы
 
 - Покрывает: запуск `php bitrix.php`, `list`, `help`/`--help`, требование Composer, `--no-interaction` и запуск по cron.
-- Не покрывает: генераторы `make` и встроенные служебные команды.
-- Смежное — `@docs/framework/console-commands/make-commands.md` — генераторы; `@docs/framework/console-commands/system-commands.md` — служебные команды.
+- Не покрывает: генераторы `make` и встроенные служебные команды. Смежное: `@docs/framework/console-commands/make-commands.md` — генераторы; `@docs/framework/console-commands/system-commands.md` — служебные команды.
 
 ## Как выбрать
 

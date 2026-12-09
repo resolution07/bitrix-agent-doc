@@ -16,8 +16,7 @@ tags: [bitrix, template, asset, localization, include, result-modifier, menu, co
 ## Границы
 
 - Покрывает: подключение CSS и JS через `Asset`, `Loc::getMessage()`, экранирование `htmlspecialcharsbx()`, включаемые области `bitrix:main.include`, `result_modifier.php`, шаблоны меню и `main.site.selector`.
-- Не покрывает: структуру шаблона сайта, выбор места хранения CSS и оптимизацию ресурсов.
-- Смежное — `@docs/cms-basics/site-templates/overview-and-structure.md`, `@docs/cms-basics/styles/connect-and-optimize.md`.
+- Не покрывает: структуру шаблона сайта, выбор места хранения CSS и оптимизацию ресурсов. Смежное: `@docs/cms-basics/site-templates/overview-and-structure.md`, `@docs/cms-basics/styles/connect-and-optimize.md`.
 
 ## Как выбрать
 

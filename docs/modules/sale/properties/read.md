@@ -18,8 +18,7 @@ tags: [bitrix, sale, properties, read, order, file]
 ## Границы
 
 - Покрывает: перебор `PropertyValueCollection`, поиск по коду, идентификатору и индексу, чтение множественных и файловых значений, методы ролей.
-- Не покрывает: изменение значений и отчетные выборки.
-- Смежное — `@docs/modules/sale/properties/edit.md` и `@docs/modules/sale/properties/report-and-security.md`.
+- Не покрывает: изменение значений и отчетные выборки. Смежное: `@docs/modules/sale/properties/edit.md` и `@docs/modules/sale/properties/report-and-security.md`.
 
 ## Как выбрать
 

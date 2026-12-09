@@ -20,8 +20,7 @@ tags: [bitrix, database, postgresql, migration, wizard, settings]
 ## Границы
 
 - Покрывает: мастер `bitrix:perfon.pgsql`, проверку требований, создание базы, подключение `default_pgsql` и копирование таблиц.
-- Не покрывает: подготовку окружения и ручную миграцию из консоли.
-- Смежное — `@docs/database/postgresql/migration.md`, `@docs/database/postgresql/migration-cli.md`.
+- Не покрывает: подготовку окружения и ручную миграцию из консоли. Смежное: `@docs/database/postgresql/migration.md`, `@docs/database/postgresql/migration-cli.md`.
 
 ## Параметры
 

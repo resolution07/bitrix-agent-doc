@@ -22,8 +22,7 @@ tags: [bitrix, events, eventmanager, init.php, compatibility]
 ## Границы
 
 - Покрывает: `EventManager::registerEventHandler()`, `unRegisterEventHandler()`, `addEventHandler()`, режим совместимости и регистрацию в `init.php`.
-- Не покрывает: отправку событий и перечень системных событий.
-- Смежное — `@docs/framework/events/event-basics.md`, `@docs/orm/entity-operations/events-and-handlers.md`.
+- Не покрывает: отправку событий и перечень системных событий. Смежное: `@docs/framework/events/event-basics.md`, `@docs/orm/entity-operations/events-and-handlers.md`.
 
 ## Как выбрать
 

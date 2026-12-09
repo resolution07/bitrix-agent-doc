@@ -18,8 +18,7 @@ tags: [bitrix, ui, dialogs, checkbox-list, javascript]
 ## Границы
 
 - Покрывает: расширение `ui.dialogs.checkbox-list`, класс `CheckboxList`, обязательные `categories` и `options`, `events.onApply`, `show()`, `destroyPopupAfterClose`.
-- Не покрывает: структуру вариантов и разделов, события и методы окна.
-- Смежное — `@docs/ui/dialogs/checkbox-list-options.md`; события — `@docs/ui/dialogs/checkbox-list-events.md`.
+- Не покрывает: структуру вариантов и разделов, события и методы окна. Смежное: `@docs/ui/dialogs/checkbox-list-options.md`; события — `@docs/ui/dialogs/checkbox-list-events.md`.
 
 ## Как выбрать
 

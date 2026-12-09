@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, providers, meta-user, socialnetwork]
 ## Границы
 
 - Покрывает: `MetaUserProvider` — `entityId` `meta-user`, элементы `all-users` и `other-users`, параметры `allowView`, `title`, `deselectable`, `searchable`, `sort`.
-- Не покрывает: провайдер `user`, отбор пользователей и обработку выбора в сценарии.
-- Смежное — `@docs/ui/entity-selector/standard-providers.md`: обзор провайдеров.
-- Смежное — `@docs/ui/entity-selector/standard-providers-user.md`: провайдер `user`.
+- Не покрывает: провайдер `user`, отбор пользователей и обработку выбора в сценарии. Смежное: `@docs/ui/entity-selector/standard-providers.md`: обзор провайдеров; `@docs/ui/entity-selector/standard-providers-user.md`: провайдер `user`.
 
 ## Как выбрать
 

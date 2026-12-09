@@ -16,8 +16,7 @@ tags: [bitrix, sale, persontype, settings, site, orm]
 ## Границы
 
 - Покрывает: `PersonTypeTable::add()`, `PersonTypeSiteTable`, `PersonType::load()`, поля `CODE`, `ACTIVE` и `ENTITY_REGISTRY_TYPE`.
-- Не покрывает: свойства заказа и назначение типа плательщика в заказе.
-- Смежное — `@docs/modules/sale/settings/order-properties-setup.md`, `@docs/modules/sale/orders/create/build-order.md`.
+- Не покрывает: свойства заказа и назначение типа плательщика в заказе. Смежное: `@docs/modules/sale/settings/order-properties-setup.md`, `@docs/modules/sale/orders/create/build-order.md`.
 
 ## Параметры
 

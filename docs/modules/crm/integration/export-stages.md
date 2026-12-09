@@ -26,8 +26,7 @@ tags: [bitrix, crm, integration, export, movetime, cursor]
 ## Границы
 
 - Покрывает: выборку сделок по `MOVED_TIME` и `MOVED_BY`, курсор из времени и ID, подтверждение приема порции.
-- Не покрывает: агент и сверку расхождений, событие изменения сделки целиком.
-- Смежное — `@docs/modules/crm/integration/agent-reconcile.md`: агент и сверка; `@docs/modules/crm/events/after-save-events.md`: событие изменения.
+- Не покрывает: агент и сверку расхождений, событие изменения сделки целиком. Смежное: `@docs/modules/crm/integration/agent-reconcile.md`: агент и сверка; `@docs/modules/crm/events/after-save-events.md`: событие изменения.
 
 ## Как выбрать
 

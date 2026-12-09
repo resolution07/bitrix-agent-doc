@@ -14,8 +14,7 @@ tags: [bitrix, ui, select, javascript, events, keyboard]
 ## Границы
 
 - Покрывает: событие `update`, `getTarget()`, `unsubscribe()`, методы `showMenu()`, `hideMenu()`, `isMenuShown()`, клавиши и `popupParams`.
-- Не покрывает: создание списка и его параметры, поиск и работу со значением.
-- Смежное — `@docs/ui/controls/select.md`, `@docs/ui/controls/select-search.md`.
+- Не покрывает: создание списка и его параметры, поиск и работу со значением. Смежное: `@docs/ui/controls/select.md`, `@docs/ui/controls/select-search.md`.
 
 ## Как выбрать
 

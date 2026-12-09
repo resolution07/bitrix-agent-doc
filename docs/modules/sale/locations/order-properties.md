@@ -16,8 +16,7 @@ tags: [bitrix, sale, location, properties, order, address]
 ## Границы
 
 - Покрывает: `LocationTable::add()`, проверку кода через `getByCode()`, заполнение `getDeliveryLocation()`, `getTaxLocation()`, `getItemByOrderPropertyCode()`.
-- Не покрывает: поиск местоположения и налоговые ставки.
-- Смежное — `@docs/modules/sale/locations/find.md`: поиск и иерархия; `@docs/modules/sale/locations/delivery.md`: расчет доставки по региону.
+- Не покрывает: поиск местоположения и налоговые ставки. Смежное: `@docs/modules/sale/locations/find.md`: поиск и иерархия; `@docs/modules/sale/locations/delivery.md`: расчет доставки по региону.
 
 ## Как выбрать
 

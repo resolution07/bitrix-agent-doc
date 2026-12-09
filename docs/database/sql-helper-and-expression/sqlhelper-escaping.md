@@ -21,8 +21,7 @@ SqlHelper напрямую, если нужно выполнить сложны�
 ## Границы
 
 - Покрывает: получение `SqlHelper` через `getConnection()->getSqlHelper()`, методы `quote()`, `forSql()`, `convertToDb()`, `convertToDbString()`, `convertToDbInteger()`, `convertToDbFloat()`.
-- Не покрывает: построение запросов через плейсхолдеры `SqlExpression` и методы дат.
-- Смежное — `@docs/database/sql-helper-and-expression/sqlexpression-placeholders.md` — плейсхолдеры; `@docs/database/sql-helper-and-expression/sqlhelper-dates-and-functions.md` — даты.
+- Не покрывает: построение запросов через плейсхолдеры `SqlExpression` и методы дат. Смежное: `@docs/database/sql-helper-and-expression/sqlexpression-placeholders.md` — плейсхолдеры; `@docs/database/sql-helper-and-expression/sqlhelper-dates-and-functions.md` — даты.
 
 ## Как выбрать
 

@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, dialog, tab-options, javascript]
 ## Границы
 
 - Покрывает: `TabOptions` — `id`, `title`, `visible`, `itemMaxDepth`, `itemOrder`, иконку, цвета, `stub`, `header`, `footer`, `showAvatars`.
-- Не покрывает: JS-класс `Tab`, системные вкладки `recents` и `search`, `HeaderOptions`.
-- Смежное — `@docs/ui/entity-selector/dialog-tabs.md`: вкладки и системные вкладки.
-- Смежное — `@docs/ui/entity-selector/dialog-tab-class.md`: методы `Tab`.
+- Не покрывает: JS-класс `Tab`, системные вкладки `recents` и `search`, `HeaderOptions`. Смежное: `@docs/ui/entity-selector/dialog-tabs.md`: вкладки и системные вкладки; `@docs/ui/entity-selector/dialog-tab-class.md`: методы `Tab`.
 
 ## Как выбрать
 

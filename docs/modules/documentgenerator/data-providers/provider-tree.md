@@ -46,8 +46,7 @@ SOURCE: OrderDataProvider
 ## Границы
 
 - Покрывает: разрешение путей `SOURCE.CLIENT.NAME` через `getDataProvider()`, `getDataProviderValue()`, `getProviderPlaceholders()` и виды полей.
-- Не покрывает: описание полей и реализацию собственного провайдера.
-- Смежное — `@docs/modules/documentgenerator/data-providers/describing-fields.md`; `@docs/modules/documentgenerator/data-providers/custom-provider.md`.
+- Не покрывает: описание полей и реализацию собственного провайдера. Смежное: `@docs/modules/documentgenerator/data-providers/describing-fields.md`; `@docs/modules/documentgenerator/data-providers/custom-provider.md`.
 
 ## Параметры
 

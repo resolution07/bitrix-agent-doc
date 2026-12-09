@@ -18,8 +18,7 @@ tags: [bitrix, ui, color-picker, javascript, main.popup]
 ## Границы
 
 - Покрывает: расширение `color_picker`, класс `BX.ColorPicker`, параметры конструктора, методы `open()`, `close()` и `setOptions()`.
-- Не покрывает: палитру и форматы кода цвета, нижнюю панель, параметры `PopupOptions`.
-- Смежное — `@docs/ui/controls/color-picker-palette.md`, `@docs/ui/controls/color-picker-popup-and-reuse.md`.
+- Не покрывает: палитру и форматы кода цвета, нижнюю панель, параметры `PopupOptions`. Смежное: `@docs/ui/controls/color-picker-palette.md`, `@docs/ui/controls/color-picker-popup-and-reuse.md`.
 
 ## Параметры
 

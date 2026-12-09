@@ -36,8 +36,7 @@ tags: [bitrix, documentgenerator, dataprovider, access, registry, langphrases]
 ## Границы
 
 - Покрывает: `hasAccess()`, `checkDataProviderAccess()`, регистрацию через `onGetDataProviderList` и `getLangPhrasesPath()`.
-- Не покрывает: реализацию провайдера и общее дерево провайдеров.
-- Смежное — `@docs/modules/documentgenerator/data-providers/custom-provider.md`; `@docs/modules/documentgenerator/data-providers/provider-tree.md`.
+- Не покрывает: реализацию провайдера и общее дерево провайдеров. Смежное: `@docs/modules/documentgenerator/data-providers/custom-provider.md`; `@docs/modules/documentgenerator/data-providers/provider-tree.md`.
 
 ## Как выбрать
 

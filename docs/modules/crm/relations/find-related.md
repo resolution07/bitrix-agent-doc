@@ -28,8 +28,7 @@ tags: [bitrix, crm, relations, filter, relationmanager]
 ## Границы
 
 - Покрывает: фильтры `=COMPANY_ID`, `=CONTACT_BINDINGS.CONTACT_ID`, `=PARENT_ID_<entityTypeId>` и методы `RelationManager`.
-- Не покрывает: чтение клиента элемента и виды связей типов.
-- Смежное — `@docs/modules/crm/relations/read-client.md`: чтение клиента; `@docs/modules/crm/relations/relation-types.md`: виды связей.
+- Не покрывает: чтение клиента элемента и виды связей типов. Смежное: `@docs/modules/crm/relations/read-client.md`: чтение клиента; `@docs/modules/crm/relations/relation-types.md`: виды связей.
 
 ## Как выбрать
 

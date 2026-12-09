@@ -18,8 +18,7 @@ tags: [bitrix, ui, input, javascript, forms]
 ## Границы
 
 - Покрывает: `Input` и `PasswordInput` из `ui.system.input` — `value`, `label`, `placeholder`, `error`, `required`, `InputSize`, `InputDesign`, `rowsQuantity`.
-- Не покрывает: очистку, режим селектора, чипы и пароль, методы изменения поля.
-- Смежное — `@docs/ui/system/input-actions.md`; методы — `@docs/ui/system/input-methods.md`.
+- Не покрывает: очистку, режим селектора, чипы и пароль, методы изменения поля. Смежное: `@docs/ui/system/input-actions.md`; методы — `@docs/ui/system/input-methods.md`.
 
 ## Как выбрать
 

@@ -21,8 +21,7 @@ tags: [bitrix, security, two-factor-auth, components, otp, recovery-codes]
 ## Границы
 
 - Покрывает: компоненты `bitrix:security.user.otp.init` и `bitrix:security.user.recovery.codes`, их размещение на страницах.
-- Не покрывает: включение механизма OTP и подключение конкретных устройств.
-- Смежное — `@docs/security/two-factor-auth.md`; устройства — `@docs/security/two-factor-auth-devices.md`.
+- Не покрывает: включение механизма OTP и подключение конкретных устройств. Смежное: `@docs/security/two-factor-auth.md`; устройства — `@docs/security/two-factor-auth-devices.md`.
 
 ## Параметры
 

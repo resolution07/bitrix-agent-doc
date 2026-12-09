@@ -18,8 +18,7 @@ tags: [bitrix, ui, dialog, javascript, events]
 ## Границы
 
 - Покрывает: методы `Dialog` — `show`, `hide`, `setTitle`, `setSubtitle`, `setContent`, `setRightButtons`, события `onShow` и `onAfterHide`, фон `DialogBackground`.
-- Не покрывает: параметры конструктора, кнопки нижней панели, базовое всплывающее окно.
-- Смежное — `@docs/ui/system/dialog.md`; события попапа — `@docs/ui/main/popup-manage.md`.
+- Не покрывает: параметры конструктора, кнопки нижней панели, базовое всплывающее окно. Смежное: `@docs/ui/system/dialog.md`; события попапа — `@docs/ui/main/popup-manage.md`.
 
 ## Как выбрать
 

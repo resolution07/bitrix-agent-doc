@@ -22,8 +22,7 @@ tags: [bitrix, crm, operation, result, errors, save]
 ## Границы
 
 - Покрывает: этапы операции, ошибки до и после сохранения, проверку `Result` и `isItemChanged()`.
-- Не покрывает: объекты фабрики, дополнительные действия операции и их настройки.
-- Смежное — `@docs/modules/crm/architecture/factory-item-operation.md`: объекты API; `@docs/modules/crm/events/operation-actions.md`: дополнительные действия.
+- Не покрывает: объекты фабрики, дополнительные действия операции и их настройки. Смежное: `@docs/modules/crm/architecture/factory-item-operation.md`: объекты API; `@docs/modules/crm/events/operation-actions.md`: дополнительные действия.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, search, csearch, errors, empty-results]
 ## Границы
 
 - Покрывает: свойство `errorno` со кодами 1–4 у `CSearch`, отличие пустой выдачи от ошибки, исключения Sphinx и OpenSearch, нейтральный текст для посетителя.
-- Не покрывает: синтаксис операторов запроса, настройку морфологии и стоп-слов.
-- Смежное — `@docs/modules/search/search/query-language.md`, `@docs/modules/search/maintenance/troubleshooting.md`.
+- Не покрывает: синтаксис операторов запроса, настройку морфологии и стоп-слов. Смежное: `@docs/modules/search/search/query-language.md`, `@docs/modules/search/maintenance/troubleshooting.md`.
 
 ## Как выбрать
 

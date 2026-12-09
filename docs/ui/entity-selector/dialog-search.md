@@ -18,9 +18,7 @@ tags: [bitrix, ui, entity-selector, dialog, search, cache, javascript]
 ## Границы
 
 - Покрывает: поиск в диалоге — `enableSearch`, `dynamicSearch`, кеширование запросов, `searchCacheLimits`, `allowCreateItem` и `Search:onItemCreateAsync`.
-- Не покрывает: объект `SearchQuery` и полный список событий диалога.
-- Смежное — `@docs/ui/entity-selector/dialog-options.md`: `DialogOptions` и `SearchOptions`.
-- Смежное — `@docs/ui/entity-selector/data-providers-search-query.md`: объект `SearchQuery`.
+- Не покрывает: объект `SearchQuery` и полный список событий диалога. Смежное: `@docs/ui/entity-selector/dialog-options.md`: `DialogOptions` и `SearchOptions`; `@docs/ui/entity-selector/data-providers-search-query.md`: объект `SearchQuery`.
 
 ## Как выбрать
 

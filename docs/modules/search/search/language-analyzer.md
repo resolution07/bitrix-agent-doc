@@ -18,8 +18,7 @@ tags: [bitrix, search, stemming, language, analyzer]
 ## Границы
 
 - Покрывает: функции `stemming_<язык>`, `stemming_stop_<язык>`, `stemming_upper_<язык>`, `stemming_letter_<язык>` в `php_interface/<язык>/search/stemming.php`.
-- Не покрывает: включение морфологии настройкой `use_stemming`, полную переиндексацию документов.
-- Смежное — `@docs/modules/search/search/morphology.md`, `@docs/modules/search/maintenance/reindexing-scope.md`.
+- Не покрывает: включение морфологии настройкой `use_stemming`, полную переиндексацию документов. Смежное: `@docs/modules/search/search/morphology.md`, `@docs/modules/search/maintenance/reindexing-scope.md`.
 
 ## Как выбрать
 

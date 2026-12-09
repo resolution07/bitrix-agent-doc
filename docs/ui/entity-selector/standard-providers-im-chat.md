@@ -18,9 +18,7 @@ tags: [bitrix, ui, entity-selector, providers, im-chat, chats]
 ## Границы
 
 - Покрывает: `ChatProvider` — `entityId` `im-chat`, `searchableChatTypes` (`C`, `L`, `O`), `fillDialog`, `fillDialogWithDefaultValues`, `customData.imChat`.
-- Не покрывает: чат-ботов `im-bot`, последние чаты `im-recent` и провайдер `user`.
-- Смежное — `@docs/ui/entity-selector/standard-providers.md`: обзор провайдеров.
-- Смежное — `@docs/ui/entity-selector/standard-providers-im-recent.md`: последние чаты.
+- Не покрывает: чат-ботов `im-bot`, последние чаты `im-recent` и провайдер `user`. Смежное: `@docs/ui/entity-selector/standard-providers.md`: обзор провайдеров; `@docs/ui/entity-selector/standard-providers-im-recent.md`: последние чаты.
 
 ## Параметры
 

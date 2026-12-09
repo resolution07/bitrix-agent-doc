@@ -16,8 +16,7 @@ tags: [bitrix, vue, router, spa, frontend]
 ## Границы
 
 - Покрывает: расширение `ui.vue3.router`, `createRouter()`, `createWebHashHistory()`, `router-link`, `router-view` и вложенные маршруты через `children`.
-- Не покрывает: управление состоянием и создание приложения с контроллером.
-- Смежное — `@docs/advanced/vue/create-app-and-controller.md`; хранилища — `@docs/advanced/vue/state-management.md`.
+- Не покрывает: управление состоянием и создание приложения с контроллером. Смежное: `@docs/advanced/vue/create-app-and-controller.md`; хранилища — `@docs/advanced/vue/state-management.md`.
 
 ## Как выбрать
 

@@ -68,8 +68,7 @@ WordPress хранит контент в виде записей и страни
 ## Границы
 
 - Покрывает: модель контента — статические файлы и динамический контент через инфоблоки и компоненты; сравнение с WordPress и Joomla.
-- Не покрывает: работу с базой данных, шаблоны отображения и поддержку расширений.
-- Смежное — `@docs/about/cms-comparison/database-and-templates.md`, `@docs/about/comparison/http-layer.md` — база, шаблоны и сводная таблица.
+- Не покрывает: работу с базой данных, шаблоны отображения и поддержку расширений. Смежное: `@docs/about/cms-comparison/database-and-templates.md`, `@docs/about/comparison/http-layer.md` — база, шаблоны и сводная таблица.
 
 ## Чек-лист
 
@@ -81,6 +80,5 @@ WordPress хранит контент в виде записей и страни
 ## Связанные разделы
 
 - @docs/about/cms-comparison/database-and-templates.md — работа с базой данных, шаблоны и отображение данных в разных CMS.
-- @docs/about/cms-comparison/database-and-templates.md — поддержка расширений и взаимодействие с ядром.
 - @docs/about/comparison/http-layer.md — сводная сравнительная таблица CMS.
 - @docs/about/ecosystem/editions-licenses-solutions.md — экосистема продуктов Bitrix.

@@ -16,8 +16,7 @@ tags: [bitrix, numerator, numbering, d7, generators]
 ## Границы
 
 - Покрывает: назначение нумератора, служебные слова шаблона, базовые и дополнительные генераторы, `getTemplateWordsForType()` и `getSettingsFields()`.
-- Не покрывает: создание и сохранение нумератора, собственные генераторы.
-- Смежное — `@docs/advanced/numerator/create-and-manage.md`; свой генератор — `@docs/advanced/numerator/custom-generator.md`.
+- Не покрывает: создание и сохранение нумератора, собственные генераторы. Смежное: `@docs/advanced/numerator/create-and-manage.md`; свой генератор — `@docs/advanced/numerator/custom-generator.md`.
 
 ## Параметры
 

@@ -25,8 +25,7 @@ tags: [bitrix, security, scanner, php-settings, sessions, audit]
 ## Границы
 
 - Покрывает: локальное и внешнее сканирование, требования к серверу, типичные сообщения и их трактовку.
-- Не покрывает: поиск вредоносного кода и монитор проактивной защиты.
-- Смежное — `@docs/security/trojan-search.md`; монитор — `@docs/security/proactive-security-monitor.md`.
+- Не покрывает: поиск вредоносного кода и монитор проактивной защиты. Смежное: `@docs/security/trojan-search.md`; монитор — `@docs/security/proactive-security-monitor.md`.
 
 ## Параметры
 

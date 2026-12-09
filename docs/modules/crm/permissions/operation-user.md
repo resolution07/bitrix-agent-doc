@@ -22,8 +22,7 @@ tags: [bitrix, crm, permissions, context, operation]
 ## Границы
 
 - Покрывает: `Service\Context`, `setUserId()`, передачу контекста в операции, проверку `Result` и повторное чтение.
-- Не покрывает: проверки прав по действиям и отбор доступных записей.
-- Смежное — `@docs/modules/crm/permissions/check-access.md`: проверки по действиям; `@docs/modules/crm/items/update-fields.md`: изменение элемента.
+- Не покрывает: проверки прав по действиям и отбор доступных записей. Смежное: `@docs/modules/crm/permissions/check-access.md`: проверки по действиям; `@docs/modules/crm/items/update-fields.md`: изменение элемента.
 
 ## Как выбрать
 

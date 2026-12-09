@@ -16,8 +16,7 @@ tags: [bitrix, security, two-factor-auth, otp, totp, hotp]
 ## Границы
 
 - Покрывает: OTP, алгоритмы HOTP и TOTP, мобильный push, включение и параметры двухэтапной авторизации.
-- Не покрывает: подключение конкретных устройств и компоненты для пользователей.
-- Смежное — `@docs/security/two-factor-auth-devices.md`; компоненты — `@docs/security/two-factor-auth-components.md`.
+- Не покрывает: подключение конкретных устройств и компоненты для пользователей. Смежное: `@docs/security/two-factor-auth-devices.md`; компоненты — `@docs/security/two-factor-auth-components.md`.
 
 ## Как выбрать
 

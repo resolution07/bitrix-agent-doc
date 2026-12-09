@@ -24,8 +24,7 @@ tags: [bitrix, routing, http-methods, parameters, where, named-routes]
 ## Границы
 
 - Покрывает: методы `get`, `post`, `put`, `patch`, `delete`, `head`, `options`, `any`, группировку `methods`, параметры в фигурных скобках.
-- Не покрывает: группировку маршрутов с префиксами и обработчики маршрутов.
-- Смежное — `@docs/framework/routing/route-groups.md`; `@docs/framework/routing/url-generation.md`.
+- Не покрывает: группировку маршрутов с префиксами и обработчики маршрутов. Смежное: `@docs/framework/routing/route-groups.md`; `@docs/framework/routing/url-generation.md`.
 
 ## Как выбрать
 

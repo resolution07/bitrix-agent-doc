@@ -26,8 +26,7 @@ tags: [bitrix, crm, smart-process, items, xmlid]
 ## Границы
 
 - Покрывает: элементы через фабрику типа: `CATEGORY_ID`, `XML_ID`, `setStartStageIdPermittedForUser()`, `getItemsFilteredByPermissions()`.
-- Не покрывает: настройки типа, привязку к родителю и события динамических элементов.
-- Смежное — `@docs/modules/crm/smart-processes/type-settings.md`; `@docs/modules/crm/relations/smart-process-parent.md`.
+- Не покрывает: настройки типа, привязку к родителю и события динамических элементов. Смежное: `@docs/modules/crm/smart-processes/type-settings.md`; `@docs/modules/crm/relations/smart-process-parent.md`.
 
 ## Как выбрать
 

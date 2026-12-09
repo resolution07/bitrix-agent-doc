@@ -35,8 +35,7 @@ tags: [bitrix, d7, orm, update, delete, datamanager]
 ## Границы
 
 - Покрывает: `update()`, `updateMulti()`, `delete()`, `getAffectedRowsCount()` и `DeleteByFilterTrait` с `deleteByFilter()`.
-- Не покрывает: добавление записей, события `OnBeforeUpdate` и `OnBeforeDelete`.
-- Смежное — `@docs/orm/entity-operations/crud-add.md`, `@docs/orm/entity-operations/events-and-handlers.md`.
+- Не покрывает: добавление записей, события `OnBeforeUpdate` и `OnBeforeDelete`. Смежное: `@docs/orm/entity-operations/crud-add.md`, `@docs/orm/entity-operations/events-and-handlers.md`.
 
 ## Как выбрать
 

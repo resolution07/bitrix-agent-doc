@@ -28,8 +28,7 @@ tags: [bitrix, sale, settings, setup, persontype, delivery, payments]
 ## Границы
 
 - Покрывает: последовательность подготовки магазина — сайт, валюта, тип плательщика, свойства, доставка, оплата и компания.
-- Не покрывает: API отдельных настроек и сборку заказа.
-- Смежное — `@docs/modules/sale/settings/site-and-currency.md`, `@docs/modules/sale/settings/data-and-verification.md`.
+- Не покрывает: API отдельных настроек и сборку заказа. Смежное: `@docs/modules/sale/settings/site-and-currency.md`, `@docs/modules/sale/settings/data-and-verification.md`.
 
 ## Как выбрать
 

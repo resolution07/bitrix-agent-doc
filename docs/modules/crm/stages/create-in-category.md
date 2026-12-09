@@ -18,8 +18,7 @@ tags: [bitrix, crm, stages, create, category, startstage]
 ## Границы
 
 - Покрывает: создание элемента в направлении: `setCategoryId()`, `setStartStageIdPermittedForUser()`, `canAddInStage()`, проверку `canAddItems()`.
-- Не покрывает: общий порядок создания элемента и чтение направлений.
-- Смежное — `@docs/modules/crm/items/create-item.md`; `@docs/modules/crm/stages/read-categories.md`.
+- Не покрывает: общий порядок создания элемента и чтение направлений. Смежное: `@docs/modules/crm/items/create-item.md`; `@docs/modules/crm/stages/read-categories.md`.
 
 ## Как выбрать
 

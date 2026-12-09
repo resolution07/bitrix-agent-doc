@@ -26,8 +26,7 @@ tags: [bitrix, d7, orm, collection, wakeup]
 ## Границы
 
 - Покрывает: `wakeUp()` коллекции из массива без запроса к базе, обязательный первичный ключ и составной ключ.
-- Не покрывает: получение коллекции запросом, дозагрузку полей.
-- Смежное — `@docs/orm/collections/fetch-collection.md`, `@docs/orm/collections/collection-fill.md`.
+- Не покрывает: получение коллекции запросом, дозагрузку полей. Смежное: `@docs/orm/collections/fetch-collection.md`, `@docs/orm/collections/collection-fill.md`.
 
 ## Как выбрать
 

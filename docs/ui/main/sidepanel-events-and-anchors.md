@@ -20,8 +20,7 @@ tags: [bitrix, ui, sidepanel, events, javascript]
 ## Границы
 
 - Покрывает: события `main.sidepanel` от `onOpen` до `onCloseComplete`, `denyAction()`, `bindAnchors({rules})`, `stopParameters` и `disableAnchorBinding()`.
-- Не покрывает: открытие панели и параметры слайдера, управление стеком.
-- Смежное — `@docs/ui/main/sidepanel-open.md`; `@docs/ui/main/sidepanel-options.md`.
+- Не покрывает: открытие панели и параметры слайдера, управление стеком. Смежное: `@docs/ui/main/sidepanel-open.md`; `@docs/ui/main/sidepanel-options.md`.
 
 ## Как выбрать
 

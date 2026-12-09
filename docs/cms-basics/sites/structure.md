@@ -31,8 +31,7 @@ tags: [bitrix, sites, b_lang, multisite, local]
 ## Границы
 
 - Покрывает: запись в `b_lang`, файловую структуру с `/local/` и `init.php` сайта, конфигурацию в `b_option_site`, `b_site_template` и `b_option`.
-- Не покрывает: создание сайта и смену домена, структуру шаблона сайта.
-- Смежное — `@docs/cms-basics/sites/site-management.md`, `@docs/cms-basics/site-templates/overview-and-structure.md`.
+- Не покрывает: создание сайта и смену домена, структуру шаблона сайта. Смежное: `@docs/cms-basics/sites/site-management.md`, `@docs/cms-basics/site-templates/overview-and-structure.md`.
 
 ## Как выбрать
 

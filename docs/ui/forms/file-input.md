@@ -18,8 +18,7 @@ tags: [bitrix, ui, file-input, php, forms]
 ## Границы
 
 - Покрывает: класс `Bitrix\Main\UI\FileInput`, `createInstance()` и `show()`, настройки `name`, `id`, `upload`, `uploadType`, `allowUpload`, `maxCount`, `maxSize`.
-- Не покрывает: источники файлов и сохранение файла на сервере, компонент `bitrix:main.file.input`.
-- Смежное — `@docs/ui/forms/file-input-sources.md`, `@docs/ui/forms/file-input-save.md`.
+- Не покрывает: источники файлов и сохранение файла на сервере, компонент `bitrix:main.file.input`. Смежное: `@docs/ui/forms/file-input-sources.md`, `@docs/ui/forms/file-input-save.md`.
 
 ## Как выбрать
 

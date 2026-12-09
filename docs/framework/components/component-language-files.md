@@ -42,8 +42,7 @@ tags: [bitrix, components, localization, loc, lang, class-php, template]
 ## Границы
 
 - Покрывает: какие языковые файлы компонента загружает ядро, когда нужен `Loc::loadMessages()`, правила для `template.php`, `result_modifier.php` и `component_epilog.php`.
-- Не покрывает: общие правила компонента и наследование.
-- Смежное — `@docs/framework/components/class-php.md` — `class.php`; `@docs/framework/components/parameters-php.md` — параметры.
+- Не покрывает: общие правила компонента и наследование. Смежное: `@docs/framework/components/class-php.md` — `class.php`; `@docs/framework/components/parameters-php.md` — параметры.
 
 ## Как выбрать
 

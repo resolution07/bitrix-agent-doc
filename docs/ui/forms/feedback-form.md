@@ -18,8 +18,7 @@ tags: [bitrix, ui, feedback-form, javascript, crm, sidepanel]
 ## Границы
 
 - Покрывает: расширение `ui.feedback.form`, метод `Form.open()`, параметры `id`, `forms`, `portalUri`, `title`, `presets`, ограничения и повторное открытие.
-- Не покрывает: компонент с кнопкой и встроенной формой, набор форм и правила выбора по региону.
-- Смежное — `@docs/ui/forms/feedback-form-component.md`, `@docs/ui/forms/feedback-form-forms.md`.
+- Не покрывает: компонент с кнопкой и встроенной формой, набор форм и правила выбора по региону. Смежное: `@docs/ui/forms/feedback-form-component.md`, `@docs/ui/forms/feedback-form-forms.md`.
 
 ## Как выбрать
 

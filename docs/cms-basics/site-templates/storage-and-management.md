@@ -66,8 +66,7 @@ tags: [bitrix, site-template, local, admin, template-management]
 ## Границы
 
 - Покрывает: хранение в `/bitrix/templates` и `/local/templates`, приоритет `/local/`, создание шаблона через админраздел, перенос в `/local`, экспорт и импорт `tar.gz`.
-- Не покрывает: структуру файлов шаблона сайта, соглашения по Asset и локализации.
-- Смежное — `@docs/cms-basics/site-templates/overview-and-structure.md`, `@docs/cms-basics/sites/site-management.md`.
+- Не покрывает: структуру файлов шаблона сайта, соглашения по Asset и локализации. Смежное: `@docs/cms-basics/site-templates/overview-and-structure.md`, `@docs/cms-basics/sites/site-management.md`.
 
 ## Как выбрать
 
@@ -107,5 +106,4 @@ tags: [bitrix, site-template, local, admin, template-management]
 ## Связанные разделы
 
 - @docs/cms-basics/site-templates/overview-and-structure.md — структура шаблона и сборка страницы.
-- @docs/cms-basics/site-templates/overview-and-structure.md — условия применения шаблона.
 - @docs/cms-basics/sites/site-management.md — привязка шаблона к сайту.

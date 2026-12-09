@@ -32,8 +32,7 @@ tags: [bitrix, humanresources, builders, filters, reference]
 ## Границы
 
 - Покрывает: `IdFilter`, `EntityIdFilter`, `NodeTypeFilter`, `NodeNameFilter`, `RoleFilter` и их фабричные методы.
-- Не покрывает: компоновку условий в `NodeFilter` и `NodeMemberFilter`.
-- Смежное — `@docs/modules/humanresources/builders/node-filter.md`: применение в `NodeFilter`; `@docs/modules/humanresources/builders/member-filter.md`: фильтр связей.
+- Не покрывает: компоновку условий в `NodeFilter` и `NodeMemberFilter`. Смежное: `@docs/modules/humanresources/builders/node-filter.md`: применение в `NodeFilter`; `@docs/modules/humanresources/builders/member-filter.md`: фильтр связей.
 
 ## Как выбрать
 

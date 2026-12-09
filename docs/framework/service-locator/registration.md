@@ -22,8 +22,7 @@ tags: [bitrix, d7, service-locator, di, settings, modules]
 ## Границы
 
 - Покрывает: конфигурацию сервиса (`className`, `constructorParams`, `constructor`), регистрацию в `.settings.php` модуля и глобальном файле, ключи-строки, классы и интерфейсы.
-- Не покрывает: назначение локатора и режим Autowire.
-- Смежное — `@docs/framework/service-locator/overview.md`; `@docs/framework/settings/services-and-routing.md`.
+- Не покрывает: назначение локатора и режим Autowire. Смежное: `@docs/framework/service-locator/overview.md`; `@docs/framework/settings/services-and-routing.md`.
 
 ## Как выбрать
 

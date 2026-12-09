@@ -19,8 +19,7 @@ tags: [bitrix, sale, delivery, requests, transport, handler]
 ## Границы
 
 - Покрывает: `Requests\Manager`, `HandlerBase`, `Result`, `RequestResult`, `ShipmentResult`, `RequestTable`, `ShipmentTable`, жизненный цикл заявки.
-- Не покрывает: создание заявки и работу с действиями.
-- Смежное — `@docs/modules/sale/delivery/requests/create.md`: создание заявки; `@docs/modules/sale/delivery/requests/manage.md`: состав и чтение заявки.
+- Не покрывает: создание заявки и работу с действиями. Смежное: `@docs/modules/sale/delivery/requests/create.md`: создание заявки; `@docs/modules/sale/delivery/requests/manage.md`: состав и чтение заявки.
 
 ## Параметры
 

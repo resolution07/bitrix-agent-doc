@@ -35,8 +35,7 @@ tags: [bitrix, documentgenerator, setvalues, numbering, documentnumber, numerato
 ## Границы
 
 - Покрывает: `setValues()`, `DocumentTitle`, `DocumentNumber`, `getNumber()`, нумератор `DOCUMENT` и его служебные слова.
-- Не покрывает: сохранение документа и обновление существующей записи.
-- Смежное — `@docs/modules/documentgenerator/documents/create-and-save.md`; `@docs/modules/documentgenerator/templates/placeholders.md`.
+- Не покрывает: сохранение документа и обновление существующей записи. Смежное: `@docs/modules/documentgenerator/documents/create-and-save.md`; `@docs/modules/documentgenerator/templates/placeholders.md`.
 
 ## Как выбрать
 

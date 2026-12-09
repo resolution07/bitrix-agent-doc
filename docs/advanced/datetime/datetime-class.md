@@ -26,8 +26,7 @@ new DateTime(?string $time = null, ?string $format = null, ?DateTimeZone $timezo
 ## Границы
 
 - Покрывает: `Bitrix\Main\Type\DateTime` — конструктор с `DateTimeZone`, `createFromPhp()`, `createFromTimestamp()`, `tryParse()`, `setTime()`, `getTimeZone()`, `setTimeZone()`, `setDefaultTimeZone()`.
-- Не покрывает: класс `Date` и региональные форматы, конвертацию времени пользователя.
-- Смежное — `@docs/advanced/datetime/date-class.md`, `@docs/advanced/datetime/user-timezones.md`.
+- Не покрывает: класс `Date` и региональные форматы, конвертацию времени пользователя. Смежное: `@docs/advanced/datetime/date-class.md`, `@docs/advanced/datetime/user-timezones.md`.
 
 ## Как выбрать
 

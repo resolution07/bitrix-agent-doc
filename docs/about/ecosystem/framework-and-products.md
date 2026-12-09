@@ -25,8 +25,7 @@ Bitrix Framework — PHP-платформа для разработки веб-�
 ## Границы
 
 - Покрывает: Bitrix Framework как общую платформу, продукты 1C-Битрикс: Управление сайтом и Битрикс24, их модули, облачную и коробочную версии, `Loader::includeModule()`.
-- Не покрывает: редакции, лицензии и готовые решения; внутреннее устройство модуля.
-- Смежное — `@docs/about/ecosystem/editions-licenses-solutions.md`, `@docs/modules/architecture/overview.md`.
+- Не покрывает: редакции, лицензии и готовые решения; внутреннее устройство модуля. Смежное: `@docs/about/ecosystem/editions-licenses-solutions.md`, `@docs/modules/architecture/overview.md`.
 
 ## Как выбрать
 

@@ -37,8 +37,7 @@ tags: [bitrix, security, access-control, permissions, user-groups]
 ## Границы
 
 - Покрывает: принципы прав — объекты, наследование, максимальные права; группы пользователей; уровни `D`, `R`, `U`, `W`, `X`.
-- Не покрывает: отдельную настройку прав на файлы, инфоблоки и модули.
-- Смежное — `@docs/security/access-control-files.md`; проверка прав в коде — `@docs/security/access-control-code-checks.md`.
+- Не покрывает: отдельную настройку прав на файлы, инфоблоки и модули. Смежное: `@docs/security/access-control-files.md`; проверка прав в коде — `@docs/security/access-control-code-checks.md`.
 
 ## Параметры
 

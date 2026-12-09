@@ -14,8 +14,7 @@ tags: [bitrix, get-started, roadmap, learning, framework]
 ## Границы
 
 - Покрывает: карту следующих разделов — основы фреймворка, база данных, ORM, безопасность, производительность.
-- Не покрывает: содержание конкретных руководств и установку продукта.
-- Смежное — `@docs/framework/architecture/request-processing.md`; `@docs/performance/query-optimization/indexes.md`.
+- Не покрывает: содержание конкретных руководств и установку продукта. Смежное: `@docs/framework/architecture/request-processing.md`; `@docs/performance/query-optimization/indexes.md`.
 
 ## Как выбрать
 

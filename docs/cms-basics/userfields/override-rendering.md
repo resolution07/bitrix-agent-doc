@@ -23,8 +23,7 @@ tags: [bitrix, userfields, ongetpublicview, view-callback, rendering]
 ## Границы
 
 - Покрывает: цепочку `onBeforeGetPublicView`, `onGetPublicView`, `VIEW_CALLBACK`, `VIEW_COMPONENT_NAME`, `system.field.view` и `onAfterGetPublicView`.
-- Не покрывает: создание собственного типа поля и методы вывода в публичной части.
-- Смежное — `@docs/cms-basics/userfields/rendering.md`, `@docs/cms-basics/userfields/custom-types.md`.
+- Не покрывает: создание собственного типа поля и методы вывода в публичной части. Смежное: `@docs/cms-basics/userfields/rendering.md`, `@docs/cms-basics/userfields/custom-types.md`.
 
 ## Как выбрать
 

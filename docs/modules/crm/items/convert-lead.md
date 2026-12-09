@@ -18,8 +18,7 @@ tags: [bitrix, crm, lead, conversion, wizard]
 ## Границы
 
 - Покрывает: `LeadConversionConfig`, `LeadConversionWizard`, карту полей, выбор схемы через `resolveByEntityID()` и `getResultData()`.
-- Не покрывает: повторный лид и привязку существующего контакта, чтение с учетом прав.
-- Смежное — `@docs/modules/crm/items/convert-lead-scenarios.md`: повторный лид; `@docs/modules/crm/permissions/read-filtered.md`: выборка с правами.
+- Не покрывает: повторный лид и привязку существующего контакта, чтение с учетом прав. Смежное: `@docs/modules/crm/items/convert-lead-scenarios.md`: повторный лид; `@docs/modules/crm/permissions/read-filtered.md`: выборка с правами.
 
 ## Как выбрать
 

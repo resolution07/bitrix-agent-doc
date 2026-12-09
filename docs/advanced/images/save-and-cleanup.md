@@ -24,8 +24,7 @@ tags: [bitrix, images, save, memory, d7]
 ## Границы
 
 - Покрывает: `saveAs($file, $quality, $format)`, `save($quality)`, форматы `Image::FORMAT_*`, `clear()` и права веб-сервера на запись.
-- Не покрывает: загрузку и методы обработки, выбор движка.
-- Смежное — `@docs/advanced/images/load-and-process.md`, `@docs/advanced/images/engines.md`.
+- Не покрывает: загрузку и методы обработки, выбор движка. Смежное: `@docs/advanced/images/load-and-process.md`, `@docs/advanced/images/engines.md`.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, sale, performance, orm, n+1, batch, order]
 ## Границы
 
 - Покрывает: чтение заказов через `Internals\OrderTable`, пакетные выборки `BasketTable`, `PaymentTable`, `ShipmentTable` по `ORDER_ID`, различие `PAYED` и `PAID`.
-- Не покрывает: изменение заказа и пересчет стоимости.
-- Смежное — `@docs/modules/sale/performance/overview.md` и `@docs/modules/sale/reference/order-fields.md`.
+- Не покрывает: изменение заказа и пересчет стоимости. Смежное: `@docs/modules/sale/performance/overview.md` и `@docs/modules/sale/reference/order-fields.md`.
 
 ## Как выбрать
 

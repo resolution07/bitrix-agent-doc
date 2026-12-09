@@ -28,8 +28,7 @@ tags: [bitrix, sale, payments, restrictions, paysystem, mode]
 ## Границы
 
 - Покрывает: `Services\PaySystem\Restrictions\Manager`, встроенные ограничения, `getSeverity()`, режимы проверки и признак `RESTRICTED`.
-- Не покрывает: собственные ограничения и подбор компании или кассы для оплаты.
-- Смежное — `@docs/modules/sale/payments/custom-restriction.md` и `@docs/modules/sale/payments/create.md`.
+- Не покрывает: собственные ограничения и подбор компании или кассы для оплаты. Смежное: `@docs/modules/sale/payments/custom-restriction.md` и `@docs/modules/sale/payments/create.md`.
 
 ## Как выбрать
 

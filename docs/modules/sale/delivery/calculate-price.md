@@ -18,8 +18,7 @@ tags: [bitrix, sale, delivery, price, calculationresult, shipments]
 ## Границы
 
 - Покрывает: `calculateDeliveryPrice()`, состав `CalculationResult`, `ShipmentCollection::calculateDelivery()`, `CUSTOM_PRICE_DELIVERY`, `BASE_PRICE_DELIVERY`.
-- Не покрывает: состав отгрузки и стоимость дополнительных услуг.
-- Смежное — `@docs/modules/sale/delivery/shipments.md`: состав отгрузки; `@docs/modules/sale/delivery/extra-services.md`: стоимость дополнительных услуг.
+- Не покрывает: состав отгрузки и стоимость дополнительных услуг. Смежное: `@docs/modules/sale/delivery/shipments.md`: состав отгрузки; `@docs/modules/sale/delivery/extra-services.md`: стоимость дополнительных услуг.
 
 ## Как выбрать
 

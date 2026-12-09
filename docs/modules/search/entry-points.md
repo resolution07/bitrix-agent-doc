@@ -16,8 +16,7 @@ tags: [bitrix, search, components, csearch, api]
 ## Границы
 
 - Покрывает: выбор между компонентами `bitrix:search.*` и PHP API `CSearch::Search()` и `Fetch()`, подключение через `Loader::includeModule('search')`.
-- Не покрывает: параметры компонентов и подготовку документов к индексации.
-- Смежное — `@docs/modules/search/components/overview.md`, `@docs/modules/search/indexing/prepare-document.md`.
+- Не покрывает: параметры компонентов и подготовку документов к индексации. Смежное: `@docs/modules/search/components/overview.md`, `@docs/modules/search/indexing/prepare-document.md`.
 
 ## Как выбрать
 

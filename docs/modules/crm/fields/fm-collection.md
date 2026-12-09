@@ -16,8 +16,7 @@ tags: [bitrix, crm, fields, fm, multifield, contacts]
 ## Границы
 
 - Покрывает: структуру поля `FM`, `Multifield\Collection`, объект `Value`, типы `PHONE`, `EMAIL`, `WEB`, `IM`, `LINK`, `filterByType()`.
-- Не покрывает: добавление, изменение и удаление значений, поиск дублей по индексу.
-- Смежное — `@docs/modules/crm/fields/fm-modify.md`: изменение значений; `@docs/modules/crm/architecture/type-fields.md`: поле `FM` у готовых типов.
+- Не покрывает: добавление, изменение и удаление значений, поиск дублей по индексу. Смежное: `@docs/modules/crm/fields/fm-modify.md`: изменение значений; `@docs/modules/crm/architecture/type-fields.md`: поле `FM` у готовых типов.
 
 ## Параметры
 

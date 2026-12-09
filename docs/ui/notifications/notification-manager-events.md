@@ -20,8 +20,7 @@ tags: [bitrix, ui, notification, javascript, events]
 ## Границы
 
 - Покрывает: `Notifier.subscribe(eventName, handler)`, события `action`, `click`, `close`, поля `id`, `action`, `userInput` и `reason`.
-- Не покрывает: показ уведомлений и серверную отправку.
-- Смежное — `@docs/ui/notifications/notification-manager.md`; `@docs/ui/notifications/notification-manager-server.md`.
+- Не покрывает: показ уведомлений и серверную отправку. Смежное: `@docs/ui/notifications/notification-manager.md`; `@docs/ui/notifications/notification-manager-server.md`.
 
 ## Как выбрать
 

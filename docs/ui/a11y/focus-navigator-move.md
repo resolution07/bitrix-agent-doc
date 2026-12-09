@@ -16,8 +16,7 @@ tags: [bitrix, ui, a11y, focus, focus-navigator, restore-focus, javascript]
 ## Границы
 
 - Покрывает: `focusFirst()`, `focusLast()`, `focusNext()`, `focusPrevious()`, `focusContainer()`, `focusBySelector()`, `focusTarget()`, `restoreFocus()`.
-- Не покрывает: методы поиска без перемещения, параметры обхода, проверку фокусируемости.
-- Смежное — `@docs/ui/a11y/focus-navigator.md`, `@docs/ui/a11y/focus-navigator-options.md`.
+- Не покрывает: методы поиска без перемещения, параметры обхода, проверку фокусируемости. Смежное: `@docs/ui/a11y/focus-navigator.md`, `@docs/ui/a11y/focus-navigator-options.md`.
 
 ## Как выбрать
 

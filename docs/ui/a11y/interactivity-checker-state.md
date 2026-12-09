@@ -14,8 +14,7 @@ tags: [bitrix, ui, a11y, interactivity-checker, disabled, visibility, tabindex]
 ## Границы
 
 - Покрывает: `isDisabled()`, `isVisible()`, `hasNegativeTabIndex()` и их ограничения.
-- Не покрывает: `isFocusable()`, `isTabbable()`, изоляцию через `inert`.
-- Смежное — `@docs/ui/a11y/interactivity-checker.md`, `@docs/ui/a11y/interactivity-checker-focus.md`.
+- Не покрывает: `isFocusable()`, `isTabbable()`, изоляцию через `inert`. Смежное: `@docs/ui/a11y/interactivity-checker.md`, `@docs/ui/a11y/interactivity-checker-focus.md`.
 
 ## Как выбрать
 

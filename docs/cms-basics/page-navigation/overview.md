@@ -27,8 +27,7 @@ tags: [bitrix, pagination, pagenavigation, offset, limit]
 ## Границы
 
 - Покрывает: четыре шага настройки навигации, три класса навигации, запрос с `getLimit()` и `getOffset()`, передачу объекта компоненту вывода.
-- Не покрывает: контракты методов `PageNavigation`, вывод ссылок и шаблоны компонента.
-- Смежное — `@docs/cms-basics/page-navigation/display-and-large-tables.md`, `@docs/cms-basics/page-navigation/reverse-navigation.md`.
+- Не покрывает: контракты методов `PageNavigation`, вывод ссылок и шаблоны компонента. Смежное: `@docs/cms-basics/page-navigation/display-and-large-tables.md`, `@docs/cms-basics/page-navigation/reverse-navigation.md`.
 
 ## Как выбрать
 

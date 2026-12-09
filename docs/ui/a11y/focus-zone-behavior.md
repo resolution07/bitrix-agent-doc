@@ -14,8 +14,7 @@ tags: [bitrix, ui, a11y, focus, focus-zone, keyboard-navigation, javascript]
 ## Границы
 
 - Покрывает: `focusOutBehavior` со значениями `stop` и `wrap`, `focusInStrategy` со значениями `previous`, `first`, `closest`, `initial`.
-- Не покрывает: константы `FocusKeys`, свою навигацию через `getNextFocusable`, параметры зоны целиком.
-- Смежное — `@docs/ui/a11y/focus-zone.md`, `@docs/ui/a11y/focus-zone-keys.md`.
+- Не покрывает: константы `FocusKeys`, свою навигацию через `getNextFocusable`, параметры зоны целиком. Смежное: `@docs/ui/a11y/focus-zone.md`, `@docs/ui/a11y/focus-zone-keys.md`.
 
 ## Как выбрать
 

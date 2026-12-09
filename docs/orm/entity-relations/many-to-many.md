@@ -30,8 +30,7 @@ tags: [bitrix, d7, orm, relations, manytomany, mediator]
 ## Границы
 
 - Покрывает: поле `ManyToMany($name, $peerEntity)`, `configureTableName()`, `configureJoinType()` и создание таблицы через `getMediatorEntity()->createDbTable()`.
-- Не покрывает: устройство промежуточной сущности и связь N:M с дополнительными полями.
-- Смежное — `@docs/orm/entity-relations/many-to-many-mediator.md` — устройство посредника; `@docs/orm/entity-relations/many-to-many-extra-data.md` — связь с данными.
+- Не покрывает: устройство промежуточной сущности и связь N:M с дополнительными полями. Смежное: `@docs/orm/entity-relations/many-to-many-mediator.md` — устройство посредника; `@docs/orm/entity-relations/many-to-many-extra-data.md` — связь с данными.
 
 ## Как выбрать
 

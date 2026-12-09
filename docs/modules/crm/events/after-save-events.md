@@ -27,8 +27,7 @@ tags: [bitrix, crm, events, aftersave, delete]
 ## Границы
 
 - Покрывает: `OnAfterCrmDealAdd`, `OnAfterCrmDealUpdate`, `OnBeforeCrmDealDelete`, `OnAfterCrmDealDelete`, их аргументы и влияние на операцию.
-- Не покрывает: события до записи и защиту обработчика от повторов.
-- Смежное — `@docs/modules/crm/events/before-save-events.md`: события до записи; `@docs/modules/crm/events/prevent-duplicates.md`: защита от повторов.
+- Не покрывает: события до записи и защиту обработчика от повторов. Смежное: `@docs/modules/crm/events/before-save-events.md`: события до записи; `@docs/modules/crm/events/prevent-duplicates.md`: защита от повторов.
 
 ## Как выбрать
 

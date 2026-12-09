@@ -30,8 +30,7 @@ tags: [bitrix, d7, orm, object, isfilled, ischanged, has]
 ## Границы
 
 - Покрывает: `isFilled()`, `isChanged()`, `has()` и разницу между значением из базы и установленным в сеансе.
-- Не покрывает: состояния объекта и дозагрузку полей.
-- Смежное — `@docs/orm/objects/fill-object.md` — дозагрузка полей; `@docs/orm/objects/object-states.md` — состояния объекта.
+- Не покрывает: состояния объекта и дозагрузку полей. Смежное: `@docs/orm/objects/fill-object.md` — дозагрузка полей; `@docs/orm/objects/object-states.md` — состояния объекта.
 
 ## Как выбрать
 

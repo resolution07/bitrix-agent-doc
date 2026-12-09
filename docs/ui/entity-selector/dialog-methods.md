@@ -14,9 +14,7 @@ tags: [bitrix, ui, entity-selector, dialog, methods, javascript]
 ## Границы
 
 - Покрывает: методы `Dialog` — `show()`, `hide()`, `destroy()`, `load()`, `addItem()`, `getSelectedItems()`, `search()`, `Dialog.getById()`.
-- Не покрывает: вкладки, типы объектов, заголовок, футер и внешний вид диалога.
-- Смежное — `@docs/ui/entity-selector/dialog-methods-manage.md`: вкладки, типы объектов и вид.
-- Смежное — `@docs/ui/entity-selector/dialog-events.md`: события диалога.
+- Не покрывает: вкладки, типы объектов, заголовок, футер и внешний вид диалога. Смежное: `@docs/ui/entity-selector/dialog-methods-manage.md`: вкладки, типы объектов и вид; `@docs/ui/entity-selector/dialog-events.md`: события диалога.
 
 ## Как выбрать
 

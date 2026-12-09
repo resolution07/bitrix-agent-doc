@@ -36,8 +36,7 @@ tags: [bitrix, highloadblock, relations, integrity, migration, delete]
 ## Границы
 
 - Покрывает: проверку целевых записей по `ID` и `UF_XML_ID`, правила удаления, перенос связей и обновление `TABLE_NAME`.
-- Не покрывает: настройку полей связи и выборку связанных записей через `_REF`.
-- Смежное — `@docs/modules/highloadblocks/relations/linkage.md`: настройка поля; `@docs/modules/highloadblocks/relations/directory.md`: справочник инфоблока.
+- Не покрывает: настройку полей связи и выборку связанных записей через `_REF`. Смежное: `@docs/modules/highloadblocks/relations/linkage.md`: настройка поля; `@docs/modules/highloadblocks/relations/directory.md`: справочник инфоблока.
 
 ## Как выбрать
 

@@ -26,8 +26,7 @@ tags: [bitrix, quality-monitor, testing, acceptance, security]
 ## Границы
 
 - Покрывает: назначение Монитора качества, типы тестов (обязательные и необязательные, автоматизированные и ручные), запуск проверки, статусы и отчет в архиве.
-- Не покрывает: собственные тесты через `OnCheckListGet` и проверки безопасности проекта.
-- Смежное — `@docs/advanced/quality-monitor/custom-tests.md`; защита фреймов — `@docs/security/frame-protection.md`.
+- Не покрывает: собственные тесты через `OnCheckListGet` и проверки безопасности проекта. Смежное: `@docs/advanced/quality-monitor/custom-tests.md`; защита фреймов — `@docs/security/frame-protection.md`.
 
 ## Параметры
 

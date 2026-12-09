@@ -20,8 +20,7 @@ tags: [bitrix, security, proactive-security, host-header, domains, redirect]
 ## Границы
 
 - Покрывает: ограничение по заголовку `Host`, режимы «Ограничивать» и «Логировать», активную реакцию, список разрешенных доменов.
-- Не покрывает: блокировку по IP-адресам и сканирование конфигурации сайта.
-- Смежное — `@docs/security/stop-list.md`; сканер — `@docs/security/security-scanner.md`.
+- Не покрывает: блокировку по IP-адресам и сканирование конфигурации сайта. Смежное: `@docs/security/stop-list.md`; сканер — `@docs/security/security-scanner.md`.
 
 ## Как выбрать
 

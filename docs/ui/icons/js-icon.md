@@ -16,8 +16,7 @@ tags: [bitrix, ui, icons, javascript, api]
 ## Границы
 
 - Покрывает: класс `Icon` из `ui.icon-set.api.core` — параметры `icon`, `size`, `color`, `hoverMode`, `responsive`, методы `render()`, `renderTo()`, `setColor()`, `Icon.isValid()`.
-- Не покрывает: Vue-компонент `BIcon`, вывод иконки через HTML и CSS.
-- Смежное — `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/vue.md`.
+- Не покрывает: Vue-компонент `BIcon`, вывод иконки через HTML и CSS. Смежное: `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/vue.md`.
 
 ## Как выбрать
 

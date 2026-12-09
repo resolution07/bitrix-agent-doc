@@ -19,8 +19,7 @@ tags: [bitrix, d7, database, connection, orm, datamanager]
 ## Границы
 
 - Покрывает: дополнительное соединение в `connections['value']`, `Application::getConnection('имя')` и `DataManager::getConnectionName()`.
-- Не покрывает: базовые параметры соединения и работу с транзакциями.
-- Смежное — `@docs/database/configuration/connection-settings.md`, `@docs/database/transactions.md`.
+- Не покрывает: базовые параметры соединения и работу с транзакциями. Смежное: `@docs/database/configuration/connection-settings.md`, `@docs/database/transactions.md`.
 
 ## Как выбрать
 

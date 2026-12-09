@@ -21,8 +21,7 @@ Redis в Bitrix Framework используется для кеширования
 ## Границы
 
 - Покрывает: `RedisConnection`, параметры `host`, `port`, `password`, `persistent`, `timeout`, `readTimeout`, `serializer`, `compression` и `failover`.
-- Не покрывает: хранение сессий и использование Redis как хранилища.
-- Смежное — `@docs/database/nosql/redis.md`, `@docs/framework/sessions/session-basics.md`.
+- Не покрывает: хранение сессий и использование Redis как хранилища. Смежное: `@docs/database/nosql/redis.md`, `@docs/framework/sessions/session-basics.md`.
 
 ## Как выбрать
 

@@ -26,8 +26,7 @@ tags: [bitrix, crm, smart-process, events, dynamic]
 ## Границы
 
 - Покрывает: `onCrmDynamicItemAdd`, `onCrmDynamicItemUpdate`, `onCrmDynamicItemDelete`, суффикс `entityTypeId`, параметры `item` и `id`.
-- Не покрывает: способы регистрации обработчиков и события готовых типов.
-- Смежное — `@docs/modules/crm/events/event-registration.md`: способы регистрации; `@docs/modules/crm/smart-processes/type-vs-item.md`: различие идентификаторов.
+- Не покрывает: способы регистрации обработчиков и события готовых типов. Смежное: `@docs/modules/crm/events/event-registration.md`: способы регистрации; `@docs/modules/crm/smart-processes/type-vs-item.md`: различие идентификаторов.
 
 ## Как выбрать
 

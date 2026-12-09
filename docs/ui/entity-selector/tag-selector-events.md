@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, tag-selector, events, javascript]
 ## Границы
 
 - Покрывает: события `TagSelector` — `onBeforeTagAdd`, `onTagAdd`, `onBeforeTagRemove`, `onTagRemove`, `TagItem:onClick`, `onInput`, `onEnter`, `onAddButtonClick`.
-- Не покрывает: методы `TagSelector`, класс `TagItem` и события `Dialog`.
-- Смежное — `@docs/ui/entity-selector/tag-selector.md`: создание селектора.
-- Смежное — `@docs/ui/entity-selector/tag-selector-methods.md`: методы `TagSelector`.
+- Не покрывает: методы `TagSelector`, класс `TagItem` и события `Dialog`. Смежное: `@docs/ui/entity-selector/tag-selector.md`: создание селектора; `@docs/ui/entity-selector/tag-selector-methods.md`: методы `TagSelector`.
 
 ## Как выбрать
 

@@ -26,8 +26,7 @@ tags: [bitrix, d7, orm, filter, conditiontree, join, expression]
 ## Границы
 
 - Покрывает: `ConditionTree`, `Query::filter()` с `logic('or')` и `negative()`, `ExpressionField`, `Query::expr()` и условия `Join::on`.
-- Не покрывает: базовые методы `where*`, фильтр в формате массива и описание связей сущностей.
-- Смежное — `@docs/orm/querying-data/filter-where.md`, `@docs/orm/entity-relations.md`.
+- Не покрывает: базовые методы `where*`, фильтр в формате массива и описание связей сущностей. Смежное: `@docs/orm/querying-data/filter-where.md`, `@docs/orm/entity-relations/overview.md`.
 
 ## Пример
 
@@ -138,4 +137,4 @@ new Reference('GROUP', GroupTable::class,
 ## Связанные разделы
 
 - @docs/orm/querying-data/filter-where.md — базовые методы `where*`.
-- @docs/orm/entity-relations.md — `Reference` и связи.
+- @docs/orm/entity-relations/overview.md — `Reference` и связи.

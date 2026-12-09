@@ -16,8 +16,7 @@ tags: [bitrix, sale, settings, order, identifiers, verification]
 ## Границы
 
 - Покрывает: набор идентификаторов для заказа (`SITE_ID`, валюта, `PERSON_TYPE_ID`, `DELIVERY_ID`, `PAY_SYSTEM_ID`, `COMPANY_ID`) и проверку причин их отсутствия.
-- Не покрывает: создание самих настроек и сборку заказа.
-- Смежное — `@docs/modules/sale/settings/overview.md`, `@docs/modules/sale/orders/create/overview.md`.
+- Не покрывает: создание самих настроек и сборку заказа. Смежное: `@docs/modules/sale/settings/overview.md`, `@docs/modules/sale/orders/create/overview.md`.
 
 ## Как выбрать
 

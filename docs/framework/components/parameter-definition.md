@@ -18,8 +18,7 @@ tags: [bitrix, components, parameters, type, refresh, hidden, sef-mode]
 ## Границы
 
 - Покрывает: запись параметра в `PARAMETERS` — `PARENT`, `NAME`, `TYPE`, `REFRESH`, `MULTIPLE`, `VALUES`, `DEFAULT`, `HIDDEN`, `VARIABLE_ALIASES`, `SEF_MODE`.
-- Не покрывает: группы `GROUPS` и общую структуру `.parameters.php`.
-- Смежное — `@docs/framework/components/parameters-php.md` — `.parameters.php`; `@docs/framework/components/custom-parameter-type.md` — `CUSTOM`.
+- Не покрывает: группы `GROUPS` и общую структуру `.parameters.php`. Смежное: `@docs/framework/components/parameters-php.md` — `.parameters.php`; `@docs/framework/components/custom-parameter-type.md` — `CUSTOM`.
 
 ## Как выбрать
 

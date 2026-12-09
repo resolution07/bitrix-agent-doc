@@ -19,8 +19,7 @@ tags: [bitrix, d7, orm, datamanager, getmap, entity]
 ## Границы
 
 - Покрывает: класс-наследник `DataManager`, окончание `Table`, `getTableName()`, `getMap()`, скалярные поля и цепочки `configure*`.
-- Не покрывает: создание таблицы по описанию и объектную модель записи.
-- Смежное: сами сущности и связи — `@docs/orm/orm-concepts/orm-and-entities.md`; создание таблицы по map — `@docs/orm/annotations/generated-entity-classes.md`.
+- Не покрывает: создание таблицы по описанию и объектную модель записи. Смежное: сами сущности и связи — `@docs/orm/orm-concepts/orm-and-entities.md`; создание таблицы по map — `@docs/orm/annotations/generated-entity-classes.md`.
 
 ## Параметры
 

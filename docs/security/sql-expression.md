@@ -21,8 +21,7 @@ SQL-выражения. Один непроверенный параметр п�
 ## Границы
 
 - Покрывает: `SqlExpression` и `ExpressionField` — плейсхолдеры `?i`, `?s`, `?f`, запрет прямой подстановки ввода.
-- Не покрывает: защиту прямых запросов через `CDatabase` и риски `select` и `filter`.
-- Смежное — `@docs/security/sql-injection.md`; риски ORM — `@docs/security/sql-injection-orm.md`.
+- Не покрывает: защиту прямых запросов через `CDatabase` и риски `select` и `filter`. Смежное: `@docs/security/sql-injection.md`; риски ORM — `@docs/security/sql-injection-orm.md`.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, ui, highlighter, css, javascript]
 ## Границы
 
 - Покрывает: класс `ui-highlighter`, модификаторы `--with-glow`, `--success`, `--alert`, толщину рамки и переменные `--ui-highlighter-*`.
-- Не покрывает: блоки уведомлений, метки статуса, компоненты, создающие разметку.
-- Смежное — `@docs/ui/system/alert.md`; компактный статус — `@docs/ui/system/label.md`.
+- Не покрывает: блоки уведомлений, метки статуса, компоненты, создающие разметку. Смежное: `@docs/ui/system/alert.md`; компактный статус — `@docs/ui/system/label.md`.
 
 ## Параметры
 

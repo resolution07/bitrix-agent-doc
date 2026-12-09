@@ -24,8 +24,7 @@ tags: [bitrix, d7, response, httpresponse, headers, cookies]
 ## Границы
 
 - Покрывает: `Bitrix\Main\HttpResponse` — `addHeader()`, `setHeaders()`, `addCookie()`, `setContent()`, отправку через `Application::end()`.
-- Не покрывает: объект запроса и готовые форматы ответов.
-- Смежное — `@docs/framework/request-response/request.md`, `@docs/framework/request-response/response-formats.md`.
+- Не покрывает: объект запроса и готовые форматы ответов. Смежное: `@docs/framework/request-response/request.md`, `@docs/framework/request-response/response-formats.md`.
 
 ## Как выбрать
 

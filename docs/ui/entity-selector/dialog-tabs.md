@@ -21,9 +21,7 @@ tags: [bitrix, ui, entity-selector, dialog, tabs, stub, javascript]
 ## Границы
 
 - Покрывает: вкладки диалога — `tabs`, привязку через `items[].tabs`, системные вкладки `recents` и `search`, заглушки `stub` и `stubOptions`.
-- Не покрывает: полный список `TabOptions`, методы `Tab` и историю недавних.
-- Смежное — `@docs/ui/entity-selector/dialog-tab-options.md`: все параметры вкладки.
-- Смежное — `@docs/ui/entity-selector/dialog-recent-items.md`: история недавних.
+- Не покрывает: полный список `TabOptions`, методы `Tab` и историю недавних. Смежное: `@docs/ui/entity-selector/dialog-tab-options.md`: все параметры вкладки; `@docs/ui/entity-selector/dialog-recent-items.md`: история недавних.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, sale, payments, create, paysystem, restrictions]
 ## Границы
 
 - Покрывает: создание `Payment` через `PaymentCollection::createItem()`, ручное заполнение `PAY_SYSTEM_ID`, выбор систем `getListWithRestrictions()` и `getListWithRestrictionsByOrder()`.
-- Не покрывает: запуск оплаты и устройство самих ограничений платежных систем.
-- Смежное — `@docs/modules/sale/payments/restrictions.md` и `@docs/modules/sale/payments/pay-flow.md`.
+- Не покрывает: запуск оплаты и устройство самих ограничений платежных систем. Смежное: `@docs/modules/sale/payments/restrictions.md` и `@docs/modules/sale/payments/pay-flow.md`.
 
 ## Как выбрать
 

@@ -23,8 +23,7 @@ tags: [bitrix, d7, orm, filter, array, security]
 ## Границы
 
 - Покрывает: `ConditionTree::createFromArray` — конвертацию массива в дерево условий, ключи `logic` и `negative`, сравнение с колонкой.
-- Не покрывает: методы `where*` объектного фильтра и ручное построение вложенных `ConditionTree`.
-- Смежное — `@docs/orm/querying-data/filter-where.md`, `@docs/orm/querying-data/filter-condition-tree.md`.
+- Не покрывает: методы `where*` объектного фильтра и ручное построение вложенных `ConditionTree`. Смежное: `@docs/orm/querying-data/filter-where.md`, `@docs/orm/querying-data/filter-condition-tree.md`.
 
 ## Пример
 

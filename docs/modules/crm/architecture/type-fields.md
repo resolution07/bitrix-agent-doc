@@ -14,8 +14,7 @@ tags: [bitrix, crm, fields, lead, deal, contact, company, quote]
 ## Границы
 
 - Покрывает: дополнительные поля лида, сделки, контакта, компании, коммерческого предложения и счета, привязки клиентов.
-- Не покрывает: общие служебные поля модели и поля подключаемых возможностей.
-- Смежное — `@docs/modules/crm/architecture/field-reference.md`: базовые поля; `@docs/modules/crm/fields/requisites.md`: реквизиты.
+- Не покрывает: общие служебные поля модели и поля подключаемых возможностей. Смежное: `@docs/modules/crm/architecture/field-reference.md`: базовые поля; `@docs/modules/crm/fields/requisites.md`: реквизиты.
 
 ## Параметры
 

@@ -14,8 +14,7 @@ tags: [bitrix, ui, entity-catalog, vue, slots, javascript]
 ## Границы
 
 - Покрывает: константы `EntityCatalog.SLOT_*`, `slots`, `itemSlotProps`, `groupSlotProps`, `customComponents`, `Hint`, директиву `v-feedback`, `Stubs` и `States`.
-- Не покрывает: окно каталога и обновление данных, структуру групп.
-- Смежное — `@docs/ui/data/entity-catalog.md`; окно — `@docs/ui/data/entity-catalog-popup.md`.
+- Не покрывает: окно каталога и обновление данных, структуру групп. Смежное: `@docs/ui/data/entity-catalog.md`; окно — `@docs/ui/data/entity-catalog-popup.md`.
 
 ## Как выбрать
 

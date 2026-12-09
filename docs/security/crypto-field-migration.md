@@ -28,8 +28,7 @@ tags: [bitrix, security, orm, cryptofield, migration, encryption]
 ## Границы
 
 - Покрывает: миграцию колонки на `CryptoField` — временный класс `DataManager`, перезапись записей, `enableCrypto()`, формулу длины колонки.
-- Не покрывает: объявление поля и ключ шифрования, ручное шифрование через `Cipher`.
-- Смежное — `@docs/security/cryptofield.md`; обновление записей — `@docs/orm/entity-operations/crud-update-delete.md`.
+- Не покрывает: объявление поля и ключ шифрования, ручное шифрование через `Cipher`. Смежное: `@docs/security/cryptofield.md`; обновление записей — `@docs/orm/entity-operations/crud-update-delete.md`.
 
 ## Как выбрать
 

@@ -29,8 +29,7 @@ Bitrix Framework предоставляет четыре логгера:
 ## Границы
 
 - Покрывает: логгеры `Logger`, `FileLogger`, `SysLogger`, `EventLogger`, уровни `Psr\Log\LogLevel::*`, плейсхолдеры `{ключ}` и параметры конструкторов.
-- Не покрывает: форматирование сообщений, настройку `loggers` в `.settings.php`, внедрение в класс.
-- Смежное — `@docs/advanced/logger/formatters.md`, `@docs/advanced/logger/integration.md`, `@docs/advanced/logger/settings.md`.
+- Не покрывает: форматирование сообщений, настройку `loggers` в `.settings.php`, внедрение в класс. Смежное: `@docs/advanced/logger/formatters.md`, `@docs/advanced/logger/integration.md`, `@docs/advanced/logger/settings.md`.
 
 ## Как выбрать
 

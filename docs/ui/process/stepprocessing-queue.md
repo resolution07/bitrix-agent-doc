@@ -14,8 +14,7 @@ tags: [bitrix, ui, stepprocessing, php, queue, ajax]
 ## Границы
 
 - Покрывает: параметр `queue`, поля шага, ключи ответа `STATUS`, `PROCESSED_ITEMS`, `TOTAL_ITEMS`, `SUMMARY`, `DOWNLOAD_LINK` и действия `cancel` и `finalize`.
-- Не покрывает: параметры процесса и состояния с обработчиками.
-- Смежное — `@docs/ui/process/stepprocessing.md`; `@docs/ui/process/stepprocessing-options.md`.
+- Не покрывает: параметры процесса и состояния с обработчиками. Смежное: `@docs/ui/process/stepprocessing.md`; `@docs/ui/process/stepprocessing-options.md`.
 
 ## Как выбрать
 

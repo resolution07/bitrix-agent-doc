@@ -28,8 +28,7 @@ tags: [bitrix, d7, orm, relations, manytomany, onetomany, mediator]
 ## Границы
 
 - Покрывает: сущность-посредник `StoreBookTable` с полями `STORE_ID`, `BOOK_ID`, `QUANTITY`, ссылками `Reference` и связями `OneToMany`.
-- Не покрывает: CRUD записей связи и базовое поле `ManyToMany` без вспомогательных данных.
-- Смежное — `@docs/orm/entity-relations/many-to-many-extra-data-crud.md` — CRUD записей связи; `@docs/orm/entity-relations/one-to-many.md` — связь `OneToMany`.
+- Не покрывает: CRUD записей связи и базовое поле `ManyToMany` без вспомогательных данных. Смежное: `@docs/orm/entity-relations/many-to-many-extra-data-crud.md` — CRUD записей связи; `@docs/orm/entity-relations/one-to-many.md` — связь `OneToMany`.
 
 ## Как выбрать
 

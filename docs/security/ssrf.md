@@ -29,8 +29,7 @@ print_r($http->get($_GET['uri']));
 ## Границы
 
 - Покрывает: SSRF, `setPrivateIp(false)`, схемы `http` и `https`, белый список хостов, `CFile::MakeFileArray()`, `CFile::CheckImageFile()`.
-- Не покрывает: проверку размера и расширения при загрузке файлов, CSRF.
-- Смежное — `@docs/security/secure-file-upload.md`; CSRF — `@docs/security/csrf.md`.
+- Не покрывает: проверку размера и расширения при загрузке файлов, CSRF. Смежное: `@docs/security/secure-file-upload.md`; CSRF — `@docs/security/csrf.md`.
 
 ## Как выбрать
 

@@ -36,8 +36,7 @@ tags: [bitrix, documentgenerator, events, lifecycle, oncreatedocument, onbeforep
 ## Границы
 
 - Покрывает: `onBeforeProcessDocument`, `onCreateDocument`, `onUpdateDocument`, `onDeleteTemplate`, `onDocumentTransformationComplete`, `onModifyCustomFields`, `onPublicView`.
-- Не покрывает: события реестров классов и подмену драйвера.
-- Смежное — `@docs/modules/documentgenerator/events/extension-events.md`; `@docs/modules/documentgenerator/documents/update-and-actualize.md`.
+- Не покрывает: события реестров классов и подмену драйвера. Смежное: `@docs/modules/documentgenerator/events/extension-events.md`; `@docs/modules/documentgenerator/documents/update-and-actualize.md`.
 
 ## Как выбрать
 

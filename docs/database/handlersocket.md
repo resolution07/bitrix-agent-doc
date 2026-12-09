@@ -22,8 +22,7 @@ HandlerSocket ускоряет только SELECT-запросы. Для зап
 ## Границы
 
 - Покрывает: HandlerSocket, соединение `HsphpReadConnection`, ключ `handlersocket.read` и `handlersocket_threads`.
-- Не покрывает: базовую конфигурацию соединений и оптимизацию запросов.
-- Смежное — `@docs/database/configuration/connection-settings.md`, `@docs/performance/query-optimization/reduce-queries.md`.
+- Не покрывает: базовую конфигурацию соединений и оптимизацию запросов. Смежное: `@docs/database/configuration/connection-settings.md`, `@docs/performance/query-optimization/reduce-queries.md`.
 
 ## Как выбрать
 

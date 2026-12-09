@@ -30,8 +30,7 @@ $MESS['MYMODULE_BUTTON'] = 'Отправить';
 ## Границы
 
 - Покрывает: структуру `/lang/<код языка>/`, массив `$MESS`, `Loc::loadMessages()`, `Loc::getMessage()`, отложенную загрузку, `BX_MESS_LOG` и карту языковых файлов компонента.
-- Не покрывает: локализацию в JavaScript и Vue, CSV-инструменты перевода.
-- Смежное — `@docs/framework/components/component-language-files.md`, `@docs/advanced/localization/js-and-vue.md`.
+- Не покрывает: локализацию в JavaScript и Vue, CSV-инструменты перевода. Смежное: `@docs/framework/components/component-language-files.md`, `@docs/advanced/localization/js-and-vue.md`.
 
 ## Как выбрать
 

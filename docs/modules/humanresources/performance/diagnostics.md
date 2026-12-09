@@ -34,8 +34,7 @@ tags: [bitrix, humanresources, diagnostics, empty-results, nodes, cache]
 ## Границы
 
 - Покрывает: пошаговую диагностику пустых результатов — модуль, идентификаторы, значения по умолчанию, фильтры, пагинацию, кеш.
-- Не покрывает: оптимизацию выборки и измерение нагрузки через `SqlTracker`.
-- Смежное — `@docs/modules/humanresources/nodes/errors.md`: исключения сервиса узлов; `@docs/modules/humanresources/performance/optimization.md`: ограничение выборки.
+- Не покрывает: оптимизацию выборки и измерение нагрузки через `SqlTracker`. Смежное: `@docs/modules/humanresources/nodes/errors.md`: исключения сервиса узлов; `@docs/modules/humanresources/performance/optimization.md`: ограничение выборки.
 
 ## Как выбрать
 

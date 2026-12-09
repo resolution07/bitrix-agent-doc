@@ -14,8 +14,7 @@ tags: [bitrix, performance, composite, sessid, cache-reset, javascript]
 ## Границы
 
 - Покрывает: замену `bitrix_sessid_get`, `USER_ID`, `SERVER_TIME` и таймзон на `BX.message`, `bitrix_sessid_post`, сброс кеша и `markNonCacheable()`.
-- Не покрывает: причины частой перезаписи кеша и настройку динамических зон.
-- Смежное — `@docs/performance/composite/cache-rewrite.md`, `@docs/performance/composite/debugging.md`.
+- Не покрывает: причины частой перезаписи кеша и настройку динамических зон. Смежное: `@docs/performance/composite/cache-rewrite.md`, `@docs/performance/composite/debugging.md`.
 
 ## Как выбрать
 

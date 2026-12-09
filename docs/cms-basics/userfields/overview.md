@@ -23,8 +23,7 @@ tags: [bitrix, userfields, uf, userfieldtable, field-types]
 ## Границы
 
 - Покрывает: префикс `UF_`, коды объектов, типы данных и отличие от свойств инфоблоков.
-- Не покрывает: создание и настройку поля, работу с полями через API.
-- Смежное — `@docs/cms-basics/userfields/create-and-settings.md`, `@docs/cms-basics/userfields/api.md`.
+- Не покрывает: создание и настройку поля, работу с полями через API. Смежное: `@docs/cms-basics/userfields/create-and-settings.md`, `@docs/cms-basics/userfields/api.md`.
 
 ## Как выбрать
 

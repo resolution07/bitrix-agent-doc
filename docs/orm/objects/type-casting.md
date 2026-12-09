@@ -24,8 +24,7 @@ tags: [bitrix, d7, orm, object, types, booleanfield]
 ## Границы
 
 - Покрывает: приведение значений к типу поля, `BooleanField` со значениями `true` и `false`, метод `configureValues()`.
-- Не покрывает: чтение и запись значений и описание полей в `getMap()`.
-- Смежное — `@docs/orm/objects/read-object-values.md` — чтение значений; `@docs/orm/orm-concepts/entity-class-and-map.md` — описание полей.
+- Не покрывает: чтение и запись значений и описание полей в `getMap()`. Смежное: `@docs/orm/objects/read-object-values.md` — чтение значений; `@docs/orm/orm-concepts/entity-class-and-map.md` — описание полей.
 
 ## Параметры
 

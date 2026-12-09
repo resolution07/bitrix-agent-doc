@@ -18,8 +18,7 @@ tags: [bitrix, search, engines, bitrix, mysql, postgresql]
 ## Границы
 
 - Покрывает: движки `bitrix`, `mysql`, `pgsql`, настройку `agent_stemming`, функцию `to_tsvector()` и требования к схеме.
-- Не покрывает: сравнение всех движков и настройку внешних сервисов.
-- Смежное — `@docs/modules/search/engines/comparison.md`, `@docs/modules/search/maintenance/settings.md`.
+- Не покрывает: сравнение всех движков и настройку внешних сервисов. Смежное: `@docs/modules/search/engines/comparison.md`, `@docs/modules/search/maintenance/settings.md`.
 
 ## Как выбрать
 

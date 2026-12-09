@@ -16,8 +16,7 @@ tags: [bitrix, users, usertable, orm, groups, currentuser]
 ## Границы
 
 - Покрывает: `UserTable::query()`, фильтры и сортировку, связь `GROUPS`, `CurrentUser` и проверку членства в группе.
-- Не покрывает: создание и изменение пользователей, API групп.
-- Смежное — `@docs/cms-basics/users/api.md`, `@docs/orm/querying-data/getlist-basics.md`.
+- Не покрывает: создание и изменение пользователей, API групп. Смежное: `@docs/cms-basics/users/api.md`, `@docs/orm/querying-data/getlist-basics.md`.
 
 ## Как выбрать
 

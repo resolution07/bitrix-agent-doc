@@ -28,8 +28,7 @@ tags: [bitrix, uploader, files, php, component]
 ## Границы
 
 - Покрывает: подсистему `\Bitrix\Main\UI\Uploader`, подключение через `CJSCore::Init(['uploader'])`, объекты `BX.Uploader*`, компонент `bitrix:main.file.input` и его параметры.
-- Не покрывает: свой обработчик, хранилище и фрагменты, коды ошибок.
-- Смежное — `@docs/ui/data/uploader-handler.md`; ошибки — `@docs/ui/data/uploader-errors.md`.
+- Не покрывает: свой обработчик, хранилище и фрагменты, коды ошибок. Смежное: `@docs/ui/data/uploader-handler.md`; ошибки — `@docs/ui/data/uploader-errors.md`.
 
 ## Как выбрать
 

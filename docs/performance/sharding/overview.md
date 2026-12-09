@@ -14,8 +14,7 @@ tags: [bitrix, performance, sharding, cluster, database, scaling]
 ## Границы
 
 - Покрывает: вертикальный и горизонтальный шардинг, ограничения продукта, подключение базы для Веб-аналитики и Поиска, мастер переноса.
-- Не покрывает: репликацию Master-Slave и индексы медленных запросов.
-- Смежное — `@docs/performance/replication/overview-and-setup.md`, `@docs/performance/query-optimization/indexes.md`.
+- Не покрывает: репликацию Master-Slave и индексы медленных запросов. Смежное: `@docs/performance/replication/overview-and-setup.md`, `@docs/performance/query-optimization/indexes.md`.
 
 ## Как выбрать
 

@@ -14,8 +14,7 @@ tags: [bitrix, ui, entity-catalog, javascript, groups]
 ## Границы
 
 - Покрывает: поля группы — `id`, `name`, `icon`, `tags`, `adviceTitle`, `adviceAvatar`, `customData`, `deselectable`, `selected`, `disabled`, `compare`, `isHeaderGroup`.
-- Не покрывает: карточки элементов и кнопку `button`, поиск и фильтры каталога.
-- Смежное — `@docs/ui/data/entity-catalog.md`; элементы — `@docs/ui/data/entity-catalog-items.md`.
+- Не покрывает: карточки элементов и кнопку `button`, поиск и фильтры каталога. Смежное: `@docs/ui/data/entity-catalog.md`; элементы — `@docs/ui/data/entity-catalog-items.md`.
 
 ## Как выбрать
 

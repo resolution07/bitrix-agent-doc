@@ -16,8 +16,7 @@ tags: [bitrix, ui, entity-catalog, javascript, search, filter]
 ## Границы
 
 - Покрывает: `showSearch`, задержку 255 мс, поиск по `title`, `description`, `tags`, `filterOptions`, `filterItems`, `multiple` и сброс фильтра.
-- Не покрывает: поля карточек, слоты заглушек, окно каталога.
-- Смежное — `@docs/ui/data/entity-catalog.md`; слоты — `@docs/ui/data/entity-catalog-slots.md`.
+- Не покрывает: поля карточек, слоты заглушек, окно каталога. Смежное: `@docs/ui/data/entity-catalog.md`; слоты — `@docs/ui/data/entity-catalog-slots.md`.
 
 ## Как выбрать
 

@@ -14,8 +14,7 @@ tags: [bitrix, ui, stageflow, javascript, popup, labels]
 ## Границы
 
 - Покрывает: стадию завершения потока, сворачивание стадий `isSuccess` и `isFail`, окна выбора результата и подписи `labels`.
-- Не покрывает: создание потока и стадий, обработчик смены стадии.
-- Смежное — `@docs/ui/process/stageflow.md`; `@docs/ui/process/stageflow-change.md`.
+- Не покрывает: создание потока и стадий, обработчик смены стадии. Смежное: `@docs/ui/process/stageflow.md`; `@docs/ui/process/stageflow-change.md`.
 
 ## Как выбрать
 

@@ -20,8 +20,7 @@ tags: [bitrix, menu, amenulinks, menu-inheritance, menu-ext]
 ## Границы
 
 - Покрывает: файлы `.тип.menu.php` и `.тип.menu_ext.php`, массив `$aMenuLinks` из пяти элементов, `$sMenuTemplate`, порядок поиска файла и наследование между разделами.
-- Не покрывает: параметры компонента `bitrix:menu`, шаблоны меню и экранирование.
-- Смежное — `@docs/cms-basics/menu/component.md`, `@docs/cms-basics/menu/examples.md`.
+- Не покрывает: параметры компонента `bitrix:menu`, шаблоны меню и экранирование. Смежное: `@docs/cms-basics/menu/component.md`, `@docs/cms-basics/menu/examples.md`.
 
 ## Как выбрать
 

@@ -24,8 +24,7 @@ tags: [bitrix, d7, sessions, localstorage, cache]
 ## Границы
 
 - Покрывает: `Application::getSession()`, интерфейсы `ArrayAccess` и `SessionInterface`, `getLocalSession()`, `SessionLocalStorage`.
-- Не покрывает: конфигурацию хранения сессий и режимы readonly и separated.
-- Смежное — `@docs/framework/sessions/session-storage.md`; `@docs/framework/sessions/session-modes.md`.
+- Не покрывает: конфигурацию хранения сессий и режимы readonly и separated. Смежное: `@docs/framework/sessions/session-storage.md`; `@docs/framework/sessions/session-modes.md`.
 
 ## Как выбрать
 

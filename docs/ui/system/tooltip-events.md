@@ -14,8 +14,7 @@ tags: [bitrix, ui, tooltip, events, javascript]
 ## Границы
 
 - Покрывает: `BX.UI.Tooltip` — `disable()`, `enable()`, `getDisabledStatus()`, `getLoader()`, `getIdPrefix()` и события `onTooltipShow`, `onTooltipInsertData`, `onTooltipHide`.
-- Не покрывает: разметку карточки, состав данных, свой обработчик.
-- Смежное — `@docs/ui/system/tooltip.md`; состав карточки — `@docs/ui/system/tooltip-content.md`.
+- Не покрывает: разметку карточки, состав данных, свой обработчик. Смежное: `@docs/ui/system/tooltip.md`; состав карточки — `@docs/ui/system/tooltip-content.md`.
 
 ## Как выбрать
 

@@ -25,8 +25,7 @@ tags: [bitrix, mail, mail-rules, spam, mail-journal]
 ## Границы
 
 - Покрывает: четыре типа правил обработки, условия (включая PHP), действия правила, список писем и журнал работы модуля Почта.
-- Не покрывает: настройку ящиков и SMTP-сервера, отправку исходящих писем по шаблонам.
-- Смежное — `@docs/cms-basics/mail/module-settings.md`, `@docs/cms-basics/mail/events-and-templates.md`.
+- Не покрывает: настройку ящиков и SMTP-сервера, отправку исходящих писем по шаблонам. Смежное: `@docs/cms-basics/mail/module-settings.md`, `@docs/cms-basics/mail/events-and-templates.md`.
 
 ## Как выбрать
 

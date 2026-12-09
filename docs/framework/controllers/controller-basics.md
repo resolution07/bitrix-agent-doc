@@ -22,8 +22,7 @@ tags: [bitrix, d7, controllers, actions, routing, ajax]
 ## Границы
 
 - Покрывает: класс `Bitrix\Main\Engine\Controller`, соглашение `*Action`, точки входа HTTP-маршрут и AJAX-диспетчер, разделение контекстов `Web` и `Ajax`.
-- Не покрывает: генерацию контроллера и настройку маршрутов, порядок этапов выполнения действия.
-- Смежное — `@docs/framework/controllers/create-controller.md`, `@docs/framework/controllers/controller-lifecycle.md`.
+- Не покрывает: генерацию контроллера и настройку маршрутов, порядок этапов выполнения действия. Смежное: `@docs/framework/controllers/create-controller.md`, `@docs/framework/controllers/controller-lifecycle.md`.
 
 ## Как выбрать
 

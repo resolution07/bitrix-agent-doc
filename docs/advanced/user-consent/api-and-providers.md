@@ -24,8 +24,7 @@ php bitrix.php make:eventhandler --handler-module=my.module --event-module=main 
 ## Границы
 
 - Покрывает: регистрацию источника через `OnUserConsentProviderList` с ключами `CODE`, `NAME`, `DATA`, `ITEMS` и сохранение согласия методом `Consent::addByContext()`.
-- Не покрывает: создание соглашения и вывод его в форме компонента.
-- Смежное — `@docs/advanced/user-consent/agreements.md`; вывод в компоненте — `@docs/advanced/user-consent/component-integration.md`.
+- Не покрывает: создание соглашения и вывод его в форме компонента. Смежное: `@docs/advanced/user-consent/agreements.md`; вывод в компоненте — `@docs/advanced/user-consent/component-integration.md`.
 
 ## Как выбрать
 

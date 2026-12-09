@@ -16,8 +16,7 @@ tags: [bitrix, styles, css, site-template, components]
 ## Границы
 
 - Покрывает: четыре места хранения CSS — шаблон сайта, шаблон компонента, JS-расширение, отдельный файл страницы; выбор по владельцу разметки.
-- Не покрывает: подключение и оптимизацию CSS, конкретные файлы стилей шаблона сайта.
-- Смежное — `@docs/cms-basics/styles/site-template-styles.md`, `@docs/cms-basics/styles/connect-and-optimize.md`.
+- Не покрывает: подключение и оптимизацию CSS, конкретные файлы стилей шаблона сайта. Смежное: `@docs/cms-basics/styles/site-template-styles.md`, `@docs/cms-basics/styles/connect-and-optimize.md`.
 
 ## Как выбрать
 

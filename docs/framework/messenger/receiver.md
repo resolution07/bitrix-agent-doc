@@ -27,8 +27,7 @@ tags: [bitrix, messenger, receiver, exceptions, retry]
 ## Границы
 
 - Покрывает: `AbstractReceiver`, метод `process()`, исключения `Unprocessable`, `Unrecoverable` и `Recoverable`, `getRetryDelay()`, `LOG_FILENAME`.
-- Не покрывает: конфигурацию `retry_strategy` и регистрацию очереди.
-- Смежное — `@docs/framework/messenger/retry-and-limits.md`, `@docs/framework/messenger/queue-configuration.md`.
+- Не покрывает: конфигурацию `retry_strategy` и регистрацию очереди. Смежное: `@docs/framework/messenger/retry-and-limits.md`, `@docs/framework/messenger/queue-configuration.md`.
 
 ## Как выбрать
 

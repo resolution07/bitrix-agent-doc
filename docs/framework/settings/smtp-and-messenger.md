@@ -22,8 +22,7 @@ tags: [bitrix, settings, smtp, messenger, pull, mail]
 ## Границы
 
 - Покрывает: секции `smtp`, `messenger` и `pull`, отправку писем, очереди и сервер Push & Pull.
-- Не покрывает: настройку очередей в коде и логирование ошибок ядра.
-- Смежное — `@docs/framework/messenger/queue-configuration.md`; `@docs/framework/settings/db-and-errors.md`.
+- Не покрывает: настройку очередей в коде и логирование ошибок ядра. Смежное: `@docs/framework/messenger/queue-configuration.md`; `@docs/framework/settings/db-and-errors.md`.
 
 ## Как выбрать
 

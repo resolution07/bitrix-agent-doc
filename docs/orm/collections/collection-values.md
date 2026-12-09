@@ -29,8 +29,7 @@ tags: [bitrix, d7, orm, collection, gettitlelist, relations]
 ## Границы
 
 - Покрывает: `get*List()` для скалярного поля и `get*Collection()` для отношений `Reference`, `OneToMany`, `ManyToMany`.
-- Не покрывает: дозагрузку полей методом `fill()`, все значения массивом через `collectValues()`.
-- Смежное — `@docs/orm/collections/collection-fill.md`, `@docs/orm/collections/collection-collect-values.md`.
+- Не покрывает: дозагрузку полей методом `fill()`, все значения массивом через `collectValues()`. Смежное: `@docs/orm/collections/collection-fill.md`, `@docs/orm/collections/collection-collect-values.md`.
 
 ## Как выбрать
 

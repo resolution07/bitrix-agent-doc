@@ -18,8 +18,7 @@ tags: [bitrix, sale, settings, currency, site, options]
 ## Границы
 
 - Покрывает: опции `SHOP_SITE_<siteId>`, `default_currency`, таблицу `SiteCurrencyTable` и валюту цены товара.
-- Не покрывает: создание заказа и валюту позиции корзины.
-- Смежное — `@docs/modules/sale/settings/overview.md`, `@docs/modules/sale/orders/create/overview.md`.
+- Не покрывает: создание заказа и валюту позиции корзины. Смежное: `@docs/modules/sale/settings/overview.md`, `@docs/modules/sale/orders/create/overview.md`.
 
 ## Как выбрать
 

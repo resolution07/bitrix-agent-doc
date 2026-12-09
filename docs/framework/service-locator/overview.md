@@ -22,8 +22,7 @@ Service Locator используется не только в прикладно
 ## Границы
 
 - Покрывает: `Bitrix\Main\DI\ServiceLocator`, `getInstance()`, `has()`, `get()`, `addInstance()`, `addInstanceLazy()`, режим Autowire, `ServiceNotFoundException`.
-- Не покрывает: конфигурацию и регистрацию сервисов в `.settings.php`.
-- Смежное — `@docs/framework/service-locator/registration.md`; `@docs/framework/controllers/autowiring.md`.
+- Не покрывает: конфигурацию и регистрацию сервисов в `.settings.php`. Смежное: `@docs/framework/service-locator/registration.md`; `@docs/framework/controllers/autowiring.md`.
 
 ## Как выбрать
 

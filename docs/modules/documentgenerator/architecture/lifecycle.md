@@ -35,8 +35,7 @@ tags: [bitrix, documentgenerator, lifecycle, document, consistency, files]
 ## Границы
 
 - Покрывает: этапы генерации, связи записей с файлами `FILE_ID`, `PDF_ID`, `IMAGE_ID`, методы `update()`, `actualize()` и событие преобразования.
-- Не покрывает: схему классов модуля и создание документа с нуля.
-- Смежное — `@docs/modules/documentgenerator/architecture/object-model.md`; `@docs/modules/documentgenerator/documents/update-and-actualize.md`.
+- Не покрывает: схему классов модуля и создание документа с нуля. Смежное: `@docs/modules/documentgenerator/architecture/object-model.md`; `@docs/modules/documentgenerator/documents/update-and-actualize.md`.
 
 ## Как выбрать
 

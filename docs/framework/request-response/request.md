@@ -22,8 +22,7 @@ Request — это абстрактный класс, который предо�
 ## Границы
 
 - Покрывает: `Bitrix\Main\Request` и `HttpRequest` — `get()`, `getQuery()`, `getPost()`, `getFile()`, `getCookie()`, `getRequestMethod()`, `isAjaxRequest()`, экранирование.
-- Не покрывает: объект ответа и установку cookie.
-- Смежное — `@docs/framework/request-response/response.md`, `@docs/framework/cookies/cookie-basics.md`.
+- Не покрывает: объект ответа и установку cookie. Смежное: `@docs/framework/request-response/response.md`, `@docs/framework/cookies/cookie-basics.md`.
 
 ## Как выбрать
 

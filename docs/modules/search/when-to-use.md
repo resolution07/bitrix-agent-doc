@@ -18,8 +18,7 @@ tags: [bitrix, search, orm, fulltext, boundaries]
 ## Границы
 
 - Покрывает: выбор между модулем `search`, полнотекстовым `whereMatch()`, фильтром ORM и API модуля-источника.
-- Не покрывает: параметры `CSearch` и устройство поискового индекса.
-- Смежное — `@docs/modules/search/overview.md`, `@docs/modules/search/engines/comparison.md`.
+- Не покрывает: параметры `CSearch` и устройство поискового индекса. Смежное: `@docs/modules/search/overview.md`, `@docs/modules/search/engines/comparison.md`.
 
 ## Как выбрать
 

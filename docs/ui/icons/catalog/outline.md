@@ -16,8 +16,7 @@ tags: [bitrix, ui, icons, outline, reference]
 ## Границы
 
 - Покрывает: таблицу контурных иконок набора `Outline` — значения объекта и CSS-классы расширения `ui.icon-set.outline`.
-- Не покрывает: подключение библиотеки, залитые и продуктовые наборы, их каталоги.
-- Смежное — `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
+- Не покрывает: подключение библиотеки, залитые и продуктовые наборы, их каталоги. Смежное: `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
 
 ## Как выбрать
 

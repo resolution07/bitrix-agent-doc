@@ -31,8 +31,7 @@ tags: [bitrix, d7, orm, add, addmulti, datamanager]
 ## Границы
 
 - Покрывает: `add($fields)`, `addMulti()`, `getId()`, составной ключ, `$ignoreEvents` и проверку `AddResult`.
-- Не покрывает: обновление и удаление записей, регистрацию обработчиков событий.
-- Смежное — `@docs/orm/entity-operations/crud-update-delete.md`, `@docs/orm/entity-operations/events-and-handlers.md`.
+- Не покрывает: обновление и удаление записей, регистрацию обработчиков событий. Смежное: `@docs/orm/entity-operations/crud-update-delete.md`, `@docs/orm/entity-operations/events-and-handlers.md`.
 
 ## Как выбрать
 

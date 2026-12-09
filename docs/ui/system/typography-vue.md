@@ -39,8 +39,7 @@ export const TaskSummary = {
 ## Границы
 
 - Покрывает: компоненты `ui.system.typography.vue` — готовые `HeadlineXl`…`Text4Xs`, базовые `Headline` и `Text`, свойства `size`, `tag`, `accent`, `align`, `wrap`.
-- Не покрывает: классы `Headline` и `Text` для обычного JavaScript, подключение расширений.
-- Смежное — `@docs/ui/system/typography.md`; работа с Vue 3 — `@docs/advanced/vue/bitrixvue-overview.md`.
+- Не покрывает: классы `Headline` и `Text` для обычного JavaScript, подключение расширений. Смежное: `@docs/ui/system/typography.md`; работа с Vue 3 — `@docs/advanced/vue/bitrixvue-overview.md`.
 
 ## Как выбрать
 

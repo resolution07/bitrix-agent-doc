@@ -16,8 +16,7 @@ tags: [bitrix, security, sanitizer, filtering-levels, xss, html]
 ## Границы
 
 - Покрывает: уровни `SECURE_LEVEL_HIGH`, `MIDDLE`, `LOW`, `CUSTOM`, метод `SetLevel()` и состав разрешенных тегов.
-- Не покрывает: остальные методы санитайзера и экранирование обычного HTML.
-- Смежное — `@docs/security/sanitizer.md`; экранирование — `@docs/security/xss.md`.
+- Не покрывает: остальные методы санитайзера и экранирование обычного HTML. Смежное: `@docs/security/sanitizer.md`; экранирование — `@docs/security/xss.md`.
 
 ## Как выбрать
 

@@ -24,8 +24,7 @@ tags: [bitrix, messenger, queues, broker, worker]
 ## Границы
 
 - Покрывает: компоненты очереди — сообщение, обработчик, брокер, очередь, воркер, режимы `web` и `cli`, альфа-статус с версии `25.100.300`.
-- Не покрывает: конфигурацию очередей и запуск воркера командой.
-- Смежное — `@docs/framework/messenger/queue-configuration.md`, `@docs/framework/messenger/worker-modes.md`.
+- Не покрывает: конфигурацию очередей и запуск воркера командой. Смежное: `@docs/framework/messenger/queue-configuration.md`, `@docs/framework/messenger/worker-modes.md`.
 
 ## Как выбрать
 

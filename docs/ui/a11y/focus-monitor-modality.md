@@ -16,8 +16,7 @@ tags: [bitrix, ui, a11y, focus, input-modality, javascript]
 ## Границы
 
 - Покрывает: `getLastInputModality()` со значениями `keyboard`, `pointer`, `unknown` и `getModalityTracker()` у `FocusMonitor`.
-- Не покрывает: полный API `InputModalityTracker`, общий механизм восстановления фокуса.
-- Смежное — `@docs/ui/a11y/input-modality-tracker.md`, `@docs/ui/a11y/focus-zone.md`.
+- Не покрывает: полный API `InputModalityTracker`, общий механизм восстановления фокуса. Смежное: `@docs/ui/a11y/input-modality-tracker.md`, `@docs/ui/a11y/focus-zone.md`.
 
 ## Как выбрать
 

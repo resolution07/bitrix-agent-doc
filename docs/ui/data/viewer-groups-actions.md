@@ -14,8 +14,7 @@ tags: [bitrix, ui, viewer, php, javascript, actions]
 ## Границы
 
 - Покрывает: `setGroupBy()`, `getGroupBy()`, `unsetGroupBy()`, `setOptionsByGroup()` с `cycleMode`, атрибуты `data-viewer-preview`, `data-unified-link`, `data-viewer-separate-item`, `addAction()` и `clearActions()`.
-- Не покрывает: общий JavaScript API просмотрщика, точку отдачи файла.
-- Смежное — `@docs/ui/data/viewer.md`; API — `@docs/ui/data/viewer-js.md`.
+- Не покрывает: общий JavaScript API просмотрщика, точку отдачи файла. Смежное: `@docs/ui/data/viewer.md`; API — `@docs/ui/data/viewer-js.md`.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ tags: [bitrix, crm, items, observers, users]
 ## Границы
 
 - Покрывает: `isObserversEnabled()`, `getObservers()`, `setObservers()`, добавление, удаление и очистку состава наблюдателей.
-- Не покрывает: изменение обычных полей элемента и настройки типа смарт-процесса.
-- Смежное — `@docs/modules/crm/items/update-fields.md`: изменение полей; `@docs/modules/crm/smart-processes/type-settings.md`: `IS_OBSERVERS_ENABLED`.
+- Не покрывает: изменение обычных полей элемента и настройки типа смарт-процесса. Смежное: `@docs/modules/crm/items/update-fields.md`: изменение полей; `@docs/modules/crm/smart-processes/type-settings.md`: `IS_OBSERVERS_ENABLED`.
 
 ## Параметры
 

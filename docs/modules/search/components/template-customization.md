@@ -20,8 +20,7 @@ tags: [bitrix, search, components, templates, escaping]
 ## Границы
 
 - Покрывает: копирование шаблона `search.page` в шаблон сайта, поля `TITLE_FORMATED`, `BODY_FORMATED`, `URL`, `TAG_NAME` и ключи `~`.
-- Не покрывает: безопасный вывод в PHP API и кеш компонентов.
-- Смежное — `@docs/modules/search/search/safe-output.md`, `@docs/framework/components/component-basics.md`.
+- Не покрывает: безопасный вывод в PHP API и кеш компонентов. Смежное: `@docs/modules/search/search/safe-output.md`, `@docs/framework/components/component-basics.md`.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, sale, documents, print, template, escaping]
 ## Границы
 
 - Покрывает: HTML-вывод данных, экранирование `htmlspecialchars`, форматирование денег, файл формы `/bitrix/admin/reports/`, тег `<title>`.
-- Не покрывает: сбор данных заказа и назначение печатной формы.
-- Смежное — `@docs/modules/sale/documents/print-forms-data.md`: сбор данных формы; `@docs/modules/sale/documents/print-forms.md`: назначение и ограничения печати.
+- Не покрывает: сбор данных заказа и назначение печатной формы. Смежное: `@docs/modules/sale/documents/print-forms-data.md`: сбор данных формы; `@docs/modules/sale/documents/print-forms.md`: назначение и ограничения печати.
 
 ## Параметры
 

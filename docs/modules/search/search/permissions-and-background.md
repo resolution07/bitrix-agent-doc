@@ -18,8 +18,7 @@ tags: [bitrix, search, permissions, user, background, cli]
 ## Границы
 
 - Покрывает: учёт глобального `$USER` в `CSearch`, видимость для администратора, авторизованного и анонима `G2`, контекст в агенте и CLI.
-- Не покрывает: коды доступа документа при индексации, обработку ошибок запроса.
-- Смежное — `@docs/modules/search/architecture/access-permissions.md`, `@docs/framework/background-jobs/agents.md`.
+- Не покрывает: коды доступа документа при индексации, обработку ошибок запроса. Смежное: `@docs/modules/search/architecture/access-permissions.md`, `@docs/framework/background-jobs/agents.md`.
 
 ## Как выбрать
 

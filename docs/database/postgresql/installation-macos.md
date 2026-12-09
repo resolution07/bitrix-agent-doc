@@ -16,8 +16,7 @@ PostgreSQL на macOS можно установить через Homebrew для
 ## Границы
 
 - Покрывает: установку PostgreSQL на macOS через Homebrew, создание пользователя и базы, `pgcrypto` и `pg_hba.conf`.
-- Не покрывает: подготовку к миграции и подключение `PgsqlConnection`.
-- Смежное — `@docs/database/postgresql/migration.md`, `@docs/database/configuration/connection-settings.md`.
+- Не покрывает: подготовку к миграции и подключение `PgsqlConnection`. Смежное: `@docs/database/postgresql/migration.md`, `@docs/database/configuration/connection-settings.md`.
 
 ## Параметры
 

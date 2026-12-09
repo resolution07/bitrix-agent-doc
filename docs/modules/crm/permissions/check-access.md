@@ -18,8 +18,7 @@ tags: [bitrix, crm, permissions, access, userpermissions]
 ## Границы
 
 - Покрывает: `getUserPermissions()`, `canRead()`, `canAddItemsInCategory()`, `canUpdateItem()`, `canDeleteItem()`, `canUpdate()`, `canDelete()`.
-- Не покрывает: запуск операции от пользователя и отбор записей для списка.
-- Смежное — `@docs/modules/crm/permissions/operation-user.md`: контекст операции; `@docs/modules/crm/permissions/read-filtered.md`: чтение доступных записей.
+- Не покрывает: запуск операции от пользователя и отбор записей для списка. Смежное: `@docs/modules/crm/permissions/operation-user.md`: контекст операции; `@docs/modules/crm/permissions/read-filtered.md`: чтение доступных записей.
 
 ## Как выбрать
 

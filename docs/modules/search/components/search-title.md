@@ -16,8 +16,7 @@ tags: [bitrix, search, components, search-title, ajax]
 ## Границы
 
 - Покрывает: `bitrix:search.title` — `PAGE`, `NUM_CATEGORIES`, `TOP_COUNT`, `CATEGORY_<номер>`, `INPUT_ID`, `CONTAINER_ID`.
-- Не покрывает: полную страницу выдачи и настройку Sphinx.
-- Смежное — `@docs/modules/search/components/overview.md`, `@docs/modules/search/engines/sphinx.md`.
+- Не покрывает: полную страницу выдачи и настройку Sphinx. Смежное: `@docs/modules/search/components/overview.md`, `@docs/modules/search/engines/sphinx.md`.
 
 ## Как выбрать
 

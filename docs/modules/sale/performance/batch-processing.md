@@ -16,8 +16,7 @@ tags: [bitrix, sale, performance, batch, background, locking]
 ## Границы
 
 - Покрывает: обработку заказов порциями по возрастанию `ID`, сохранение `$lastProcessedOrderId`, отказ от `offset` и защиту от гонок.
-- Не покрывает: пакетное чтение связанных данных и пересчет заказа.
-- Смежное — `@docs/modules/sale/performance/batch-reads.md` и `@docs/modules/sale/performance/overview.md`.
+- Не покрывает: пакетное чтение связанных данных и пересчет заказа. Смежное: `@docs/modules/sale/performance/batch-reads.md` и `@docs/modules/sale/performance/overview.md`.
 
 ## Как выбрать
 

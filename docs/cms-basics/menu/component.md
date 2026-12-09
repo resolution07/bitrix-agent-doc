@@ -16,8 +16,7 @@ tags: [bitrix, menu, bitrix-menu, max-level, arresult]
 ## Границы
 
 - Покрывает: компонент `bitrix:menu`, `MAX_LEVEL`, `ROOT_MENU_TYPE`, `CHILD_MENU_TYPE`, `MENU_TYPES`, `USE_EXT`, состав `$arResult` и уровни `PERMISSION`.
-- Не покрывает: файлы `.тип.menu.php` и массив `$aMenuLinks`, шаблоны меню и экранирование.
-- Смежное — `@docs/cms-basics/menu/templates.md`, `@docs/cms-basics/menu/files-and-inheritance.md`.
+- Не покрывает: файлы `.тип.menu.php` и массив `$aMenuLinks`, шаблоны меню и экранирование. Смежное: `@docs/cms-basics/menu/templates.md`, `@docs/cms-basics/menu/files-and-inheritance.md`.
 
 ## Как выбрать
 

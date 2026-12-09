@@ -14,8 +14,7 @@ tags: [bitrix, get-started, components, includecomponent, page, visual-editor]
 ## Границы
 
 - Покрывает: размещение компонента через визуальный редактор и вызов `$APPLICATION->IncludeComponent()` с параметрами.
-- Не покрывает: создание класса и шаблона компонента.
-- Смежное — `@docs/get-started/components/class-and-template.md`; `@docs/framework/components/include-component.md`.
+- Не покрывает: создание класса и шаблона компонента. Смежное: `@docs/get-started/components/class-and-template.md`; `@docs/framework/components/include-component.md`.
 
 ## Как выбрать
 

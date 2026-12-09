@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, dialog, itemnode, tree, javascript]
 ## Границы
 
 - Покрывает: `ItemNode` — `getItem()`, `getTab()`, `getChildren()`, `loadChildren()`, `expand()`, `collapse()`, `focus()`, `highlight()`.
-- Не покрывает: класс `Item`, вкладку `Tab` и параметры `nodeOptions`.
-- Смежное — `@docs/ui/entity-selector/dialog-item-class.md`: класс `Item`.
-- Смежное — `@docs/ui/entity-selector/dialog-tab-class.md`: вкладка и корневой узел.
+- Не покрывает: класс `Item`, вкладку `Tab` и параметры `nodeOptions`. Смежное: `@docs/ui/entity-selector/dialog-item-class.md`: класс `Item`; `@docs/ui/entity-selector/dialog-tab-class.md`: вкладка и корневой узел.
 
 ## Как выбрать
 

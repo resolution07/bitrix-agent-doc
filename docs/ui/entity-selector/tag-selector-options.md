@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, tag-selector, options, javascript]
 ## Границы
 
 - Покрывает: `TagSelectorOptions` — `items`, `dialogOptions`, `multiple`, `readonly`, `locked`, кнопки, оформление; `TagItemOptions` — `id`, `entityId`, `title`, `avatar`.
-- Не покрывает: методы `TagSelector`, класс `TagItem` и общие `TextNodeOptions`.
-- Смежное — `@docs/ui/entity-selector/tag-selector.md`: создание и связь с диалогом.
-- Смежное — `@docs/ui/entity-selector/tag-selector-methods.md`: методы селектора.
+- Не покрывает: методы `TagSelector`, класс `TagItem` и общие `TextNodeOptions`. Смежное: `@docs/ui/entity-selector/tag-selector.md`: создание и связь с диалогом; `@docs/ui/entity-selector/tag-selector-methods.md`: методы селектора.
 
 ## Как выбрать
 

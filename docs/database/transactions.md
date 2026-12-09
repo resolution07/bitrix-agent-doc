@@ -22,8 +22,7 @@ tags: [bitrix, d7, database, transactions, savepoint, connection]
 ## Границы
 
 - Покрывает: `startTransaction`, `commitTransaction`, `rollbackTransaction`, вложенные транзакции и `TransactionException`.
-- Не покрывает: именованные соединения и изменение данных через ORM.
-- Смежное — `@docs/database/configuration/extra-connections.md`, `@docs/orm/entity-operations/crud-update-delete.md`.
+- Не покрывает: именованные соединения и изменение данных через ORM. Смежное: `@docs/database/configuration/extra-connections.md`, `@docs/orm/entity-operations/crud-update-delete.md`.
 
 ## Как выбрать
 

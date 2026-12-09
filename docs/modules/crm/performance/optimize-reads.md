@@ -20,8 +20,7 @@ tags: [bitrix, crm, performance, select, nplus1]
 ## Границы
 
 - Покрывает: узкий `select`, `filter`, `order` и `limit`, пакетную загрузку связанных записей по `@ID`.
-- Не покрывает: измерение нагрузки и чтение клиента элемента.
-- Смежное — `@docs/modules/crm/performance/measure-load.md`: замер; `@docs/modules/crm/relations/read-client.md`: чтение клиента.
+- Не покрывает: измерение нагрузки и чтение клиента элемента. Смежное: `@docs/modules/crm/performance/measure-load.md`: замер; `@docs/modules/crm/relations/read-client.md`: чтение клиента.
 
 ## Как выбрать
 

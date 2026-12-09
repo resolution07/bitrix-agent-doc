@@ -18,8 +18,7 @@ tags: [bitrix, ui, chip, javascript, system]
 ## Границы
 
 - Покрывает: `Chip` — `text`, `size` из `ChipSize`, `icon`, `image`, `withClear`, `dropdown`, `lock`, `trimmable`, обработчики `onClick` и `onClear`.
-- Не покрывает: варианты `ChipDesign`, методы изменения чипа, чипы внутри поля ввода.
-- Смежное — `@docs/ui/system/chip-design.md`; методы — `@docs/ui/system/chip-methods.md`.
+- Не покрывает: варианты `ChipDesign`, методы изменения чипа, чипы внутри поля ввода. Смежное: `@docs/ui/system/chip-design.md`; методы — `@docs/ui/system/chip-methods.md`.
 
 ## Как выбрать
 

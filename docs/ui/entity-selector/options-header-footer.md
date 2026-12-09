@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, options, header, footer, javascript]
 ## Границы
 
 - Покрывает: `HeaderOptions` и `FooterOptions` — `content`, `containerClass`, `containerStyles`, `getOption()`, переопределение `getContent()` и `render()`.
-- Не покрывает: классы `DefaultHeader` и `BaseFooter` целиком, футер вкладки и диалога.
-- Смежное — `@docs/ui/entity-selector/options.md`: общие параметры.
-- Смежное — `@docs/ui/entity-selector/dialog-footer.md`: варианты футера.
+- Не покрывает: классы `DefaultHeader` и `BaseFooter` целиком, футер вкладки и диалога. Смежное: `@docs/ui/entity-selector/options.md`: общие параметры; `@docs/ui/entity-selector/dialog-footer.md`: варианты футера.
 
 ## Как выбрать
 

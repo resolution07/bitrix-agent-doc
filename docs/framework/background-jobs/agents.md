@@ -24,8 +24,7 @@ tags: [bitrix, agents, cron, scheduling, background-jobs]
 ## Границы
 
 - Покрывает: устройство агента, поля записи, периодический и непериодический типы, блокировку повторного запуска и контракт возврата.
-- Не покрывает: регистрацию через `CAgent::AddAgent()` и запуск через cron.
-- Смежное — `@docs/framework/background-jobs/agent-registration.md` — регистрация; `@docs/framework/background-jobs/agent-cron.md` — cron.
+- Не покрывает: регистрацию через `CAgent::AddAgent()` и запуск через cron. Смежное: `@docs/framework/background-jobs/agent-registration.md` — регистрация; `@docs/framework/background-jobs/agent-cron.md` — cron.
 
 ## Как выбрать
 

@@ -32,8 +32,7 @@ tags: [bitrix, crm, objects, entities, owner-type]
 ## Границы
 
 - Покрывает: лид, контакт, компанию, сделку, предложение, счет, смарт-процесс, заказ и связанные данные.
-- Не покрывает: устройство фабрики и операции, виды связей между элементами.
-- Смежное — `@docs/modules/crm/architecture/item-type-and-id.md`: тип и ID; `@docs/modules/crm/relations/relation-types.md`: виды связей.
+- Не покрывает: устройство фабрики и операции, виды связей между элементами. Смежное: `@docs/modules/crm/architecture/item-type-and-id.md`: тип и ID; `@docs/modules/crm/relations/relation-types.md`: виды связей.
 
 ## Параметры
 

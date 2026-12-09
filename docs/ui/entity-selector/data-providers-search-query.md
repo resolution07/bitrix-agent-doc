@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, providers, searchquery, php]
 ## Границы
 
 - Покрывает: `SearchQuery` — `getQuery()`, `getRawQuery()`, `getQueryWords()`, `isCacheable()` и `setCacheable()` в `doSearch()`.
-- Не покрывает: настройку поиска в диалоге и создание элемента из поисковой строки.
-- Смежное — `@docs/ui/entity-selector/data-providers-provider.md`: метод `doSearch()`.
-- Смежное — `@docs/ui/entity-selector/dialog-search.md`: поиск в диалоге.
+- Не покрывает: настройку поиска в диалоге и создание элемента из поисковой строки. Смежное: `@docs/ui/entity-selector/data-providers-provider.md`: метод `doSearch()`; `@docs/ui/entity-selector/dialog-search.md`: поиск в диалоге.
 
 ## Как выбрать
 

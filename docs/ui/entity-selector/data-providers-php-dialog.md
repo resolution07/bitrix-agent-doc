@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, providers, php, dialog]
 ## Границы
 
 - Покрывает: серверный `Dialog` — `addItem()`, `addItems()`, `addTab()`, `setHeader()`, `setFooter()`, `load()`, `doSearch()`, `addError()` и `ItemCollection`.
-- Не покрывает: классы `Item`, `Tab`, `Entity`, код провайдера и клиентские методы `Dialog`.
-- Смежное — `@docs/ui/entity-selector/data-providers-provider.md`: методы провайдера.
-- Смежное — `@docs/ui/entity-selector/data-providers-php-item.md`: PHP-классы `Item`, `Tab`, `Entity`.
+- Не покрывает: классы `Item`, `Tab`, `Entity`, код провайдера и клиентские методы `Dialog`. Смежное: `@docs/ui/entity-selector/data-providers-provider.md`: методы провайдера; `@docs/ui/entity-selector/data-providers-php-item.md`: PHP-классы `Item`, `Tab`, `Entity`.
 
 ## Параметры
 

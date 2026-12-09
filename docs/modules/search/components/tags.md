@@ -16,8 +16,7 @@ tags: [bitrix, search, components, tags, tag-cloud]
 ## Границы
 
 - Покрывает: `bitrix:search.tags.input` и `search.tags.cloud`, параметры `NAME`, `URL_SEARCH`, `SORT`, `PAGE_ELEMENTS`, `PERIOD`.
-- Не покрывает: передачу тегов при индексации и кеш компонентов.
-- Смежное — `@docs/modules/search/quality/tags.md`, `@docs/modules/search/components/cache-and-permissions.md`.
+- Не покрывает: передачу тегов при индексации и кеш компонентов. Смежное: `@docs/modules/search/quality/tags.md`, `@docs/modules/search/components/cache-and-permissions.md`.
 
 ## Как выбрать
 

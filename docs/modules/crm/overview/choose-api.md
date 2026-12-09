@@ -16,8 +16,7 @@ tags: [bitrix, crm, api, rest, factory]
 ## Границы
 
 - Покрывает: выбор между локальным PHP API и REST, фабрикой элемента, профильным API объекта и классическими `CCrm`-классами.
-- Не покрывает: устройство фабрики и операции, когда нужен смарт-процесс.
-- Смежное — `@docs/modules/crm/architecture/factory-item-operation.md`: модель фабрики; `@docs/modules/crm/smart-processes/when-to-use.md`: когда нужен смарт-процесс.
+- Не покрывает: устройство фабрики и операции, когда нужен смарт-процесс. Смежное: `@docs/modules/crm/architecture/factory-item-operation.md`: модель фабрики; `@docs/modules/crm/smart-processes/when-to-use.md`: когда нужен смарт-процесс.
 
 ## Как выбрать
 

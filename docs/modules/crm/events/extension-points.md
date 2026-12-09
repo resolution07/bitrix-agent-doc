@@ -16,8 +16,7 @@ tags: [bitrix, crm, events, extension, operation]
 ## Границы
 
 - Покрывает: выбор между событиями готовых типов, событиями смарт-процессов, действиями операции и подменой фабрики.
-- Не покрывает: регистрацию обработчиков и внутреннее устройство действий операции.
-- Смежное — `@docs/modules/crm/events/operation-actions.md`: действия операции; `@docs/modules/crm/events/factory-override.md`: подмена фабрики.
+- Не покрывает: регистрацию обработчиков и внутреннее устройство действий операции. Смежное: `@docs/modules/crm/events/operation-actions.md`: действия операции; `@docs/modules/crm/events/factory-override.md`: подмена фабрики.
 
 ## Как выбрать
 

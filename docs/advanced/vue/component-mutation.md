@@ -25,8 +25,7 @@ BitrixVue.mutateComponent(source, mutations): boolean
 ## Границы
 
 - Покрывает: `BitrixVue.mutateComponent()`, `cloneComponent()`, плейсхолдер `#PARENT_TEMPLATE#`, доступ к `parent<Method>`, `parentWatch<Property>` и префиксы `replace*`.
-- Не покрывает: объявление мутабельных компонентов и их внутреннюю структуру.
-- Смежное — `@docs/advanced/vue/components.md`; возможности BitrixVue — `@docs/advanced/vue/bitrixvue-overview.md`.
+- Не покрывает: объявление мутабельных компонентов и их внутреннюю структуру. Смежное: `@docs/advanced/vue/components.md`; возможности BitrixVue — `@docs/advanced/vue/bitrixvue-overview.md`.
 
 ## Как выбрать
 

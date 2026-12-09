@@ -30,8 +30,7 @@ tags: [bitrix, sites, site-settings, domain, multisite]
 ## Границы
 
 - Покрывает: создание сайта на странице *Список сайтов*, параметры ID, домен, папка, сортировка, язык, шаблон, порядок смены домена.
-- Не покрывает: состав сайта на уровне данных, структуру и хранение шаблонов сайтов.
-- Смежное — `@docs/cms-basics/sites/structure.md`, `@docs/cms-basics/site-templates/overview-and-structure.md`.
+- Не покрывает: состав сайта на уровне данных, структуру и хранение шаблонов сайтов. Смежное: `@docs/cms-basics/sites/structure.md`, `@docs/cms-basics/site-templates/overview-and-structure.md`.
 
 ## Как выбрать
 

@@ -24,8 +24,7 @@ Bitrix Framework поддерживает встроенный автовари�
 ## Границы
 
 - Покрывает: автоваринг аргументов действия — `CurrentUser`, `JsonPayload`, `PageNavigation`, `ExactParameter`, `ValidationParameter`, `getAutoWiredParameters()`.
-- Не покрывает: валидацию DTO атрибутами и правила связывания аргументов с полями запроса.
-- Смежное — `@docs/framework/controllers/request-dto.md`, `@docs/framework/service-locator/overview.md`.
+- Не покрывает: валидацию DTO атрибутами и правила связывания аргументов с полями запроса. Смежное: `@docs/framework/controllers/request-dto.md`, `@docs/framework/service-locator/overview.md`.
 
 ## Как выбрать
 

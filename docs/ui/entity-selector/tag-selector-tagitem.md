@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, tag-selector, tagitem, javascript]
 ## Границы
 
 - Покрывает: `TagItem` — `getId()`, `getEntityId()`, `getTitle()`, `setTitle()`, `setDeselectable()`, `setClickable()`, `render()`, `remove()`.
-- Не покрывает: `TagSelectorOptions`, `TagItemOptions` и события селектора.
-- Смежное — `@docs/ui/entity-selector/tag-selector-methods.md`: методы `TagSelector`.
-- Смежное — `@docs/ui/entity-selector/tag-selector-options.md`: `TagItemOptions`.
+- Не покрывает: `TagSelectorOptions`, `TagItemOptions` и события селектора. Смежное: `@docs/ui/entity-selector/tag-selector-methods.md`: методы `TagSelector`; `@docs/ui/entity-selector/tag-selector-options.md`: `TagItemOptions`.
 
 ## Параметры
 

@@ -24,8 +24,7 @@ tags: [bitrix, admin-panel, admin, interface, access]
 ## Границы
 
 - Покрывает: назначение панели администрирования, ее части (Меню, Сайт, Администрирование, уведомления, горячие клавиши) и включение в коробочной Битрикс24.
-- Не покрывает: режим правки в публичной части и API панели.
-- Смежное — `@docs/cms-basics/admin-panel/edit-mode.md`; API панели — `@docs/cms-basics/admin-panel/panel-api.md`.
+- Не покрывает: режим правки в публичной части и API панели. Смежное: `@docs/cms-basics/admin-panel/edit-mode.md`; API панели — `@docs/cms-basics/admin-panel/panel-api.md`.
 
 ## Как выбрать
 

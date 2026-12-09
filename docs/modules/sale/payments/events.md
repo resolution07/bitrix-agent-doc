@@ -16,8 +16,7 @@ tags: [bitrix, sale, payments, events, logging, initiatepay]
 ## Границы
 
 - Покрывает: события `onSalePsBeforeInitiatePay`, `OnSalePsServiceProcessRequestBeforePaid`, `OnSaleAfterPsServiceProcessRequest`, `onSalePsInitiatePaySuccess` и `onSalePsInitiatePayError`.
-- Не покрывает: устройство обработчика и обработку входящего запроса сервиса.
-- Смежное — `@docs/modules/sale/payments/process-request.md` и `@docs/modules/sale/payments/pay-flow.md`.
+- Не покрывает: устройство обработчика и обработку входящего запроса сервиса. Смежное: `@docs/modules/sale/payments/process-request.md` и `@docs/modules/sale/payments/pay-flow.md`.
 
 ## Как выбрать
 

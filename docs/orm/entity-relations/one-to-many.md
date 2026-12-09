@@ -26,8 +26,7 @@ tags: [bitrix, d7, orm, relations, onetomany, collection]
 ## Границы
 
 - Покрывает: `OneToMany($name, $referenceEntity, $referenceName)`, парное поле `Reference`, выборку коллекции и дублирование строк в массивах.
-- Не покрывает: добавление и удаление связей и общие приемы выборки с отношениями.
-- Смежное — `@docs/orm/entity-relations/one-to-many-manage.md` — управление связью; `@docs/orm/entity-relations/reference-relation.md` — сторона `Reference`.
+- Не покрывает: добавление и удаление связей и общие приемы выборки с отношениями. Смежное: `@docs/orm/entity-relations/one-to-many-manage.md` — управление связью; `@docs/orm/entity-relations/reference-relation.md` — сторона `Reference`.
 
 ## Как выбрать
 

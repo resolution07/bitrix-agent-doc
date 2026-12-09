@@ -18,8 +18,7 @@ tags: [bitrix, search, engines, sphinx, rt-index]
 ## Границы
 
 - Покрывает: движок `sphinx`, параметры `sphinx_connection`, `sphinx_index_name`, требования к RT-индексу и `morphology`.
-- Не покрывает: сравнение движков и порядок переключения.
-- Смежное — `@docs/modules/search/engines/comparison.md`, `@docs/modules/search/engines/switch-and-diagnostics.md`.
+- Не покрывает: сравнение движков и порядок переключения. Смежное: `@docs/modules/search/engines/comparison.md`, `@docs/modules/search/engines/switch-and-diagnostics.md`.
 
 ## Параметры
 

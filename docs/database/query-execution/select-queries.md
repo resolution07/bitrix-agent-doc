@@ -26,8 +26,7 @@ $db = \Bitrix\Main\Application::getConnection();
 ## Границы
 
 - Покрывает: `Application::getConnection()`, `query()`, `queryScalar()`, `queryExecute()`, `$limit`, `$offset` и `$binds`.
-- Не покрывает: работу с объектом `Result` и экранирование значений.
-- Смежное — `@docs/database/query-execution/result-iteration.md`, `@docs/database/sql-helper-and-expression/sqlhelper-escaping.md`.
+- Не покрывает: работу с объектом `Result` и экранирование значений. Смежное: `@docs/database/query-execution/result-iteration.md`, `@docs/database/sql-helper-and-expression/sqlhelper-escaping.md`.
 
 ## Как выбрать
 

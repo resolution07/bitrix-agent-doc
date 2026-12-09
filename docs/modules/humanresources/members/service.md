@@ -27,8 +27,7 @@ tags: [bitrix, humanresources, members, nodemember, services]
 ## Границы
 
 - Покрывает: `NodeMemberService`, свойства `NodeMember`, отложенную загрузку `node` и выбор между сервисом и билдером.
-- Не покрывает: поиск участников по роли и составной фильтр связей.
-- Смежное — `@docs/modules/humanresources/members/roles.md`: роли и участники узла; `@docs/modules/humanresources/builders/member-filter.md`: составной фильтр.
+- Не покрывает: поиск участников по роли и составной фильтр связей. Смежное: `@docs/modules/humanresources/members/roles.md`: роли и участники узла; `@docs/modules/humanresources/builders/member-filter.md`: составной фильтр.
 
 ## Как выбрать
 

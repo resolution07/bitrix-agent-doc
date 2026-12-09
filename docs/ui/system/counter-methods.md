@@ -14,8 +14,7 @@ tags: [bitrix, ui, counter, methods, javascript, animation]
 ## Границы
 
 - Покрывает: методы `Counter` — `update`, `setValue`, `getValue`, `getRealValue`, `setMaxValue`, `setColor`, `setStyle`, `hide`, `show`, `destroy` и анимацию смены числа.
-- Не покрывает: параметры конструктора, наборы `CounterColor` и `CounterStyle`, серверный счетчик.
-- Смежное — `@docs/ui/system/counter.md`; серверный счетчик — `@docs/ui/system/counter-php.md`.
+- Не покрывает: параметры конструктора, наборы `CounterColor` и `CounterStyle`, серверный счетчик. Смежное: `@docs/ui/system/counter.md`; серверный счетчик — `@docs/ui/system/counter-php.md`.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ Bitrix Framework поддерживает локализацию не тольк
 ## Границы
 
 - Покрывает: `BX.message()` в JavaScript, `$Bitrix.Loc` в BitrixVue 3 (`getMessage()`, `getMessages()`, `setMessage()`), `BitrixVue.getFilteredPhrases()`.
-- Не покрывает: языковые файлы и `Loc` в PHP, региональные настройки и `Culture`.
-- Смежное — `@docs/advanced/localization/language-files.md`, `@docs/advanced/vue/bitrix-integration.md`.
+- Не покрывает: языковые файлы и `Loc` в PHP, региональные настройки и `Culture`. Смежное: `@docs/advanced/localization/language-files.md`, `@docs/advanced/vue/bitrix-integration.md`.
 
 ## Как выбрать
 

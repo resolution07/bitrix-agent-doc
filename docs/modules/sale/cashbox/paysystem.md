@@ -18,8 +18,7 @@ tags: [bitrix, sale, cashbox, paysystem, checks, ffd]
 ## Границы
 
 - Покрывает: `ISupportPrintCheck`, `CheckTrait`, `getCashboxClass()`, `CashboxPaySystem`, `send()`, `processPrintResult()`, первичный и закрывающий чек.
-- Не покрывает: собственную онлайн-кассу без платежной системы и диагностику ошибок.
-- Смежное — `@docs/modules/sale/cashbox/custom-handler.md`: собственная онлайн-касса; `@docs/modules/sale/cashbox/checks-errors.md`: ошибки и повтор печати.
+- Не покрывает: собственную онлайн-кассу без платежной системы и диагностику ошибок. Смежное: `@docs/modules/sale/cashbox/custom-handler.md`: собственная онлайн-касса; `@docs/modules/sale/cashbox/checks-errors.md`: ошибки и повтор печати.
 
 ## Как выбрать
 

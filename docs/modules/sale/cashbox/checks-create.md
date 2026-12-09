@@ -18,8 +18,7 @@ tags: [bitrix, sale, cashbox, checks, addbytype, idempotency]
 ## Границы
 
 - Покрывает: ручное и автоматическое создание чеков через `CheckManager::addByType()` и `addChecks()`, блокировку, повторное чтение чеков, типы `SellCheck`.
-- Не покрывает: чтение статусов печати и повтор ошибок.
-- Смежное — `@docs/modules/sale/cashbox/checks-read.md`: статусы печати и чтение чеков; `@docs/modules/sale/cashbox/checks-errors.md`: ошибки печати и `reprint()`.
+- Не покрывает: чтение статусов печати и повтор ошибок. Смежное: `@docs/modules/sale/cashbox/checks-read.md`: статусы печати и чтение чеков; `@docs/modules/sale/cashbox/checks-errors.md`: ошибки печати и `reprint()`.
 
 ## Как выбрать
 

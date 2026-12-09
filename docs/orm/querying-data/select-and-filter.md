@@ -21,8 +21,7 @@ tags: [bitrix, d7, orm, getlist, select, filter]
 ## Границы
 
 - Покрывает: `select` с алиасами и `*`, ассоциативный `filter` с префиксами `=`, `%`, `@`, `><`, `!=` и логикой `LOGIC`.
-- Не покрывает: объектный фильтр `where*` и группировку с пагинацией.
-- Смежное — `@docs/orm/querying-data/getlist-basics.md`, `@docs/orm/querying-data/filter-where.md`.
+- Не покрывает: объектный фильтр `where*` и группировку с пагинацией. Смежное: `@docs/orm/querying-data/getlist-basics.md`, `@docs/orm/querying-data/filter-where.md`.
 
 ## Как выбрать
 

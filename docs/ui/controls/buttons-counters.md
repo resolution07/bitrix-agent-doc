@@ -14,8 +14,7 @@ tags: [bitrix, ui, buttons, counter, javascript]
 ## Границы
 
 - Покрывает: параметр `counter`, объекты `leftCounter` и `rightCounter`, значения `ButtonCounterColor` и `ButtonCounterStyle` у кнопки.
-- Не покрывает: самостоятельный счетчик `Counter` из `ui.cnt` и его PHP-класс, счетчики панели инструментов.
-- Смежное — `@docs/ui/system/counter.md`, `@docs/ui/controls/buttons-methods.md`.
+- Не покрывает: самостоятельный счетчик `Counter` из `ui.cnt` и его PHP-класс, счетчики панели инструментов. Смежное: `@docs/ui/system/counter.md`, `@docs/ui/controls/buttons-methods.md`.
 
 ## Как выбрать
 

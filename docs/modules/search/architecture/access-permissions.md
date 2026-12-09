@@ -18,8 +18,7 @@ tags: [bitrix, search, permissions, access, security]
 ## Границы
 
 - Покрывает: поле `PERMISSIONS`, коды `G<id>`, `AU`, `U<id>`, проверку прав при запросе и `CSearch::ChangePermission()`.
-- Не покрывает: индексацию документов и контекст пользователя в фоновых процессах.
-- Смежное — `@docs/modules/search/architecture/document-model.md`, `@docs/modules/search/search/permissions-and-background.md`.
+- Не покрывает: индексацию документов и контекст пользователя в фоновых процессах. Смежное: `@docs/modules/search/architecture/document-model.md`, `@docs/modules/search/search/permissions-and-background.md`.
 
 ## Как выбрать
 

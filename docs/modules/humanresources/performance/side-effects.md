@@ -22,8 +22,7 @@ tags: [bitrix, humanresources, side-effects, deprecated, roles, settings]
 ## Границы
 
 - Покрывает: `replaceExisting`, каскад настроек на дочерние узлы, `getUserIdsWithFirePermission()` и устаревшие методы ролей.
-- Не покрывает: чтение boolean-настроек и изменение настроек управляемых подразделений.
-- Смежное — `@docs/modules/humanresources/settings/update-settings.md`: каскад настроек; `@docs/modules/humanresources/users/assign-departments.md`: назначение в подразделения.
+- Не покрывает: чтение boolean-настроек и изменение настроек управляемых подразделений. Смежное: `@docs/modules/humanresources/settings/update-settings.md`: каскад настроек; `@docs/modules/humanresources/users/assign-departments.md`: назначение в подразделения.
 
 ## Как выбрать
 

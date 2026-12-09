@@ -22,8 +22,7 @@ tags: [bitrix, properties, page-properties, section-properties, seo]
 ## Границы
 
 - Покрывает: отличие свойств страницы от свойств раздела, файл `.section.php`, типы свойств, SEO-коды `keywords` и `description`, зарезервированное свойство `title`.
-- Не покрывает: методы установки и чтения свойств, вывод значений и приоритет.
-- Смежное — `@docs/cms-basics/properties/set-and-get.md`, `@docs/cms-basics/titles/overview.md`.
+- Не покрывает: методы установки и чтения свойств, вывод значений и приоритет. Смежное: `@docs/cms-basics/properties/set-and-get.md`, `@docs/cms-basics/titles/overview.md`.
 
 ## Как выбрать
 

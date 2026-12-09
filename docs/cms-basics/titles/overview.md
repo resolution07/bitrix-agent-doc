@@ -20,8 +20,7 @@ Bitrix Framework позволяет задать заголовок страни
 ## Границы
 
 - Покрывает: основной заголовок через `SetTitle()` и `<h1>`, заголовок окна браузера как свойство `title`, три способа установки, добавление типа `title`.
-- Не покрывает: вывод заголовков в шаблоне и приоритет значений, получение через `GetTitle()`.
-- Смежное — `@docs/cms-basics/titles/set-titles.md`, `@docs/cms-basics/properties/overview.md`.
+- Не покрывает: вывод заголовков в шаблоне и приоритет значений, получение через `GetTitle()`. Смежное: `@docs/cms-basics/titles/set-titles.md`, `@docs/cms-basics/properties/overview.md`.
 
 ## Как выбрать
 

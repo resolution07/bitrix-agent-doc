@@ -16,8 +16,7 @@ tags: [bitrix, crm, smart-process, settings, capabilities]
 ## Границы
 
 - Покрывает: поля `IS_..._ENABLED`, методы `setIs...()` и `is...Enabled()`, поле `DAYS_BEFORE_CLOSE` и `setDaysBeforeClose()`.
-- Не покрывает: изменение настроек существующего типа и товарные позиции.
-- Смежное — `@docs/modules/crm/smart-processes/update-type-settings.md`; `@docs/modules/crm/product-rows/product-rows-overview.md`.
+- Не покрывает: изменение настроек существующего типа и товарные позиции. Смежное: `@docs/modules/crm/smart-processes/update-type-settings.md`; `@docs/modules/crm/product-rows/product-rows-overview.md`.
 
 ## Параметры
 

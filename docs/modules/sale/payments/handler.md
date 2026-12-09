@@ -22,8 +22,7 @@ tags: [bitrix, sale, payments, handler, servicehandler, custom]
 ## Границы
 
 - Покрывает: папку `/local/php_interface/include/sale_payment/<код>/`, класс `ServiceHandler`, `initiatePay()`, `getPaymentIdFromRequest()`, `processRequest()` и `sendResponse()`.
-- Не покрывает: `.description.php`, шаблон оплаты и обработку уведомлений на странице.
-- Смежное — `@docs/modules/sale/payments/description-and-template.md` и `@docs/modules/sale/payments/process-request.md`.
+- Не покрывает: `.description.php`, шаблон оплаты и обработку уведомлений на странице. Смежное: `@docs/modules/sale/payments/description-and-template.md` и `@docs/modules/sale/payments/process-request.md`.
 
 ## Параметры
 

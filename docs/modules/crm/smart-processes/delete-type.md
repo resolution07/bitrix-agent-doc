@@ -22,8 +22,7 @@ tags: [bitrix, crm, smart-process, delete, admin]
 ## Границы
 
 - Покрывает: `isAdminForEntity()`, `getTypeByEntityTypeId()`, `getItemsCount()`, `delete()` и необратимое удаление направлений, стадий, связей и шаблонов.
-- Не покрывает: удаление отдельных элементов типа и массовое удаление порциями.
-- Смежное — `@docs/modules/crm/items/delete-item.md`; `@docs/modules/crm/items/process-in-batches.md`.
+- Не покрывает: удаление отдельных элементов типа и массовое удаление порциями. Смежное: `@docs/modules/crm/items/delete-item.md`; `@docs/modules/crm/items/process-in-batches.md`.
 
 ## Как выбрать
 

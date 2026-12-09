@@ -18,8 +18,7 @@ tags: [bitrix, ui, menu, javascript, vue]
 ## Границы
 
 - Покрывает: методы `Menu` — `show(bindElement)`, `close()`, `destroy()`, `updateItems()`, а также Vue-компонент `BMenu`.
-- Не покрывает: создание меню, оформление пунктов и секций, вложенные меню.
-- Смежное — `@docs/ui/system/menu.md`; вложенные меню — `@docs/ui/system/menu-extras.md`.
+- Не покрывает: создание меню, оформление пунктов и секций, вложенные меню. Смежное: `@docs/ui/system/menu.md`; вложенные меню — `@docs/ui/system/menu-extras.md`.
 
 ## Как выбрать
 

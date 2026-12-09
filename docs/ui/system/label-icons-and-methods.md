@@ -18,8 +18,7 @@ tags: [bitrix, ui, label, icons, javascript]
 ## Границы
 
 - Покрывает: `LabelIcon`, параметр `border` и методы `Label` — `setValue`, `setSize`, `setStyle`, `setBordered`, `setIcon`.
-- Не покрывает: стили `LabelStyle`, серверную сборку и Vue-компонент метки.
-- Смежное — `@docs/ui/system/label.md`; серверная сборка — `@docs/ui/system/label-php.md`.
+- Не покрывает: стили `LabelStyle`, серверную сборку и Vue-компонент метки. Смежное: `@docs/ui/system/label.md`; серверная сборка — `@docs/ui/system/label-php.md`.
 
 ## Как выбрать
 

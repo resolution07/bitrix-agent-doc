@@ -24,8 +24,7 @@ tags: [bitrix, mail, mail-module, smtp, mailbox]
 ## Границы
 
 - Покрывает: параметры модуля Почта, вкладку SMTP-сервер, системные ящики POP3 и внутренний SMTP, пользовательские ящики IMAP, период проверки.
-- Не покрывает: правила обработки входящих писем, настройку окружения для исходящих писем.
-- Смежное — `@docs/cms-basics/mail/processing-rules.md`, `@docs/cms-basics/mail/sending-setup.md`.
+- Не покрывает: правила обработки входящих писем, настройку окружения для исходящих писем. Смежное: `@docs/cms-basics/mail/processing-rules.md`, `@docs/cms-basics/mail/sending-setup.md`.
 
 ## Как выбрать
 

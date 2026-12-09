@@ -16,8 +16,7 @@ tags: [bitrix, sale, delivery, shipment, shipmentitem, partial]
 ## Границы
 
 - Покрывает: `ShipmentCollection::createItem()`, системную отгрузку, `ShipmentItemCollection`, `setQuantity()`, частичную отгрузку, `getBasketItemDistributedQuantity()`.
-- Не покрывает: расчет стоимости доставки и изменение состояния отгрузки.
-- Смежное — `@docs/modules/sale/delivery/calculate-price.md`: расчет стоимости; `@docs/modules/sale/orders/update/change-shipments.md`: изменение отгрузок заказа.
+- Не покрывает: расчет стоимости доставки и изменение состояния отгрузки. Смежное: `@docs/modules/sale/delivery/calculate-price.md`: расчет стоимости; `@docs/modules/sale/orders/update/change-shipments.md`: изменение отгрузок заказа.
 
 ## Как выбрать
 

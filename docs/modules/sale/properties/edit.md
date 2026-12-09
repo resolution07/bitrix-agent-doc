@@ -18,8 +18,7 @@ tags: [bitrix, sale, properties, edit, clear, persontype]
 ## Границы
 
 - Покрывает: `PropertyValue::setValue()`, пустые значения по типам, очистку `FILE` маркером `DELETE` и смену типа плательщика.
-- Не покрывает: чтение значений и отдельные правила файлов и `ADDRESS`.
-- Смежное — `@docs/modules/sale/properties/read.md` и `@docs/modules/sale/properties/file-and-address.md`.
+- Не покрывает: чтение значений и отдельные правила файлов и `ADDRESS`. Смежное: `@docs/modules/sale/properties/read.md` и `@docs/modules/sale/properties/file-and-address.md`.
 
 ## Как выбрать
 

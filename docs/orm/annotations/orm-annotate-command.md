@@ -34,8 +34,7 @@ tags: [bitrix, d7, orm, annotations, orm-annotate, composer, cli]
 ## Границы
 
 - Покрывает: запуск `orm:annotate` через `php bitrix.php` из `/bitrix/`, сканирование `lib` и `dev/lib`, файл результата.
-- Не покрывает: выбор модулей через `-m`, выборочное обновление и сброс аннотаций.
-- Смежное — `@docs/orm/annotations/module-scanning.md`, `@docs/orm/annotations/output-file-and-inside.md`.
+- Не покрывает: выбор модулей через `-m`, выборочное обновление и сброс аннотаций. Смежное: `@docs/orm/annotations/module-scanning.md`, `@docs/orm/annotations/output-file-and-inside.md`.
 
 ## Параметры
 

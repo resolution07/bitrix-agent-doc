@@ -18,8 +18,7 @@ tags: [bitrix, ui, select, javascript, forms]
 ## Границы
 
 - Покрывает: расширение `ui.select`, класс `Select`, параметры `options`, `value`, `placeholder`, `isSearchable`, `containerClassname`, `popupParams` и `renderTo()`.
-- Не покрывает: поиск и работу со значением, событие `update` и клавиатуру.
-- Смежное — `@docs/ui/controls/select-search.md`, `@docs/ui/controls/select-events.md`.
+- Не покрывает: поиск и работу со значением, событие `update` и клавиатуру. Смежное: `@docs/ui/controls/select-search.md`, `@docs/ui/controls/select-events.md`.
 
 ## Как выбрать
 

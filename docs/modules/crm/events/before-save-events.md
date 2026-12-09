@@ -18,8 +18,7 @@ tags: [bitrix, crm, events, validation, beforeSave]
 ## Границы
 
 - Покрывает: `OnBeforeCrmDealAdd` и `OnBeforeCrmDealUpdate`, массив полей по ссылке, `RESULT_MESSAGE`, строго `false`, риск рекурсии.
-- Не покрывает: события после записи и дополнительные действия операции.
-- Смежное — `@docs/modules/crm/events/after-save-events.md`: события после записи; `@docs/modules/crm/events/extension-points.md`: выбор точки расширения.
+- Не покрывает: события после записи и дополнительные действия операции. Смежное: `@docs/modules/crm/events/after-save-events.md`: события после записи; `@docs/modules/crm/events/extension-points.md`: выбор точки расширения.
 
 ## Как выбрать
 

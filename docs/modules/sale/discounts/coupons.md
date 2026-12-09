@@ -18,8 +18,7 @@ tags: [bitrix, sale, discounts, coupons, discountcouponsmanager]
 ## Границы
 
 - Покрывает: режимы `MODE_CLIENT`, `MODE_MANAGER`, `MODE_ORDER`, `MODE_EXTERNAL`, `DiscountCouponTable::add()`, `add()`, `get()`, статусы купонов.
-- Не покрывает: расчет скидок и структуру правил с `USE_COUPONS`.
-- Смежное — `@docs/modules/sale/discounts/calculation.md`: расчет корзины и заказа с купоном; `@docs/modules/sale/discounts/rule-create.md`: правило с `USE_COUPONS = Y`.
+- Не покрывает: расчет скидок и структуру правил с `USE_COUPONS`. Смежное: `@docs/modules/sale/discounts/calculation.md`: расчет корзины и заказа с купоном; `@docs/modules/sale/discounts/rule-create.md`: правило с `USE_COUPONS = Y`.
 
 ## Как выбрать
 

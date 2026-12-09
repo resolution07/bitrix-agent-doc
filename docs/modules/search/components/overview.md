@@ -18,8 +18,7 @@ tags: [bitrix, search, components, interface, overview]
 ## Границы
 
 - Покрывает: компоненты `search.form`, `search.page`, `search.title`, `suggest.input`, `tags.input`, `tags.cloud` и подготовку сайта.
-- Не покрывает: параметры страницы результатов и проверку интерфейса поиска.
-- Смежное — `@docs/modules/search/components/search-page.md`, `@docs/modules/search/components/testing.md`.
+- Не покрывает: параметры страницы результатов и проверку интерфейса поиска. Смежное: `@docs/modules/search/components/search-page.md`, `@docs/modules/search/components/testing.md`.
 
 ## Как выбрать
 

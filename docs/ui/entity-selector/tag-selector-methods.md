@@ -14,9 +14,7 @@ tags: [bitrix, ui, entity-selector, tag-selector, methods, javascript]
 ## Границы
 
 - Покрывает: методы `TagSelector` — `renderTo()`, `getTags()`, `addTag()`, `removeTag()`, `updateTags()`, `setReadonly()`, `setLocked()`, работу с полем и кнопками.
-- Не покрывает: параметры селектора, класс `TagItem` и события.
-- Смежное — `@docs/ui/entity-selector/tag-selector.md`: создание и связь с диалогом.
-- Смежное — `@docs/ui/entity-selector/tag-selector-tagitem.md`: методы `TagItem`.
+- Не покрывает: параметры селектора, класс `TagItem` и события. Смежное: `@docs/ui/entity-selector/tag-selector.md`: создание и связь с диалогом; `@docs/ui/entity-selector/tag-selector-tagitem.md`: методы `TagItem`.
 
 ## Как выбрать
 

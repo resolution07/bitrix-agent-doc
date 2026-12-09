@@ -18,8 +18,7 @@ tags: [bitrix, sale, settings, properties, orderprops, persontype]
 ## Границы
 
 - Покрывает: `OrderPropsGroupTable::add()`, `OrderPropsTable::add()`, `PROPS_GROUP_ID` и флаги `IS_EMAIL`, `IS_PHONE`, `IS_ADDRESS`.
-- Не покрывает: создание типа плательщика и заполнение значений свойств.
-- Смежное — `@docs/modules/sale/settings/person-types.md`, `@docs/modules/sale/orders/update/change-customer.md`.
+- Не покрывает: создание типа плательщика и заполнение значений свойств. Смежное: `@docs/modules/sale/settings/person-types.md`, `@docs/modules/sale/orders/update/change-customer.md`.
 
 ## Как выбрать
 

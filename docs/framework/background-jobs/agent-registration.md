@@ -26,8 +26,7 @@ tags: [bitrix, agents, cagent, console, make-agent]
 ## Границы
 
 - Покрывает: `CAgent::AddAgent()`, `RemoveAgent()`, параметры регистрации, добавление через админку и удаление агентов модуля.
-- Не покрывает: типы запуска и перевод агентов на cron.
-- Смежное — `@docs/framework/background-jobs/agents.md` — типы агентов; `@docs/framework/background-jobs/agent-cron.md` — запуск через cron.
+- Не покрывает: типы запуска и перевод агентов на cron. Смежное: `@docs/framework/background-jobs/agents.md` — типы агентов; `@docs/framework/background-jobs/agent-cron.md` — запуск через cron.
 
 ## Как выбрать
 

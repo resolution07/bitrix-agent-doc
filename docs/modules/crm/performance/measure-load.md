@@ -20,8 +20,7 @@ tags: [bitrix, crm, performance, sqltracker, metrics]
 ## Границы
 
 - Покрывает: `startTracker(true)`, `stopTracker()`, `getCounter()`, `getTime()`, `getQueries()` и замер участка через `microtime(true)`.
-- Не покрывает: оптимизацию выборок и разбор кодов ошибок операций.
-- Смежное — `@docs/modules/crm/performance/optimize-reads.md`: оптимизация чтения; `@docs/modules/crm/performance/diagnose-errors.md`: ошибки.
+- Не покрывает: оптимизацию выборок и разбор кодов ошибок операций. Смежное: `@docs/modules/crm/performance/optimize-reads.md`: оптимизация чтения; `@docs/modules/crm/performance/diagnose-errors.md`: ошибки.
 
 ## Параметры
 

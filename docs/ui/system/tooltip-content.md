@@ -16,8 +16,7 @@ tags: [bitrix, ui, tooltip, socialnetwork, access, javascript]
 ## Границы
 
 - Покрывает: состав карточки из `bitrix:ui.tooltip`, зависимость от `socialnetwork`, настройки `tooltip_fields` и `tooltip_properties`, кнопки чата, `bx-tooltip-params` и контекст `b24`.
-- Не покрывает: подключение и атрибуты карточки, свой обработчик данных, события.
-- Смежное — `@docs/ui/system/tooltip.md`; свой обработчик — `@docs/ui/system/tooltip-loader.md`.
+- Не покрывает: подключение и атрибуты карточки, свой обработчик данных, события. Смежное: `@docs/ui/system/tooltip.md`; свой обработчик — `@docs/ui/system/tooltip-loader.md`.
 
 ## Как выбрать
 

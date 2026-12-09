@@ -20,8 +20,7 @@ tags: [bitrix, security, proactive-security, settings, logging, ip-block]
 ## Границы
 
 - Покрывает: настройки модуля — блокировку по IP, файл-флажок, журналирование, уровни доступа `[D]`–`[W]`.
-- Не покрывает: уровни безопасности и правила стоп-листа.
-- Смежное — `@docs/security/stop-list.md`; фильтр — `@docs/security/firewall.md`.
+- Не покрывает: уровни безопасности и правила стоп-листа. Смежное: `@docs/security/stop-list.md`; фильтр — `@docs/security/firewall.md`.
 
 ## Как выбрать
 

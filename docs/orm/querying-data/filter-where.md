@@ -37,8 +37,7 @@ tags: [bitrix, d7, orm, filter, where, sql]
 ## Границы
 
 - Покрывает: `where` с операторами из `Operator::$operators`, `whereIn`, `whereBetween`, `whereLike`, `whereNull`, `whereExists`, `whereNot*`, `whereExpr`, `whereColumn`.
-- Не покрывает: вложенные `ConditionTree`, фильтр в формате массива и кеширование выборок.
-- Смежное — `@docs/orm/querying-data/filter-condition-tree.md`, `@docs/orm/querying-data/filter-array-format.md`.
+- Не покрывает: вложенные `ConditionTree`, фильтр в формате массива и кеширование выборок. Смежное: `@docs/orm/querying-data/filter-condition-tree.md`, `@docs/orm/querying-data/filter-array-format.md`.
 
 ## Как выбрать
 

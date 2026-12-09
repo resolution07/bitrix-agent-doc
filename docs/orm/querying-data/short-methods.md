@@ -25,8 +25,7 @@ tags: [bitrix, d7, orm, getbyid, getrow, database]
 ## Границы
 
 - Покрывает: `getById`, `getByPrimary`, `getRowById`, `getRow` и их эквивалентность `getList` с фильтром по первичному ключу.
-- Не покрывает: полный `getList` с группировкой и кешированием, построение запросов через `Query`.
-- Смежное — `@docs/orm/querying-data/getlist-basics.md`, `@docs/orm/orm-concepts/orm-and-entities.md`.
+- Не покрывает: полный `getList` с группировкой и кешированием, построение запросов через `Query`. Смежное: `@docs/orm/querying-data/getlist-basics.md`, `@docs/orm/orm-concepts/orm-and-entities.md`.
 
 ## Как выбрать
 

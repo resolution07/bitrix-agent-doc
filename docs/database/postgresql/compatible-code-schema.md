@@ -22,8 +22,7 @@ PostgreSQL возвращает имена колонок в верхнем ре
 ## Границы
 
 - Покрывает: квотирование `SqlHelper::quote()`, типы колонок, имена индексов, `install/db/pgsql`, `install.sql` и строковые литералы.
-- Не покрывает: замену функций и конструкций запросов.
-- Смежное — `@docs/database/postgresql/compatible-code-functions.md`, `@docs/database/sql-helper-and-expression/sqlhelper-escaping.md`.
+- Не покрывает: замену функций и конструкций запросов. Смежное: `@docs/database/postgresql/compatible-code-functions.md`, `@docs/database/sql-helper-and-expression/sqlhelper-escaping.md`.
 
 ## Как выбрать
 

@@ -31,8 +31,7 @@ bar.update(12);
 ## Границы
 
 - Покрывает: `ProgressBar` — `value`, `maxValue`, `color` из `ProgressBar.Color`, `size`, `fill`, `column`, `colorBar`, `colorTrack`, `renderTo()`.
-- Не покрывает: методы изменения, статусы и подписи, круговой индикатор.
-- Смежное — `@docs/ui/system/progressbar-methods.md`; статусы — `@docs/ui/system/progressbar-status-labels.md`.
+- Не покрывает: методы изменения, статусы и подписи, круговой индикатор. Смежное: `@docs/ui/system/progressbar-methods.md`; статусы — `@docs/ui/system/progressbar-status-labels.md`.
 
 ## Как выбрать
 

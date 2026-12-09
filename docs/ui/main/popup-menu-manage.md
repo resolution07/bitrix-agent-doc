@@ -16,8 +16,7 @@ tags: [bitrix, ui, popup, menu, javascript]
 ## Границы
 
 - Покрывает: методы `Menu` (`show`, `close`, `destroy`, `addMenuItem`, `removeMenuItem`, `getMenuItem`), методы `MenuItem` и менеджер `MenuManager`.
-- Не покрывает: создание меню и параметры пунктов.
-- Смежное — `@docs/ui/main/popup-menu.md`; `@docs/ui/main/popup-manage.md`.
+- Не покрывает: создание меню и параметры пунктов. Смежное: `@docs/ui/main/popup-menu.md`; `@docs/ui/main/popup-manage.md`.
 
 ## Как выбрать
 

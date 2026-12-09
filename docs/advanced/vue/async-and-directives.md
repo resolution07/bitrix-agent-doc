@@ -18,8 +18,7 @@ tags: [bitrix, vue, async-components, directives, frontend]
 ## Границы
 
 - Покрывает: `BitrixVue.defineAsyncComponent()` с `loadingComponent`, `errorComponent`, `delay`, `timeout` и локальные директивы Vue.
-- Не покрывает: обычные синхронные компоненты и мутацию готовых компонентов.
-- Смежное — `@docs/advanced/vue/components.md`; создание приложения — `@docs/advanced/vue/create-app-and-controller.md`.
+- Не покрывает: обычные синхронные компоненты и мутацию готовых компонентов. Смежное: `@docs/advanced/vue/components.md`; создание приложения — `@docs/advanced/vue/create-app-and-controller.md`.
 
 ## Как выбрать
 

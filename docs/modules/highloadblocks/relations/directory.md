@@ -34,8 +34,7 @@ Highload-блока для этого сценария не подходит.
 ## Границы
 
 - Покрывает: свойство инфоблока типа `directory`, поля `UF_XML_ID`, `UF_NAME`, `UF_SORT`, настройку `TABLE_NAME` и `MULTIPLE`.
-- Не покрывает: связь между Highload-блоками и правила целостности при удалении.
-- Смежное — `@docs/modules/highloadblocks/relations/linkage.md`: поле `hlblock`; `@docs/modules/highloadblocks/relations/integrity.md`: целостность и перенос.
+- Не покрывает: связь между Highload-блоками и правила целостности при удалении. Смежное: `@docs/modules/highloadblocks/relations/linkage.md`: поле `hlblock`; `@docs/modules/highloadblocks/relations/integrity.md`: целостность и перенос.
 
 ## Как выбрать
 

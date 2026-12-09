@@ -18,9 +18,7 @@ Bitrix Framework регистрирует стандартные провайд�
 ## Границы
 
 - Покрывает: список стандартных провайдеров — `user`, `department`, `project`, `project-access-codes`, `meta-user`, `im-chat`, `im-bot`, `im-recent` и их модули.
-- Не покрывает: параметры конкретных провайдеров и создание собственного провайдера.
-- Смежное — `@docs/ui/entity-selector/standard-providers-user.md`: провайдер `user`.
-- Смежное — `@docs/ui/entity-selector/data-providers.md`: собственный провайдер.
+- Не покрывает: параметры конкретных провайдеров и создание собственного провайдера. Смежное: `@docs/ui/entity-selector/standard-providers-user.md`: провайдер `user`; `@docs/ui/entity-selector/data-providers.md`: собственный провайдер.
 
 ## Как выбрать
 

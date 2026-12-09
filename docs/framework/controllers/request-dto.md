@@ -22,8 +22,7 @@ DTO — обычный класс с публичными readonly-свойст�
 ## Границы
 
 - Покрывает: DTO реквеста, команду `make:request`, атрибуты `NotEmpty` и `Length`, `createFromRequest()`, регистрацию через `ValidationParameter`.
-- Не покрывает: встроенные аргументы действия и общую систему валидации.
-- Смежное — `@docs/framework/controllers/request-parameters.md`, `@docs/framework/validation/validation-basics.md`.
+- Не покрывает: встроенные аргументы действия и общую систему валидации. Смежное: `@docs/framework/controllers/request-parameters.md`, `@docs/framework/validation/validation-basics.md`.
 
 ## Как выбрать
 

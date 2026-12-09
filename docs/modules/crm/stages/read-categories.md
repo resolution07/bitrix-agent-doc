@@ -26,8 +26,7 @@ tags: [bitrix, crm, stages, categories, permissions]
 ## Границы
 
 - Покрывает: `getCategories()`, `getCategory()`, `getDefaultCategory()`, `isCategoryAvailable()` и фильтры доступных для чтения и добавления направлений.
-- Не покрывает: стадии направления и проверку доступа пользователя к элементам.
-- Смежное — `@docs/modules/crm/stages/read-stages.md`; `@docs/modules/crm/stages/create-in-category.md`.
+- Не покрывает: стадии направления и проверку доступа пользователя к элементам. Смежное: `@docs/modules/crm/stages/read-stages.md`; `@docs/modules/crm/stages/create-in-category.md`.
 
 ## Как выбрать
 

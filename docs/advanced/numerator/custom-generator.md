@@ -20,8 +20,7 @@ tags: [bitrix, numerator, generators, events, d7]
 ## Границы
 
 - Покрывает: регистрацию генератора в `onNumberGeneratorsClassesCollect`, наследование от `NumberGenerator`, методы `getConfig`, `setConfig`, `parseTemplate`, `validateConfig` и `UserConfigurable`.
-- Не покрывает: встроенные генераторы и создание самого нумератора.
-- Смежное — `@docs/advanced/numerator/overview.md`; создание нумератора — `@docs/advanced/numerator/create-and-manage.md`.
+- Не покрывает: встроенные генераторы и создание самого нумератора. Смежное: `@docs/advanced/numerator/overview.md`; создание нумератора — `@docs/advanced/numerator/create-and-manage.md`.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, ui, menu, javascript, system]
 ## Границы
 
 - Покрывает: `Menu` из `ui.system.menu` — `items`, `sections`, `richHeader`, `closeOnItemClick`, `bindElement` и `show()`.
-- Не покрывает: оформление пунктов, вложенные меню, методы меню и Vue-компонент.
-- Смежное — `@docs/ui/system/menu-design.md`; меню `main.popup` — `@docs/ui/main/popup-menu.md`.
+- Не покрывает: оформление пунктов, вложенные меню, методы меню и Vue-компонент. Смежное: `@docs/ui/system/menu-design.md`; меню `main.popup` — `@docs/ui/main/popup-menu.md`.
 
 ## Как выбрать
 

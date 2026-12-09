@@ -18,8 +18,7 @@ PHP-класс формирует поле и проверяет значени�
 ## Границы
 
 - Покрывает: класс на базе `Input\Base`, `getEditHtmlSingle()`, `getErrorSingle()`, `getSettings()`, регистрацию `registerInputTypes` через `Manager::register()`.
-- Не покрывает: стандартные типы значений и создание настройки свойства.
-- Смежное — `@docs/modules/sale/properties/value-types.md` и `@docs/modules/sale/properties/events.md`.
+- Не покрывает: стандартные типы значений и создание настройки свойства. Смежное: `@docs/modules/sale/properties/value-types.md` и `@docs/modules/sale/properties/events.md`.
 
 ## Как выбрать
 

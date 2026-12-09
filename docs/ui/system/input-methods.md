@@ -16,8 +16,7 @@ tags: [bitrix, ui, input, javascript, vue]
 ## Границы
 
 - Покрывает: методы и события `Input` — `setValue`, `getValue`, `setError`, `addChip`, `removeChip`, `focus`, `destroy`, а также `BInput` и `PasswordField`.
-- Не покрывает: параметры конструктора, сценарии очистки и пароля, класс `Input` в отрыве от Vue.
-- Смежное — `@docs/ui/system/input.md`; работа с Vue 3 — `@docs/advanced/vue/bitrixvue-overview.md`.
+- Не покрывает: параметры конструктора, сценарии очистки и пароля, класс `Input` в отрыве от Vue. Смежное: `@docs/ui/system/input.md`; работа с Vue 3 — `@docs/advanced/vue/bitrixvue-overview.md`.
 
 ## Как выбрать
 

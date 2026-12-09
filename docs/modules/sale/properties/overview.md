@@ -18,8 +18,7 @@ tags: [bitrix, sale, properties, ordertable, persontype, types]
 ## Границы
 
 - Покрывает: уровни настройки и значения, `OrderPropsTable`, `PropertyValue`, `PropertyValueCollection`, типы `TYPE` и служебные флаги.
-- Не покрывает: создание настройки свойства и заполнение нового заказа.
-- Смежное — `@docs/modules/sale/properties/settings.md` и `@docs/modules/sale/properties/fill-new-order.md`.
+- Не покрывает: создание настройки свойства и заполнение нового заказа. Смежное: `@docs/modules/sale/properties/settings.md` и `@docs/modules/sale/properties/fill-new-order.md`.
 
 ## Как выбрать
 

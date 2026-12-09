@@ -18,8 +18,7 @@ tags: [bitrix, sale, performance, diagnostics, orm, n+1]
 ## Границы
 
 - Покрывает: выбор API для чтения и изменения, метрики диагностики медленных операций, таблицу симптомов и вероятных причин.
-- Не покрывает: конкретные приемы пакетного чтения и пересчета заказа.
-- Смежное — `@docs/modules/sale/performance/batch-reads.md` и `@docs/modules/sale/performance/recalc-and-save.md`.
+- Не покрывает: конкретные приемы пакетного чтения и пересчета заказа. Смежное: `@docs/modules/sale/performance/batch-reads.md` и `@docs/modules/sale/performance/recalc-and-save.md`.
 
 ## Как выбрать
 

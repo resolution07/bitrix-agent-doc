@@ -26,8 +26,7 @@ tags: [bitrix, d7, orm, collection, count, isempty]
 ## Границы
 
 - Покрывает: `has()`, `hasByPrimary()`, `isEmpty()`, `count()` и трактовку результата как состояния текущего запроса.
-- Не покрывает: доступ к объектам по ключу и `getAll()`, поиск и отбор в памяти.
-- Смежное — `@docs/orm/collections/collection-access.md`, `@docs/orm/collections/collection-search.md`.
+- Не покрывает: доступ к объектам по ключу и `getAll()`, поиск и отбор в памяти. Смежное: `@docs/orm/collections/collection-access.md`, `@docs/orm/collections/collection-search.md`.
 
 ## Как выбрать
 

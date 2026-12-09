@@ -16,8 +16,7 @@ tags: [bitrix, ui, sidepanel, slider, javascript]
 ## Границы
 
 - Покрывает: расширение `main.sidepanel`, `BX.SidePanel.Instance.open(url, options)`, возвращаемое значение и `contentCallback`.
-- Не покрывает: параметры слайдера, события и автопривязку, управление стеком.
-- Смежное — `@docs/ui/main/sidepanel-options.md`; `@docs/ui/main/sidepanel-events-and-anchors.md`.
+- Не покрывает: параметры слайдера, события и автопривязку, управление стеком. Смежное: `@docs/ui/main/sidepanel-options.md`; `@docs/ui/main/sidepanel-events-and-anchors.md`.
 
 ## Как выбрать
 

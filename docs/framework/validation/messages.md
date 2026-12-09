@@ -22,8 +22,7 @@ tags: [bitrix, validation, errors, localization, errormessage]
 ## Границы
 
 - Покрывает: параметр `errorMessage`, `LocalizableMessage`, `phraseSrcFile`, `getFailedValidator()` и `$errorMessage` абстрактных атрибутов.
-- Не покрывает: создание валидаторов и список готовых правил.
-- Смежное — `@docs/framework/validation/custom-validators.md`; `@docs/advanced/localization/language-files.md`.
+- Не покрывает: создание валидаторов и список готовых правил. Смежное: `@docs/framework/validation/custom-validators.md`; `@docs/advanced/localization/language-files.md`.
 
 ## Как выбрать
 

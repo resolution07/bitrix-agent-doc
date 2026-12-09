@@ -18,8 +18,7 @@ tags: [bitrix, numerator, d7, crud, numbering]
 ## Границы
 
 - Покрывает: `Numerator::create()`, `setConfig()`, `save()`, `load()`, `getOneByType()`, `getListByType()`, `getNext()`, `update()` и параметры генераторов.
-- Не покрывает: служебные слова, устройство генераторов, хеш и динамический контекст.
-- Смежное — `@docs/advanced/numerator/overview.md`; хеш и контекст — `@docs/advanced/numerator/hash-and-context.md`.
+- Не покрывает: служебные слова, устройство генераторов, хеш и динамический контекст. Смежное: `@docs/advanced/numerator/overview.md`; хеш и контекст — `@docs/advanced/numerator/hash-and-context.md`.
 
 ## Как выбрать
 

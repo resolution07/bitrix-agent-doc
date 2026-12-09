@@ -18,8 +18,7 @@ tags: [bitrix, ui, grid, columns, php]
 ## Границы
 
 - Покрывает: ключи колонки `id`, `name`, `type`, `sort`, `default`, `width`, `align`, `sticked`, `editable` и ключи строки `id`, `data`, `columns`, `actions`, `attrs`.
-- Не покрывает: сортировку, пагинацию и действия строк.
-- Смежное — `@docs/ui/main/grid-sort-and-pagination.md`; `@docs/ui/main/grid-actions.md`.
+- Не покрывает: сортировку, пагинацию и действия строк. Смежное: `@docs/ui/main/grid-sort-and-pagination.md`; `@docs/ui/main/grid-actions.md`.
 
 ## Как выбрать
 

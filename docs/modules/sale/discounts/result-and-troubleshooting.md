@@ -20,8 +20,7 @@ tags: [bitrix, sale, discounts, result, troubleshooting, catalog]
 ## Границы
 
 - Покрывает: структуру `getApplyResult()`, `DISCOUNT_LIST`, `COUPON_LIST`, `APPLY_BLOCKS`, `loadResultFromDb()`, причины неприменения.
-- Не покрывает: создание правил и режимы купонов.
-- Смежное — `@docs/modules/sale/discounts/calculation.md`: запуск расчета; `@docs/modules/sale/discounts/coupons.md`: статусы купонов.
+- Не покрывает: создание правил и режимы купонов. Смежное: `@docs/modules/sale/discounts/calculation.md`: запуск расчета; `@docs/modules/sale/discounts/coupons.md`: статусы купонов.
 
 ## Как выбрать
 

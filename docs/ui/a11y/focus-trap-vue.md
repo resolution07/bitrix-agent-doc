@@ -16,8 +16,7 @@ tags: [bitrix, ui, a11y, focus, focus-trap, vue, javascript]
 ## Границы
 
 - Покрывает: директиву `FocusTrapDirective`, регистрацию `v-focus-trap` и формат значения `active` и `options`.
-- Не покрывает: параметры `FocusTrapOptions`, ручной жизненный цикл ловушки.
-- Смежное — `@docs/ui/a11y/focus-trap.md`, `@docs/ui/a11y/focus-trap-options.md`.
+- Не покрывает: параметры `FocusTrapOptions`, ручной жизненный цикл ловушки. Смежное: `@docs/ui/a11y/focus-trap.md`, `@docs/ui/a11y/focus-trap-options.md`.
 
 ## Как выбрать
 

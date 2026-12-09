@@ -16,8 +16,7 @@ tags: [bitrix, ui, label, color, size, javascript]
 ## Границы
 
 - Покрывает: `LabelColor` с основными, дополнительными цветами, цветами тегов и Copilot, `LabelSize` со значениями `SM`, `MD`, `LG` и параметр `fill`.
-- Не покрывает: создание метки, сеттеры и поведение метки-ссылки.
-- Смежное — `@docs/ui/system/ui-label.md`; ссылка и статус — `@docs/ui/system/ui-label-actions.md`.
+- Не покрывает: создание метки, сеттеры и поведение метки-ссылки. Смежное: `@docs/ui/system/ui-label.md`; ссылка и статус — `@docs/ui/system/ui-label-actions.md`.
 
 ## Как выбрать
 

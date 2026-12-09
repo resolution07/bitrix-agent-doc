@@ -24,8 +24,7 @@ Composer можно установить глобально — для рабо�
 ## Границы
 
 - Покрывает: назначение Composer, возможности ядра (ORM-аннотации, CLI, сторонние пакеты), установку и проверку `composer -V`.
-- Не покрывает: настройку автозагрузчика в Bitrix и установку пакетов.
-- Смежное — `@docs/get-started/composer/composer-connect.md`; `@docs/get-started/composer/composer-packages.md`.
+- Не покрывает: настройку автозагрузчика в Bitrix и установку пакетов. Смежное: `@docs/get-started/composer/composer-connect.md`; `@docs/get-started/composer/composer-packages.md`.
 
 ## Как выбрать
 

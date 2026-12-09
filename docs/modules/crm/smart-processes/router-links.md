@@ -23,8 +23,7 @@ tags: [bitrix, crm, smart-process, router, url]
 ## Границы
 
 - Покрывает: `Container::getRouter()` и методы `getItemListUrlInCurrentView()`, `getItemListUrl()`, `getKanbanUrl()`, `getItemDetailUrl()`.
-- Не покрывает: чтение элементов и различие идентификаторов типа.
-- Смежное — `@docs/modules/crm/items/get-items.md`; `@docs/modules/crm/smart-processes/type-vs-item.md`.
+- Не покрывает: чтение элементов и различие идентификаторов типа. Смежное: `@docs/modules/crm/items/get-items.md`; `@docs/modules/crm/smart-processes/type-vs-item.md`.
 
 ## Как выбрать
 

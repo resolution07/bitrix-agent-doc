@@ -16,8 +16,7 @@ tags: [bitrix, ui, buttons, splitbutton, javascript]
 ## Границы
 
 - Покрывает: `SplitButton`, параметры `mainButton`, `menuButton`, `menuTarget`, `switcher`, состояния `SplitButtonState` и методы частей кнопки.
-- Не покрывает: одиночную кнопку `Button`, состояния `ButtonState`, PHP-вариант разделенной кнопки.
-- Смежное — `@docs/ui/controls/buttons-states.md`, `@docs/ui/controls/buttons-php.md`.
+- Не покрывает: одиночную кнопку `Button`, состояния `ButtonState`, PHP-вариант разделенной кнопки. Смежное: `@docs/ui/controls/buttons-states.md`, `@docs/ui/controls/buttons-php.md`.
 
 ## Как выбрать
 

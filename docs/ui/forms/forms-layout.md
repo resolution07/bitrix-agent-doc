@@ -20,8 +20,7 @@ tags: [bitrix, ui, forms, css, html, ui-ctl]
 ## Границы
 
 - Покрывает: расширение `ui.forms` — обертку `ui-ctl`, элемент `ui-ctl-element`, контейнер `ui-ctl-container`, заголовок и подсказку.
-- Не покрывает: размеры и раскладку полей, типы полей вроде `select` и `textarea`.
-- Смежное — `@docs/ui/forms/forms-sizes.md`, `@docs/ui/forms/forms-select-textarea.md`.
+- Не покрывает: размеры и раскладку полей, типы полей вроде `select` и `textarea`. Смежное: `@docs/ui/forms/forms-sizes.md`, `@docs/ui/forms/forms-select-textarea.md`.
 
 ## Как выбрать
 

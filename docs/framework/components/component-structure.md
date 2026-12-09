@@ -28,8 +28,7 @@ tags: [bitrix, components, structure, namespace, local, b-prolog-included]
 ## Границы
 
 - Покрывает: состав папки компонента (`lang/`, `templates/`, `.description.php`, `.parameters.php`, `class.php`, `component.php`), размещение в `/local/components/` и именование.
-- Не покрывает: правила проектирования и наполнение `class.php`.
-- Смежное — `@docs/framework/components/component-conventions.md` — правила; `@docs/framework/components/class-php.md` — `class.php`.
+- Не покрывает: правила проектирования и наполнение `class.php`. Смежное: `@docs/framework/components/component-conventions.md` — правила; `@docs/framework/components/class-php.md` — `class.php`.
 
 ## Как выбрать
 

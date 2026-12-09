@@ -31,8 +31,7 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
 ## Границы
 
 - Покрывает: `.parameters.php`, массив `$arComponentParameters`, ключи `GROUPS` и `PARAMETERS`, стандартные группы, полный список параметров и `CACHE_TIME`/`CACHE_GROUPS`.
-- Не покрывает: описание отдельного параметра и тип `CUSTOM`.
-- Смежное — `@docs/framework/components/parameter-definition.md` — параметр; `@docs/framework/components/custom-parameter-type.md` — `CUSTOM`.
+- Не покрывает: описание отдельного параметра и тип `CUSTOM`. Смежное: `@docs/framework/components/parameter-definition.md` — параметр; `@docs/framework/components/custom-parameter-type.md` — `CUSTOM`.
 
 ## Как выбрать
 

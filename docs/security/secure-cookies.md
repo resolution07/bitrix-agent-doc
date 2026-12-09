@@ -19,8 +19,7 @@ tags: [bitrix, security, cookies, cryptocookie, crypto-key, encryption]
 ## Границы
 
 - Покрывает: `Bitrix\Main\Web\CryptoCookie`, ключ `crypto_key`, `addCookie()`, `getCookie()`, разбиение данных на части.
-- Не покрывает: обычное шифрование через `Cipher` и атрибут `SameSite`.
-- Смежное — `@docs/security/cipher.md`; `SameSite` — `@docs/security/csrf-samesite.md`.
+- Не покрывает: обычное шифрование через `Cipher` и атрибут `SameSite`. Смежное: `@docs/security/cipher.md`; `SameSite` — `@docs/security/csrf-samesite.md`.
 
 ## Параметры
 

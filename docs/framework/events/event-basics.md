@@ -22,8 +22,7 @@ tags: [bitrix, d7, events, eventmanager, handlers]
 ## Границы
 
 - Покрывает: `Bitrix\Main\Event`, отправку через `send()`, третий аргумент с параметрами, получение через `getParameter()` и `getParameters()`.
-- Не покрывает: регистрацию обработчиков и классы событий с типизированными свойствами.
-- Смежное — `@docs/framework/events/event-handlers.md`, `@docs/framework/events/event-classes.md`.
+- Не покрывает: регистрацию обработчиков и классы событий с типизированными свойствами. Смежное: `@docs/framework/events/event-handlers.md`, `@docs/framework/events/event-classes.md`.
 
 ## Как выбрать
 

@@ -20,8 +20,7 @@ tags: [bitrix, ui, grid, sorting, pagination, php]
 ## Границы
 
 - Покрывает: `ALLOW_SORT`, `SORT`, `Options::getSorting()`, `PageNavigation`, `getNavParams()`, `NAV_OBJECT`, `PAGE_SIZES`, `SHOW_PAGINATION` и `TOTAL_ROWS_COUNT`.
-- Не покрывает: описание колонок и строк, действия строк.
-- Смежное — `@docs/ui/main/grid.md` — вывод таблицы; `@docs/ui/main/grid-columns-and-rows.md` — ключи колонок и строк.
+- Не покрывает: описание колонок и строк, действия строк. Смежное: `@docs/ui/main/grid.md` — вывод таблицы; `@docs/ui/main/grid-columns-and-rows.md` — ключи колонок и строк.
 
 ## Как выбрать
 

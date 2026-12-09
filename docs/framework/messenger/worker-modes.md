@@ -22,8 +22,7 @@ tags: [bitrix, messenger, worker, cli, consume]
 ## Границы
 
 - Покрывает: режимы `web` и `cli`, команду `messenger:consume`, опции `-t/--time-limit` и `--sleep`, `Worker::process()`, `ReceiverInterface`.
-- Не покрывает: параметры очередей и стратегию повторной обработки.
-- Смежное — `@docs/framework/messenger/queue-configuration.md`, `@docs/framework/background-jobs/background-tasks.md`.
+- Не покрывает: параметры очередей и стратегию повторной обработки. Смежное: `@docs/framework/messenger/queue-configuration.md`, `@docs/framework/background-jobs/background-tasks.md`.
 
 ## Как выбрать
 

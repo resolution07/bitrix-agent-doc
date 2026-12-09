@@ -20,8 +20,7 @@ tags: [bitrix, quality-monitor, events, custom-tests, testing]
 ## Границы
 
 - Покрывает: добавление разделов и тестов через событие `main::OnCheckListGet`, ключи `CATEGORIES` и `POINTS`, формат результата `STATUS` и `MESSAGE`.
-- Не покрывает: штатный чек-лист, типы тестов и запуск проверки в интерфейсе.
-- Смежное — `@docs/advanced/quality-monitor/overview.md`; события и обработчики — `@docs/framework/architecture/request-processing.md`.
+- Не покрывает: штатный чек-лист, типы тестов и запуск проверки в интерфейсе. Смежное: `@docs/advanced/quality-monitor/overview.md`; события и обработчики — `@docs/framework/architecture/request-processing.md`.
 
 ## Как выбрать
 

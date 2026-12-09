@@ -23,8 +23,7 @@ tags: [bitrix, backup, multisite, tar, troubleshooting]
 ## Границы
 
 - Покрывает: копирование при многосайтовости, ручную распаковку `tar.gz`, извлечение отдельных файлов, ошибки архива и `restore.php`, сброс AD/LDAP и OTP.
-- Не покрывает: создание копии и настройку хранилища, штатное восстановление мастером.
-- Смежное — `@docs/advanced/backup/restore.md`, `@docs/advanced/backup/overview-and-storage.md`.
+- Не покрывает: создание копии и настройку хранилища, штатное восстановление мастером. Смежное: `@docs/advanced/backup/restore.md`, `@docs/advanced/backup/overview-and-storage.md`.
 
 ## Как выбрать
 

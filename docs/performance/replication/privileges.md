@@ -16,8 +16,7 @@ tags: [bitrix, performance, replication, mysql, privileges, cluster]
 ## Границы
 
 - Покрывает: привилегии `SUPER`, `REPLICATION CLIENT`, `REPLICATION SLAVE`, `RELOAD` и три учетные записи для репликации MySQL.
-- Не покрывает: подключение slave через мастер и режим master-only.
-- Смежное — `@docs/performance/replication/overview-and-setup.md`, `@docs/security/access-control.md`.
+- Не покрывает: подключение slave через мастер и режим master-only. Смежное: `@docs/performance/replication/overview-and-setup.md`, `@docs/security/access-control.md`.
 
 ## Параметры
 

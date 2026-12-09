@@ -16,8 +16,7 @@ tags: [bitrix, ui, stepbystep, javascript, html, hint]
 ## Границы
 
 - Покрывает: параметр `content`, группы с полем `html`, поля шага `header`, `node`, `nodeClass`, `backgroundColor`, подсказку `hint` и метод `getContentWrapper()`.
-- Не покрывает: создание списка и метод `init()`, разметку подсказки.
-- Смежное — `@docs/ui/process/stepbystep.md`; `@docs/ui/controls/hint-markup.md`.
+- Не покрывает: создание списка и метод `init()`, разметку подсказки. Смежное: `@docs/ui/process/stepbystep.md`; `@docs/ui/controls/hint-markup.md`.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, performance, orm, filter, limit, pagination]
 ## Границы
 
 - Покрывает: точное сравнение `=` и `where()`, ограничение выборки `limit`/`offset`, устойчивую сортировку и `PageNavigation`.
-- Не покрывает: состав полей `select`, индексы и кеширование выборок.
-- Смежное — `@docs/performance/query-optimization/data-selection.md`, `@docs/performance/query-optimization/indexes.md`.
+- Не покрывает: состав полей `select`, индексы и кеширование выборок. Смежное: `@docs/performance/query-optimization/data-selection.md`, `@docs/performance/query-optimization/indexes.md`.
 
 ## Как выбрать
 

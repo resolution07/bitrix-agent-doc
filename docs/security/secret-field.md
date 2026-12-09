@@ -27,8 +27,7 @@ tags: [bitrix, security, orm, secretfield, tokens, encryption]
 ## Границы
 
 - Покрывает: `SecretField`, `secret_length`, автогенерацию значения, кодирование в base64 и включение через `enableCrypto()`.
-- Не покрывает: базовое шифрование полей и миграцию существующих данных.
-- Смежное — `@docs/security/cryptofield.md`; миграция — `@docs/security/crypto-field-migration.md`.
+- Не покрывает: базовое шифрование полей и миграцию существующих данных. Смежное: `@docs/security/cryptofield.md`; миграция — `@docs/security/crypto-field-migration.md`.
 
 ## Как выбрать
 

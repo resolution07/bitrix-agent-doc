@@ -30,8 +30,7 @@ tags: [bitrix, documentgenerator, document, create, getfile, save]
 ## Границы
 
 - Покрывает: `createByTemplate()`, `setUserId()`, `hasAccess()`, `checkFields()`, `getFile(false)` и последовательное сохранение файла и записи.
-- Не покрывает: ключи результата и повторный запуск после ошибки.
-- Смежное — `@docs/modules/documentgenerator/documents/result-data.md`; `@docs/modules/documentgenerator/documents/errors.md`.
+- Не покрывает: ключи результата и повторный запуск после ошибки. Смежное: `@docs/modules/documentgenerator/documents/result-data.md`; `@docs/modules/documentgenerator/documents/errors.md`.
 
 ## Как выбрать
 

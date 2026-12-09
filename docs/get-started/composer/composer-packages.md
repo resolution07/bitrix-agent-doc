@@ -24,8 +24,7 @@ Composer проверит совместимость версии PHP и пак�
 ## Границы
 
 - Покрывает: `composer require`, `composer update <пакет>`, `composer.lock` и `vendor/`.
-- Не покрывает: подключение Composer к Bitrix и общее назначение менеджера.
-- Смежное — `@docs/get-started/composer/composer-connect.md`; `@docs/get-started/composer/composer-overview.md`.
+- Не покрывает: подключение Composer к Bitrix и общее назначение менеджера. Смежное: `@docs/get-started/composer/composer-connect.md`; `@docs/get-started/composer/composer-overview.md`.
 
 ## Как выбрать
 

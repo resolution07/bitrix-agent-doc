@@ -26,8 +26,7 @@ tags: [bitrix, d7, orm, relations, onetomany, addto]
 ## Границы
 
 - Покрывает: `addToBooks()`, `removeFromBooks()`, `removeAllBooks()`, `fillBooks()`, `setPublisher(null)` и фиксацию изменений через `save()`.
-- Не покрывает: выборку связи 1:N и универсальные методы работы со связями объекта.
-- Смежное — `@docs/orm/entity-relations/one-to-many.md` — описание связи и выборка; `@docs/orm/objects/object-relations.md` — универсальные `addTo` и `removeFrom`.
+- Не покрывает: выборку связи 1:N и универсальные методы работы со связями объекта. Смежное: `@docs/orm/entity-relations/one-to-many.md` — описание связи и выборка; `@docs/orm/objects/object-relations.md` — универсальные `addTo` и `removeFrom`.
 
 ## Как выбрать
 

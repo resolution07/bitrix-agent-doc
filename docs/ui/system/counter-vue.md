@@ -27,8 +27,7 @@ import { CounterSize, CounterStyle } from 'ui.cnt';
 ## Границы
 
 - Покрывает: Vue-компонент `Counter` с именем `BCounter` из `ui.vue3.components.counter` — свойства `value`, `maxValue`, `style`, `size`, `border`, `percent`.
-- Не покрывает: класс `Counter` из `ui.cnt`, его методы и серверный класс счетчика.
-- Смежное — `@docs/ui/system/counter.md`; работа с Vue 3 — `@docs/advanced/vue/bitrixvue-overview.md`.
+- Не покрывает: класс `Counter` из `ui.cnt`, его методы и серверный класс счетчика. Смежное: `@docs/ui/system/counter.md`; работа с Vue 3 — `@docs/advanced/vue/bitrixvue-overview.md`.
 
 ## Как выбрать
 

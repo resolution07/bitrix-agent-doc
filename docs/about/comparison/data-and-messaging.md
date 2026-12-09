@@ -14,8 +14,7 @@ tags: [bitrix, about, comparison, orm, email, sms, rest-api]
 ## Границы
 
 - Покрывает: ORM `\Bitrix\Main\ORM`, отправку email через `\Bitrix\Main\Mail\Event` с шаблонами админки, SMS через REST API или модули Marketplace.
-- Не покрывает: агенты и очереди, HTTP-слой и контроллеры.
-- Смежное — `@docs/about/comparison/background-jobs.md`, `@docs/orm/orm-concepts/orm-and-entities.md`.
+- Не покрывает: агенты и очереди, HTTP-слой и контроллеры. Смежное: `@docs/about/comparison/background-jobs.md`, `@docs/orm/orm-concepts/orm-and-entities.md`.
 
 ## Параметры
 

@@ -20,8 +20,7 @@ tags: [bitrix, crm, relations, company, bindings]
 ## Границы
 
 - Покрывает: `COMPANY_ID` элемента, `COMPANY_BINDINGS` контакта, `COMPANY_IDS`, `prepareEntityIDs()` и смену компании.
-- Не покрывает: привязку реквизита и управление контактами элемента.
-- Смежное — `@docs/modules/crm/relations/client-requisite-link.md`: реквизит клиента; `@docs/modules/crm/relations/manage-contacts.md`: контакты элемента.
+- Не покрывает: привязку реквизита и управление контактами элемента. Смежное: `@docs/modules/crm/relations/client-requisite-link.md`: реквизит клиента; `@docs/modules/crm/relations/manage-contacts.md`: контакты элемента.
 
 ## Как выбрать
 

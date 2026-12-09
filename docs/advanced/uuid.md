@@ -20,8 +20,7 @@ UUID (Universally Unique Identifier) — уникальный идентифик
 ## Границы
 
 - Покрывает: `Bitrix\Main\UuidGenerator::generateV4()`, `Random::getBytes(16)`, формат UUID, хранение кода в поле `PUBLIC_CODE` и публичные ссылки.
-- Не покрывает: выборку записи по коду и сохранение сущности в ORM.
-- Смежное — `@docs/orm/querying-data/getlist-basics.md`, `@docs/orm/entity-operations/crud-add.md`.
+- Не покрывает: выборку записи по коду и сохранение сущности в ORM. Смежное: `@docs/orm/querying-data/getlist-basics.md`, `@docs/orm/entity-operations/crud-add.md`.
 
 ## Параметры
 

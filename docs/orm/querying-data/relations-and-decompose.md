@@ -29,8 +29,7 @@ SQL-запроса и ограничивает общее количество �
 ## Границы
 
 - Покрывает: проблемы `LIMIT` и декартова произведения при выборке отношений, `QueryHelper::decompose()` с `fairLimit` и `separateRelations`.
-- Не покрывает: описание связей `Reference` и общие параметры `getList`.
-- Смежное — `@docs/orm/entity-relations.md`, `@docs/orm/querying-data/getlist-basics.md`.
+- Не покрывает: описание связей `Reference` и общие параметры `getList`. Смежное: `@docs/orm/entity-relations/overview.md`, `@docs/orm/querying-data/getlist-basics.md`.
 
 ## Как выбрать
 
@@ -112,5 +111,5 @@ LEFT JOIN `my_store_book` ... // 7 значений
 
 ## Связанные разделы
 
-- @docs/orm/entity-relations.md — описание связей сущностей.
+- @docs/orm/entity-relations/overview.md — описание связей сущностей.
 - @docs/orm/querying-data/getlist-basics.md — параметры запроса.

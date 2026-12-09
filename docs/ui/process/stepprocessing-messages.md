@@ -14,8 +14,7 @@ tags: [bitrix, ui, stepprocessing, javascript, php, localization]
 ## Границы
 
 - Покрывает: параметр `messages`, ключи `DialogTitle`, `DialogSummary`, кнопки, `WaitingResponse`, `RequestError`, `AuthError` и сборку процесса из PHP через `Json::encode`.
-- Не покрывает: поля параметров запуска, состояния и обработчики.
-- Смежное — `@docs/ui/process/stepprocessing.md`; `@docs/ui/process/stepprocessing-state.md`.
+- Не покрывает: поля параметров запуска, состояния и обработчики. Смежное: `@docs/ui/process/stepprocessing.md`; `@docs/ui/process/stepprocessing-state.md`.
 
 ## Параметры
 

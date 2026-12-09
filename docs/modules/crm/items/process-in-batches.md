@@ -16,8 +16,7 @@ tags: [bitrix, crm, items, batches, performance]
 ## Границы
 
 - Покрывает: порядок по ID, `$upperId`, `$lastId`, `$limit`, журнал задания и повтор неуспешных элементов.
-- Не покрывает: стоимость `launch()` и повтор обмена во внешней интеграции.
-- Смежное — `@docs/modules/crm/performance/bulk-update.md`: стоимость сохранения; `@docs/modules/crm/items/read-with-permissions.md`: выборка с правами.
+- Не покрывает: стоимость `launch()` и повтор обмена во внешней интеграции. Смежное: `@docs/modules/crm/performance/bulk-update.md`: стоимость сохранения; `@docs/modules/crm/items/read-with-permissions.md`: выборка с правами.
 
 ## Как выбрать
 

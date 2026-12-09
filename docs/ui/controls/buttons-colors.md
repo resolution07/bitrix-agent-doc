@@ -14,8 +14,7 @@ tags: [bitrix, ui, buttons, color, size, javascript]
 ## Границы
 
 - Покрывает: `ButtonColor`, `ButtonSize`, `ButtonTag`, `ButtonIcon` и сеттеры `setColor()`, `setSize()`, `setIcon()` для кнопок без Air Design.
-- Не покрывает: стили Air-кнопки `AirButtonStyle`, счетчики, полный набор иконок `ui.icon-set`.
-- Смежное — `@docs/ui/controls/buttons-parameters.md`, `@docs/ui/controls/buttons-air-design.md`.
+- Не покрывает: стили Air-кнопки `AirButtonStyle`, счетчики, полный набор иконок `ui.icon-set`. Смежное: `@docs/ui/controls/buttons-parameters.md`, `@docs/ui/controls/buttons-air-design.md`.
 
 ## Как выбрать
 

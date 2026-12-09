@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, options, caption, badges, javascript]
 ## Границы
 
 - Покрывает: `CaptionOptions`, `BadgesOptions`, `ItemBadgeOptions` — `fitContent`, `maxWidth`, `justifyContent`, `title`, цвета и `border`.
-- Не покрывает: классы `ItemBadge` и `TextNode`, общие `AvatarOptions` и поля элемента.
-- Смежное — `@docs/ui/entity-selector/options.md`: `TextNodeOptions` и `AvatarOptions`.
-- Смежное — `@docs/ui/entity-selector/dialog-item-options.md`: `captionOptions` и `badges`.
+- Не покрывает: классы `ItemBadge` и `TextNode`, общие `AvatarOptions` и поля элемента. Смежное: `@docs/ui/entity-selector/options.md`: `TextNodeOptions` и `AvatarOptions`; `@docs/ui/entity-selector/dialog-item-options.md`: `captionOptions` и `badges`.
 
 ## Как выбрать
 

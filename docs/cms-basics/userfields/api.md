@@ -20,8 +20,7 @@ tags: [bitrix, userfields, cusertypeentity, usertypemanager, orm]
 ## Границы
 
 - Покрывает: `UserFieldTable`, `CUserTypeEntity::Add/Update/Delete`, `CUserFieldEnum::SetEnumValues`, `CUserTypeManager::Update` и `getUfId()`.
-- Не покрывает: настройки поля в интерфейсе и вывод значений в формах.
-- Смежное — `@docs/cms-basics/userfields/create-and-settings.md`, `@docs/orm/orm-concepts/entity-class-and-map.md`.
+- Не покрывает: настройки поля в интерфейсе и вывод значений в формах. Смежное: `@docs/cms-basics/userfields/create-and-settings.md`, `@docs/orm/orm-concepts/entity-class-and-map.md`.
 
 ## Как выбрать
 

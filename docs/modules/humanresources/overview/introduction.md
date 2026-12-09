@@ -25,8 +25,7 @@ API сгруппирован в сервисы по типам задач. Ко�
 ## Границы
 
 - Покрывает: назначение модуля `humanresources`, объекты структуры компании, `Container` и первый запрос через `NodeService`.
-- Не покрывает: выбор сервиса под задачу и связи объектов структуры.
-- Смежное — `@docs/modules/humanresources/overview/service-selection.md`: выбор сервиса; `@docs/modules/humanresources/overview/object-model.md`: связи объектов.
+- Не покрывает: выбор сервиса под задачу и связи объектов структуры. Смежное: `@docs/modules/humanresources/overview/service-selection.md`: выбор сервиса; `@docs/modules/humanresources/overview/object-model.md`: связи объектов.
 
 ## Как выбрать
 

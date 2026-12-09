@@ -18,8 +18,7 @@ tags: [bitrix, search, csearch, sorting, navigation]
 ## Границы
 
 - Покрывает: второй аргумент `Search()`, поля `CUSTOM_RANK`, `RANK`, `DATE_CHANGE`, `TITLE_RANK`, `NavStart()` и `GetNext()`.
-- Не покрывает: фильтры области поиска, безопасный вывод результатов.
-- Смежное — `@docs/modules/search/search/search-scope.md`, `@docs/modules/search/search/safe-output.md`.
+- Не покрывает: фильтры области поиска, безопасный вывод результатов. Смежное: `@docs/modules/search/search/search-scope.md`, `@docs/modules/search/search/safe-output.md`.
 
 ## Как выбрать
 

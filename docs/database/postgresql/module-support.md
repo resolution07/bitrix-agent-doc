@@ -22,8 +22,7 @@ D7 требует отдельной проверки, а модуль на D7 �
 ## Границы
 
 - Покрывает: таблицу поддержки PostgreSQL модулями и минимальные версии, модули D7 с ORM и с прямыми запросами.
-- Не покрывает: версии модулей в дистрибутивах и совместимость кода.
-- Смежное — `@docs/database/postgresql/distribution-versions.md`, `@docs/database/postgresql/migration.md`.
+- Не покрывает: версии модулей в дистрибутивах и совместимость кода. Смежное: `@docs/database/postgresql/distribution-versions.md`, `@docs/database/postgresql/migration.md`.
 
 ## Как выбрать
 

@@ -16,8 +16,7 @@ tags: [bitrix, ui, feedback-form, component, php, sidepanel]
 ## Границы
 
 - Покрывает: компонент `bitrix:ui.feedback.form`, его параметры `ID`, `FORMS`, `PORTAL_URI`, `TITLE`, `PRESETS`, `VIEW_TARGET`, `air`, `USE_UI_TOOLBAR`, `INLINE`, `SHOW_TITLE`.
-- Не покрывает: открытие формы методом `Form.open()`, набор форм и правила выбора по региону.
-- Смежное — `@docs/ui/forms/feedback-form.md`, `@docs/ui/forms/feedback-form-forms.md`.
+- Не покрывает: открытие формы методом `Form.open()`, набор форм и правила выбора по региону. Смежное: `@docs/ui/forms/feedback-form.md`, `@docs/ui/forms/feedback-form-forms.md`.
 
 ## Как выбрать
 

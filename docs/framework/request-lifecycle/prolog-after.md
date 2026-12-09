@@ -27,8 +27,7 @@ tags: [bitrix, request-lifecycle, epilog, events, background-jobs]
 ## Границы
 
 - Покрывает: эпилог — `footer.php`, события `OnEpilog`, `OnEndBufferContent`, `OnAfterEpilog`, отправку ответа `Application::end()`, фоновые задачи.
-- Не покрывает: начало запроса и служебную часть пролога.
-- Смежное — `@docs/framework/request-lifecycle/prolog-before.md`, `@docs/framework/background-jobs/background-tasks.md`.
+- Не покрывает: начало запроса и служебную часть пролога. Смежное: `@docs/framework/request-lifecycle/prolog-before.md`, `@docs/framework/background-jobs/background-tasks.md`.
 
 ## Как выбрать
 

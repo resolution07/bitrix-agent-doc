@@ -18,8 +18,7 @@ tags: [bitrix, vue, dexie, indexeddb, frontend, reactivity]
 ## Границы
 
 - Покрывает: расширение `ui.dexie`, создание базы `new Dexie()`, схему `version().stores()`, `liveQuery()` и `useObservable()` для реактивных запросов к IndexedDB.
-- Не покрывает: общее создание приложения и остальные возможности BitrixVue.
-- Смежное — `@docs/advanced/vue/create-app-and-controller.md`; возможности BitrixVue — `@docs/advanced/vue/bitrixvue-overview.md`.
+- Не покрывает: общее создание приложения и остальные возможности BitrixVue. Смежное: `@docs/advanced/vue/create-app-and-controller.md`; возможности BitrixVue — `@docs/advanced/vue/bitrixvue-overview.md`.
 
 ## Параметры
 

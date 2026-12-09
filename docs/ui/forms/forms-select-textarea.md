@@ -14,8 +14,7 @@ tags: [bitrix, ui, forms, select, textarea, date, css]
 ## Границы
 
 - Покрывает: обертки `ui-ctl-dropdown`, `ui-ctl-multiple-select`, `ui-ctl-finer`, `ui-ctl-textarea`, `ui-ctl-date`, `ui-ctl-time`, `ui-ctl-datetime`.
-- Не покрывает: сборку поля, файл и флажки, выпадающий список `ui.select`.
-- Смежное — `@docs/ui/forms/forms-layout.md`, `@docs/ui/forms/forms-file-checkbox.md`.
+- Не покрывает: сборку поля, файл и флажки, выпадающий список `ui.select`. Смежное: `@docs/ui/forms/forms-layout.md`, `@docs/ui/forms/forms-file-checkbox.md`.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, crm, product-rows, save, errors, catalog]
 ## Границы
 
 - Покрывает: сохранение через `getUpdateOperation()->launch()`, повторное чтение строк и суммы, ошибки нормализации и операции.
-- Не покрывает: точечное изменение строк и расчет цен и скидок.
-- Смежное — `@docs/modules/crm/product-rows/product-rows-modify.md`: изменение строк; `@docs/modules/crm/product-rows/product-rows-replace.md`: замена набора.
+- Не покрывает: точечное изменение строк и расчет цен и скидок. Смежное: `@docs/modules/crm/product-rows/product-rows-modify.md`: изменение строк; `@docs/modules/crm/product-rows/product-rows-replace.md`: замена набора.
 
 ## Как выбрать
 

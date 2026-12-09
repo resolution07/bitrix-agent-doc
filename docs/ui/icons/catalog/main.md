@@ -16,8 +16,7 @@ tags: [bitrix, ui, icons, main, reference]
 ## Границы
 
 - Покрывает: таблицу продуктовых иконок набора `Main` — значения объекта и CSS-классы расширения `ui.icon-set.main`.
-- Не покрывает: подключение библиотеки, остальные наборы иконок и их каталоги.
-- Смежное — `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
+- Не покрывает: подключение библиотеки, остальные наборы иконок и их каталоги. Смежное: `@docs/ui/icons/connection.md`, `@docs/ui/icons/icon-sets.md`, `@docs/ui/icons/js-icon.md`.
 
 ## Как выбрать
 

@@ -20,8 +20,7 @@ tags: [bitrix, d7, autoloading, psr-4, modules, namespaces]
 ## Границы
 
 - Покрывает: соответствие идентификатора модуля и корневого namespace, размещение классов в `lib/`, регистр путей и правило «один класс — один файл».
-- Не покрывает: подключение модуля и явную регистрацию классов вне соглашения.
-- Смежное — `@docs/framework/autoloading/custom-autoloading.md` — регистрация классов; `@docs/framework/controllers/controller-basics.md` — контроллеры в `lib/Controller/`.
+- Не покрывает: подключение модуля и явную регистрацию классов вне соглашения. Смежное: `@docs/framework/autoloading/custom-autoloading.md` — регистрация классов; `@docs/framework/controllers/controller-basics.md` — контроллеры в `lib/Controller/`.
 
 ## Как выбрать
 

@@ -14,8 +14,7 @@ tags: [bitrix, ui, select, javascript, search, form]
 ## Границы
 
 - Покрывает: `isSearchable`, правила поиска, методы `getValue()`, `setValue()`, `getInput()` и отправку значения формы.
-- Не покрывает: событие `update`, клавиатуру, создание списка и его параметры.
-- Смежное — `@docs/ui/controls/select.md`, `@docs/ui/controls/select-events.md`.
+- Не покрывает: событие `update`, клавиатуру, создание списка и его параметры. Смежное: `@docs/ui/controls/select.md`, `@docs/ui/controls/select-events.md`.
 
 ## Как выбрать
 

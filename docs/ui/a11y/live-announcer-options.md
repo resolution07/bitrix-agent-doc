@@ -16,8 +16,7 @@ tags: [bitrix, ui, a11y, live-announcer, options, aria-live, javascript]
 ## Границы
 
 - Покрывает: `LiveAnnouncerOptions` — `politeness`, `container`, `baseDelay`, `charDelay`, `maxDelay`, `maxMessageLength`.
-- Не покрывает: метод `announce()` и приоритеты, отдельный экземпляр и `destroy()`.
-- Смежное — `@docs/ui/a11y/live-announcer.md`, `@docs/ui/a11y/live-announcer-instance.md`.
+- Не покрывает: метод `announce()` и приоритеты, отдельный экземпляр и `destroy()`. Смежное: `@docs/ui/a11y/live-announcer.md`, `@docs/ui/a11y/live-announcer-instance.md`.
 
 ## Как выбрать
 

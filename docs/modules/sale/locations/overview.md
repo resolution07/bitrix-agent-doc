@@ -18,8 +18,7 @@ tags: [bitrix, sale, location, taxes, address, properties]
 ## Границы
 
 - Покрывает: различие адреса и местоположения, флаги `IS_LOCATION` и `IS_LOCATION4TAX`, `DELIVERY_LOCATION`, выбор API.
-- Не покрывает: поиск и создание местоположений, налоговые ставки.
-- Смежное — `@docs/modules/sale/locations/find.md`: поиск и иерархия местоположений; `@docs/modules/sale/locations/taxes.md`: налоговый расчет заказа.
+- Не покрывает: поиск и создание местоположений, налоговые ставки. Смежное: `@docs/modules/sale/locations/find.md`: поиск и иерархия местоположений; `@docs/modules/sale/locations/taxes.md`: налоговый расчет заказа.
 
 ## Как выбрать
 

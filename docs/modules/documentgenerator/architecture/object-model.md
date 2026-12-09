@@ -63,8 +63,7 @@ Storage
 ## Границы
 
 - Покрывает: связи `Driver`, `Template`, `Document`, `DataProviderManager`, `Value`, `Body`, `Storage` и реестров классов.
-- Не покрывает: жизненный цикл документа и устройство дерева провайдеров.
-- Смежное — `@docs/modules/documentgenerator/architecture/lifecycle.md`; `@docs/modules/documentgenerator/data-providers/provider-tree.md`.
+- Не покрывает: жизненный цикл документа и устройство дерева провайдеров. Смежное: `@docs/modules/documentgenerator/architecture/lifecycle.md`; `@docs/modules/documentgenerator/data-providers/provider-tree.md`.
 
 ## Параметры
 

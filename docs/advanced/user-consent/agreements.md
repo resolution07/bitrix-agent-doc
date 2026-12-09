@@ -20,8 +20,7 @@ tags: [bitrix, user-consent, gdpr, privacy, agreements]
 ## Границы
 
 - Покрывает: создание соглашений в разделе *Настройки > Соглашения*, типы Стандартное и Собственное, внешнюю ссылку на текст, Источник данных и Email для жалоб.
-- Не покрывает: вывод соглашения в компоненте и сохранение через API.
-- Смежное — `@docs/advanced/user-consent/component-integration.md`; API и источники — `@docs/advanced/user-consent/api-and-providers.md`.
+- Не покрывает: вывод соглашения в компоненте и сохранение через API. Смежное: `@docs/advanced/user-consent/component-integration.md`; API и источники — `@docs/advanced/user-consent/api-and-providers.md`.
 
 ## Как выбрать
 

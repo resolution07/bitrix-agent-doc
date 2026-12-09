@@ -18,8 +18,7 @@ tags: [bitrix, sale, delivery, requests, create, formfields]
 ## Границы
 
 - Покрывает: `createDeliveryRequest()`, создание по одной и нескольким отгрузкам, `getDeliveryRequestFormFields()`, вложенные результаты.
-- Не покрывает: изменение состава заявки и действия над ней.
-- Смежное — `@docs/modules/sale/delivery/requests/manage.md`: изменение состава; `@docs/modules/sale/delivery/requests/actions-and-statuses.md`: действия и статусы.
+- Не покрывает: изменение состава заявки и действия над ней. Смежное: `@docs/modules/sale/delivery/requests/manage.md`: изменение состава; `@docs/modules/sale/delivery/requests/actions-and-statuses.md`: действия и статусы.
 
 ## Как выбрать
 

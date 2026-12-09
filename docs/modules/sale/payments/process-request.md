@@ -18,8 +18,7 @@ tags: [bitrix, sale, payments, callback, salepsresult, processrequest]
 ## Границы
 
 - Покрывает: `/bitrix/tools/sale_ps_result.php`, `searchByRequest()`, `isMyResponse()`, порядок применения `MONEY_COMING` и `MONEY_LEAVING`, свою точку входа.
-- Не покрывает: реализацию методов обработчика и события обработки запроса.
-- Смежное — `@docs/modules/sale/payments/handler.md` и `@docs/modules/sale/payments/events.md`.
+- Не покрывает: реализацию методов обработчика и события обработки запроса. Смежное: `@docs/modules/sale/payments/handler.md` и `@docs/modules/sale/payments/events.md`.
 
 ## Как выбрать
 

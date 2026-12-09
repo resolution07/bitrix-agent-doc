@@ -20,8 +20,7 @@ tags: [bitrix, d7, result, errors, validation]
 ## Границы
 
 - Покрывает: `Bitrix\Main\Result` — `setData()`, `isSuccess()`, `getData()`, `addError()`, `addErrors()`, `getErrorMessages()`, наследник с типизированными данными.
-- Не покрывает: `ErrorCollection` и результаты операций ORM.
-- Смежное — `@docs/framework/results-and-errors/error-collection.md`, `@docs/orm/entity-operations/crud-add.md`.
+- Не покрывает: `ErrorCollection` и результаты операций ORM. Смежное: `@docs/framework/results-and-errors/error-collection.md`, `@docs/orm/entity-operations/crud-add.md`.
 
 ## Как выбрать
 

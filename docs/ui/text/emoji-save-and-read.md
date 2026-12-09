@@ -20,8 +20,7 @@ tags: [bitrix, emoji, php, database, text]
 ## Границы
 
 - Покрывает: `Emoji::encode()`, `Emoji::decode()`, вывод через `CTextParser::convertText()` и проверку результата в четыре шага.
-- Не покрывает: настройку модификаторов ORM, смену кодировки базы.
-- Смежное — `@docs/ui/text/emoji.md`; кодировка проекта — `@docs/advanced/encoding/utf8-setup.md`.
+- Не покрывает: настройку модификаторов ORM, смену кодировки базы. Смежное: `@docs/ui/text/emoji.md`; кодировка проекта — `@docs/advanced/encoding/utf8-setup.md`.
 
 ## Как выбрать
 

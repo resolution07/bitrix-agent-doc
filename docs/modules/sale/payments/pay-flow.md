@@ -21,8 +21,7 @@ tags: [bitrix, sale, payments, initiatepay, recurring, internal]
 ## Границы
 
 - Покрывает: `initiatePay()`, режимы `STRING` и `STREAM`, данные `ServiceResult`, рекуррентные платежи `IRecurring`, `setPaid()` и оплату внутренним счетом.
-- Не покрывает: возвраты и деление суммы заказа между несколькими оплатами.
-- Смежное — `@docs/modules/sale/payments/refunds.md` и `@docs/modules/sale/payments/split-and-defer.md`.
+- Не покрывает: возвраты и деление суммы заказа между несколькими оплатами. Смежное: `@docs/modules/sale/payments/refunds.md` и `@docs/modules/sale/payments/split-and-defer.md`.
 
 ## Как выбрать
 

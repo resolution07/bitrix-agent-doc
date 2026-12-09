@@ -31,8 +31,7 @@ tags: [bitrix, documentgenerator, arraydataprovider, hashdataprovider, nested, i
 ## Границы
 
 - Покрывает: `PROVIDER`, `OPTIONS`, `ArrayDataProvider`, `HashDataProvider` и методы `getItemByIndex()`, `replaceItem()`, `addItem()`, `deleteItemByIndex()`.
-- Не покрывает: описание полей и повторяемые блоки шаблона.
-- Смежное — `@docs/modules/documentgenerator/data-providers/provider-tree.md`; `@docs/modules/documentgenerator/templates/repeat-blocks.md`.
+- Не покрывает: описание полей и повторяемые блоки шаблона. Смежное: `@docs/modules/documentgenerator/data-providers/provider-tree.md`; `@docs/modules/documentgenerator/templates/repeat-blocks.md`.
 
 ## Как выбрать
 

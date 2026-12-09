@@ -30,8 +30,7 @@ import { Label, LabelColor, LabelSize } from 'ui.label';
 ## Границы
 
 - Покрывает: расширение `ui.label`, класс `Label`, параметры `text`, `color`, `size`, `fill`, `link`, `customClass`, `status`, `icon`.
-- Не покрывает: константы `LabelColor` и `LabelSize`, сеттеры, системную метку.
-- Смежное — `@docs/ui/system/ui-label-colors-sizes.md`; системная метка — `@docs/ui/system/label.md`.
+- Не покрывает: константы `LabelColor` и `LabelSize`, сеттеры, системную метку. Смежное: `@docs/ui/system/ui-label-colors-sizes.md`; системная метка — `@docs/ui/system/label.md`.
 
 ## Как выбрать
 

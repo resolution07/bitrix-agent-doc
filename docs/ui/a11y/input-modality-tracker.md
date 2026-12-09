@@ -18,8 +18,7 @@ tags: [bitrix, ui, a11y, input-modality, focus, javascript]
 ## Границы
 
 - Покрывает: `InputModalityTracker` — получение через `getModalityTracker()`, состав методов и ограничения.
-- Не покрывает: отдельный экземпляр и `attach()`, подробные проверки способа ввода.
-- Смежное — `@docs/ui/a11y/input-modality-tracker-checks.md`, `@docs/ui/a11y/focus-monitor-modality.md`.
+- Не покрывает: отдельный экземпляр и `attach()`, подробные проверки способа ввода. Смежное: `@docs/ui/a11y/input-modality-tracker-checks.md`, `@docs/ui/a11y/focus-monitor-modality.md`.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, search, overview, index, relevance]
 ## Границы
 
 - Покрывает: назначение модуля `search`, поисковый индекс, индексируемый документ, модуль-источник, морфологию и релевантность.
-- Не покрывает: выбор между search и ORM и поля поискового документа.
-- Смежное — `@docs/modules/search/when-to-use.md`, `@docs/modules/search/architecture/document-model.md`.
+- Не покрывает: выбор между search и ORM и поля поискового документа. Смежное: `@docs/modules/search/when-to-use.md`, `@docs/modules/search/architecture/document-model.md`.
 
 ## Как выбрать
 

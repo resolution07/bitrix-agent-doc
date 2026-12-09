@@ -18,8 +18,7 @@ tags: [bitrix, ui, timeline, javascript, history]
 ## Границы
 
 - Покрывает: расширение `ui.timeline`, `Timeline.Stream`, параметры `items`, `users`, `nameFormat`, `pageSize`, `tasks`, `editors`, `itemClasses`, поля записи и `render()`.
-- Не покрывает: классы отрисовки записей, управление записями, редактор комментариев.
-- Смежное — `@docs/ui/data/timeline-items.md`; редактор — `@docs/ui/data/timeline-comments.md`.
+- Не покрывает: классы отрисовки записей, управление записями, редактор комментариев. Смежное: `@docs/ui/data/timeline-items.md`; редактор — `@docs/ui/data/timeline-comments.md`.
 
 ## Параметры
 

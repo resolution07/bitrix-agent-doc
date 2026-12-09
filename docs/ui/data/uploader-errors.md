@@ -14,8 +14,7 @@ tags: [bitrix, uploader, php, errors, debugging]
 ## Границы
 
 - Покрывает: исключения `ArgumentOutOfRangeException`, `AccessDeniedException`, `NotImplementedException`, `ArgumentNullException`, `ArgumentException`, коды `BXU346`–`BXU351` и `uploaderLog`.
-- Не покрывает: события загрузки, копии изображений и свой обработчик.
-- Смежное — `@docs/ui/data/uploader.md`; обработчик — `@docs/ui/data/uploader-handler.md`.
+- Не покрывает: события загрузки, копии изображений и свой обработчик. Смежное: `@docs/ui/data/uploader.md`; обработчик — `@docs/ui/data/uploader-handler.md`.
 
 ## Как выбрать
 

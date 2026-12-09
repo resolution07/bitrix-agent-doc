@@ -16,8 +16,7 @@ tags: [bitrix, ui, progress, progressround, air-design, javascript]
 ## Границы
 
 - Покрывает: `useAirDesign` для `ProgressRound`, градиент, толщину линии, `rotation`, `isAirDesign()` и методы `update`, `setColor`, `finish`, `destroy`.
-- Не покрывает: параметры кольца без Air Design, выбор между полосой и кольцом.
-- Смежное — `@docs/ui/system/progressround.md`; типографика — `@docs/ui/system/typography.md`.
+- Не покрывает: параметры кольца без Air Design, выбор между полосой и кольцом. Смежное: `@docs/ui/system/progressround.md`; типографика — `@docs/ui/system/typography.md`.
 
 ## Как выбрать
 

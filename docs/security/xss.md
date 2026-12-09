@@ -20,8 +20,7 @@ JavaScript-код на странице сайта. Если система не
 ## Границы
 
 - Покрывает: `htmlspecialcharsbx`, `HtmlFilter::encode`, экранирование атрибутов, `ENT_QUOTES`, отказ от `htmlspecialcharsEx`.
-- Не покрывает: экранирование JavaScript и очистку HTML санитайзером.
-- Смежное — `@docs/security/xss-javascript.md`; санитайзер — `@docs/security/sanitizer.md`.
+- Не покрывает: экранирование JavaScript и очистку HTML санитайзером. Смежное: `@docs/security/xss-javascript.md`; санитайзер — `@docs/security/sanitizer.md`.
 
 ## Как выбрать
 

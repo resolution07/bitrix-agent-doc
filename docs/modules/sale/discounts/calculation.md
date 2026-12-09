@@ -16,8 +16,7 @@ tags: [bitrix, sale, discounts, calculation, order, delivery]
 ## Границы
 
 - Покрывает: расчет корзины через `Discount::buildFromBasket()`, заказа через `doFinalAction(true)`, расчет доставки, режимы купонов.
-- Не покрывает: структуру правил и диагностику результата.
-- Смежное — `@docs/modules/sale/discounts/coupons.md`: режимы и статусы купонов; `@docs/modules/sale/discounts/result-and-troubleshooting.md`: чтение результата и причины отказа.
+- Не покрывает: структуру правил и диагностику результата. Смежное: `@docs/modules/sale/discounts/coupons.md`: режимы и статусы купонов; `@docs/modules/sale/discounts/result-and-troubleshooting.md`: чтение результата и причины отказа.
 
 ## Как выбрать
 

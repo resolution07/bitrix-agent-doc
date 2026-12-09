@@ -30,8 +30,7 @@ $userId = $USER->GetID();
 ## Границы
 
 - Покрывает: `CUser` (`Add`, `Update`, `Register`, `ChangePassword`, `Login`, `Authorize`, `Logout`, `Delete`) и объект `$USER`.
-- Не покрывает: выборку пользователей через ORM и форму пользователя в интерфейсе.
-- Смежное — `@docs/cms-basics/users/queries.md`, `@docs/cms-basics/users/management.md`.
+- Не покрывает: выборку пользователей через ORM и форму пользователя в интерфейсе. Смежное: `@docs/cms-basics/users/queries.md`, `@docs/cms-basics/users/management.md`.
 
 ## Как выбрать
 

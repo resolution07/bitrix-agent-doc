@@ -18,8 +18,7 @@ tags: [bitrix, sale, discounts, examples, delivery, csalediscount]
 ## Границы
 
 - Покрывает: готовые правила на товар и раздел, скидку на доставку, обновление через `Update()` и удаление через `DiscountTable::delete()`.
-- Не покрывает: общее описание деревьев и порядок применения правил.
-- Смежное — `@docs/modules/sale/discounts/rule-create.md`: структура деревьев и `CLASS_ID`; `@docs/modules/sale/discounts/calculation.md`: применение правил к корзине и заказу.
+- Не покрывает: общее описание деревьев и порядок применения правил. Смежное: `@docs/modules/sale/discounts/rule-create.md`: структура деревьев и `CLASS_ID`; `@docs/modules/sale/discounts/calculation.md`: применение правил к корзине и заказу.
 
 ## Параметры
 

@@ -16,8 +16,7 @@ tags: [bitrix, components, conventions, b-prolog-included, localization, paramet
 ## Границы
 
 - Покрывает: единые правила компонента — `B_PROLOG_INCLUDED`, локализацию, полный `.parameters.php`, наследование, `template.php`, кеширование и JS.
-- Не покрывает: отдельные механики `class.php`, языковых файлов и наследования.
-- Смежное — `@docs/framework/components/class-php.md` — `class.php`; `@docs/framework/components/component-language-files.md` — языковые файлы.
+- Не покрывает: отдельные механики `class.php`, языковых файлов и наследования. Смежное: `@docs/framework/components/class-php.md` — `class.php`; `@docs/framework/components/component-language-files.md` — языковые файлы.
 
 ## Как выбрать
 

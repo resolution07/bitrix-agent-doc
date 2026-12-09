@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, providers, php, item, tab, entity]
 ## Границы
 
 - Покрывает: серверные `Item`, `Tab` и `Entity` — поля элемента, `Entity::create()`, `addBadges()`, `addTab()`, `addChild()`, `setCustomData()`.
-- Не покрывает: провайдер, серверный `Dialog` и клиентские JS-классы `Item` и `Tab`.
-- Смежное — `@docs/ui/entity-selector/data-providers-provider.md`: провайдер.
-- Смежное — `@docs/ui/entity-selector/dialog-item-options.md`: клиентские параметры элемента.
+- Не покрывает: провайдер, серверный `Dialog` и клиентские JS-классы `Item` и `Tab`. Смежное: `@docs/ui/entity-selector/data-providers-provider.md`: провайдер; `@docs/ui/entity-selector/dialog-item-options.md`: клиентские параметры элемента.
 
 ## Параметры
 

@@ -19,8 +19,7 @@ Memcached в Bitrix Framework применяется только для кеш�
 ## Границы
 
 - Покрывает: Memcached только для кеширования, соединение `MemcachedConnection`, `servers`, `weight` и `getResource()`.
-- Не покрывает: параметры классов Memcache и Memcached и хранение сессий.
-- Смежное — `@docs/database/configuration/memcached-connections.md`, `@docs/database/nosql/redis.md`.
+- Не покрывает: параметры классов Memcache и Memcached и хранение сессий. Смежное: `@docs/database/configuration/memcached-connections.md`, `@docs/database/nosql/redis.md`.
 
 ## Как выбрать
 

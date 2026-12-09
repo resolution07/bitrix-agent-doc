@@ -14,8 +14,7 @@ tags: [bitrix, sale, persontype, statuses, userprops, database, reference]
 ## Границы
 
 - Покрывает: поля `PersonTypeTable`, `StatusTable`, `StatusLangTable`, групп и вариантов свойств, привязок и профилей покупателя.
-- Не покрывает: поля заказа и значений свойств заказа.
-- Смежное — `@docs/modules/sale/architecture/order-settings.md` и `@docs/modules/sale/settings/person-types.md`.
+- Не покрывает: поля заказа и значений свойств заказа. Смежное: `@docs/modules/sale/architecture/order-settings.md` и `@docs/modules/sale/settings/person-types.md`.
 
 ## Параметры
 

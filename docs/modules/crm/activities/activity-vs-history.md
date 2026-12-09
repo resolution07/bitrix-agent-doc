@@ -29,8 +29,7 @@ tags: [bitrix, crm, activities, timeline, history]
 ## Границы
 
 - Покрывает: различие дела, истории изменений и таймлайна и выбор механизма по нужному результату.
-- Не покрывает: создание и привязку дела, штатную запись истории операцией элемента.
-- Смежное — `@docs/modules/crm/activities/create-activity.md`: создание и привязка дела; `@docs/modules/crm/events/operation-actions.md`: запись в историю и таймлайн.
+- Не покрывает: создание и привязку дела, штатную запись истории операцией элемента. Смежное: `@docs/modules/crm/activities/create-activity.md`: создание и привязка дела; `@docs/modules/crm/events/operation-actions.md`: запись в историю и таймлайн.
 
 ## Как выбрать
 

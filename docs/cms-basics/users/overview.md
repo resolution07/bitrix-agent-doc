@@ -25,8 +25,7 @@ tags: [bitrix, users, registration, cuser, accounts]
 ## Границы
 
 - Покрывает: учетную запись, список пользователей, самостоятельную регистрацию и группу по умолчанию.
-- Не покрывает: форму редактирования пользователя и операции через API.
-- Смежное — `@docs/cms-basics/users/management.md`, `@docs/cms-basics/user-groups/overview-and-settings.md`.
+- Не покрывает: форму редактирования пользователя и операции через API. Смежное: `@docs/cms-basics/users/management.md`, `@docs/cms-basics/user-groups/overview-and-settings.md`.
 
 ## Как выбрать
 

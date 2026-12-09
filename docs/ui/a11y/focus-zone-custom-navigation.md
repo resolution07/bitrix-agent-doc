@@ -16,8 +16,7 @@ tags: [bitrix, ui, a11y, focus, focus-zone, custom-navigation, javascript]
 ## Границы
 
 - Покрывает: `getNextFocusable()`, `focusableElementFilter()`, `tabbableOnly` и `refreshElements()`.
-- Не покрывает: константы `FocusKeys`, поведение на краях и при входе фокуса.
-- Смежное — `@docs/ui/a11y/focus-zone.md`, `@docs/ui/a11y/interactivity-checker.md`.
+- Не покрывает: константы `FocusKeys`, поведение на краях и при входе фокуса. Смежное: `@docs/ui/a11y/focus-zone.md`, `@docs/ui/a11y/interactivity-checker.md`.
 
 ## Как выбрать
 

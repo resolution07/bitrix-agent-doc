@@ -16,9 +16,7 @@ tags: [bitrix, ui, entity-selector, providers, project, socialnetwork]
 ## Границы
 
 - Покрывает: `ProjectProvider` — `entityId` `project`, фильтры `projectId`, `type`, `project`, `extranet`, `features`, футер создания и `project-access-codes`.
-- Не покрывает: составные элементы `meta-user` и футер диалога целиком.
-- Смежное — `@docs/ui/entity-selector/standard-providers.md`: обзор провайдеров.
-- Смежное — `@docs/ui/entity-selector/dialog-footer.md`: футер диалога.
+- Не покрывает: составные элементы `meta-user` и футер диалога целиком. Смежное: `@docs/ui/entity-selector/standard-providers.md`: обзор провайдеров; `@docs/ui/entity-selector/dialog-footer.md`: футер диалога.
 
 ## Как выбрать
 

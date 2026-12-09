@@ -23,8 +23,7 @@ tags: [bitrix, sale, payments, company, cashbox, restrictions]
 ## Границы
 
 - Покрывает: `COMPANY_ID` оплаты, выбор компании `Services\Company\Manager::getAvailableCompanyIdByEntity()`, доступные кассы `Cashbox\Manager::getListWithRestrictions()`, влияние компании на чек.
-- Не покрывает: устройство ограничений платежных систем, настройку касс и фискализацию чеков.
-- Смежное — `@docs/modules/sale/payments/restrictions.md` и `@docs/modules/sale/cashbox/overview.md`.
+- Не покрывает: устройство ограничений платежных систем, настройку касс и фискализацию чеков. Смежное: `@docs/modules/sale/payments/restrictions.md` и `@docs/modules/sale/cashbox/overview.md`.
 
 ## Как выбрать
 

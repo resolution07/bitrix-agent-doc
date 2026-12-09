@@ -18,8 +18,7 @@ tags: [bitrix, search, engines, migration, rollback, diagnostics]
 ## Границы
 
 - Покрывает: порядок переключения движка, полную переиндексацию, откат и диагностику внешнего сервиса.
-- Не покрывает: выбор движка и требования Sphinx или OpenSearch.
-- Смежное — `@docs/modules/search/engines/comparison.md`, `@docs/modules/search/engines/opensearch.md`.
+- Не покрывает: выбор движка и требования Sphinx или OpenSearch. Смежное: `@docs/modules/search/engines/comparison.md`, `@docs/modules/search/engines/opensearch.md`.
 
 ## Параметры
 

@@ -20,8 +20,7 @@ tags: [bitrix, performance, replication, cluster, master-slave, database]
 ## Границы
 
 - Покрывает: репликацию Master-Slave, подключение slave через модуль Веб-кластер, распределение нагрузки и запуск копирования базы.
-- Не покрывает: режим master-only, привилегии MySQL и шардинг.
-- Смежное — `@docs/performance/replication/privileges.md`, `@docs/performance/replication/master-only-mode.md`.
+- Не покрывает: режим master-only, привилегии MySQL и шардинг. Смежное: `@docs/performance/replication/privileges.md`, `@docs/performance/replication/master-only-mode.md`.
 
 ## Параметры
 

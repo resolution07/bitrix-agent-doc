@@ -18,8 +18,7 @@ tags: [bitrix, ui, dialogs, checkbox-list, javascript]
 ## Границы
 
 - Покрывает: поля варианта `id`, `title`, `value`, `defaultValue`, `categoryKey`, `locked`, категории с `sectionKey`, разделы, `useSectioning`, `columnCount`, `lang`.
-- Не покрывает: события и методы окна, подключение расширения.
-- Смежное — `@docs/ui/dialogs/checkbox-list.md`; события — `@docs/ui/dialogs/checkbox-list-events.md`.
+- Не покрывает: события и методы окна, подключение расширения. Смежное: `@docs/ui/dialogs/checkbox-list.md`; события — `@docs/ui/dialogs/checkbox-list-events.md`.
 
 ## Как выбрать
 

@@ -354,5 +354,5 @@ class vendor_module extends CModule
 
 - @docs/modules/architecture/module-install-lifecycle.md — полный жизненный цикл установки.
 - @docs/modules/architecture/module-conventions.md — общие правила модуля.
-- @docs/get-started/modules/structure.md — файлы модуля.
+- @docs/modules/architecture/files.md — файлы модуля.
 - @docs/get-started/modules/overview-and-naming.md — идентификаторы модулей.

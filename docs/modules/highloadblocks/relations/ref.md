@@ -30,8 +30,7 @@ tags: [bitrix, highloadblock, relations, ref, select, batch]
 ## Границы
 
 - Покрывает: ссылку `<КОД>_REF` для одиночной связи, выбор и фильтрацию полей, пакетную загрузку множественных связей.
-- Не покрывает: настройку поля связи и правила целостности при удалении.
-- Смежное — `@docs/modules/highloadblocks/relations/linkage.md`: настройка поля; `@docs/modules/highloadblocks/relations/integrity.md`: проверка связей.
+- Не покрывает: настройку поля связи и правила целостности при удалении. Смежное: `@docs/modules/highloadblocks/relations/linkage.md`: настройка поля; `@docs/modules/highloadblocks/relations/integrity.md`: проверка связей.
 
 ## Как выбрать
 

@@ -18,8 +18,7 @@ tags: [bitrix, search, components, suggest, phrases]
 ## Границы
 
 - Покрывает: `bitrix:search.suggest.input`, параметры `NAME`, `VALUE`, `INPUT_SIZE`, `DROPDOWN_SIZE` и связь с `CSearchSuggest`.
-- Не покрывает: статистику поисковых фраз и параметры страницы результатов.
-- Смежное — `@docs/modules/search/components/search-page.md`, `@docs/modules/search/quality/statistics.md`.
+- Не покрывает: статистику поисковых фраз и параметры страницы результатов. Смежное: `@docs/modules/search/components/search-page.md`, `@docs/modules/search/quality/statistics.md`.
 
 ## Параметры
 

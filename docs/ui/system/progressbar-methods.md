@@ -14,8 +14,7 @@ tags: [bitrix, ui, progress, progressbar, methods, javascript]
 ## Границы
 
 - Покрывает: методы `ProgressBar` — `update`, `setValue`, `finish`, `isFinish`, `setColor`, `setSize`, `getStatusPercent`, `destroy`, режим `infiniteLoading`.
-- Не покрывает: параметры конструктора, типы статуса и подписи, круговой индикатор.
-- Смежное — `@docs/ui/system/progressbar.md`; статусы — `@docs/ui/system/progressbar-status-labels.md`.
+- Не покрывает: параметры конструктора, типы статуса и подписи, круговой индикатор. Смежное: `@docs/ui/system/progressbar.md`; статусы — `@docs/ui/system/progressbar-status-labels.md`.
 
 ## Как выбрать
 

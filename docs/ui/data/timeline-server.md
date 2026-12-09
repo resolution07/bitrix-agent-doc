@@ -16,8 +16,7 @@ tags: [bitrix, ui, timeline, php, comments, bbcode]
 ## Границы
 
 - Покрывает: `Bitrix\UI\Timeline\Comment` (`getVisualEditorResponse`, `getFilesContentResponse`, `saveFiles`, `sendMentions`) и `CommentParser` (`getHtml`, `getText`, `getMentionedUserIds`).
-- Не покрывает: JavaScript-редактор и ленту, коды ошибок загрузки файлов.
-- Смежное — `@docs/ui/data/timeline.md`; редактор — `@docs/ui/data/timeline-comments.md`.
+- Не покрывает: JavaScript-редактор и ленту, коды ошибок загрузки файлов. Смежное: `@docs/ui/data/timeline.md`; редактор — `@docs/ui/data/timeline-comments.md`.
 
 ## Как выбрать
 

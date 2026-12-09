@@ -26,8 +26,7 @@ tags: [bitrix, vue, bitrix-integration, rest, pull, frontend]
 ## Границы
 
 - Покрывает: глобальную переменную `$Bitrix` — `Loc`, `eventEmitter`, `Application`, `Data`, `RestClient`, `PullClient` и различие `$Bitrix`/`$bitrix` в `beforeCreate`.
-- Не покрывает: событийную модель целиком и контроллер приложения.
-- Смежное — `@docs/advanced/vue/create-app-and-controller.md`; события — `@docs/advanced/vue/events.md`.
+- Не покрывает: событийную модель целиком и контроллер приложения. Смежное: `@docs/advanced/vue/create-app-and-controller.md`; события — `@docs/advanced/vue/events.md`.
 
 ## Как выбрать
 

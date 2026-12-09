@@ -18,8 +18,7 @@ tags: [bitrix, ui, grid, component, php]
 ## Границы
 
 - Покрывает: компонент `bitrix:main.ui.grid`, обязательные `GRID_ID` и `COLUMNS`, параметры `ROWS`, `SORT`, `NAV_OBJECT`, `TOTAL_ROWS_COUNT` и AJAX-обновление.
-- Не покрывает: описание колонок и строк, сортировку, фильтр и действия строк.
-- Смежное — `@docs/ui/main/grid-columns-and-rows.md`; `@docs/ui/main/filter.md`.
+- Не покрывает: описание колонок и строк, сортировку, фильтр и действия строк. Смежное: `@docs/ui/main/grid-columns-and-rows.md`; `@docs/ui/main/filter.md`.
 
 ## Как выбрать
 

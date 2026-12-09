@@ -33,8 +33,7 @@ Cross-Site Request Forgery, CSRF — межсайтовая подделка з�
 ## Границы
 
 - Покрывает: CSRF-атаку, `bitrix_sessid()`, `bitrix_sessid_post()`, `bitrix_sessid_get()`, `check_bitrix_sessid()`, заголовок `X-Bitrix-Csrf-Token`.
-- Не покрывает: префильтры AJAX-действий и атрибут cookie `SameSite`.
-- Смежное — `@docs/security/csrf-controller-actions.md`; `SameSite` — `@docs/security/csrf-samesite.md`.
+- Не покрывает: префильтры AJAX-действий и атрибут cookie `SameSite`. Смежное: `@docs/security/csrf-controller-actions.md`; `SameSite` — `@docs/security/csrf-samesite.md`.
 
 ## Как выбрать
 

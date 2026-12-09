@@ -32,8 +32,7 @@ tags: [bitrix, humanresources, builders, nodedatabuilder, queries]
 ## Границы
 
 - Покрывает: `NodeDataBuilder`, `NodeMemberDataBuilder`, методы `setFilter()`, `setLimit()`, `setOffset()`, `setCacheTtl()`, `get()`, `getAll()`, `prepareQuery()`.
-- Не покрывает: состав фильтров, сортировку, выбор полей и кеш.
-- Смежное — `@docs/modules/humanresources/builders/node-filter.md`: фильтр узлов; `@docs/modules/humanresources/builders/sort-and-cache.md`: сортировка, поля и кеш.
+- Не покрывает: состав фильтров, сортировку, выбор полей и кеш. Смежное: `@docs/modules/humanresources/builders/node-filter.md`: фильтр узлов; `@docs/modules/humanresources/builders/sort-and-cache.md`: сортировка, поля и кеш.
 
 ## Как выбрать
 

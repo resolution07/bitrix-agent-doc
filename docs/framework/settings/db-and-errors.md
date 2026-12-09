@@ -24,8 +24,7 @@ tags: [bitrix, settings, database, exception-handling, logging]
 ## Границы
 
 - Покрывает: секции `connections` и `exception_handling` — `debug`, маски ошибок, `ignore_silence`, `assert`, `log`.
-- Не покрывает: общую структуру файлов настроек и параметры соединения в коде.
-- Смежное — `@docs/framework/settings/settings-file.md`; `@docs/database/configuration/connection-settings.md`.
+- Не покрывает: общую структуру файлов настроек и параметры соединения в коде. Смежное: `@docs/framework/settings/settings-file.md`; `@docs/database/configuration/connection-settings.md`.
 
 ## Как выбрать
 

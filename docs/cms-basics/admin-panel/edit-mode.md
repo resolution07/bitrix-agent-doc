@@ -22,8 +22,7 @@ tags: [bitrix, admin-panel, edit-mode, includes, components]
 ## Границы
 
 - Покрывает: режим правки в публичной части — включаемые области, рабочую область страницы, области компонентов и правку шаблона сайта.
-- Не покрывает: устройство включаемых областей и хранение шаблонов сайта.
-- Смежное — `@docs/cms-basics/includes/overview.md`; шаблоны сайта — `@docs/cms-basics/site-templates/storage-and-management.md`.
+- Не покрывает: устройство включаемых областей и хранение шаблонов сайта. Смежное: `@docs/cms-basics/includes/overview.md`; шаблоны сайта — `@docs/cms-basics/site-templates/storage-and-management.md`.
 
 ## Как выбрать
 

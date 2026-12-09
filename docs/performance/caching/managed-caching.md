@@ -31,8 +31,7 @@ tags: [bitrix, performance, caching, managed-cache, orm]
 ## Границы
 
 - Покрывает: `ManagedCache` — `read()`, `get()`, `set()`, `clean()`, каталоги `orm_<таблица>`, хранилища Redis, Memcached, APCu и файлы.
-- Не покрывает: неуправляемый кеш класса `Cache` и кеш ORM-выборок через ключ `cache`.
-- Смежное — `@docs/performance/query-optimization/query-cache.md`.
+- Не покрывает: неуправляемый кеш класса `Cache` и кеш ORM-выборок через ключ `cache`. Смежное: `@docs/performance/query-optimization/query-cache.md`.
 
 ## Как выбрать
 

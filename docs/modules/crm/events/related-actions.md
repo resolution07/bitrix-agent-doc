@@ -18,8 +18,7 @@ tags: [bitrix, crm, operation, automation, history]
 ## Границы
 
 - Покрывает: историю, таймлайн, статистику, автоматизацию и бизнес-процессы в цепочке операции, методы `disable...`.
-- Не покрывает: дополнительные действия `Action` и общий порядок этапов операции.
-- Смежное — `@docs/modules/crm/architecture/operation-lifecycle.md`: этапы операции; `@docs/modules/crm/events/operation-actions.md`: дополнительные действия.
+- Не покрывает: дополнительные действия `Action` и общий порядок этапов операции. Смежное: `@docs/modules/crm/architecture/operation-lifecycle.md`: этапы операции; `@docs/modules/crm/events/operation-actions.md`: дополнительные действия.
 
 ## Как выбрать
 

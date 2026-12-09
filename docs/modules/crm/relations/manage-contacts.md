@@ -26,8 +26,7 @@ tags: [bitrix, crm, relations, contacts, bindcontacts]
 ## Границы
 
 - Покрывает: `bindContacts()`, `unbindContacts()`, `CONTACT_IDS`, `prepareEntityBindings()` и `IS_PRIMARY`.
-- Не покрывает: чтение клиента элемента и компании контакта.
-- Смежное — `@docs/modules/crm/relations/read-client.md`: чтение клиента; `@docs/modules/crm/relations/company-bindings.md`: компании контакта.
+- Не покрывает: чтение клиента элемента и компании контакта. Смежное: `@docs/modules/crm/relations/read-client.md`: чтение клиента; `@docs/modules/crm/relations/company-bindings.md`: компании контакта.
 
 ## Как выбрать
 

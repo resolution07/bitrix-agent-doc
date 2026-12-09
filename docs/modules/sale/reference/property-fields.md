@@ -14,8 +14,7 @@ tags: [bitrix, sale, orderprops, properties, database, fields, reference]
 ## Границы
 
 - Покрывает: поля `OrderPropsTable` и `OrderPropsValueTable`, флаги роли, `ENTITY_TYPE` заказа и отгрузки.
-- Не покрывает: поля заказа и профилей покупателя.
-- Смежное — `@docs/modules/sale/architecture/order-properties.md` и `@docs/modules/sale/settings/order-properties-setup.md`.
+- Не покрывает: поля заказа и профилей покупателя. Смежное: `@docs/modules/sale/architecture/order-properties.md` и `@docs/modules/sale/settings/order-properties-setup.md`.
 
 ## Параметры
 

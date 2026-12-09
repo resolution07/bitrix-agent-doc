@@ -24,8 +24,7 @@ Composer — стандартный менеджер зависимостей д
 ## Границы
 
 - Покрывает: `Loader::registerAutoLoadClasses()`, `Loader::registerNamespace()`, карту классов в `include.php`, порядок поиска класса и Composer.
-- Не покрывает: подключение модуля и соглашение о размещении классов в `lib/`.
-- Смежное — `@docs/framework/autoloading/include-module.md` — подключение модуля; `@docs/framework/autoloading/module-classes.md` — соглашение модуля.
+- Не покрывает: подключение модуля и соглашение о размещении классов в `lib/`. Смежное: `@docs/framework/autoloading/include-module.md` — подключение модуля; `@docs/framework/autoloading/module-classes.md` — соглашение модуля.
 
 ## Как выбрать
 

@@ -20,8 +20,7 @@ tags: [bitrix, ui, filter, presets, php]
 ## Границы
 
 - Покрывает: `Options::getFilter()`, `Filter::getValue()`, служебные ключи `_from`, `_to`, `_datesel`, `_numsel`, пресеты `FILTER_PRESETS` и связку фильтра с гридом.
-- Не покрывает: типы полей фильтра и вывод компонента.
-- Смежное — `@docs/ui/main/filter.md` — вывод фильтра; `@docs/ui/main/filter-fields.md` — типы полей.
+- Не покрывает: типы полей фильтра и вывод компонента. Смежное: `@docs/ui/main/filter.md` — вывод фильтра; `@docs/ui/main/filter-fields.md` — типы полей.
 
 ## Как выбрать
 

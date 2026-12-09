@@ -19,8 +19,7 @@ tags: [bitrix, ui, a11y, focus, interactivity-checker, tabindex, javascript]
 ## Границы
 
 - Покрывает: `isFocusable()` и `isTabbable()`, разницу `tabindex="-1"` и учет `inert`.
-- Не покрывает: `isDisabled()`, `isVisible()`, `hasNegativeTabIndex()`, перемещение фокуса.
-- Смежное — `@docs/ui/a11y/interactivity-checker.md`, `@docs/ui/a11y/focus-trap-isolate.md`.
+- Не покрывает: `isDisabled()`, `isVisible()`, `hasNegativeTabIndex()`, перемещение фокуса. Смежное: `@docs/ui/a11y/interactivity-checker.md`, `@docs/ui/a11y/focus-trap-isolate.md`.
 
 ## Как выбрать
 
